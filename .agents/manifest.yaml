@@ -157,6 +157,8 @@ contracts:
     path: .agents/contracts/evidence-schema.yaml
   - id: zs.schema.attack-surface-graph
     path: .agents/contracts/attack-surface-graph-schema.yaml
+  - id: zs.schema.engagement-state
+    path: .agents/contracts/engagement-state-schema.yaml
   - id: zs.schema.finding
     path: .agents/contracts/finding-schema.yaml
     template: templates/finding.md
