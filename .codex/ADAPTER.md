@@ -1,4 +1,5 @@
 # Zero-Scout — Codex adapter
+Canonical skill ID: `zs.core`.
 
 The native Codex Agent Skill is registered at
 `.agents/skills/zero-scout/SKILL.md`. Codex also reads the repository-root AGENTS.md
