@@ -33,3 +33,5 @@ expiry, and request budgets. It only returns a decision; it never executes a pro
 ## Local review integration
 
 The optional `zero_scout.mcp_server` exposes fixed local record-validation, CVSS and report-preparation functions over stdio. See `docs/LOCAL-MCP.md`. It does not activate the contract-only external tool slots or execute third-party tools.
+
+The optional local Bandit adapter (`zero_scout.static_review`) accepts only operator-selected Python files in an authorized local directory. It is separate from the external tool registry and does not activate any live scanning slot. Results require human review.
