@@ -193,16 +193,28 @@ adapters:
     mechanism: agents-md-pointer
   - id: claude_code
     path: .claude/CLAUDE.md
+    mechanism: instruction-file
+  - id: claude_skill
+    path: .claude/skills/zero-scout/SKILL.md
+    mechanism: native-skill
+  - id: codex
+    path: .codex/ADAPTER.md
+    mechanism: supplemental-metadata
+  - id: codex_skill
+    path: .agents/skills/zero-scout/SKILL.md
     mechanism: native-skill
   - id: opencode
     path: .opencode/ADAPTER.md
-    mechanism: config-and-tool
-  - id: codex
-    path: .codex/ADAPTER.md
-    mechanism: config-toml
+    mechanism: supplemental-pointer
+  - id: opencode_skill
+    path: .opencode/skills/zero-scout/SKILL.md
+    mechanism: native-skill
   - id: gemini_cli
     path: .gemini/GEMINI.md
-    mechanism: gemini-md
+    mechanism: context-file
+  - id: gemini_skill
+    path: .gemini/skills/zero-scout/SKILL.md
+    mechanism: native-skill
 
 phases:
   - id: P01
