@@ -3,6 +3,7 @@ name: engagement-state-schema
 version: 0.1.0
 top_level_required: [engagement_id, program, authorization_ref, scope_snapshot_ref, created_at, updated_at, current_phase, phase_status, step_status, evidence_refs, finding_refs]
 phase_status_values: [not_started, in_progress, completed, skipped, blocked]
+optional: [last_checkpoint, research_attempts, artifact_refs, notes]
 step_status_values: [pending, completed, skipped, blocked]
 rules:
   - State files contain references and progress metadata, never credentials, cookies, tokens, or secrets.
