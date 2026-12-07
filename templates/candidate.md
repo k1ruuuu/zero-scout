@@ -14,6 +14,9 @@ Authorization: {authorization_ref}
 | Boundary | {boundary} |
 | Status | {status} |
 | Confidence | {confidence} |
+| Triage classification | {triage_classification} |
+| Root cause key | {root_cause_key} |
+| Duplicate of | {duplicate_of} |
 
 ## Hypothesis
 
