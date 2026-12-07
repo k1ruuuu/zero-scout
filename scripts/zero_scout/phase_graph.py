@@ -17,7 +17,7 @@ REQUIRED_RULES = {
     "P03": {"zs.rules.authorization", "zs.rules.active-safety", "zs.rules.scope-triage", "zs.rules.scope-intelligence"},
     "P04": {"zs.rules.authorization", "zs.rules.active-safety", "zs.rules.hypothesis-discipline", "zs.rules.scope-intelligence"},
     "P05": {"zs.rules.authorization", "zs.rules.source-evidence"},
-    "P06": {"zs.rules.authorization", "zs.rules.validation", "zs.rules.evidence", "zs.rules.poc-discipline"},
+    "P06": {"zs.rules.authorization", "zs.rules.active-safety", "zs.rules.validation", "zs.rules.evidence", "zs.rules.poc-discipline"},
     "P07": {"zs.rules.authorization", "zs.rules.post-exploitation-scope"},
     "P08": {"zs.rules.authorization", "zs.rules.cleanup-integrity", "zs.rules.evidence"},
     "P09": {"zs.rules.authorization", "zs.rules.submission-gate", "zs.rules.evidence"},
