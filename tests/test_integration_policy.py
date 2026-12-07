@@ -38,6 +38,7 @@ AUTH = {
     "authorization_ref": "AUTH-001",
     "authorized_targets": ["api.example.test"],
     "authorized_techniques": ["active_read_only", "controlled_state_change"],
+    "authorized_phases": ["P03"],
     "expires_at": "2026-12-08T12:00:00Z",
 }
 
@@ -58,7 +59,7 @@ def test_contract_only_tool_is_never_executable():
 
 def test_missing_scope_or_authorization_is_denied():
     no_scope = validate_tool_request(REQUEST, scope_decision={"target": "api.example.test", "scope_status": "uncertain"}, authorization=AUTH, registry=REGISTRY, now=NOW)
-    no_auth = validate_tool_request(REQUEST, scope_decision=SCOPE, authorization={"approved": False, "authorized_targets": ["api.example.test"], "authorized_techniques": ["active_read_only"]}, registry=REGISTRY, now=NOW)
+    no_auth = validate_tool_request(REQUEST, scope_decision=SCOPE, authorization={"approved": False, "authorized_targets": ["api.example.test"], "authorized_techniques": ["active_read_only"], "authorized_phases": ["P03"]}, registry=REGISTRY, now=NOW)
     assert no_scope["reason"] == "target_not_in_scope"
     assert no_auth["reason"] == "written_authorization_missing_or_mismatched"
 
