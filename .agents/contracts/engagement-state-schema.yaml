@@ -1,0 +1,12 @@
+id: zs.schema.engagement-state
+name: engagement-state-schema
+version: 0.1.0
+top_level_required: [engagement_id, program, authorization_ref, scope_snapshot_ref, created_at, updated_at, current_phase, phase_status, step_status, evidence_refs, finding_refs]
+phase_status_values: [not_started, in_progress, completed, skipped, blocked]
+step_status_values: [pending, completed, skipped, blocked]
+rules:
+  - State files contain references and progress metadata, never credentials, cookies, tokens, or secrets.
+  - Every checkpoint has a timezone-aware timestamp.
+  - A blocked phase cannot be resumed until its blocker is resolved.
+  - Completed evidence and findings references survive resume and are not regenerated implicitly.
+  - P11 is integration metadata and is not a runtime engagement phase.
