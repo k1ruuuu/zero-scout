@@ -87,7 +87,7 @@ def test_dedup_groups_related_findings_without_merging_them():
 def test_adaptive_plan_avoids_repeating_attempts():
     result = plan_next_research_action(
         scope_status="in-scope",
-        technique_authorized=True,
+        authorized_techniques=["read_only_compare", "role_matrix"],
         available_techniques=["read_only_compare", "role_matrix"],
         attempts=[{"technique": "read_only_compare", "variant": "default", "outcome": "rejected"}],
     )
@@ -98,7 +98,7 @@ def test_adaptive_plan_avoids_repeating_attempts():
 def test_adaptive_plan_stops_on_scope_or_authorization_block():
     blocked = plan_next_research_action(
         scope_status="in-scope",
-        technique_authorized=True,
+        authorized_techniques=["read_only_compare"],
         available_techniques=["read_only_compare"],
         attempts=[{"technique": "read_only_compare", "outcome": "blocked"}],
     )
