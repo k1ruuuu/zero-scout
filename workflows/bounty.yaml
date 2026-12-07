@@ -1,54 +1,49 @@
 id: zs.workflow.bounty
 name: zero-scout-bounty-workflow
-version: 0.1.0
+version: 0.2.0
 canonical_source: true
 phase: P09
+optional: true
 skill: zs.phase.bug-bounty
-rules:
-  - zs.rules.authorization
-  - zs.rules.submission-gate
-  - zs.rules.evidence
+rules: [zs.rules.authorization, zs.rules.submission-gate, zs.rules.evidence]
 schema: zs.schema.submission
 input: P06 passed validation record
+optional_input: P08 cleanup record
 next: P10
-
+on_skip: proceed directly to P10 report generation
 steps:
   - id: B01
     name: PROGRAM INTAKE
     input: program page, rules of engagement, P06 finding
     output: current scope snapshot and exclusions list
     gate: written program scope exists and is current
-    on_fail: hold submission
+    on_fail: hold submission; P10 can still generate a private report
     rules: [zs.rules.authorization]
     references: [zs.ref.bounty.triage]
-
   - id: B02
     name: SCOPE MATCH
     input: P06 finding, scope snapshot
     output: confirmed in-scope asset and eligible class
     gate: asset and class are not excluded
     on_fail: mark rejected or withdrawn with reason
-
   - id: B03
     name: DUPLICATE CHECK
     input: eligible finding, prior submissions
-    output: duplicate_check_ref confirming distinct root cause
-    gate: single root cause not split across multiple submissions
+    output: duplicate_check_ref and root-cause comparison
+    gate: related symptoms of one root cause are not split into multiple submissions
     references: [zs.ref.bounty.duplicate]
-
   - id: B04
     name: SUBMISSION GATE
     input: scope match, duplicate check, redacted evidence, severity argument
     output: submission record with status ready
-    gate: checklist passes and human review confirmed
+    gate: checklist passes and human reviewer explicitly approves
     rules: [zs.rules.submission-gate]
     references: [zs.ref.bounty.checklist]
     schema: zs.schema.submission
-
   - id: B05
     name: REPORT HANDOFF
     input: ready submission record
     output: package handed to P10 report generation
-    gate: no auto-submit; report generation owns final prose
+    gate: Zero-Scout never submits automatically; human operator owns delivery
     schema: zs.schema.submission
     next: P10
