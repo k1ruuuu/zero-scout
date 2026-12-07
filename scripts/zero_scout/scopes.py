@@ -54,7 +54,7 @@ def _matches(pattern: str, target: str, asset_type: str, target_type: str) -> bo
     if asset_type == "wildcard":
         return fnmatch.fnmatchcase(target.casefold(), pattern.casefold())
 
-    if asset_type in {"domain", "hostname"} and target_type in {"domain", "hostname", "service", "url", "api"}:
+    if asset_type in {"domain", "subdomain", "hostname"} and target_type in {"domain", "subdomain", "hostname", "service", "url", "api"}:
         host = _target_host(target)
         rule = pattern.lower().rstrip(".")
         if rule.startswith("*."):
