@@ -1,78 +1,67 @@
 ---
 id: zs.phase.cleanup-verification
 name: cleanup-and-evidence-integrity
-version: 0.1.0
+version: 0.2.0
 canonical_source: true
 phase: P08
 optional: true
 description: >
-  Optional cleanup governance. Removes tester-created artifacts, revokes test access,
-  verifies the result with the owner, and preserves evidence integrity.
+  Optional cleanup governance for tester-created artifacts and test access.
+  Verifies cleanup independently and preserves evidence integrity.
 ---
 
-# Phase P08 — Cleanup & Evidence Integrity
+# Phase P08 — Cleanup and Evidence Integrity
 
 ## 1. Objective
 
-Return the target to its pre-engagement state with respect to tester-created artifacts,
-revoke any test access, and record verifiable owner acceptance. The finding evidence is
-preserved and disclosed honestly.
+Return the target to its agreed pre-test state only with respect to tester-created
+artifacts and test access. Preserve all security evidence and disclose cleanup status
+honestly. P08 is required when P07 or another authorized test action created artifacts
+that must be removed; otherwise record not_applicable.
 
-## 2. Explicit scope of this document
+## 2. Explicit scope
 
-The roadmap name "Covering Tracks" means **authorized cleanup** here. This phase contains
-**no** log deletion, timestamp alteration, evidence destruction, or concealment guidance.
-Adding anti-forensic technique content violates the phase contract.
+This phase contains no log deletion, timestamp alteration, evidence destruction, or
+concealment guidance. Cleanup is not an attempt to hide authorized activity.
 
 ## 3. Entry conditions
 
-- P07 session is `ended`, or no continued access was used.
-- `zs.rules.cleanup-integrity` and `zs.rules.evidence` are loaded.
-- A cleanup owner and a verification method are named.
+- A P07 session ended, or a separate authorized test action created a cleanup candidate.
+- Ownership of each candidate is attributable to the tester.
+- A cleanup owner, authorization reference, and verification method are named.
 
 ## 4. Non-negotiable rules
 
-- **Remove only what the tester created.** Never touch pre-existing data or configuration.
-- **Preserve evidence.** Do not delete logs, alter timestamps, or destroy records.
-- **Disclose honestly.** The client receives a factual cleanup record.
-- **Owner verifies.** The tester does not self-certify completion.
-- **No concealment.** Cleanup is not an attempt to hide authorized activity.
-- **Record everything.** Every removed artifact and every verification step is listed.
+- Remove only artifacts created by the tester and explicitly covered by authorization.
+- Preserve logs, timestamps, reports, and evidence.
+- Never alter pre-existing data or configuration.
+- Owner or independent evidence must verify completion; do not self-certify.
+- Record every action and any residual risk.
 
 ## 5. Procedure
 
-The orchestration is `zs.workflow.cleanup` (`workflows/cleanup.yaml`):
+See workflows/cleanup.yaml:
 
-```
-C01 session intake -> C02 cleanup scope -> C03 artifact removal
-    -> C04 verification -> C05 owner sign-off and handoff
-```
+C01 session intake -> C02 cleanup scope -> C03 authorized removal
+-> C04 independent verification -> C05 owner sign-off and handoff
 
-Do not mark a record `verified` without an independent `verification_ref`.
+Do not mark a record verified without a verification_ref.
 
 ## 6. Allowed vs prohibited
 
-Allowed: removing test accounts and test files created for the engagement, reverting test
-configuration changes, revoking test-issued access, deleting local copies of test secrets,
-and recording the outcome.
+Allowed: removing disposable test accounts or files created for the engagement, reverting
+approved test configuration changes, revoking test-issued access, and recording outcomes.
 
-Prohibited: deleting or editing server logs, changing timestamps, wiping evidence files,
-modifying records belonging to other users, or hiding any activity from the owner.
+Prohibited: deleting or editing server logs, changing timestamps, wiping evidence, modifying
+records belonging to other users, or hiding activity from the owner.
 
 ## 7. Output contract
 
-- Follows `zs.schema.cleanup-record` and `templates/cleanup-record.md`.
-- Required per record: `id`, `session_ref`, `cleanup_owner`, `status`,
-  `verification_method`, `next_action`.
-- `generated_at` and `authorization_ref` are required at the top level.
-- Status `verified` requires `completed_at` and `verification_ref`.
-- The record's ID becomes the `cleanup_ref` used by P07 sessions.
+Follow zs.schema.cleanup-record and templates/cleanup-record.md. Status verified
+requires completed_at and verification_ref. If there was nothing to clean, record
+not_applicable rather than inventing a cleanup operation.
 
 ## 8. Stop conditions
 
-Stop and report `failed` if:
-
-- Ownership of an artifact is uncertain.
-- Verification cannot be performed.
-- The owner declines sign-off.
-- Any evidence would have to be altered to "complete" cleanup.
+Stop and report failed if ownership is uncertain, verification cannot be performed,
+the owner declines sign-off, or evidence would need to be altered to complete cleanup.
