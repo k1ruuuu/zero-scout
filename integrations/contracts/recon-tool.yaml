@@ -1,0 +1,32 @@
+id: zs.tool.recon.contract
+name: recon-tool-contract
+version: 0.1.0
+canonical_source: true
+status: contract-only
+implements: zs.workflow.recon
+
+input:
+  required: [scope_reference, seed_assets, mode]
+  mode_enum: [passive, authorized-active]
+  seed_asset_fields: [id, type, value]
+
+output:
+  schema: zs.schema.asset
+  required_fields:
+    - generated_at
+    - scope_reference
+    - assets
+
+forbidden:
+  - writes to or changes target state
+  - stores credentials, cookies, or personal data
+  - performs exploitation
+  - decides scope or severity
+
+gates:
+  - authorization must be confirmed before mode is set to authorized-active
+  - ownership triage must run before an asset is marked in-scope
+
+rules:
+  - "A tool adapter normalizes data; it never defines methodology."
+  - "A planned or contract-only adapter must not be described as available."

@@ -1,0 +1,50 @@
+id: zs.schema.submission
+name: submission-schema
+version: 0.1.0
+template: templates/submission.md
+template_fields:
+  - generated_at
+  - authorization_ref
+  - id
+  - finding_ref
+  - program
+  - scope_ref
+  - duplicate_check_ref
+  - status
+  - severity_claim
+  - severity_argument_ref
+  - evidence_ref
+  - submitted_ref
+  - notes
+  - next_action
+
+top_level_required:
+  - generated_at
+  - authorization_ref
+  - submissions
+
+submission_required:
+  - id
+  - finding_ref
+  - program
+  - scope_ref
+  - duplicate_check_ref
+  - status
+  - severity_claim
+  - evidence_ref
+  - next_action
+
+submission_optional:
+  - severity_argument_ref
+  - submitted_ref
+  - notes
+
+enums:
+  status: [draft, ready, submitted, rejected, withdrawn]
+  severity_claim: [critical, high, medium, low, informational]
+
+rules:
+  - "ready and submitted require severity_argument_ref."
+  - "submitted requires submitted_ref."
+  - "rejected requires a recorded reason in notes."
+  - "No credential, cookie, or personal data may appear in a submission record."

@@ -1,0 +1,33 @@
+id: zs.tool.enumeration.contract
+name: enumeration-tool-contract
+version: 0.1.0
+canonical_source: true
+status: contract-only
+implements: zs.workflow.enumeration
+
+input:
+  required: [inventory_ref, authorization_ref, budget]
+  budget_fields: [time_window, request_count, concurrency, delay]
+
+output:
+  schema: zs.schema.surface
+  required_fields:
+    - generated_at
+    - inventory_ref
+    - authorization_ref
+    - surfaces
+
+forbidden:
+  - changes target state
+  - performs exploitation or injection
+  - guesses credentials or reuses found secrets
+  - decides scope or severity
+  - exceeds the declared request budget
+
+gates:
+  - authorization must be confirmed per asset before active mode
+  - stop thresholds must be recorded before the first active request
+
+rules:
+  - "A tool adapter normalizes observations; it never defines methodology."
+  - "A contract-only adapter must not be described as available."

@@ -1,0 +1,56 @@
+id: zs.workflow.recon
+name: zero-scout-recon-workflow
+version: 0.1.0
+canonical_source: true
+phase: P02
+skill: zs.phase.recon
+rules:
+  - zs.rules.authorization
+  - zs.rules.scope-triage
+  - zs.rules.evidence
+schema: zs.schema.asset
+mode: passive-by-default
+
+steps:
+  - id: R01
+    name: SCOPE INTAKE
+    input: scope document, rules of engagement
+    output: authorized seed list (domains, accounts, apps, devices)
+    gate: written authorization exists and covers every seed
+    on_fail: stop and ask for scope
+    rules: [zs.rules.authorization]
+
+  - id: R02
+    name: SEED EXPANSION
+    input: authorized seed list
+    output: raw candidate asset list with provenance
+    gate: passive sources only; no state-changing requests
+    references: [zs.ref.recon.sources, zs.ref.recon.taxonomy]
+
+  - id: R03
+    name: OWNERSHIP TRIAGE
+    input: raw candidate asset list
+    output: classified assets with scope_status and owner_confidence
+    gate: no asset enters the active plan without attributed ownership
+    on_fail: park as uncertain or mark unrelated
+    rules: [zs.rules.scope-triage]
+
+  - id: R04
+    name: PUBLIC FINGERPRINTING
+    input: in-scope assets with confirmed or probable ownership
+    output: observed technologies and exposed surfaces from public data
+    gate: observations are labeled, never reported as findings
+
+  - id: R05
+    name: PRIORITIZATION
+    input: classified and fingerprinted assets
+    output: ranked in-scope asset order
+    gate: ranking uses ownership, scope, exposure, and recency; not name similarity
+
+  - id: R06
+    name: INVENTORY HANDOFF
+    input: ranked in-scope assets
+    output: inventory file matching zs.schema.asset
+    gate: schema validation passes; uncertain assets excluded from active plan
+    schema: zs.schema.asset
+    next: P03

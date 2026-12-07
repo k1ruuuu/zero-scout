@@ -1,0 +1,63 @@
+schema_version: 1
+tools:
+  - id: zs.tool.recon
+    name: asset-discovery
+    status: contract-only
+    phase: P02
+    contract: integrations/contracts/recon-tool.yaml
+    output_schema: zs.schema.asset
+  - id: zs.tool.enumerate
+    name: surface-enumeration
+    status: contract-only
+    phase: P03
+    contract: integrations/contracts/enumeration-tool.yaml
+    output_schema: zs.schema.surface
+  - id: zs.tool.scanner
+    name: high-performance-scanner
+    status: contract-only
+    phase: P03
+    language: go
+    contract: integrations/contracts/enumeration-tool.yaml
+    output_schema: zs.schema.surface
+  - id: zs.tool.vulnprobe
+    name: vulnerability-probe-helper
+    status: contract-only
+    phase: P04
+    contract: integrations/contracts/vuln-probe.yaml
+    output_schema: zs.schema.candidate
+  - id: zs.tool.poc
+    name: poc-record-helper
+    status: contract-only
+    phase: P06
+    contract: integrations/contracts/poc-tool.yaml
+    output_schema: zs.schema.validation
+  - id: zs.tool.access
+    name: access-governance-helper
+    status: contract-only
+    phase: P07
+    contract: integrations/contracts/access-tool.yaml
+    output_schema: zs.schema.access-session
+  - id: zs.tool.cleanup
+    name: cleanup-record-helper
+    status: contract-only
+    phase: P08
+    contract: integrations/contracts/cleanup-tool.yaml
+    output_schema: zs.schema.cleanup-record
+  - id: zs.tool.submission
+    name: submission-readiness-helper
+    status: contract-only
+    phase: P09
+    contract: integrations/contracts/submission-tool.yaml
+    output_schema: zs.schema.submission
+  - id: zs.tool.report
+    name: report-generation-helper
+    status: contract-only
+    phase: P10
+    contract: integrations/contracts/report-tool.yaml
+    output_schema: zs.schema.finding
+  - id: zs.tool.audit
+    name: source-audit-helper
+    status: contract-only
+    phase: P05
+    contract: integrations/contracts/audit-tool.yaml
+    output_schema: zs.schema.source-lead

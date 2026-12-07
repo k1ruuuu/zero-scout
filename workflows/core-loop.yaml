@@ -1,0 +1,64 @@
+id: zs.workflow.core-loop
+name: zero-scout-core-loop
+version: 0.1.0
+canonical_source: true
+rules:
+  - zs.rules.authorization
+  - zs.rules.validation
+  - zs.rules.evidence
+schema: zs.schema.finding
+
+steps:
+  - id: S01
+    name: INTAKE
+    input: target, program page or rules of engagement
+    output: scope-document-reference
+    gate: written authorization exists
+    on_fail: stop and ask for scope
+
+  - id: S02
+    name: SCOPE
+    input: scope document
+    output: in-scope asset list with owner confidence
+    gate: every tested asset maps to the scope
+    on_fail: remove asset or escalate
+
+  - id: S03
+    name: RECON
+    input: in-scope asset list
+    output: prioritized asset inventory
+    gate: only passive/public sources while authorization is partial
+    references: [zs.ref.index]
+
+  - id: S04
+    name: ENUMERATE
+    input: asset inventory
+    output: testable surface map
+    gate: rate limits respected; no destructive probes
+
+  - id: S05
+    name: RESEARCH
+    input: surface map
+    output: candidate hypotheses with observed behavior
+    gate: hypotheses are labeled, never reported as facts
+
+  - id: S06
+    name: AUDIT
+    input: candidate hypotheses, source or config when available
+    output: confirmed or killed hypotheses
+    gate: source-based claims tied to a concrete file location
+
+  - id: S07
+    name: VALIDATE
+    input: confirmed hypothesis
+    output: finding with confidence label
+    gate: seven of seven validation questions answered yes
+    on_fail: kill or park as speculative
+    rules: [zs.rules.validation, zs.rules.evidence]
+
+  - id: S08
+    name: REPORT
+    input: confirmed finding
+    output: report and redacted evidence bundle
+    gate: schema and template fields complete
+    schema: zs.schema.finding

@@ -1,0 +1,49 @@
+id: zs.workflow.cleanup
+name: zero-scout-cleanup-workflow
+version: 0.1.0
+canonical_source: true
+phase: P08
+optional: true
+skill: zs.phase.cleanup-verification
+rules:
+  - zs.rules.cleanup-integrity
+  - zs.rules.evidence
+schema: zs.schema.cleanup-record
+input: P07 access session or no continued access
+next: [P09, P10]
+
+steps:
+  - id: C01
+    name: SESSION INTAKE
+    input: ended P07 session or statement that no access was used
+    output: cleanup candidates scoped to tester-created artifacts
+    gate: ownership of every candidate is known
+    on_fail: leave artifact untouched and report uncertainty
+    rules: [zs.rules.cleanup-integrity]
+
+  - id: C02
+    name: CLEANUP SCOPE
+    input: cleanup candidates
+    output: approved removal list and named verification method
+    gate: no log, timestamp, or evidence item appears on the list
+
+  - id: C03
+    name: ARTIFACT REMOVAL
+    input: approved removal list
+    output: removal actions with timestamps
+    gate: only tester-created artifacts removed
+    rules: [zs.rules.cleanup-integrity]
+
+  - id: C04
+    name: VERIFICATION
+    input: removal actions and verification method
+    output: verification result and verification_ref
+    gate: verified requires independent confirmation; failed requires a reason
+
+  - id: C05
+    name: OWNER SIGNOFF AND HANDOFF
+    input: verification result
+    output: cleanup record and cleanup_ref for P07
+    gate: no record marked verified without a verification_ref
+    schema: zs.schema.cleanup-record
+    next: P09

@@ -1,0 +1,62 @@
+---
+id: zs.ref.index
+name: reference-index
+version: 0.1.0
+canonical_source: true
+---
+
+# Reference Index
+
+Deep knowledge lives here so `SKILL.md` stays lean. Load a reference only when the
+current step needs it. A reference never decides scope or severity on its own.
+
+## Available now
+
+| ID | Topic | Load when |
+|---|---|---|
+| `zs.ref.glossary` | Shared vocabulary | Reading or writing any finding |
+| `zs.rules.authorization` | Written scope and stop conditions | Before active testing |
+| `zs.rules.validation` | Seven-question gate | Before reporting |
+| `zs.rules.evidence` | Capture and redaction | While collecting proof |
+| `zs.rules.scope-triage` | Ownership and name-collision checks | Before accepting any discovered asset |
+| `zs.phase.recon` | Reconnaissance methodology | Running P02 |
+| `zs.ref.recon.taxonomy` | Asset classes and required fields | Building an asset inventory |
+| `zs.ref.recon.sources` | Passive source categories and limits | Expanding seeds from public data |
+| `zs.rules.active-safety` | Safe active probing and stop conditions | Before the first active request |
+| `zs.phase.enumeration` | Enumeration methodology | Running P03 |
+| `zs.ref.enum.surface-map` | Surface classes and required fields | Building a surface map |
+| `zs.ref.enum.rate-limits` | Request budget and stop thresholds | Planning active observation |
+| `zs.rules.hypothesis-discipline` | Hypothesis labels and kill criteria | Before proposing a candidate |
+| `zs.phase.vuln-research` | Vulnerability research methodology | Running P04 |
+| `zs.ref.vuln.index` | Surface-to-class routing | Choosing candidate classes |
+| `zs.ref.vuln.web` | Web application class playbook | Testing web surfaces |
+| `zs.ref.vuln.network` | Network/Internet class playbook | Testing host and service surfaces |
+| `zs.ref.vuln.mobile` | Android/iOS class playbook | Testing app surfaces |
+| `zs.ref.vuln.iot` | IoT class playbook | Testing device surfaces |
+| `zs.rules.source-evidence` | Commit pinning and reachability evidence | Recording a source lead |
+| `zs.phase.source-audit` | Source auditing methodology | Running P05 |
+| `zs.ref.audit.reachability` | Entry points, call paths, and gating | Verifying a source lead |
+| `zs.ref.audit.patterns` | Python/TypeScript/Go/Bash patterns | Searching a pinned repository |
+| `zs.rules.poc-discipline` | Minimal, clean-state, repeatable PoCs | Designing a PoC |
+| `zs.phase.exploit-validation` | Validation methodology | Running P06 |
+| `zs.ref.validation.poc` | Clean-state reproduction design | Building a minimal PoC |
+| `zs.ref.validation.impact` | Boundary and impact evidence | Proving real impact |
+| `zs.rules.post-exploitation-scope` | Separate grant and prohibitions | Considering post-validation access |
+| `zs.phase.maintaining-access` | Optional access governance | Running P07 |
+| `zs.ref.postex.governance` | Roles, lifecycle, and audit trail | Recording an access session |
+| `zs.rules.cleanup-integrity` | Allowed cleanup and prohibited tampering | Removing tester-created artifacts |
+| `zs.phase.cleanup-verification` | Optional cleanup methodology | Running P08 |
+| `zs.ref.cleanup.verification` | Verification and owner sign-off | Proving cleanup is complete |
+| `zs.rules.submission-gate` | Scope, duplicate, and evidence gate | Before marking ready to submit |
+| `zs.phase.bug-bounty` | Bug bounty workflow methodology | Running P09 |
+| `zs.ref.bounty.triage` | Scope, exclusions, and safe harbor | Checking program eligibility |
+| `zs.ref.bounty.duplicate` | Root-cause duplicate comparison | Reviewing uniqueness |
+| `zs.ref.bounty.checklist` | Pre-submission verification | Preparing P10 handoff |
+| `zs.rules.report-quality` | Factual tone, redaction, placeholder audit | Drafting any report |
+| `zs.phase.reporting` | Report generation methodology | Running P10 |
+| `zs.ref.reporting.style` | Impact-first structure and title formula | Formatting a finding report |
+| `zs.ref.reporting.severity` | Evidence-backed severity and downgrade counters | Defending severity |
+
+## Planned (not yet written)
+
+None. All phase references P01-P10 are now available.

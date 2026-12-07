@@ -1,0 +1,33 @@
+id: zs.tool.access.contract
+name: access-governance-tool-contract
+version: 0.1.0
+canonical_source: true
+status: contract-only
+implements: zs.workflow.maintaining-access
+
+input:
+  required: [authorization_ref, target_ref, objective, started_at, expires_at, cleanup_owner]
+
+output:
+  schema: zs.schema.access-session
+  required_fields:
+    - generated_at
+    - authorization_ref
+    - sessions
+
+forbidden:
+  - creates or modifies accounts or credentials
+  - installs persistent mechanisms
+  - modifies startup configuration or scheduled tasks
+  - disables logging or alters evidence
+  - accesses real user data or third-party systems
+  - continues past the expiry time without a new grant
+  - defines its own scope rules
+
+gates:
+  - separate written authorization must be confirmed
+  - a cleaned session must carry a cleanup_ref from P08
+
+rules:
+  - "A tool adapter records governance data; it never implements access."
+  - "A contract-only adapter must not be described as available."

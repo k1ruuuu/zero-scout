@@ -1,0 +1,51 @@
+id: zs.schema.surface
+name: surface-map-schema
+version: 0.1.0
+template: templates/surface-map.md
+template_fields:
+  - generated_at
+  - inventory_ref
+  - authorization_ref
+  - id
+  - asset_id
+  - type
+  - value
+  - source
+  - auth_required
+  - discovered_at
+  - method
+  - notes
+  - tags
+  - parent_id
+
+top_level_required:
+  - generated_at
+  - inventory_ref
+  - authorization_ref
+  - surfaces
+
+surface_required:
+  - id
+  - asset_id
+  - type
+  - value
+  - source
+  - auth_required
+  - discovered_at
+
+surface_optional:
+  - method
+  - notes
+  - tags
+  - parent_id
+
+enums:
+  type: [host, port, service, path, parameter, api_route, http_method, role, mobile_surface, iot_surface, websocket, file]
+  source: [passive, active-authorized, documentation, source-code, manual]
+  method: [GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS, OTHER]
+
+rules:
+  - "Every surface must reference an asset_id from the P02 inventory."
+  - "auth_required must be a boolean."
+  - "An active-authorized surface requires a non-empty authorization_ref."
+  - "No credential, cookie, or personal data may appear in a surface map."

@@ -1,0 +1,43 @@
+# {{ finding.title }}
+
+**ID:** {{ finding.id }}
+**Severity:** {{ finding.severity }} ({{ finding.cvss }})
+**Target:** {{ finding.target }}
+**Status:** {{ finding.status }} | **Confidence:** {{ finding.confidence }}
+**Class:** {{ finding.class }} | **Phase:** {{ finding.phase }}
+
+## Summary
+
+{{ finding.summary }}
+
+## Impact
+
+{{ finding.impact }}
+
+{% if finding.chain %}
+## Chain
+
+{{ finding.chain }}
+{% endif %}
+
+## Reproduction
+
+{{ finding.reproduction }}
+
+## Evidence
+
+{% for item in finding.evidence %}
+- {{ item }}
+{% endfor %}
+
+## Remediation
+
+{{ finding.remediation }}
+
+{% if finding.references %}
+## References
+
+{% for ref in finding.references %}
+- {{ ref }}
+{% endfor %}
+{% endif %}

@@ -1,0 +1,32 @@
+id: zs.tool.audit.contract
+name: source-audit-tool-contract
+version: 0.1.0
+canonical_source: true
+status: contract-only
+implements: zs.workflow.source-audit
+
+input:
+  required: [repo_ref, commit, authorization_ref, search_scope]
+
+output:
+  schema: zs.schema.source-lead
+  required_fields:
+    - generated_at
+    - repo_ref
+    - commit
+    - authorization_ref
+    - leads
+
+forbidden:
+  - fetches a repository outside authorization
+  - stores credentials or personal data
+  - claims runtime exploitability
+  - decides severity or final finding status
+
+gates:
+  - commit must be pinned before analysis
+  - call-path verification must run before a lead is marked verified
+
+rules:
+  - "A tool adapter normalizes source observations; it never defines methodology."
+  - "A contract-only adapter must not be described as available."

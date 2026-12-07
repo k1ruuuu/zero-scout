@@ -1,0 +1,48 @@
+id: zs.schema.asset
+name: asset-inventory-schema
+version: 0.1.0
+template: templates/asset-inventory.md
+template_fields:
+  - generated_at
+  - scope_reference
+  - id
+  - type
+  - value
+  - source
+  - scope_status
+  - owner_confidence
+  - discovered_at
+  - notes
+  - parent
+  - tags
+
+top_level_required:
+  - generated_at
+  - scope_reference
+  - assets
+
+asset_required:
+  - id
+  - type
+  - value
+  - source
+  - scope_status
+  - owner_confidence
+  - discovered_at
+
+asset_optional:
+  - notes
+  - parent
+  - tags
+
+enums:
+  type: [domain, subdomain, ip, url, api, repository, mobile_app, device, identity, service]
+  scope_status: [in-scope, out-of-scope, uncertain]
+  owner_confidence: [confirmed, probable, unrelated]
+  source: [program-page, certificate-transparency, dns, public-repo, app-store, wayback, manual, other]
+
+rules:
+  - "Assets with scope_status in-scope must have confirmed or probable ownership."
+  - "Assets with owner_confidence unrelated must not be in-scope."
+  - "Every asset must carry provenance and a discovery timestamp."
+  - "No credential, cookie, or personal data may appear in an inventory."

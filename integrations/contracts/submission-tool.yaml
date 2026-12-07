@@ -1,0 +1,30 @@
+id: zs.tool.submission.contract
+name: submission-tool-contract
+version: 0.1.0
+canonical_source: true
+status: contract-only
+implements: zs.workflow.bounty
+
+input:
+  required: [finding_ref, program, scope_ref, duplicate_check_ref, evidence_ref]
+
+output:
+  schema: zs.schema.submission
+  required_fields:
+    - generated_at
+    - authorization_ref
+    - submissions
+
+forbidden:
+  - auto-submits to a platform without human review
+  - stores platform API keys, cookies, or personal data
+  - splits one root cause into duplicate submissions
+  - overrides program exclusions or severity policy
+
+gates:
+  - submission gate must pass before status becomes ready
+  - human review is required before status becomes submitted
+
+rules:
+  - "A tool adapter checks readiness; it never sends reports autonomously."
+  - "A contract-only adapter must not be described as available."

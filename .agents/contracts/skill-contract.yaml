@@ -1,0 +1,19 @@
+id: zs.contract.skill
+name: canonical-skill-contract
+version: 0.1.0
+
+required_frontmatter:
+  - id
+  - name
+  - version
+  - description
+
+required_properties:
+  canonical_source: true
+
+minimum_level2_headings: 6
+
+rules:
+  - A canonical skill must be the only copy of its methodology.
+  - A canonical skill must reference other canonical units by ID, not by pasted text.
+  - A canonical skill must not name a specific AI agent product.

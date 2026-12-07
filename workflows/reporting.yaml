@@ -1,0 +1,49 @@
+id: zs.workflow.reporting
+name: zero-scout-reporting-workflow
+version: 0.1.0
+canonical_source: true
+phase: P10
+skill: zs.phase.reporting
+rules:
+  - zs.rules.report-quality
+  - zs.rules.evidence
+schema: zs.schema.finding
+input: [P06 passed validation, optional P09 ready submission]
+
+steps:
+  - id: G01
+    name: FINDING INTAKE
+    input: validated finding data, evidence bundle, optional submission record
+    output: verified input package
+    gate: P06 validation passed; P09 ready if bug bounty
+    on_fail: return to P06 or P09
+
+  - id: G02
+    name: TEMPLATE DRAFT
+    input: verified input package
+    output: drafted report matching zs.schema.finding and templates/finding.md
+    gate: all required schema fields populated
+    references: [zs.ref.reporting.style]
+    schema: zs.schema.finding
+
+  - id: G03
+    name: IMPACT AND SEVERITY REVIEW
+    input: drafted report
+    output: impact-first summary and evidence-backed severity argument
+    gate: no speculative phrasing; severity matches zs.core
+    references: [zs.ref.reporting.severity]
+    rules: [zs.rules.report-quality]
+
+  - id: G04
+    name: REDACTION AND PLACEHOLDER AUDIT
+    input: reviewed report and evidence bundle
+    output: clean report with zero placeholders and redacted artifacts
+    gate: no unredacted secrets, personal data, or leftover template markers
+    rules: [zs.rules.evidence, zs.rules.report-quality]
+
+  - id: G05
+    name: FINAL BUNDLE
+    input: audited report and redacted artifacts
+    output: deliverable report ready for human delivery
+    gate: human operator confirms final output
+    schema: zs.schema.finding
