@@ -5,6 +5,8 @@ import sys
 
 import yaml
 
+from integrations.policy import load_tool_registry, validate_tool_request
+
 from .assets import load_inventory, summarize, validate_inventory
 from .candidates import load_candidates, summarize as summarize_candidates, validate_candidates
 from .cleanups import load_cleanups, summarize as summarize_cleanups, validate_cleanups
@@ -82,9 +84,22 @@ def main(argv: list[str] | None = None) -> int:
     research_record = commands.add_parser("research-record", help="append a research attempt to engagement state")
     research_record.add_argument("state_path")
     research_record.add_argument("attempt_path")
+    tool_check = commands.add_parser("tool-check", help="check a tool request against scope, authorization, and integration policy")
+    tool_check.add_argument("path")
 
     args = parser.parse_args(argv)
     data = load_manifest()
+
+    if args.command == "tool-check":
+        payload = load_yaml(args.path)
+        result = validate_tool_request(
+            payload.get("request") or {},
+            scope_decision=payload.get("scope_decision") or {},
+            authorization=payload.get("authorization") or {},
+            registry=load_tool_registry(),
+        )
+        print(yaml.safe_dump(result, sort_keys=False), end="")
+        return 0 if result.get("allowed") else 1
 
     if args.command == "scope-check":
         snapshot = load_scope_snapshot(args.path)
