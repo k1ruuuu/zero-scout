@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from zero_scout.scopes import evaluate_scope, validate_scope_snapshot
+from zero_scout.scopes import evaluate_redirect_chain, evaluate_scope, validate_scope_snapshot
 
 NOW = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
 
@@ -83,3 +83,17 @@ def test_parent_reference_cycles_are_rejected():
         {"id": "two", "pattern": "two.example.test", "asset_type": "hostname", "disposition": "exclude", "parent_id": "one"},
     ]
     assert any("parent cycle" in error for error in validate_scope_snapshot(data))
+
+
+
+def test_redirect_chain_stops_before_out_of_scope_destination():
+    result = evaluate_redirect_chain(
+        SNAPSHOT,
+        ["https://api.example.test/start", "https://third-party.test/landing"],
+        technique="active_read_only",
+        now=NOW,
+    )
+    assert result["allowed"] is False
+    assert result["blocked_at"] == 1
+    assert result["checked"][0]["scope_status"] == "in-scope"
+    assert result["checked"][1]["scope_status"] == "uncertain"
