@@ -4,6 +4,7 @@ description: Authorized security research and bug bounty workflow for reconnaiss
 ---
 
 # Zero-Scout for Gemini CLI
+Canonical skill ID: `zs.core`.
 
 Native Agent Skill entry point. Load canonical methodology at skills/zero-scout/SKILL.md
 and follow workflows/phase-graph.yaml.
