@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +25,24 @@ def summarize_by(items: list[Any], *, label: str, group_key: str) -> str:
     return f"{label}={len(items)} " + " ".join(parts)
 
 
+def _normalized_key(value: Any) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(value).casefold())
+
+
+def _find_forbidden_keys(value: Any, path: str, forbidden: set[str]) -> list[str]:
+    errors: list[str] = []
+    if isinstance(value, dict):
+        for key, child in value.items():
+            child_path = f"{path}.{key}" if path else str(key)
+            if _normalized_key(key) in forbidden:
+                errors.append(f"{child_path}: forbidden field '{key}'")
+            errors.extend(_find_forbidden_keys(child, child_path, forbidden))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            errors.extend(_find_forbidden_keys(child, f"{path}[{index}]", forbidden))
+    return errors
+
+
 def validate_collection(
     data: Any,
     schema: dict,
@@ -45,8 +64,9 @@ def validate_collection(
         errors.append(f"'{item_key}' must be a list")
         return errors
 
-    seen: set[Any] = set()
+    seen: set[str | int] = set()
     enums = schema.get("enums") or {}
+    normalized_forbidden = {_normalized_key(key) for key in forbidden_keys}
     for index, item in enumerate(items or []):
         label = f"{item_key}[{index}]"
         if not isinstance(item, dict):
@@ -58,17 +78,23 @@ def validate_collection(
                 errors.append(f"{label}: missing field '{field}'")
 
         for key, allowed in enums.items():
-            if key in item and item[key] not in allowed:
-                errors.append(f"{label}: '{key}' must be one of {allowed}")
+            if key not in item:
+                continue
+            value = item[key]
+            invalid = [part for part in value if part not in allowed] if isinstance(value, list) else ([] if value in allowed else [value])
+            if invalid:
+                errors.append(f"{label}: '{key}' contains unsupported value(s) {invalid}; allowed: {allowed}")
 
         identifier = item.get("id")
-        if identifier in seen:
-            errors.append(f"{label}: duplicate id '{identifier}'")
-        seen.add(identifier)
+        if identifier is not None:
+            if not isinstance(identifier, (str, int)):
+                errors.append(f"{label}: id must be a string or integer")
+            elif identifier in seen:
+                errors.append(f"{label}: duplicate id '{identifier}'")
+            else:
+                seen.add(identifier)
 
-        for key in item:
-            if str(key).lower() in forbidden_keys:
-                errors.append(f"{label}: forbidden field '{key}'")
+        errors.extend(_find_forbidden_keys(item, label, normalized_forbidden))
 
     return errors
 
