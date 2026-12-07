@@ -16,7 +16,7 @@ from .manifest import load_manifest, registry_entries
 from .scopes import evaluate_scope, load_scope_snapshot, summarize_scope, validate_scope_snapshot
 from .sessions import load_sessions, summarize as summarize_sessions, validate_sessions
 from .submissions import load_submissions, summarize as summarize_submissions, validate_submissions
-from .state import load_engagement_state, resume_plan, validate_engagement_state
+from .state import checkpoint_state, load_engagement_state, mark_phase_complete, resume_plan, save_engagement_state, validate_engagement_state
 from .surfaces import load_surface_map, summarize as summarize_surfaces, validate_surface_map
 from .validate import adapter_files, validate
 from .schema_tools import load_yaml
@@ -69,6 +69,16 @@ def main(argv: list[str] | None = None) -> int:
     state_file.add_argument("path")
     resume_file = commands.add_parser("resume", help="show the safe resume point for an engagement state file")
     resume_file.add_argument("path")
+    checkpoint_file = commands.add_parser("checkpoint", help="save a phase-step checkpoint and preserve references")
+    checkpoint_file.add_argument("path")
+    checkpoint_file.add_argument("phase")
+    checkpoint_file.add_argument("step")
+    checkpoint_file.add_argument("result", choices=["completed", "skipped", "blocked"])
+    checkpoint_file.add_argument("--evidence-ref", action="append", default=[])
+    checkpoint_file.add_argument("--finding-ref", action="append", default=[])
+    complete_file = commands.add_parser("phase-complete", help="mark a runtime phase complete in engagement state")
+    complete_file.add_argument("path")
+    complete_file.add_argument("phase")
 
     args = parser.parse_args(argv)
     data = load_manifest()
@@ -134,6 +144,27 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"ERROR {error}", file=sys.stderr)
             return 1
         print(yaml.safe_dump(resume_plan(state), sort_keys=False), end="")
+        return 0
+
+    if args.command == "checkpoint":
+        state = load_engagement_state(args.path)
+        updated = checkpoint_state(
+            state,
+            phase=args.phase,
+            step=args.step,
+            result=args.result,
+            evidence_refs=args.evidence_ref,
+            finding_refs=args.finding_ref,
+        )
+        save_engagement_state(args.path, updated)
+        print(f"OK: checkpoint saved for {args.phase}:{args.step}")
+        return 0
+
+    if args.command == "phase-complete":
+        state = load_engagement_state(args.path)
+        updated = mark_phase_complete(state, args.phase)
+        save_engagement_state(args.path, updated)
+        print(f"OK: phase {args.phase} marked complete")
         return 0
 
     if args.command in VALIDATORS:
