@@ -9,6 +9,7 @@ from .cleanups import load_cleanups, summarize as summarize_cleanups, validate_c
 from .findings import load_findings, render_finding, summarize as summarize_findings, validate_findings
 from .leads import load_leads, summarize as summarize_leads, validate_leads
 from .manifest import load_manifest, registry_entries
+from .scopes import load_scope_snapshot, summarize_scope, validate_scope_snapshot
 from .sessions import load_sessions, summarize as summarize_sessions, validate_sessions
 from .submissions import load_submissions, summarize as summarize_submissions, validate_submissions
 from .surfaces import load_surface_map, summarize as summarize_surfaces, validate_surface_map
@@ -17,6 +18,7 @@ from .validations import load_validations, summarize as summarize_validations, v
 
 VALIDATORS = {
     "assets": ("validate an asset inventory file", load_inventory, validate_inventory, summarize),
+    "scopes": ("validate a scope snapshot file", load_scope_snapshot, validate_scope_snapshot, summarize_scope),
     "surfaces": ("validate a surface map file", load_surface_map, validate_surface_map, summarize_surfaces),
     "candidates": ("validate a candidate inventory file", load_candidates, validate_candidates, summarize_candidates),
     "leads": ("validate a source lead inventory file", load_leads, validate_leads, summarize_leads),
