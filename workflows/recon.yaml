@@ -1,39 +1,41 @@
 id: zs.workflow.recon
 name: zero-scout-recon-workflow
-version: 0.1.0
+version: 0.2.0
 canonical_source: true
 phase: P02
 skill: zs.phase.recon
 rules:
   - zs.rules.authorization
   - zs.rules.scope-triage
+  - zs.rules.scope-intelligence
   - zs.rules.evidence
 schema: zs.schema.asset
+scope_schema: zs.schema.scope
 mode: passive-by-default
 
 steps:
   - id: R01
     name: SCOPE INTAKE
-    input: scope document, rules of engagement
-    output: authorized seed list (domains, accounts, apps, devices)
-    gate: written authorization exists and covers every seed
-    on_fail: stop and ask for scope
-    rules: [zs.rules.authorization]
+    input: current program scope and rules of engagement
+    output: versioned scope snapshot with fetched_at, expires_at, and authorization references
+    gate: written authorization exists and the scope snapshot is current
+    on_fail: stop active work and request current written scope
+    rules: [zs.rules.authorization, zs.rules.scope-intelligence]
 
   - id: R02
     name: SEED EXPANSION
-    input: authorized seed list
+    input: authorized seed list and current scope snapshot
     output: raw candidate asset list with provenance
     gate: passive sources only; no state-changing requests
     references: [zs.ref.recon.sources, zs.ref.recon.taxonomy]
 
   - id: R03
-    name: OWNERSHIP TRIAGE
+    name: OWNERSHIP AND SCOPE TRIAGE
     input: raw candidate asset list
-    output: classified assets with scope_status and owner_confidence
-    gate: no asset enters the active plan without attributed ownership
+    output: classified assets with scope_status, owner_confidence, and authorization_ref
+    gate: no asset enters the active plan without attributed ownership and a positive scope decision
     on_fail: park as uncertain or mark unrelated
-    rules: [zs.rules.scope-triage]
+    rules: [zs.rules.scope-triage, zs.rules.scope-intelligence]
 
   - id: R04
     name: PUBLIC FINGERPRINTING
@@ -51,6 +53,6 @@ steps:
     name: INVENTORY HANDOFF
     input: ranked in-scope assets
     output: inventory file matching zs.schema.asset
-    gate: schema validation passes; uncertain assets excluded from active plan
+    gate: schema validation passes; uncertain and excluded assets stay out of active plan
     schema: zs.schema.asset
     next: P03
