@@ -21,6 +21,9 @@ canonical:
   - id: zs.rules.scope-triage
     kind: rule
     path: skills/zero-scout/rules/SCOPE-TRIAGE.md
+  - id: zs.rules.scope-intelligence
+    kind: rule
+    path: skills/zero-scout/rules/SCOPE-INTELLIGENCE.md
   - id: zs.phase.recon
     kind: phase
     path: skills/zero-scout/phases/P02-reconnaissance.md
@@ -148,6 +151,8 @@ contracts:
     path: .agents/contracts/skill-contract.yaml
   - id: zs.contract.adapter
     path: .agents/contracts/adapter-contract.yaml
+  - id: zs.schema.scope
+    path: .agents/contracts/scope-schema.yaml
   - id: zs.schema.finding
     path: .agents/contracts/finding-schema.yaml
     template: templates/finding.md
