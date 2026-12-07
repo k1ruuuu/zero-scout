@@ -62,3 +62,7 @@ JSON, HTML, PDF and DOCX export. See docs/LOCAL-MCP.md, docs/HOST-SMOKE-TEST.md 
 
 No license has been selected yet. Until a license is added, do not assume this repository
 grants permission to redistribute or create derivative works.
+
+## Local source review
+
+Optional Bandit integration reviews explicitly selected local Python source files, returning unreviewed rule metadata. External/live target scanner slots remain contract-only. See docs/USAGE.md.
