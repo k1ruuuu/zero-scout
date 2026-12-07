@@ -1,0 +1,27 @@
+id: zs.tool.report.contract
+name: report-generation-tool-contract
+version: 0.1.0
+canonical_source: true
+status: contract-only
+implements: zs.workflow.reporting
+
+input:
+  required: [finding_ref, validation_ref, evidence_ref]
+
+output:
+  schema: zs.schema.finding
+  template: templates/finding.md
+
+forbidden:
+  - invents unverified impact or speculative claims
+  - leaves unredacted cookies, tokens, or personal data
+  - emits leftover template placeholders
+  - auto-uploads reports without human review
+
+gates:
+  - finding must pass zs.schema.finding and zs.rules.report-quality
+  - evidence must pass zs.rules.evidence
+
+rules:
+  - "A tool adapter formats validated data; it never invents findings."
+  - "A contract-only adapter must not be described as available."

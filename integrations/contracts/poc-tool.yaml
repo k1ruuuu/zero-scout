@@ -1,0 +1,31 @@
+id: zs.tool.poc.contract
+name: poc-tool-contract
+version: 0.1.0
+canonical_source: true
+status: contract-only
+implements: zs.workflow.validation
+
+input:
+  required: [candidate_ref, authorization_ref, poc_plan]
+  poc_plan_fields: [preconditions, baseline, changed_variable, reset, repeat]
+
+output:
+  schema: zs.schema.validation
+  required_fields:
+    - generated_at
+    - authorization_ref
+    - validations
+
+forbidden:
+  - stores credentials or personal data
+  - changes target state outside authorization
+  - declares a finding without the seven-question gate
+  - defines its own severity scale
+
+gates:
+  - authorization must cover the exact PoC technique
+  - passed requires all seven gate answers and a finding_ref
+
+rules:
+  - "A tool adapter records observations; it never defines the validation rule."
+  - "A contract-only adapter must not be described as available."

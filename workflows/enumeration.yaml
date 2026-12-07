@@ -1,0 +1,55 @@
+id: zs.workflow.enumeration
+name: zero-scout-enumeration-workflow
+version: 0.1.0
+canonical_source: true
+phase: P03
+skill: zs.phase.enumeration
+rules:
+  - zs.rules.authorization
+  - zs.rules.active-safety
+  - zs.rules.scope-triage
+schema: zs.schema.surface
+mode: non-destructive
+
+steps:
+  - id: E01
+    name: AUTHORIZATION INTAKE
+    input: P02 inventory (zs.schema.asset), rules of engagement
+    output: authorized asset list with authorization_ref per asset
+    gate: every asset is in-scope with confirmed or probable ownership
+    on_fail: exclude asset; park as uncertain
+    rules: [zs.rules.authorization, zs.rules.scope-triage]
+
+  - id: E02
+    name: HOST AND SERVICE DISCOVERY
+    input: authorized asset list
+    output: observed hosts, ports, and services with provenance
+    gate: request budget and stop thresholds recorded before first active request
+    rules: [zs.rules.active-safety]
+    references: [zs.ref.enum.rate-limits]
+
+  - id: E03
+    name: ENDPOINT AND API DISCOVERY
+    input: observed hosts and services
+    output: paths, API routes, and accepted methods
+    gate: no state-changing requests; every surface linked to an asset_id
+
+  - id: E04
+    name: PARAMETER AND ROLE MAPPING
+    input: discovered paths and routes
+    output: accepted parameters and observable privilege contexts
+    gate: authenticated observation uses dedicated test accounts only
+
+  - id: E05
+    name: FINGERPRINTING
+    input: mapped surfaces
+    output: technology and configuration observations
+    gate: observations are labeled, never reported as findings
+
+  - id: E06
+    name: SURFACE MAP HANDOFF
+    input: classified surfaces
+    output: surface map file matching zs.schema.surface
+    gate: schema validation passes; authorization_ref present; no secrets recorded
+    schema: zs.schema.surface
+    next: P04

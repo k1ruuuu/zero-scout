@@ -1,0 +1,102 @@
+id: zs.graph.phases
+name: zero-scout-phase-graph
+version: 0.1.0
+canonical_source: true
+skill: zs.core
+
+phases:
+  - id: P01
+    name: Core Skill Architecture
+    status: active
+    built: true
+    entry: skills/zero-scout/SKILL.md
+    deliverable: one canonical skill and three canonical rules
+
+  - id: P02
+    name: Reconnaissance Engine
+    status: available
+    built: true
+    depends_on: [P01]
+    entry: skills/zero-scout/phases/P02-reconnaissance.md
+    workflow: workflows/recon.yaml
+    deliverable: asset discovery workflow, scope-triage rule, and tool contracts
+
+  - id: P03
+    name: Scanning and Enumeration Engine
+    status: available
+    built: true
+    depends_on: [P02]
+    entry: skills/zero-scout/phases/P03-enumeration.md
+    workflow: workflows/enumeration.yaml
+    deliverable: surface enumeration workflow, active-safety rule, and surface map schema
+
+  - id: P04
+    name: Vulnerability Research
+    status: available
+    built: true
+    depends_on: [P03]
+    entry: skills/zero-scout/phases/P04-vuln-research.md
+    workflow: workflows/vuln-research.yaml
+    deliverable: four domain playbooks, hypothesis rule, and candidate schema
+
+  - id: P05
+    name: Source Code Auditing
+    status: available
+    built: true
+    depends_on: [P04]
+    entry: skills/zero-scout/phases/P05-source-audit.md
+    workflow: workflows/source-audit.yaml
+    deliverable: source-evidence rule, reachability and pattern references, source-lead schema
+
+  - id: P06
+    name: Exploit Validation
+    status: available
+    built: true
+    depends_on: [P04, P05]
+    entry: skills/zero-scout/phases/P06-exploit-validation.md
+    workflow: workflows/validation.yaml
+    deliverable: PoC discipline rule, impact proof references, and validation record schema
+
+  - id: P07
+    name: Maintaining Access
+    status: optional-available
+    built: true
+    depends_on: [P06]
+    entry: skills/zero-scout/phases/P07-maintaining-access.md
+    workflow: workflows/maintaining-access.yaml
+    deliverable: optional access governance, session schema, and cleanup handoff
+
+  - id: P08
+    name: Cleanup and Evidence Integrity
+    status: optional-available
+    built: true
+    depends_on: [P07]
+    entry: skills/zero-scout/phases/P08-cleanup-verification.md
+    workflow: workflows/cleanup.yaml
+    deliverable: optional cleanup integrity rule, verification reference, and cleanup record schema
+
+  - id: P09
+    name: Bug Bounty Workflows
+    status: available
+    built: true
+    depends_on: [P06]
+    entry: skills/zero-scout/phases/P09-bug-bounty.md
+    workflow: workflows/bounty.yaml
+    deliverable: program triage, duplicate discipline, submission gate, and submission schema
+
+  - id: P10
+    name: Report Generation
+    status: available
+    built: true
+    depends_on: [P06, P09]
+    entry: skills/zero-scout/phases/P10-report-generation.md
+    workflow: workflows/reporting.yaml
+    deliverable: report-quality rule, style and severity references, finding validator and renderer
+
+  - id: P11
+    name: Multi-Agent Compatibility
+    status: available
+    built: true
+    depends_on: [P01]
+    entry: docs/COMPATIBILITY.md
+    deliverable: thin adapters for Codex, Claude Code, OpenCode, Gemini CLI, and universal hosts

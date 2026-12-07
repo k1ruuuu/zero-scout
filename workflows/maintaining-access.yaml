@@ -1,0 +1,51 @@
+id: zs.workflow.maintaining-access
+name: zero-scout-maintaining-access-workflow
+version: 0.1.0
+canonical_source: true
+phase: P07
+optional: true
+skill: zs.phase.maintaining-access
+rules:
+  - zs.rules.authorization
+  - zs.rules.post-exploitation-scope
+schema: zs.schema.access-session
+next: P08
+
+steps:
+  - id: M01
+    name: AUTHORIZATION RECHECK
+    input: passed validation, program rules of engagement
+    output: explicit post-validation grant or denial
+    gate: separate written authorization names continued access
+    on_fail: record planned-not-performed and continue to P09
+    rules: [zs.rules.authorization, zs.rules.post-exploitation-scope]
+
+  - id: M02
+    name: NECESSITY GATE
+    input: explicit grant, P06 evidence
+    output: objective that cannot be met from existing evidence
+    gate: cleanup owner and revocation path named
+    on_fail: stop and continue to P09
+
+  - id: M03
+    name: MINIMAL CONTROLLED ACCESS
+    input: approved objective and time window
+    output: time-boxed access attributable to the test
+    gate: no credential creation, no persistence mechanism, no real user data
+    rules: [zs.rules.post-exploitation-scope]
+    references: [zs.ref.postex.governance]
+
+  - id: M04
+    name: TIME-BOXED OBSERVATION
+    input: active session
+    output: auditable action log with timestamps
+    gate: stop at expires_at or on any stop condition
+    references: [zs.ref.postex.governance]
+
+  - id: M05
+    name: CLEANUP HANDOFF
+    input: ended session and cleanup owner
+    output: handoff record to P08
+    gate: no session marked cleaned without a cleanup_ref
+    schema: zs.schema.access-session
+    next: P08

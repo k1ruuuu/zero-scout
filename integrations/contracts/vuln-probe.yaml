@@ -1,0 +1,33 @@
+id: zs.tool.vulnprobe.contract
+name: vulnerability-probe-tool-contract
+version: 0.1.0
+canonical_source: true
+status: contract-only
+implements: zs.workflow.vuln-research
+
+input:
+  required: [surface_ref, authorization_ref, candidate_ref, observation_plan]
+  observation_plan_fields: [variable, contexts, budget, stop_thresholds]
+
+output:
+  schema: zs.schema.candidate
+  required_fields:
+    - generated_at
+    - surface_ref
+    - authorization_ref
+    - candidates
+
+forbidden:
+  - changes target state
+  - guesses credentials or reuses found secrets
+  - stores cookies or personal data
+  - decides severity or final finding status
+  - exceeds the declared observation budget
+
+gates:
+  - authorization must be confirmed per surface before observation
+  - a candidate must never be labeled promoted without a validation_ref
+
+rules:
+  - "A tool adapter normalizes observations; it never defines methodology."
+  - "A contract-only adapter must not be described as available."

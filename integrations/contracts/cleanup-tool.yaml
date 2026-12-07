@@ -1,0 +1,32 @@
+id: zs.tool.cleanup.contract
+name: cleanup-tool-contract
+version: 0.1.0
+canonical_source: true
+status: contract-only
+implements: zs.workflow.cleanup
+
+input:
+  required: [authorization_ref, session_ref, cleanup_owner, verification_method]
+
+output:
+  schema: zs.schema.cleanup-record
+  required_fields:
+    - generated_at
+    - authorization_ref
+    - cleanups
+
+forbidden:
+  - deletes or edits logs
+  - alters timestamps or metadata
+  - destroys finding evidence
+  - modifies data owned by other users
+  - hides activity from the owner
+  - marks a record verified without a verification_ref
+
+gates:
+  - only tester-created artifacts may be removed
+  - verified requires owner confirmation
+
+rules:
+  - "A tool adapter records cleanup actions; it never implements concealment."
+  - "A contract-only adapter must not be described as available."
