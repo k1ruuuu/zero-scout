@@ -22,6 +22,7 @@ This is the canonical methodology. Host adapters point here and must not restate
 Before active testing, apply zs.rules.authorization.
 
 - No written scope, no active testing.
+- Apply zs.rules.scope-intelligence to the current, versioned scope snapshot before asset selection or active requests.
 - Scope ambiguity stops the test. Ask, do not assume.
 - Never test third-party systems reached through a target unless explicitly authorized.
 - Never use real user data as PoC material. Use tester-controlled accounts and synthetic data.
@@ -120,7 +121,7 @@ workflows/core-loop.yaml for orchestration.
 
 Phase mapping:
 
-- P02 reconnaissance produces zs.schema.asset.
+- P02 reconnaissance applies zs.rules.scope-intelligence and produces zs.schema.asset from a current scope snapshot.
 - P03 enumeration produces zs.schema.surface and applies zs.rules.active-safety.
 - P04 vulnerability research produces zs.schema.candidate and applies hypothesis discipline.
 - P05 source audit is optional, pins a commit, and produces zs.schema.source-lead.
