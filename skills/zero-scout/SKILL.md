@@ -68,6 +68,12 @@ P11 describes host integration and is not a runtime security-testing phase.
 - **Respect the target.** Follow request budgets, rate limits, and stop thresholds.
 - **Bound refinement.** Revisit a phase only when new evidence changes a hypothesis; record
   the reason and obey the iteration limit in the core workflow.
+- **Reduce false positives.** Classify expected behavior, configuration issues, scanner false
+  positives, insufficient evidence, and duplicate root causes separately from likely bugs.
+- **Deduplicate conservatively.** Group findings only when root cause, target, class, and
+  affected component are sufficiently known. Never auto-merge or close a finding.
+- **Adapt research.** Do not repeat rejected technique/variant pairs; stop when scope or
+  authorization blocks further work. Suggestions do not execute probes.
 
 ## 5. Validation gate
 
