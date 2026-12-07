@@ -49,6 +49,7 @@ def validate_attack_surface_graph(
         }
     edge_schema = {
         "top_level_required": [],
+        "edge_required": graph_schema.get("edge_required") or [],
         "enums": {"relation": (graph_schema.get("enums") or {}).get("relation", [])},
     }
     errors.extend(
