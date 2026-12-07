@@ -44,7 +44,7 @@ def _safe_relative_path(value: Any) -> bool:
     if not isinstance(value, str) or not value.strip():
         return False
     path = Path(value)
-    normalized = value.replace("\\\\", "/")
+    normalized = value.replace("\\", "/")
     windows_absolute = bool(re.match(r"^[A-Za-z]:", value)) or value.startswith("\\\\")
     return not windows_absolute and not path.is_absolute() and ".." not in PurePosixPath(normalized).parts
 
