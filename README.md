@@ -46,8 +46,8 @@ optional integrity validator; pytest runs the test suite.
 ## Implementation status
 
 The repository contains the canonical skill, phase definitions, workflow documents,
-security rules, scope snapshot validation, evidence hashing/correlation, schemas, templates,
-and a Python integrity validator. P07/P08 are optional
+security rules, scope snapshot validation, evidence hashing/correlation, attack-surface
+graph tooling, schemas, templates, and a Python integrity validator. P07/P08 are optional
 governance workflows, not persistence or anti-forensics capabilities. P11 describes host
 integration metadata; native discovery and tool execution are not claimed as verified
 unless the corresponding host smoke test has passed.
