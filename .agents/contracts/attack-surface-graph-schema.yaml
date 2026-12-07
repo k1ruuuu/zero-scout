@@ -1,0 +1,18 @@
+id: zs.schema.attack-surface-graph
+name: attack-surface-graph-schema
+version: 0.1.0
+top_level_required: [graph_id, generated_at, nodes, edges]
+node_required: [id, type, label, scope_status]
+node_optional: [source_ref, authorization_ref, asset_id, surface_id, candidate_id, identity_ref, role, evidence_refs, tags]
+edge_required: [id, from, to, relation]
+edge_optional: [evidence_refs, notes]
+enums:
+  type: [asset, service, surface, identity, role, candidate, source_lead, finding, evidence, repository]
+  scope_status: [in-scope, out-of-scope, uncertain]
+  relation: [contains, exposes, belongs_to, candidate_for, source_supports, validated_as, evidenced_by, references, authenticates, authorizes, redirects_to, depends_on]
+rules:
+  - Every edge endpoint must reference an existing node ID.
+  - Every evidence reference must resolve to an evidence node or evidence ID.
+  - Surface nodes reference an asset node; candidate nodes reference a surface node.
+  - Source-only nodes never imply runtime validation.
+  - Out-of-scope nodes are retained for context but cannot be promoted to active targets.
