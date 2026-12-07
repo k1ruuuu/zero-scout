@@ -38,12 +38,14 @@ steps:
     gate: request budget, rate limits, and stop thresholds are recorded
   - id: S04
     phase: P04
+    parallel_with: [P05]
     name: VULNERABILITY RESEARCH
     input: surface map and optional P05 source leads
     output: behavior-backed candidate hypotheses
     gate: hypotheses are labeled; observations are separated from assumptions
   - id: S05
     phase: P05
+    parallel_with: [P04]
     name: OPTIONAL SOURCE AUDIT
     input: authorized repository and pinned commit, when available
     output: source leads correlated to asset, endpoint, and candidate identifiers
@@ -98,6 +100,10 @@ transitions:
     to: P04
     kind: optional_evidence_correlation
     does_not_restart_phase: true
+  - from: P05
+    to: P06
+    kind: optional_source_evidence_input
+    does_not_block_validation: true
   - from: P06
     to: [P07, P09, P10]
   - from: P07
