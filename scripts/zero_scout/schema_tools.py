@@ -6,7 +6,7 @@ from typing import Any
 
 import yaml
 
-FORBIDDEN_KEYS = {"cookie", "token", "password", "authorization", "secret", "api_key"}
+FORBIDDEN_KEYS = {"cookie", "session_cookie", "set_cookie", "token", "access_token", "refresh_token", "password", "authorization", "secret", "api_key", "client_secret", "private_key"}
 
 
 def load_yaml(path: str | Path) -> Any:
@@ -67,6 +67,7 @@ def validate_collection(
     seen: set[str | int] = set()
     enums = schema.get("enums") or {}
     normalized_forbidden = {_normalized_key(key) for key in forbidden_keys}
+    errors.extend(_find_forbidden_keys(data, "", normalized_forbidden))
     for index, item in enumerate(items or []):
         label = f"{item_key}[{index}]"
         if not isinstance(item, dict):
@@ -94,7 +95,6 @@ def validate_collection(
             else:
                 seen.add(identifier)
 
-        errors.extend(_find_forbidden_keys(item, label, normalized_forbidden))
 
     return errors
 
