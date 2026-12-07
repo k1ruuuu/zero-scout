@@ -63,7 +63,10 @@ against `zs.schema.submission`; `python3 -m zero_scout findings finding.yaml` va
 saves progress; `python3 -m zero_scout phase-complete engagement.yaml P02` marks a phase
 done; `python3 -m zero_scout resume engagement.yaml` prints the safe resume point; `python3 -m zero_scout triage candidate-context.yaml` classifies a candidate;
 `python3 -m zero_scout dedup findings.yaml` groups likely duplicates without merging them;
-`python3 -m zero_scout research-plan research-state.yaml` suggests a distinct next step;
+`templates/research-attempt.yaml` defines a logged attempt; `python3 -m zero_scout
+research-record engagement.yaml attempt.yaml` persists it; `python3 -m zero_scout
+research-plan research-state.yaml` suggests a distinct step using an explicit authorized-technique
+allowlist and prior attempts;
 `render finding.yaml` renders `templates/finding.md`.
 `python3 -m zero_scout adapters` lists and verifies host adapters. None of these
 commands contacts a target or submits reports.
