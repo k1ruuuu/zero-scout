@@ -70,6 +70,7 @@ def test_missing_mandatory_authorization_rule_is_rejected(tmp_path):
     required = {
         "zs.rules.authorization",
         "zs.rules.validation",
+        "zs.rules.active-safety",
         "zs.rules.evidence",
         "zs.rules.poc-discipline",
         "zs.schema.candidate",
@@ -112,7 +113,7 @@ def test_required_dependency_must_have_compatible_schema_handoff(tmp_path):
     )
     p06 = _workflow(
         "P06",
-        ["zs.rules.authorization", "zs.rules.validation", "zs.rules.evidence", "zs.rules.poc-discipline"],
+        ["zs.rules.authorization", "zs.rules.active-safety", "zs.rules.validation", "zs.rules.evidence", "zs.rules.poc-discipline"],
         ["zs.schema.candidate"],
         ["zs.schema.validation"],
     )
