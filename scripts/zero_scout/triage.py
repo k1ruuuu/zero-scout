@@ -106,15 +106,15 @@ def deduplicate_findings(findings: list[dict[str, Any]]) -> dict[str, Any]:
 def plan_next_research_action(
     *,
     scope_status: str,
-    technique_authorized: bool,
+    authorized_techniques: list[str],
     available_techniques: list[str],
     attempts: list[dict[str, Any]],
 ) -> dict[str, Any]:
     """Suggest a distinct next research step without executing a probe."""
     if scope_status != "in-scope":
         return {"action": "stop", "reason": "target is not confirmed in scope"}
-    if not technique_authorized:
-        return {"action": "request_authorization", "reason": "technique lacks explicit authorization"}
+    if not isinstance(authorized_techniques, list) or not authorized_techniques:
+        return {"action": "request_authorization", "reason": "no explicit technique allowlist was supplied"}
     if any(item.get("outcome") == "confirmed" for item in attempts):
         return {"action": "handoff_p06", "reason": "a candidate has a confirmed boundary observation"}
     if any(item.get("outcome") == "blocked" for item in attempts):
@@ -122,6 +122,7 @@ def plan_next_research_action(
     if attempts and all(item.get("outcome") == "duplicate" for item in attempts):
         return {"action": "correlate_existing_root_cause", "reason": "all recorded attempts map to existing findings"}
 
+    available_techniques = [technique for technique in available_techniques if technique in authorized_techniques]
     attempted = {
         (item.get("technique"), item.get("variant", "default"))
         for item in attempts
