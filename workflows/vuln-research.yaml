@@ -3,6 +3,9 @@ name: zero-scout-vuln-research-workflow
 version: 0.2.0
 canonical_source: true
 phase: P04
+consumes: [zs.schema.surface]
+optional_consumes: [zs.schema.source-lead]
+produces: [zs.schema.candidate]
 skill: zs.phase.vuln-research
 rules:
   - zs.rules.authorization
