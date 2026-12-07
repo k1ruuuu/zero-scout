@@ -8,6 +8,10 @@ applies_to: [zs.core, zs.phase.recon]
 
 # Scope Triage
 
+Apply `zs.rules.scope-intelligence` and `zs.schema.scope` alongside this ownership rule.
+A probable owner match does not grant active authorization; the current scope snapshot and
+per-technique authorization must independently permit the requested action.
+
 ## Rule
 
 A keyword match is not ownership. Automated recon matches a brand name across unrelated
