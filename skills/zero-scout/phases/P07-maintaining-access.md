@@ -1,87 +1,68 @@
 ---
 id: zs.phase.maintaining-access
-name: maintaining-access
-version: 0.1.0
+name: post-validation-access-governance
+version: 0.2.0
 canonical_source: true
 phase: P07
 optional: true
 description: >
-  Optional governance layer for authorized post-validation access. Defines decision gates,
-  time-boxing, and audit obligations; contains no persistence techniques.
+  Optional governance layer for separately authorized post-validation access.
+  Defines approval, time-boxing, audit, and cleanup obligations; contains no persistence techniques.
 ---
 
-# Phase P07 — Maintaining Access (Governance)
+# Phase P07 — Post-Validation Access Governance
 
 ## 1. Objective
 
-Decide whether continued access after validation is authorized and necessary, and ensure
-it is bounded, auditable, and cleaned up. This phase is optional. Most engagements should
-stop at P06 and proceed to reporting.
+Decide whether continued access after validation is separately authorized and strictly
+necessary. This phase is optional. Most engagements should stop at P06 and proceed to
+P09 or P10.
 
-## 2. Explicit scope of this document
+## 2. Explicit scope
 
-This phase contains **no persistence techniques, payloads, backdoors, implants,
-web shells, credential creation, or startup/configuration modification instructions**. It
-governs decisions and records only. A contribution adding technique content violates the
-phase contract.
+This phase is governance-only. It contains no persistence techniques, payloads, backdoors,
+implants, web shells, credential creation, stealth, or startup/configuration modification
+instructions. It must never be interpreted as permission to maintain unauthorized access.
 
 ## 3. Entry conditions
 
 - A P06 validation passed and produced a finding.
-- Written authorization explicitly covers post-validation access as a separate grant.
-- `zs.rules.post-exploitation-scope` and `zs.rules.authorization` are loaded.
-- A named cleanup owner and an expiry time are recorded before any action.
+- Separate written authorization explicitly covers the post-validation activity.
+- The exact target, objective, permitted technique category, and time window are recorded.
+- A named cleanup owner and revocation path exist before any action.
 
 ## 4. Non-negotiable rules
 
-- **No separate grant, no continued access.** Program scope is not enough.
-- **Minimum necessary.** Only the access needed for the stated objective, for the shortest
-  agreed window.
-- **Identifiable and revocable.** Access must be attributable to the test and revocable by
-  the owner.
-- **No real user data, no third-party systems, no credential reuse.**
-- **No concealment.** Do not disable logging, alter evidence, or hide activity.
-- **Audit everything.** Record objective, times, approver reference, and actions.
-- **Cleanup is mandatory.** P08 owns cleanup; P07 records `cleanup_owner` and hands off.
+- No separate grant, no continued access.
+- Existing P06 evidence should be preferred over additional access.
+- Access must be attributable to the test and revocable by the owner.
+- No real user data, third-party systems, credential reuse, persistence, or concealment.
+- Record objective, approver reference, start/end times, and every action.
+- P08 owns cleanup when tester-created artifacts or access exist.
 
 ## 5. Decision gate
 
-Proceed only if all of the following are true:
-
-- The authorization names post-validation access explicitly.
-- The objective cannot be met from P06 evidence alone.
-- The target and time window are named.
-- The cleanup owner and revocation path are named.
-- The rules of engagement do not prohibit the activity.
-
-If any item is missing, record the session as `planned` with a note that it was not
-performed, and continue to P09.
+Proceed only if written authorization explicitly names the target and activity, the
+objective cannot be met from P06 evidence, the time window is bounded, and cleanup can
+be verified. Otherwise record not_performed or not_applicable and continue to P09
+or P10.
 
 ## 6. Procedure
 
-The orchestration is `zs.workflow.maintaining-access` (`workflows/maintaining-access.yaml`):
+See workflows/maintaining-access.yaml for the orchestration:
 
-```
-M01 authorization re-check -> M02 necessity gate -> M03 minimal controlled access
-    -> M04 time-boxed observation -> M05 cleanup handoff to P08
-```
+M01 authorization re-check -> M02 necessity gate -> M03 minimal authorized observation
+-> M04 time-boxed audit -> M05 cleanup handoff to P08
 
-Do not improvise beyond M03. No technique detail belongs here or in any canonical rule.
+No technique detail belongs in this phase.
 
 ## 7. Output contract
 
-- Follows `zs.schema.access-session` and `templates/access-session.md`.
-- Required per session: `id`, `target_ref`, `objective`, `started_at`, `expires_at`,
-  `status`, `cleanup_owner`.
-- `generated_at` and `authorization_ref` are required at the top level.
-- Status `cleaned` requires a `cleanup_ref` from P08.
+Follow zs.schema.access-session and templates/access-session.md. Status cleaned
+requires a cleanup_ref from P08. A skipped phase must not fabricate a session record.
 
 ## 8. Stop conditions
 
-Stop and hand off immediately if:
-
-- The session reaches `expires_at`.
-- Scope becomes ambiguous or expands.
-- Real user data or a third-party system is encountered.
-- The owner requests termination or revocation.
-- Cleanup cannot be guaranteed.
+Stop immediately when authorization expires, scope becomes ambiguous, real user data
+or a third-party system is encountered, the owner requests revocation, or cleanup cannot
+be guaranteed.
