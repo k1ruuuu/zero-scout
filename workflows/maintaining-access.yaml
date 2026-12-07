@@ -3,6 +3,8 @@ name: zero-scout-maintaining-access-workflow
 version: 0.1.0
 canonical_source: true
 phase: P07
+consumes: [zs.schema.validation]
+produces: [zs.schema.access-session]
 optional: true
 skill: zs.phase.maintaining-access
 rules:
