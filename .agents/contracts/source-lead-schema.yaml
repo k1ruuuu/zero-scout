@@ -21,6 +21,7 @@ template_fields:
   - notes
   - symbol
   - validation_ref
+  - candidate_ref
 
 top_level_required:
   - generated_at
