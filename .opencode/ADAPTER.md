@@ -1,4 +1,5 @@
 # Zero-Scout — OpenCode adapter
+Canonical skill ID: `zs.core`.
 
 The native OpenCode Agent Skill is at
 `skills/zero-scout/SKILL.md` under `.opencode/skills/zero-scout/SKILL.md`.
