@@ -146,6 +146,8 @@ def evaluate_scope(
     snapshot_expiry = _parse_time(snapshot.get("expires_at"))
     if snapshot_expiry is None or snapshot_expiry <= now:
         return {
+            "target": target,
+            "target_type": target_type,
             "scope_status": "uncertain",
             "technique_authorized": False,
             "authorization_ref": None,
