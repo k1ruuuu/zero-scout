@@ -1,4 +1,8 @@
 schema_version: 1
+policy:
+  max_requests_per_invocation: 10
+  max_concurrency_per_target: 1
+  require_shell_false: true
 tools:
   - id: zs.tool.recon
     name: asset-discovery
