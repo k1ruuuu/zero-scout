@@ -1,56 +1,53 @@
 id: zs.workflow.source-audit
 name: zero-scout-source-audit-workflow
-version: 0.1.0
+version: 0.2.0
 canonical_source: true
 phase: P05
+optional: true
+non_blocking: true
 skill: zs.phase.source-audit
-rules:
-  - zs.rules.authorization
-  - zs.rules.source-evidence
+rules: [zs.rules.authorization, zs.rules.source-evidence]
 schema: zs.schema.source-lead
+input: P03 surface map and separately authorized repository access
 handoff: [P04, P06]
-
+handoff_mode: evidence_correlation_only
+does_not_restart: P04
 steps:
   - id: A01
     name: AUTHORIZATION AND REPO INTAKE
     input: repository reference, rules of engagement
     output: authorized review scope and exclusions
-    gate: written authorization covers the repository and review activity
-    on_fail: stop and ask for scope
+    gate: written authorization covers repository and review activity
+    on_fail: stop source review; P04 continues without source leads
     rules: [zs.rules.authorization]
-
   - id: A02
     name: COMMIT PINNING
     input: authorized repository
     output: exact commit hash and review timestamp
     gate: no lead is recorded without a pinned commit
-
   - id: A03
     name: ENTRY-POINT MAP
     input: pinned repository
     output: HTTP, CLI, message, scheduled, mobile, and device entry points
     gate: entry points are registered or called at startup
     references: [zs.ref.audit.reachability]
-
   - id: A04
     name: PATTERN SEARCH
     input: entry-point map and source tree
     output: suspicious locations with language and pattern class
     gate: generated and vendored code labeled separately
     references: [zs.ref.audit.patterns]
-
   - id: A05
     name: CALL-PATH VERIFICATION
     input: suspicious locations
     output: reachability classification per location
-    gate: entry point and call path recorded; gates checked
+    gate: entry point, call path, authorization, and guards are recorded
     rules: [zs.rules.source-evidence]
     references: [zs.ref.audit.reachability]
-
   - id: A06
-    name: LEAD HANDOFF
-    input: confirmed or uncertain leads
+    name: LEAD CORRELATION HANDOFF
+    input: confirmed or uncertain leads and P04 candidate identifiers when available
     output: source lead inventory matching zs.schema.source-lead
-    gate: no lead presented as a runtime finding; secrets redacted
+    gate: source leads retain commit, path, line, and provenance; no lead is called a runtime finding
     schema: zs.schema.source-lead
-    next: P04
+    next: P06
