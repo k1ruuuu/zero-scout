@@ -6,7 +6,7 @@ def test_manifest_loads_with_expected_version():
     data = load_manifest()
     assert data["schema_version"] == 1
     assert data["id"] == "zero-scout"
-    assert data["version"] == "0.1.0"
+    assert data["version"] == "0.2.0"
 
 
 def test_every_registry_path_exists():
