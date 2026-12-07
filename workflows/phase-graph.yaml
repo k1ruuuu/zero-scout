@@ -1,17 +1,24 @@
 id: zs.graph.phases
 name: zero-scout-phase-graph
-version: 0.1.0
+version: 0.2.0
 canonical_source: true
 skill: zs.core
-
+execution:
+  entry_phase: P01
+  terminal_phase: P10
+  integration_layers: [P11]
+  rules:
+    - depends_on are hard prerequisites
+    - optional_inputs never block phase execution
+    - optional phases must be explicitly skipped or executed
+    - P11 is an integration layer, not a runtime testing phase
 phases:
   - id: P01
     name: Core Skill Architecture
     status: active
     built: true
     entry: skills/zero-scout/SKILL.md
-    deliverable: one canonical skill and three canonical rules
-
+    deliverable: canonical skill and shared rules
   - id: P02
     name: Reconnaissance Engine
     status: available
@@ -19,8 +26,7 @@ phases:
     depends_on: [P01]
     entry: skills/zero-scout/phases/P02-reconnaissance.md
     workflow: workflows/recon.yaml
-    deliverable: asset discovery workflow, scope-triage rule, and tool contracts
-
+    deliverable: authorized asset inventory
   - id: P03
     name: Scanning and Enumeration Engine
     status: available
@@ -28,75 +34,75 @@ phases:
     depends_on: [P02]
     entry: skills/zero-scout/phases/P03-enumeration.md
     workflow: workflows/enumeration.yaml
-    deliverable: surface enumeration workflow, active-safety rule, and surface map schema
-
+    deliverable: authorized surface map
   - id: P04
     name: Vulnerability Research
     status: available
     built: true
     depends_on: [P03]
+    optional_inputs: [P05]
     entry: skills/zero-scout/phases/P04-vuln-research.md
     workflow: workflows/vuln-research.yaml
-    deliverable: four domain playbooks, hypothesis rule, and candidate schema
-
+    deliverable: behavior-backed candidate hypotheses correlated with optional source leads
   - id: P05
     name: Source Code Auditing
     status: available
     built: true
-    depends_on: [P04]
+    optional: true
+    depends_on: [P03]
     entry: skills/zero-scout/phases/P05-source-audit.md
     workflow: workflows/source-audit.yaml
-    deliverable: source-evidence rule, reachability and pattern references, source-lead schema
-
+    deliverable: pinned-commit source leads; absence of source access does not block P04 or P06
   - id: P06
     name: Exploit Validation
     status: available
     built: true
-    depends_on: [P04, P05]
+    depends_on: [P04]
+    optional_inputs: [P05]
     entry: skills/zero-scout/phases/P06-exploit-validation.md
     workflow: workflows/validation.yaml
-    deliverable: PoC discipline rule, impact proof references, and validation record schema
-
+    deliverable: validated or rejected validation record
   - id: P07
-    name: Maintaining Access
+    name: Post-Validation Access Governance
     status: optional-available
     built: true
+    optional: true
     depends_on: [P06]
     entry: skills/zero-scout/phases/P07-maintaining-access.md
     workflow: workflows/maintaining-access.yaml
-    deliverable: optional access governance, session schema, and cleanup handoff
-
+    deliverable: separate authorization decision and time-boxed access record; governance only
   - id: P08
     name: Cleanup and Evidence Integrity
     status: optional-available
     built: true
+    optional: true
     depends_on: [P07]
     entry: skills/zero-scout/phases/P08-cleanup-verification.md
     workflow: workflows/cleanup.yaml
-    deliverable: optional cleanup integrity rule, verification reference, and cleanup record schema
-
+    deliverable: independently verified cleanup record when P07 actions occurred
   - id: P09
     name: Bug Bounty Workflows
     status: available
     built: true
     depends_on: [P06]
+    optional_inputs: [P08]
     entry: skills/zero-scout/phases/P09-bug-bounty.md
     workflow: workflows/bounty.yaml
-    deliverable: program triage, duplicate discipline, submission gate, and submission schema
-
+    deliverable: program eligibility, duplicate review, and human-approved submission package
   - id: P10
     name: Report Generation
     status: available
     built: true
-    depends_on: [P06, P09]
+    depends_on: [P06]
+    optional_inputs: [P08, P09]
     entry: skills/zero-scout/phases/P10-report-generation.md
     workflow: workflows/reporting.yaml
-    deliverable: report-quality rule, style and severity references, finding validator and renderer
-
+    deliverable: final report and redacted evidence bundle
   - id: P11
     name: Multi-Agent Compatibility
     status: available
     built: true
+    integration_layer: true
     depends_on: [P01]
     entry: docs/COMPATIBILITY.md
-    deliverable: thin adapters for Codex, Claude Code, OpenCode, Gemini CLI, and universal hosts
+    deliverable: host-specific discovery and loading adapters; not part of runtime phase chain
