@@ -7,8 +7,8 @@
 3. Load `zs.core` from `skills/zero-scout/SKILL.md`.
 4. Apply `zs.rules.authorization` before active testing.
 5. Follow `workflows/core-loop.yaml`.
-6. Load `zs.phase.recon` and `workflows/recon.yaml` for P02; apply `zs.rules.scope-triage`
-   before accepting any discovered asset.
+6. Load `zs.phase.recon` and `workflows/recon.yaml` for P02; apply `zs.rules.scope-triage` and `zs.rules.scope-intelligence` against a current
+   versioned scope snapshot before accepting any discovered asset.
 7. Load other `references/` only as needed.
 8. Load `zs.phase.enumeration` and `workflows/enumeration.yaml` for P03; apply
    `zs.rules.active-safety` before the first active request.
@@ -44,7 +44,8 @@ PYTHONPATH=scripts python3 -m pytest -q
 ```
 
 `python3 -m zero_scout list` prints the registry; `info <id>` shows one unit.
-`python3 -m zero_scout assets inventory.yaml` validates an asset inventory against
+`python3 -m zero_scout scopes scope.yaml` validates a current scope snapshot against
+`zs.schema.scope`; `python3 -m zero_scout assets inventory.yaml` validates an asset inventory against
 `zs.schema.asset`; `python3 -m zero_scout surfaces surface-map.yaml` validates against
 `zs.schema.surface`; `python3 -m zero_scout candidates candidates.yaml` validates against
 `zs.schema.candidate`; `python3 -m zero_scout leads leads.yaml` validates against
@@ -53,7 +54,8 @@ PYTHONPATH=scripts python3 -m pytest -q
 `zs.schema.access-session`; `python3 -m zero_scout cleanups cleanups.yaml` validates against
 `zs.schema.cleanup-record`; `python3 -m zero_scout submissions submissions.yaml` validates
 against `zs.schema.submission`; `python3 -m zero_scout findings finding.yaml` validates against
-`zs.schema.finding` and `render finding.yaml` renders `templates/finding.md`.
+`zs.schema.finding`; `python3 -m zero_scout evidence evidence.yaml` validates evidence
+hashes, timestamps, and references; `render finding.yaml` renders `templates/finding.md`.
 `python3 -m zero_scout adapters` lists and verifies host adapters. None of these
 commands contacts a target or submits reports.
 
@@ -61,9 +63,11 @@ commands contacts a target or submits reports.
 
 - Universal: `AGENTS.md` / `.agents/AGENTS.md`.
 - Claude Code: `.claude/CLAUDE.md` + `.claude/skills/zero-scout/SKILL.md`.
-- OpenCode: `.opencode/ADAPTER.md`, `adapter.json`, `zero-scout.ts`.
-- Codex: `.codex/ADAPTER.md` + `zero-scout.toml`.
-- Gemini CLI: `.gemini/GEMINI.md`.
+- OpenCode: `.opencode/skills/zero-scout/SKILL.md`.
+- Codex: `.agents/skills/zero-scout/SKILL.md` and root `AGENTS.md`.
+- Gemini CLI: `.gemini/skills/zero-scout/SKILL.md`.
+
+All four hosts also have supplemental pointers; see `docs/COMPATIBILITY.md`.
 
 See `docs/COMPATIBILITY.md` for adding new host adapters.
 
