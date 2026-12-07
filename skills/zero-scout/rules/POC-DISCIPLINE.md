@@ -70,8 +70,8 @@ financial transactions. Authorization to test a system does not override these l
 
 ## Reproduction standard
 
-Prefer two clean-state reproductions when safe and technically meaningful. If a second
-run would create risk, duplicate a side effect, or violate program rules, do not repeat it.
+Reproduce twice when safe and technically meaningful. If a second run would create risk,
+duplicate a side effect, or violate program rules, do not repeat it.
 Record the reason and seek owner-approved alternative evidence. Never manufacture
 repeatability by modifying evidence or the target outside the approved plan.
 
