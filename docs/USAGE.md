@@ -88,3 +88,20 @@ Adapters are pointers. Do not add methodology to them.
 
 Zero-Scout requires written authorization for active testing. It is not a license to test
 systems you do not own or are not explicitly allowed to test. Stop on scope ambiguity.
+
+## Optional consolidated review reports
+
+Install `scripts/requirements-extra.txt` alongside the core requirements for CVSS,
+PDF/DOCX exports and the local MCP endpoint. Set `PYTHONPATH=scripts` first.
+
+```bash
+python -m zero_scout report-export bundle.yaml --format html --output review.html
+python -m zero_scout cvss 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'
+```
+
+The report input contains a title plus findings, validations and evidence documents.
+Each reported finding requires a passed validation and reviewed evidence IDs. Use
+`--bundle-root` to verify available artifact bytes. Outputs are review drafts, not
+submissions. Raw evidence files are not embedded automatically. Supported formats:
+md, json, html, pdf, docx. The CVSS calculator accepts supplied 3.1 and 4.0 vectors.
+See docs/LOCAL-MCP.md for local MCP setup.
