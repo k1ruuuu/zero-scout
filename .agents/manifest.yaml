@@ -155,6 +155,8 @@ contracts:
     path: .agents/contracts/scope-schema.yaml
   - id: zs.schema.evidence
     path: .agents/contracts/evidence-schema.yaml
+  - id: zs.schema.attack-surface-graph
+    path: .agents/contracts/attack-surface-graph-schema.yaml
   - id: zs.schema.finding
     path: .agents/contracts/finding-schema.yaml
     template: templates/finding.md
@@ -173,7 +175,7 @@ contracts:
   - id: zs.schema.source-lead
     path: .agents/contracts/source-lead-schema.yaml
     template: templates/source-lead.md
-    template_fields: [generated_at, repo_ref, commit, authorization_ref, id, path, line, language, pattern_class, entry_point, call_path, reachability, status, evidence_ref, next_action, notes, symbol, validation_ref]
+    template_fields: [generated_at, repo_ref, commit, authorization_ref, id, path, line, language, pattern_class, entry_point, call_path, reachability, status, evidence_ref, next_action, notes, symbol, validation_ref, candidate_ref]
   - id: zs.schema.validation
     path: .agents/contracts/validation-schema.yaml
     template: templates/validation-record.md
