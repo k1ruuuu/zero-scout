@@ -11,7 +11,7 @@ rules:
   - zs.rules.authorization
   - zs.rules.cleanup-integrity
   - zs.rules.evidence
-schema: zs.schema.cleanup-record-record
+schema: zs.schema.cleanup-record
 input: P07 access session or no continued access
 next: [P09, P10]
 
@@ -48,5 +48,5 @@ steps:
     input: verification result
     output: cleanup record and cleanup_ref for P07
     gate: no record marked verified without a verification_ref
-    schema: zs.schema.cleanup-record-record
+    schema: zs.schema.cleanup-record
     next: P09
