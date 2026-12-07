@@ -1,0 +1,45 @@
+id: zs.schema.access-session
+name: access-session-schema
+version: 0.1.0
+template: templates/access-session.md
+template_fields:
+  - generated_at
+  - authorization_ref
+  - id
+  - target_ref
+  - objective
+  - started_at
+  - expires_at
+  - status
+  - cleanup_owner
+  - cleanup_ref
+  - approver_ref
+  - notes
+
+top_level_required:
+  - generated_at
+  - authorization_ref
+  - sessions
+
+session_required:
+  - id
+  - target_ref
+  - objective
+  - started_at
+  - expires_at
+  - status
+  - cleanup_owner
+
+session_optional:
+  - cleanup_ref
+  - approver_ref
+  - notes
+
+enums:
+  status: [planned, active, ended, cleaned]
+
+rules:
+  - "A cleaned session must carry a cleanup_ref from P08."
+  - "expires_at must not be earlier than started_at when both parse as timestamps."
+  - "No credential, token, or personal data may appear in a session record."
+  - "This schema records governance only; it contains no technique fields."

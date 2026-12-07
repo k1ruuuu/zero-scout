@@ -1,0 +1,23 @@
+id: zs.contract.adapter
+name: adapter-contract
+version: 0.1.0
+
+max_lines: 80
+
+required_pointer: skills/zero-scout/SKILL.md
+
+required_properties:
+  - references zs.core
+  - references zs.rules.authorization
+  - names the activation mechanism
+
+forbidden_canonical_fragments:
+  - "Active security testing requires explicit"
+  - "Can the behavior be reproduced from a clean state"
+  - "INTAKE -> SCOPE -> RECON"
+  - "Critical — verified takeover"
+
+rules:
+  - An adapter is a pointer, never a second Methodology.
+  - An adapter must not define its own severity scale or validation gate.
+  - An adapter may add only native glue required by its host agent.

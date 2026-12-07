@@ -1,0 +1,59 @@
+id: zs.schema.source-lead
+name: source-lead-schema
+version: 0.1.0
+template: templates/source-lead.md
+template_fields:
+  - generated_at
+  - repo_ref
+  - commit
+  - authorization_ref
+  - id
+  - path
+  - line
+  - language
+  - pattern_class
+  - entry_point
+  - call_path
+  - reachability
+  - status
+  - evidence_ref
+  - next_action
+  - notes
+  - symbol
+  - validation_ref
+
+top_level_required:
+  - generated_at
+  - repo_ref
+  - commit
+  - authorization_ref
+  - leads
+
+lead_required:
+  - id
+  - path
+  - line
+  - language
+  - pattern_class
+  - entry_point
+  - call_path
+  - reachability
+  - status
+  - evidence_ref
+  - next_action
+
+lead_optional:
+  - notes
+  - symbol
+  - validation_ref
+
+enums:
+  reachability: [confirmed, uncertain, dead-code, test-only]
+  status: [lead, verified, killed, promoted]
+  language: [python, typescript, javascript, go, bash, yaml, toml, json, other]
+
+rules:
+  - "Killed leads must record a reason in notes."
+  - "Promoted leads must carry a validation_ref from P06."
+  - "A source lead never claims runtime behavior."
+  - "No credential, cookie, or personal data may appear in a source lead."

@@ -1,0 +1,45 @@
+id: zs.schema.cleanup-record
+name: cleanup-record-schema
+version: 0.1.0
+template: templates/cleanup-record.md
+template_fields:
+  - generated_at
+  - authorization_ref
+  - id
+  - session_ref
+  - cleanup_owner
+  - verification_method
+  - status
+  - completed_at
+  - verification_ref
+  - artifacts_removed
+  - notes
+  - next_action
+
+top_level_required:
+  - generated_at
+  - authorization_ref
+  - cleanups
+
+cleanup_required:
+  - id
+  - session_ref
+  - cleanup_owner
+  - verification_method
+  - status
+  - next_action
+
+cleanup_optional:
+  - completed_at
+  - verification_ref
+  - artifacts_removed
+  - notes
+
+enums:
+  status: [planned, in-progress, verified, failed]
+
+rules:
+  - "verified requires completed_at and a verification_ref from the owner."
+  - "failed requires a recorded reason in notes."
+  - "No credential, token, or anti-forensic field may appear in a record."
+  - "A record ID becomes the cleanup_ref used by P07 sessions."
