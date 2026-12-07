@@ -44,7 +44,7 @@ def validate_engagement_state(data: Any) -> list[str]:
             errors.append(f"{field} must be ISO-8601 with timezone")
 
     current = data.get("current_phase")
-    if current not in RUNTIME_PHASES:
+    if not isinstance(current, str) or current not in RUNTIME_PHASES:
         errors.append("current_phase must be a runtime phase P01-P10")
 
     phase_status = data.get("phase_status") or {}
@@ -72,7 +72,9 @@ def validate_engagement_state(data: Any) -> list[str]:
             errors.append(f"{field} must be a list")
 
     checkpoint = data.get("last_checkpoint")
-    if checkpoint:
+    if checkpoint and not isinstance(checkpoint, dict):
+        errors.append("last_checkpoint must be a mapping")
+    elif checkpoint:
         if checkpoint.get("phase") not in RUNTIME_PHASES:
             errors.append("last_checkpoint.phase must be P01-P10")
         try:
@@ -81,6 +83,14 @@ def validate_engagement_state(data: Any) -> list[str]:
                 raise ValueError("timezone missing")
         except (TypeError, ValueError):
             errors.append("last_checkpoint.timestamp must be ISO-8601 with timezone")
+
+    try:
+        created = datetime.fromisoformat(str(data.get("created_at")).replace("Z", "+00:00"))
+        updated = datetime.fromisoformat(str(data.get("updated_at")).replace("Z", "+00:00"))
+        if created.tzinfo and updated.tzinfo and updated < created:
+            errors.append("updated_at cannot be earlier than created_at")
+    except (TypeError, ValueError):
+        pass
 
     forbidden = {_normalized_key(key) for key in FORBIDDEN_KEYS}
     errors.extend(_find_forbidden_keys(data, "state", forbidden))
