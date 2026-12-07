@@ -16,7 +16,7 @@ from .manifest import load_manifest, registry_entries
 from .scopes import evaluate_scope, load_scope_snapshot, summarize_scope, validate_scope_snapshot
 from .sessions import load_sessions, summarize as summarize_sessions, validate_sessions
 from .submissions import load_submissions, summarize as summarize_submissions, validate_submissions
-from .state import checkpoint_state, load_engagement_state, mark_phase_complete, resume_plan, save_engagement_state, validate_engagement_state
+from .state import checkpoint_state, load_engagement_state, mark_phase_complete, record_research_attempt, resume_plan, save_engagement_state, validate_engagement_state
 from .surfaces import load_surface_map, summarize as summarize_surfaces, validate_surface_map
 from .validate import adapter_files, validate
 from .schema_tools import load_yaml
@@ -79,6 +79,9 @@ def main(argv: list[str] | None = None) -> int:
     complete_file = commands.add_parser("phase-complete", help="mark a runtime phase complete in engagement state")
     complete_file.add_argument("path")
     complete_file.add_argument("phase")
+    research_record = commands.add_parser("research-record", help="append a research attempt to engagement state")
+    research_record.add_argument("state_path")
+    research_record.add_argument("attempt_path")
 
     args = parser.parse_args(argv)
     data = load_manifest()
@@ -122,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
             scope_status=payload.get("scope_status", "uncertain"),
             authorized_techniques=payload.get("authorized_techniques") or [],
             available_techniques=payload.get("available_techniques") or [],
-            attempts=payload.get("attempts") or [],
+            attempts=payload.get("attempts") or payload.get("research_attempts") or [],
         )
         print(yaml.safe_dump(result, sort_keys=False), end="")
         return 0
@@ -165,6 +168,14 @@ def main(argv: list[str] | None = None) -> int:
         updated = mark_phase_complete(state, args.phase)
         save_engagement_state(args.path, updated)
         print(f"OK: phase {args.phase} marked complete")
+        return 0
+
+    if args.command == "research-record":
+        state = load_engagement_state(args.state_path)
+        attempt = load_yaml(args.attempt_path)
+        updated = record_research_attempt(state, attempt)
+        save_engagement_state(args.state_path, updated)
+        print("OK: research attempt recorded")
         return 0
 
     if args.command in VALIDATORS:
