@@ -21,3 +21,5 @@ test blocked and retain unverified status.
 
 The optional MCP server in docs/LOCAL-MCP.md can be tested separately using stdio.
 A passing server protocol test is not a passing host smoke test.
+
+Use `PYTHONPATH=scripts python -m zero_scout host-doctor` for a local presence check before beginning. Its output always distinguishes presence from runtime verification.
