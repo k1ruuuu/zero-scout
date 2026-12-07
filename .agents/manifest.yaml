@@ -159,6 +159,8 @@ contracts:
     path: .agents/contracts/attack-surface-graph-schema.yaml
   - id: zs.schema.engagement-state
     path: .agents/contracts/engagement-state-schema.yaml
+    template: templates/engagement-state.yaml
+    template_fields: [engagement_id, program, authorization_ref, scope_snapshot_ref, created_at, updated_at, current_phase, phase_status, step_status, evidence_refs, finding_refs]
   - id: zs.schema.finding
     path: .agents/contracts/finding-schema.yaml
     template: templates/finding.md
