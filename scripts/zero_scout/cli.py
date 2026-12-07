@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     scope_check = commands.add_parser("scope-check", help="evaluate one asset and technique against a scope snapshot")
     scope_check.add_argument("path")
     scope_check.add_argument("target")
-    scope_check.add_argument("--type", dest="target_type", required=True, choices=["domain", "hostname", "ip", "url", "api", "repository", "mobile_app", "device", "service"])
+    scope_check.add_argument("--type", dest="target_type", required=True, choices=["domain", "subdomain", "hostname", "ip", "url", "api", "repository", "mobile_app", "device", "service"])
     scope_check.add_argument("--technique", default="passive", choices=["passive", "active_read_only", "controlled_state_change", "high_impact_validation"])
     state_file = commands.add_parser("state-validate", help="validate a resumable engagement state file")
     state_file.add_argument("path")
