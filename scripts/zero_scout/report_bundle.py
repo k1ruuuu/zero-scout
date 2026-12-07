@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import re
 from collections import Counter
 from pathlib import Path
@@ -10,6 +11,7 @@ from typing import Any
 from .evidence import validate_evidence_bundle
 from .findings import validate_findings
 from .validations import validate_validations
+from .scoring import score_vector
 
 SEVERITIES = ("critical", "high", "medium", "low", "informational")
 FORMATS = ("md", "json", "html", "pdf", "docx")
@@ -79,10 +81,20 @@ def build_report(bundle: Any, *, bundle_root: Path | None = None) -> dict:
         for ref in refs:
             if evidence_by_id[ref].get("redaction_status") != "reviewed":
                 raise ValueError(f"{fid}: evidence {ref} requires redaction review")
+        if not isinstance(finding.get("severity"), str) or finding["severity"] not in SEVERITIES:
+            raise ValueError(f"{fid}: invalid severity")
+        supplied_cvss = finding.get("cvss")
+        if isinstance(supplied_cvss, str) and supplied_cvss.startswith("CVSS:"):
+            assessment = {**score_vector(supplied_cvss), "verification": "calculated_from_supplied_vector"}
+        elif type(supplied_cvss) in (int, float) and math.isfinite(supplied_cvss) and 0 <= supplied_cvss <= 10:
+            assessment = {"score": supplied_cvss, "verification": "supplied_score_only"}
+        else:
+            raise ValueError(f"{fid}: CVSS must be a 0-10 number or supported vector")
         fields = ("id", "title", "target", "class", "severity", "cvss", "summary",
                   "impact", "reproduction", "remediation")
         entry = {field: finding[field] for field in fields}
         entry["validation_ref"] = passed[0]["id"]
+        entry["cvss_assessment"] = assessment
         entry["evidence"] = [
             {key: evidence_by_id[ref][key] for key in ("id", "kind", "captured_at", "sha256")}
             for ref in dict.fromkeys(refs)
@@ -102,7 +114,7 @@ def report_text(report: dict) -> str:
     lines.extend(f"{level.title()}: {count}" for level, count in report["severity_counts"].items())
     for finding in report["findings"]:
         lines.extend(["", f"{finding['id']} - {finding['title']}"])
-        for key in ("target", "class", "severity", "cvss", "summary", "impact",
+        for key in ("target", "class", "severity", "cvss", "cvss_assessment", "summary", "impact",
                     "reproduction", "remediation", "validation_ref"):
             lines.extend([key.replace("_", " ").title() + ": " + _text(finding[key])])
         lines.append("Evidence metadata:")
