@@ -51,8 +51,11 @@ def validate_tool_request(
     authorization_ref = request.get("authorization_ref")
     authorized_targets = authorization.get("authorized_targets")
     authorized_techniques = authorization.get("authorized_techniques")
+    authorized_phases = authorization.get("authorized_phases")
     if not isinstance(authorized_targets, list) or target not in authorized_targets:
         return {"allowed": False, "reason": "target_not_in_written_authorization", "tool_id": tool_id}
+    if not isinstance(authorized_phases, list) or request.get("phase") not in authorized_phases:
+        return {"allowed": False, "reason": "phase_not_in_written_authorization", "tool_id": tool_id}
     if (
         authorization.get("approved") is not True
         or not authorization_ref
@@ -90,6 +93,10 @@ def validate_tool_request(
 
     if "command" in request or request.get("shell") is True:
         return {"allowed": False, "reason": "arbitrary_shell_execution_forbidden", "tool_id": tool_id}
+    concurrency = request.get("concurrency", 1)
+    maximum_concurrency = policy.get("max_concurrency_per_target", 1)
+    if not isinstance(concurrency, int) or concurrency < 1 or concurrency > maximum_concurrency:
+        return {"allowed": False, "reason": "concurrency_limit_exceeded_or_invalid", "tool_id": tool_id}
     argv = request.get("argv") or []
     if not isinstance(argv, list) or any(not isinstance(arg, str) for arg in argv):
         return {"allowed": False, "reason": "argv_must_be_a_list_of_strings", "tool_id": tool_id}
