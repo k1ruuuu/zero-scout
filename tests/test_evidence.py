@@ -133,7 +133,7 @@ def test_windows_absolute_artifact_path_is_rejected():
             "source": "runtime",
             "sha256": "e" * 64,
             "redaction_status": "reviewed",
-            "artifact_path": "C:\\secrets\\capture.png",
+            "artifact_path": r"C:\\secrets\\capture.png",
         }],
     }
     assert any("safe relative path" in error for error in validate_evidence_bundle(record))
