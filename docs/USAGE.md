@@ -42,34 +42,33 @@ PYTHONPATH=scripts python3 -m pytest -q
 ./scripts/checks.sh
 ```
 
-`python3 -m zero_scout list` prints the registry; `info <id>` shows one unit.
-`python3 -m zero_scout scopes scope.yaml` validates a current scope snapshot against
-`zs.schema.scope`; `python3 -m zero_scout scope-check scope.yaml https://api.example.test
---type url --technique active_read_only` evaluates one destination and technique;
-`python3 -m zero_scout evidence evidence.yaml --bundle-root ./evidence` validates evidence
-references and verifies artifact SHA-256 values against local bytes; `python3 -m zero_scout
-graph graph.yaml` validates attack-surface graph node, edge, and evidence references; `python3 -m zero_scout assets inventory.yaml` validates an asset inventory against
-`zs.schema.asset`; `python3 -m zero_scout surfaces surface-map.yaml` validates against
-`zs.schema.surface`; `python3 -m zero_scout candidates candidates.yaml` validates against
-`zs.schema.candidate`; `python3 -m zero_scout leads leads.yaml` validates against
-`zs.schema.source-lead`; `python3 -m zero_scout validations records.yaml` validates against
-`zs.schema.validation`; `python3 -m zero_scout sessions sessions.yaml` validates against
-`zs.schema.access-session`; `python3 -m zero_scout cleanups cleanups.yaml` validates against
-`zs.schema.cleanup-record`; `python3 -m zero_scout submissions submissions.yaml` validates
-against `zs.schema.submission`; `python3 -m zero_scout findings finding.yaml` validates against
-`zs.schema.finding`; `templates/engagement-state.yaml` is the checkpoint template;
-`python3 -m zero_scout state-validate engagement.yaml` checks it;
-`python3 -m zero_scout checkpoint engagement.yaml P02 R01 completed --evidence-ref E-001`
-saves progress; `python3 -m zero_scout phase-complete engagement.yaml P02` marks a phase
-done; `python3 -m zero_scout resume engagement.yaml` prints the safe resume point; `python3 -m zero_scout triage candidate-context.yaml` classifies a candidate;
-`python3 -m zero_scout dedup findings.yaml` groups likely duplicates without merging them;
-`templates/research-attempt.yaml` defines a logged attempt; `python3 -m zero_scout
-research-record engagement.yaml attempt.yaml` persists it; `python3 -m zero_scout
-research-plan research-state.yaml` suggests a distinct step using an explicit authorized-technique
-allowlist and prior attempts;
-`render finding.yaml` renders `templates/finding.md`.
-`python3 -m zero_scout adapters` lists and verifies host adapters. None of these
-commands contacts a target or submits reports.
+### Registry and individual records
+
+- `python3 -m zero_scout list` lists registered units; `info <id>` shows one unit.
+- `scopes scope.yaml` validates a current scope snapshot; `scope-check scope.yaml TARGET --type url --technique active_read_only` evaluates one target and technique.
+- `assets`, `surfaces`, `candidates`, `leads`, `validations`, `sessions`, `cleanups`, `submissions`, and `findings` validate their corresponding YAML records.
+- `evidence evidence.yaml --bundle-root ./evidence` validates references and verifies SHA-256 digests against local artifact bytes.
+- `graph graph.yaml` validates attack-surface graph nodes, edges, and evidence references.
+- `engagement-validate engagement-bundle.yaml` validates cross-record references across assets, surfaces, candidates, source leads, validations, findings, sessions, cleanups, submissions, and evidence.
+
+### Research intelligence
+
+- `triage candidate-context.yaml` classifies a candidate without confirming or reporting it.
+- `dedup findings.yaml` groups likely duplicates using a conservative root-cause fingerprint; it never merges findings.
+- `research-plan research-state.yaml` suggests a distinct next step using an explicit authorized-technique allowlist and prior attempts.
+- `tool-check request.yaml` checks a structured tool request against policy. It does not execute tools; all current tool slots remain contract-only.
+
+### Engagement state
+
+- Start from `templates/engagement-state.yaml`.
+- `state-validate engagement.yaml` validates the state file.
+- `checkpoint engagement.yaml P02 R01 completed --evidence-ref E-001` saves a checkpoint and preserves evidence references.
+- `research-record engagement.yaml attempt.yaml` appends a research attempt.
+- `phase-complete engagement.yaml P02` marks a phase complete.
+- `resume engagement.yaml` prints the safe resume point without rerunning completed steps.
+
+`render finding.yaml` renders `templates/finding.md`. The CLI does not contact targets,
+execute external tools, or submit reports.
 
 ## Host adapters
 
@@ -81,7 +80,7 @@ commands contacts a target or submits reports.
 
 All four hosts also have supplemental pointers; see `docs/COMPATIBILITY.md`.
 
-See `docs/COMPATIBILITY.md` for adding new host adapters.
+See `docs/COMPATIBILITY.md` for host discovery status and `docs/VERSIONING.md` for schema and adapter compatibility rules.
 
 Adapters are pointers. Do not add methodology to them.
 
