@@ -44,7 +44,8 @@ def _safe_relative_path(value: Any) -> bool:
     if not isinstance(value, str) or not value.strip():
         return False
     path = Path(value)
-    return not path.is_absolute() and ".." not in path.parts
+    windows_absolute = bool(re.match(r"^[A-Za-z]:", value)) or value.startswith("\\\\")
+    return not windows_absolute and not path.is_absolute() and ".." not in path.parts
 
 
 def validate_evidence_bundle(
@@ -52,6 +53,7 @@ def validate_evidence_bundle(
     evidence_schema: dict | None = None,
     *,
     known_refs: set[str] | None = None,
+    bundle_root: str | Path | None = None,
 ) -> list[str]:
     evidence_schema = evidence_schema or schema()
     if not isinstance(data, dict):
@@ -96,6 +98,21 @@ def validate_evidence_bundle(
             for field in ("commit", "path", "line"):
                 if record.get(field) in (None, ""):
                     errors.append(f"{label}: source_excerpt requires {field}")
+            if record.get("path") and not _safe_relative_path(record["path"]):
+                errors.append(f"{label}: source path must be a safe repository-relative path")
+            if record.get("line") is not None and (not isinstance(record["line"], int) or record["line"] < 1):
+                errors.append(f"{label}: source line must be a positive integer")
+
+        if bundle_root is not None and artifact_path and _safe_relative_path(artifact_path):
+            root = Path(bundle_root).resolve()
+            artifact = (root / artifact_path).resolve()
+            if not artifact.is_relative_to(root):
+                errors.append(f"{label}: artifact_path resolves outside the evidence bundle")
+            elif not artifact.is_file():
+                errors.append(f"{label}: artifact file does not exist")
+            elif isinstance(digest, str) and SHA256_PATTERN.fullmatch(digest):
+                if hash_artifact(artifact) != digest.lower():
+                    errors.append(f"{label}: sha256 does not match artifact bytes")
 
         if record.get("kind") == "source_excerpt" and record.get("commit"):
             commit = str(record["commit"])
