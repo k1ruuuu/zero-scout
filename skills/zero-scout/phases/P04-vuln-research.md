@@ -54,11 +54,16 @@ The orchestration is `zs.workflow.vuln-research` (`workflows/vuln-research.yaml`
 
 ```
 V01 surface intake -> V02 class hypothesis -> V03 probe design
-    -> V04 differential observation -> V05 candidate classification -> V06 handoff to P06
+    -> V04 differential observation -> V05 evidence triage -> V06 adaptive plan -> V07 handoff to P06
 ```
 
 P05 source auditing may supply leads at V02, but source evidence alone never promotes a
 candidate. A code location is a lead, not proof of production behavior.
+
+V05 separates likely vulnerabilities from expected behavior, configuration issues, scanner
+false positives, insufficient evidence, out-of-scope observations, and duplicate root causes.
+The classification is provisional and never replaces P06 validation. V06 avoids repeating
+rejected technique/variant pairs and stops when scope or technique authorization is blocked.
 
 ## 6. Probe design
 
@@ -75,6 +80,7 @@ candidate. A code location is a lead, not proof of production behavior.
 - Required per candidate: `id`, `surface_id`, `class`, `hypothesis`, `boundary`, `status`,
   `confidence`, `observed_evidence`, `next_action`.
 - `generated_at`, `surface_ref`, and `authorization_ref` are required at the top level.
+- `triage_classification`, `root_cause_key`, and `duplicate_of` are optional correlation fields.
 
 ## 8. Stop conditions
 
