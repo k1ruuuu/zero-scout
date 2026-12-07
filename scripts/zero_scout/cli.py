@@ -13,7 +13,7 @@ from .graph import load_attack_surface_graph, summarize_graph, validate_attack_s
 from .evidence import load_evidence_bundle, validate_evidence_bundle
 from .leads import load_leads, summarize as summarize_leads, validate_leads
 from .manifest import load_manifest, registry_entries
-from .scopes import load_scope_snapshot, summarize_scope, validate_scope_snapshot
+from .scopes import evaluate_scope, load_scope_snapshot, summarize_scope, validate_scope_snapshot
 from .sessions import load_sessions, summarize as summarize_sessions, validate_sessions
 from .submissions import load_submissions, summarize as summarize_submissions, validate_submissions
 from .state import load_engagement_state, resume_plan, validate_engagement_state
@@ -49,6 +49,8 @@ def main(argv: list[str] | None = None) -> int:
     for name, (help_text, _, _, _) in VALIDATORS.items():
         sub = commands.add_parser(name, help=help_text)
         sub.add_argument("path")
+        if name == "evidence":
+            sub.add_argument("--bundle-root", help="verify artifact bytes beneath this evidence bundle directory")
     render_file = commands.add_parser("render", help="render a finding YAML file to Markdown")
     render_file.add_argument("path")
     commands.add_parser("adapters", help="list and verify registered agent adapters")
@@ -58,6 +60,11 @@ def main(argv: list[str] | None = None) -> int:
     dedup_file.add_argument("path")
     plan_file = commands.add_parser("research-plan", help="suggest a distinct next research step without executing it")
     plan_file.add_argument("path")
+    scope_check = commands.add_parser("scope-check", help="evaluate one asset and technique against a scope snapshot")
+    scope_check.add_argument("path")
+    scope_check.add_argument("target")
+    scope_check.add_argument("--type", dest="target_type", required=True, choices=["domain", "hostname", "ip", "url", "api", "repository", "mobile_app", "device", "service"])
+    scope_check.add_argument("--technique", default="passive", choices=["passive", "active_read_only", "controlled_state_change", "high_impact_validation"])
     state_file = commands.add_parser("state-validate", help="validate a resumable engagement state file")
     state_file.add_argument("path")
     resume_file = commands.add_parser("resume", help="show the safe resume point for an engagement state file")
@@ -65,6 +72,22 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     data = load_manifest()
+
+    if args.command == "scope-check":
+        snapshot = load_scope_snapshot(args.path)
+        result = evaluate_scope(snapshot, args.target, target_type=args.target_type, technique=args.technique)
+        print(yaml.safe_dump(result, sort_keys=False), end="")
+        return 0
+
+    if args.command == "evidence":
+        payload = load_evidence_bundle(args.path)
+        errors = validate_evidence_bundle(payload, bundle_root=args.bundle_root)
+        if errors:
+            for error in errors:
+                print(f"ERROR {error}", file=sys.stderr)
+            return 1
+        print("OK: evidence bundle integrity metadata is valid")
+        return 0
 
     if args.command == "triage":
         payload = load_yaml(args.path)
