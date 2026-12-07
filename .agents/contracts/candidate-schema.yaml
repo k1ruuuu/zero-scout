@@ -1,6 +1,6 @@
 id: zs.schema.candidate
 name: candidate-schema
-version: 0.1.0
+version: 0.2.0
 template: templates/candidate.md
 template_fields:
   - generated_at
@@ -18,13 +18,11 @@ template_fields:
   - next_action
   - notes
   - validation_ref
+  - triage_classification
+  - root_cause_key
+  - duplicate_of
 
-top_level_required:
-  - generated_at
-  - surface_ref
-  - authorization_ref
-  - candidates
-
+top_level_required: [generated_at, surface_ref, authorization_ref, candidates]
 candidate_required:
   - id
   - surface_id
@@ -35,19 +33,22 @@ candidate_required:
   - confidence
   - observed_evidence
   - next_action
-
 candidate_optional:
   - domain
   - notes
   - validation_ref
-
+  - triage_classification
+  - root_cause_key
+  - duplicate_of
 enums:
   status: [hypothesis, observed, killed, promoted]
   confidence: [strong, weak, speculative]
   domain: [web, network, mobile, iot]
-
+  triage_classification: [likely_vulnerability, expected_behavior, configuration_issue, scanner_false_positive, insufficient_evidence, duplicate_root_cause, not_in_scope]
 rules:
-  - "A killed candidate must record a reason in notes."
-  - "A promoted candidate must carry a validation_ref from P06."
-  - "observed_evidence records facts only; hypotheses stay in hypothesis."
-  - "No credential, cookie, or personal data may appear in a candidate."
+  - A killed candidate must record a reason in notes.
+  - A promoted candidate must carry a validation_ref from P06.
+  - observed_evidence records facts only; hypotheses stay in hypothesis.
+  - triage_classification is provisional and never replaces P06 validation.
+  - duplicate_of and root_cause_key support correlation; they do not authorize automatic merging.
+  - No credential, cookie, or personal data may appear in a candidate.
