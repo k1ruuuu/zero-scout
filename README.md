@@ -1,26 +1,36 @@
 # zero-scout
 
-A universal AI agent security research capability layer. It gives Codex, Claude Code,
-OpenCode, Gemini CLI, and other agents the same methodology, validation rules, and output
-contract without duplicating logic or replacing their models.
+Zero-Scout is an agent-neutral security research skill framework with optional validation
+tooling. It gives compatible coding agents a shared methodology, authorization rules,
+workflows, schemas, and evidence/reporting contracts without replacing their underlying
+models.
+
+Zero-Scout is not a standalone vulnerability scanner and does not currently ship a fully
+autonomous scanning engine. External tool integrations and host-native discovery must be
+verified in each supported environment before being described as operational.
 
 ## Structure
 
 | Path | Role |
 |---|---|
-| `.agents/` | Universal discovery contract, manifest, contracts |
-| `skills/` | Canonical methodology and rules (the intelligence) |
-| `workflows/` | Phase graph and core operating loop |
-| `references/` | On-demand deep knowledge |
-| `templates/` | Finding and report templates |
-| `.claude/`, `.opencode/`, `.codex/`, `.gemini/` | Thin host adapters |
-| `integrations/`, `scripts/` | Optional programmatic execution |
-| `docs/` | Architecture, boundaries, usage, contributing |
+| .agents/ | Universal discovery contract, manifest, and schemas |
+| skills/ | Canonical security research methodology and rules |
+| workflows/ | Canonical phase graph and workflow definitions |
+| references/ | On-demand technical knowledge |
+| templates/ | Finding and report templates |
+| .claude/, .opencode/, .codex/, .gemini/ | Host-specific pointers and adapter metadata |
+| integrations/, scripts/ | Tool contracts and optional validation utilities |
+| docs/ | Architecture, boundaries, usage, and compatibility notes |
 
-## Quick start for an agent
+## Quick start
 
-Read `AGENTS.md`, then `.agents/manifest.yaml`, then `skills/zero-scout/SKILL.md`. Apply
-`zs.rules.authorization` before any active testing.
+1. Use the adapter or agent instruction entry supported by your host.
+2. Read AGENTS.md, then .agents/manifest.yaml, then skills/zero-scout/SKILL.md.
+3. Apply zs.rules.authorization before any active testing.
+4. Follow workflows/phase-graph.yaml; optional phases never become implicit authorization.
+
+Discovery behavior differs by agent product and version. See docs/COMPATIBILITY.md and
+verify the host-specific smoke test before relying on automatic skill loading.
 
 ## Development
 
@@ -30,16 +40,21 @@ python3 -m pip install pytest
 ./scripts/checks.sh
 ```
 
-Using the skill needs no installation. Python and PyYAML are only for the optional
-integrity validator.
+Using the Markdown skill does not require Python. Python and PyYAML are used by the
+optional integrity validator; pytest runs the test suite.
 
-## Status
+## Implementation status
 
-All 11 phases (P01-P11) are implemented: core, reconnaissance, enumeration, vulnerability
-research, source auditing, validation, optional P07/P08 governance layers (no persistence
-techniques, no anti-forensics), bug bounty workflows, report generation, and multi-agent
-compatibility (`docs/COMPATIBILITY.md`). See `workflows/phase-graph.yaml`.
+The repository contains the canonical skill, phase definitions, workflow documents,
+security rules, schemas, templates, and a Python integrity validator. P07/P08 are optional
+governance workflows, not persistence or anti-forensics capabilities. P11 describes host
+integration metadata; native discovery and tool execution are not claimed as verified
+unless the corresponding host smoke test has passed.
+
+External scanners and MCP integrations remain contracts or planned integration points
+until an executable adapter and its tests are present. See integrations/README.md.
 
 ## License
 
-The `LICENSE` file is currently empty. Choose a license before distribution.
+No license has been selected yet. Until a license is added, do not assume this repository
+grants permission to redistribute or create derivative works.
