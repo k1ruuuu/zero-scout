@@ -1,0 +1,8 @@
+id: "{attempt_id}"
+hypothesis_id: "{candidate_id}"
+technique: "{technique}"
+variant: "{variant}"
+outcome: inconclusive
+attempted_at: "{attempted_at}"
+evidence_refs: []
+notes: ""
