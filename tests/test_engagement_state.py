@@ -2,6 +2,7 @@ from zero_scout.state import (
     checkpoint_state,
     mark_phase_complete,
     resume_plan,
+    record_research_attempt,
     save_engagement_state,
     validate_engagement_state,
 )
@@ -76,3 +77,38 @@ def test_mark_phase_complete_and_atomic_save(tmp_path):
     save_engagement_state(destination, updated)
     assert destination.is_file()
     assert validate_engagement_state(updated) == []
+
+
+
+def test_research_attempt_is_persisted_for_adaptive_resume():
+    attempt = {
+        "id": "TRY-001",
+        "hypothesis_id": "C-001",
+        "technique": "read_only_compare",
+        "variant": "default",
+        "outcome": "rejected",
+        "attempted_at": "2026-12-07T13:00:00Z",
+        "evidence_refs": ["E-001"],
+    }
+    updated = record_research_attempt(STATE, attempt)
+    assert updated["research_attempts"] == [attempt]
+    assert updated["updated_at"] == "2026-12-07T13:00:00Z"
+    assert STATE.get("research_attempts") is None
+
+
+def test_research_attempt_rejects_secret_fields():
+    attempt = {
+        "id": "TRY-002",
+        "hypothesis_id": "C-001",
+        "technique": "read_only_compare",
+        "variant": "default",
+        "outcome": "rejected",
+        "attempted_at": "2026-12-07T13:00:00Z",
+        "metadata": {"api_key": "must-not-be-stored"},
+    }
+    try:
+        record_research_attempt(STATE, attempt)
+    except ValueError as exc:
+        assert "forbidden field" in str(exc)
+    else:
+        raise AssertionError("secret field should be rejected")
