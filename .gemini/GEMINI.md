@@ -1,18 +1,14 @@
 # Zero-Scout — Gemini CLI adapter
 
-This is a thin pointer. The canonical methodology is
-`skills/zero-scout/SKILL.md` (`zs.core`). Do not duplicate it here.
+Gemini CLI's native Agent Skill is at
+`.gemini/skills/zero-scout/SKILL.md`. This GEMINI.md file is supplemental workspace
+context, not a replacement for the native skill.
 
 ## Activation
 
-Read `.agents/manifest.yaml`, then load `zs.core`. Apply `zs.rules.authorization` before
-any active testing. Use `zs.rules.validation` before reporting and `zs.rules.evidence`
-while collecting proof.
+Load the skill named `zero-scout`, then read the canonical methodology at
+`skills/zero-scout/SKILL.md`. Apply `zs.rules.authorization` before active testing,
+`zs.rules.validation` before reporting, and `zs.rules.evidence` while collecting proof.
 
-## Native mapping
-
-- Discovery: `.agents/AGENTS.md` (universal) + this file.
-- Universal contract: `.agents/AGENTS.md`.
-- Output: `zs.schema.finding` and `templates/`.
-
-No rules, severity scale, or workflow is defined in this adapter.
+If the skill is not listed by `gemini skills list` or `/skills list`, verify the workspace
+root and native discovery path before proceeding.
