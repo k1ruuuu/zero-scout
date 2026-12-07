@@ -45,3 +45,5 @@ Every candidate must name the boundary it would cross:
 - Record the primary domain (`web`, `network`, `mobile`, `iot`) in the candidate.
 
 Class detail lives in the four playbooks. Phase P06 owns proof of impact.
+
+For design, code and configuration review across all domains, use `zs.ref.vuln.defensive-review`.
