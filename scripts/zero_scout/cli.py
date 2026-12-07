@@ -1,11 +1,15 @@
 from __future__ import annotations
 
 import argparse
+import json
+from pathlib import Path
 import sys
 
 import yaml
 
 from .tool_policy import load_tool_registry, validate_tool_request
+from .report_bundle import FORMATS, build_report, export_report
+from .scoring import score_vector
 
 from .assets import load_inventory, summarize, validate_inventory
 from .candidates import load_candidates, summarize as summarize_candidates, validate_candidates
@@ -90,8 +94,30 @@ def main(argv: list[str] | None = None) -> int:
     engagement_check = commands.add_parser("engagement-validate", help="validate cross-record references in an engagement bundle")
     engagement_check.add_argument("path")
 
+    report = commands.add_parser("report-export", help="export a consolidated local review draft")
+    report.add_argument("path")
+    report.add_argument("--format", choices=FORMATS, required=True)
+    report.add_argument("--output", required=True)
+    report.add_argument("--bundle-root")
+    score = commands.add_parser("cvss", help="calculate a supplied CVSS 3.1 or 4.0 vector")
+    score.add_argument("vector")
+
     args = parser.parse_args(argv)
     data = load_manifest()
+
+    if args.command in {"report-export", "cvss"}:
+        try:
+            if args.command == "cvss":
+                print(json.dumps(score_vector(args.vector), indent=2))
+            else:
+                bundle = load_yaml(args.path)
+                report_data = build_report(bundle, bundle_root=Path(args.bundle_root) if args.bundle_root else None)
+                export_report(report_data, Path(args.output), args.format)
+                print("OK: review draft exported")
+        except (OSError, ValueError, TypeError, KeyError, ImportError, yaml.YAMLError) as exc:
+            print(f"ERROR {exc}", file=sys.stderr)
+            return 1
+        return 0
 
     if args.command == "engagement-validate":
         payload = load_yaml(args.path)
