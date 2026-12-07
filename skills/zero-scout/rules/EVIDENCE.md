@@ -41,6 +41,15 @@ Prefer masking a value over deleting the field. Label the mask, e.g. `Cookie: [R
 - Do not paste real user records into a report.
 - If a blind/out-of-band step is needed, show the callback and its timestamp.
 
+## Evidence IDs and integrity
+
+- Assign every artifact a stable evidence ID and reference it from the finding or validation record.
+- Record capture time in ISO-8601 with an explicit timezone and normalize comparisons to UTC.
+- Compute and retain a SHA-256 digest for each artifact; do not use a filename as an integrity check.
+- Link request and response artifacts with `request_ref` and `response_ref` and preserve pinned source commit/path/line metadata for source excerpts.
+- Validate related references before report generation. An unresolved evidence reference must block finalization.
+- A digest proves byte identity, not that the artifact is truthful, safe, or authorized; human review remains required.
+
 ## Artifact handling
 
 - Use stable filenames: `<finding-id>-<artifact-type>-<seq>`.
