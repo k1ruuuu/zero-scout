@@ -58,6 +58,14 @@ Never perform destructive data loss, denial of service, persistence, stealth,
 anti-forensics, credential theft, exfiltration of real user data, or uncontrolled
 financial transactions. Authorization to test a system does not override these limits.
 
+## Not allowed
+
+- Destructive data modification or deletion.
+- Denial-of-service testing or uncontrolled resource exhaustion.
+- Persistence, stealth, anti-forensics, or concealment.
+- Credential theft or access to real users' private data.
+- Uncontrolled financial transactions or external side effects.
+
 ## Required for every PoC
 
 - Record clean preconditions: asset, test accounts, roles, session state, timestamp.
