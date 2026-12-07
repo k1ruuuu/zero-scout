@@ -105,6 +105,8 @@ references:
     path: references/INDEX.md
   - id: zs.ref.glossary
     path: references/GLOSSARY.md
+  - id: zs.ref.versioning
+    path: docs/VERSIONING.md
   - id: zs.ref.recon.taxonomy
     path: references/recon/ASSET-TAXONOMY.md
   - id: zs.ref.recon.sources
