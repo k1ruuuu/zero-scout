@@ -9,15 +9,12 @@ from pathlib import Path
 import yaml
 
 from .manifest import GROUPS, ROOT, load_manifest, registry_entries
+from .phase_graph import validate_phase_graph
 
 FRONTMATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 GENERATED_FILES = {
-    "package.json",
-    "package-lock.json",
-    "bun.lock",
-    "pnpm-lock.yaml",
-    "yarn.lock",
-    ".gitignore",
+    "package.json", "package-lock.json", "bun.lock", "pnpm-lock.yaml",
+    "yarn.lock", ".gitignore",
 }
 
 
@@ -78,12 +75,8 @@ def validate() -> list[str]:
         elif metadata.get("id") != item["id"]:
             errors.append(f"{item['path']}: frontmatter id does not match manifest id")
 
-    contract = load_yaml_file(
-        next(item["path"] for item in data["contracts"] if item["id"] == "zs.contract.skill")
-    )
-    skill_path = next(
-        item["path"] for item in data["canonical"] if item["id"] == "zs.core"
-    )
+    contract = load_yaml_file(next(item["path"] for item in data["contracts"] if item["id"] == "zs.contract.skill"))
+    skill_path = next(item["path"] for item in data["canonical"] if item["id"] == "zs.core")
     metadata = frontmatter(skill_path) or {}
     for key in contract.get("required_frontmatter") or []:
         if key not in metadata:
@@ -96,9 +89,7 @@ def validate() -> list[str]:
     if headings < minimum:
         errors.append(f"{skill_path}: needs at least {minimum} level-2 headings, found {headings}")
 
-    adapter_contract = load_yaml_file(
-        next(item["path"] for item in data["contracts"] if item["id"] == "zs.contract.adapter")
-    )
+    adapter_contract = load_yaml_file(next(item["path"] for item in data["contracts"] if item["id"] == "zs.contract.adapter"))
     fragments = adapter_contract.get("forbidden_canonical_fragments") or []
     max_lines = adapter_contract.get("max_lines")
     required_pointer = adapter_contract.get("required_pointer")
@@ -150,6 +141,12 @@ def validate() -> list[str]:
         errors.append("phases: duplicate phase ids")
     if len(phase_ids) != 11:
         errors.append(f"phases: expected 11 phases, found {len(phase_ids)}")
+
+    graph_path = "workflows/phase-graph.yaml"
+    try:
+        errors.extend(validate_phase_graph(load_yaml_file(graph_path), ROOT))
+    except (OSError, yaml.YAMLError) as exc:
+        errors.append(f"{graph_path}: unable to validate phase graph: {exc}")
 
     referenced_ids = set()
     for group in GROUPS:
