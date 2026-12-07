@@ -5,7 +5,7 @@ import sys
 
 import yaml
 
-from integrations.policy import load_tool_registry, validate_tool_request
+from .tool_policy import load_tool_registry, validate_tool_request
 
 from .assets import load_inventory, summarize, validate_inventory
 from .candidates import load_candidates, summarize as summarize_candidates, validate_candidates
