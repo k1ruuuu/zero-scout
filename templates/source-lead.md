@@ -32,6 +32,10 @@ Authorization: {authorization_ref}
 
 {next_action}
 
+## Candidate reference
+
+{candidate_ref}
+
 ## Validation reference
 
 {validation_ref}
