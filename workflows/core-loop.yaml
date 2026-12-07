@@ -1,64 +1,108 @@
 id: zs.workflow.core-loop
 name: zero-scout-core-loop
-version: 0.1.0
+version: 0.2.0
 canonical_source: true
-rules:
-  - zs.rules.authorization
-  - zs.rules.validation
-  - zs.rules.evidence
+phase_graph: workflows/phase-graph.yaml
+rules: [zs.rules.authorization, zs.rules.validation, zs.rules.evidence]
 schema: zs.schema.finding
-
+orchestration:
+  source_of_truth: workflows/phase-graph.yaml
+  execution_mode: dependency-driven
+  parallel_phases: [P04, P05]
+  bounded_refinement:
+    enabled: true
+    max_iterations: 2
+    trigger: new_evidence_changes_candidate_hypothesis
+    require_reason: true
+  human_approval_required_for: [high_impact_validation, state_changing_validation, post_validation_access, final_bug_bounty_submission]
 steps:
   - id: S01
+    phase: P01
     name: INTAKE
     input: target, program page or rules of engagement
     output: scope-document-reference
-    gate: written authorization exists
+    gate: written authorization exists before active testing
     on_fail: stop and ask for scope
-
   - id: S02
-    name: SCOPE
+    phase: P02
+    name: SCOPE AND RECON
     input: scope document
-    output: in-scope asset list with owner confidence
-    gate: every tested asset maps to the scope
-    on_fail: remove asset or escalate
-
+    output: authorized asset inventory with ownership and provenance
+    gate: every actively tested asset maps to current written scope
+    on_fail: exclude or park uncertain assets
   - id: S03
-    name: RECON
-    input: in-scope asset list
-    output: prioritized asset inventory
-    gate: only passive/public sources while authorization is partial
-    references: [zs.ref.index]
-
-  - id: S04
+    phase: P03
     name: ENUMERATE
-    input: asset inventory
-    output: testable surface map
-    gate: rate limits respected; no destructive probes
-
+    input: authorized asset inventory
+    output: testable surface map with per-asset authorization_ref
+    gate: request budget, rate limits, and stop thresholds are recorded
+  - id: S04
+    phase: P04
+    name: VULNERABILITY RESEARCH
+    input: surface map and optional P05 source leads
+    output: behavior-backed candidate hypotheses
+    gate: hypotheses are labeled; observations are separated from assumptions
   - id: S05
-    name: RESEARCH
-    input: surface map
-    output: candidate hypotheses with observed behavior
-    gate: hypotheses are labeled, never reported as facts
-
+    phase: P05
+    name: OPTIONAL SOURCE AUDIT
+    input: authorized repository and pinned commit, when available
+    output: source leads correlated to asset, endpoint, and candidate identifiers
+    gate: source-only evidence is never represented as runtime exploit proof
+    optional: true
+    non_blocking: true
   - id: S06
-    name: AUDIT
-    input: candidate hypotheses, source or config when available
-    output: confirmed or killed hypotheses
-    gate: source-based claims tied to a concrete file location
-
-  - id: S07
+    phase: P06
     name: VALIDATE
-    input: confirmed hypothesis
-    output: finding with confidence label
-    gate: seven of seven validation questions answered yes
-    on_fail: kill or park as speculative
-    rules: [zs.rules.validation, zs.rules.evidence]
-
+    input: P04 candidate and optional correlated P05 source lead
+    output: validation record and finding handoff only when all gates pass
+    gate: authorization covers the exact technique and all seven validation questions pass
+    on_fail: kill, park, or request authorization; never promote speculation
+  - id: S07
+    phase: P07
+    name: POST-VALIDATION ACCESS GOVERNANCE
+    input: passed P06 record and separate written post-validation grant
+    output: time-boxed access decision and audit record
+    optional: true
+    on_skip: continue to P09 or P10
   - id: S08
+    phase: P08
+    name: CLEANUP AND EVIDENCE INTEGRITY
+    input: P07 session or explicit no-access-used decision
+    output: cleanup record when tester-created artifacts exist
+    optional: true
+    on_skip: record not_applicable and continue
+  - id: S09
+    phase: P09
+    name: BUG BOUNTY ELIGIBILITY
+    input: passed P06 finding and optional P08 cleanup record
+    output: human-reviewed submission-ready package
+    optional: true
+    gate: current program scope, duplicate review, and human approval
+    on_skip: proceed directly to P10
+  - id: S10
+    phase: P10
     name: REPORT
-    input: confirmed finding
-    output: report and redacted evidence bundle
-    gate: schema and template fields complete
-    schema: zs.schema.finding
+    input: passed P06 finding and optional P08/P09 records
+    output: final report and redacted evidence bundle
+    gate: schema complete, evidence reviewed, and human operator confirms delivery
+transitions:
+  - from: P01
+    to: P02
+  - from: P02
+    to: P03
+  - from: P03
+    to: [P04, P05]
+  - from: P04
+    to: P06
+  - from: P05
+    to: P04
+    kind: optional_evidence_correlation
+    does_not_restart_phase: true
+  - from: P06
+    to: [P07, P09, P10]
+  - from: P07
+    to: P08
+  - from: P08
+    to: [P09, P10]
+  - from: P09
+    to: P10
