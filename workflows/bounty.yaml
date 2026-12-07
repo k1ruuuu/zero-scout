@@ -3,6 +3,9 @@ name: zero-scout-bounty-workflow
 version: 0.2.0
 canonical_source: true
 phase: P09
+consumes: [zs.schema.validation, zs.schema.finding]
+optional_consumes: [zs.schema.cleanup]
+produces: [zs.schema.submission]
 optional: true
 skill: zs.phase.bug-bounty
 rules: [zs.rules.authorization, zs.rules.submission-gate, zs.rules.evidence]
