@@ -29,6 +29,7 @@ current step needs it. A reference never decides scope or severity on its own.
 | `zs.rules.hypothesis-discipline` | Hypothesis labels and kill criteria | Before proposing a candidate |
 | `zs.phase.vuln-research` | Vulnerability research methodology | Running P04 |
 | `zs.ref.vuln.index` | Surface-to-class routing | Choosing candidate classes |
+| `zs.ref.vuln.defensive-review` | Defensive control review and remediation | Reviewing owned code/configuration |
 | `zs.ref.vuln.web` | Web application class playbook | Testing web surfaces |
 | `zs.ref.vuln.network` | Network/Internet class playbook | Testing host and service surfaces |
 | `zs.ref.vuln.mobile` | Android/iOS class playbook | Testing app surfaces |
