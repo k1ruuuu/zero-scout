@@ -224,7 +224,9 @@ def save_engagement_state(path: str | Path, state: dict[str, Any]) -> None:
 
 
 def record_research_attempt(state: dict[str, Any], attempt: dict[str, Any]) -> dict[str, Any]:
-    required = ("id", "technique", "variant", "outcome", "attempted_at")
+    if not isinstance(attempt, dict):
+        raise ValueError("research attempt must be a mapping")
+    required = ("id", "hypothesis_id", "technique", "variant", "outcome", "attempted_at")
     missing = [field for field in required if attempt.get(field) in (None, "")]
     if missing:
         raise ValueError("research attempt missing: " + ", ".join(missing))
