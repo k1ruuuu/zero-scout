@@ -110,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
         payload = load_yaml(args.path)
         result = plan_next_research_action(
             scope_status=payload.get("scope_status", "uncertain"),
-            technique_authorized=payload.get("technique_authorized") is True,
+            authorized_techniques=payload.get("authorized_techniques") or [],
             available_techniques=payload.get("available_techniques") or [],
             attempts=payload.get("attempts") or [],
         )
