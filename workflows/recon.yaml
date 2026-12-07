@@ -3,6 +3,8 @@ name: zero-scout-recon-workflow
 version: 0.2.0
 canonical_source: true
 phase: P02
+consumes: [zs.schema.scope]
+produces: [zs.schema.asset]
 skill: zs.phase.recon
 rules:
   - zs.rules.authorization
