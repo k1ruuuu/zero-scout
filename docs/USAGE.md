@@ -44,8 +44,10 @@ PYTHONPATH=scripts python3 -m pytest -q
 
 `python3 -m zero_scout list` prints the registry; `info <id>` shows one unit.
 `python3 -m zero_scout scopes scope.yaml` validates a current scope snapshot against
-`zs.schema.scope`; `python3 -m zero_scout evidence evidence.yaml` validates evidence
-hashes, timestamps, and record references against `zs.schema.evidence`; `python3 -m zero_scout
+`zs.schema.scope`; `python3 -m zero_scout scope-check scope.yaml https://api.example.test
+--type url --technique active_read_only` evaluates one destination and technique;
+`python3 -m zero_scout evidence evidence.yaml --bundle-root ./evidence` validates evidence
+references and verifies artifact SHA-256 values against local bytes; `python3 -m zero_scout
 graph graph.yaml` validates attack-surface graph node, edge, and evidence references; `python3 -m zero_scout assets inventory.yaml` validates an asset inventory against
 `zs.schema.asset`; `python3 -m zero_scout surfaces surface-map.yaml` validates against
 `zs.schema.surface`; `python3 -m zero_scout candidates candidates.yaml` validates against
