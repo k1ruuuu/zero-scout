@@ -1,6 +1,6 @@
 # Integrations
 
-Optional adapters to external and internal security tooling. No tool is wired in yet.
+Optional adapters to external and internal security tooling. No external scanner or executable tool adapter is wired in yet. The local invocation policy is implemented, but it does not execute processes.
 
 ## Contract
 
@@ -19,7 +19,9 @@ It may not:
 ## Registry
 
 `tools.yaml` lists reserved tool slots with `contract-only` status. A contract-only slot
-has no executable adapter and must not be described as available.
+has no executable adapter and must not be described as available. `policy.py` rejects
+unimplemented tools and checks target binding, scope, technique authorization, approval,
+expiry, and request budgets. It only returns a decision; it never executes a process.
 
 ## Language allocation
 
