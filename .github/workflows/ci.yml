@@ -17,6 +17,8 @@ jobs:
     name: Integrity and test suite
     runs-on: ubuntu-latest
     steps:
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
       - name: Checkout
         uses: actions/checkout@v4
         with:
