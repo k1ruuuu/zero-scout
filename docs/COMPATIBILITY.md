@@ -62,3 +62,6 @@ not-yet-smoke-tested status.
 
 Compatibility is a tested property, not a marketing claim. Do not infer native support
 from a filename, custom TOML/JSON metadata, or an unregistered TypeScript file.
+
+See [host smoke-test procedure](HOST-SMOKE-TEST.md) for manual runtime verification.
+The local MCP stdio server has a separate protocol test; this does not establish host runtime compatibility.
