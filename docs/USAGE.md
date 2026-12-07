@@ -26,8 +26,7 @@
 15. Load `zs.phase.bug-bounty` and `workflows/bounty.yaml` for P09; apply
     `zs.rules.submission-gate` before preparing a submission.
 16. Load `zs.phase.reporting` and `workflows/reporting.yaml` for P10; apply
-    `zs.rules.report-quality` and emit findings using `templates/finding.md` or
-    `templates/report.md.j2`.
+    `zs.rules.report-quality` and emit findings using `templates/finding.md`.
 
 No installation is required to use the skill. Markdown and a file reader are enough.
 
@@ -56,7 +55,12 @@ graph graph.yaml` validates attack-surface graph node, edge, and evidence refere
 `zs.schema.access-session`; `python3 -m zero_scout cleanups cleanups.yaml` validates against
 `zs.schema.cleanup-record`; `python3 -m zero_scout submissions submissions.yaml` validates
 against `zs.schema.submission`; `python3 -m zero_scout findings finding.yaml` validates against
-`zs.schema.finding`; `render finding.yaml` renders `templates/finding.md`.
+`zs.schema.finding`; `python3 -m zero_scout state-validate engagement.yaml` checks a
+resumable engagement state; `python3 -m zero_scout resume engagement.yaml` prints the safe
+resume point; `python3 -m zero_scout triage candidate-context.yaml` classifies a candidate;
+`python3 -m zero_scout dedup findings.yaml` groups likely duplicates without merging them;
+`python3 -m zero_scout research-plan research-state.yaml` suggests a distinct next step;
+`render finding.yaml` renders `templates/finding.md`.
 `python3 -m zero_scout adapters` lists and verifies host adapters. None of these
 commands contacts a target or submits reports.
 
