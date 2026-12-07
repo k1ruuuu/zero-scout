@@ -3,11 +3,14 @@ name: zero-scout-enumeration-workflow
 version: 0.1.0
 canonical_source: true
 phase: P03
+consumes: [zs.schema.asset]
+produces: [zs.schema.surface]
 skill: zs.phase.enumeration
 rules:
   - zs.rules.authorization
   - zs.rules.active-safety
   - zs.rules.scope-triage
+  - zs.rules.scope-intelligence
 schema: zs.schema.surface
 mode: non-destructive
 
