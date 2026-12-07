@@ -4,7 +4,7 @@ version: 0.2.0
 canonical_source: true
 phase: P10
 consumes: [zs.schema.validation, zs.schema.finding]
-optional_consumes: [zs.schema.cleanup, zs.schema.submission]
+optional_consumes: [zs.schema.cleanup-record, zs.schema.submission]
 produces: [zs.schema.finding]
 skill: zs.phase.reporting
 rules: [zs.rules.report-quality, zs.rules.evidence]
