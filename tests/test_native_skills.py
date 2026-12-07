@@ -22,7 +22,7 @@ def test_all_hosts_have_registered_native_skill_entry_points():
 def test_native_skill_frontmatter_and_authorization_pointer():
     for path in NATIVE_SKILLS.values():
         content = read_text(path)
-        match = re.match(r"\\A---\\s*\\n(.*?)\\n---\\s*\\n", content, re.DOTALL)
+        match = re.match(r"\A---\s*\n(.*?)\n---\s*\n", content, re.DOTALL)
         assert match, path
         assert "name: zero-scout" in match.group(1), path
         assert "description:" in match.group(1), path
