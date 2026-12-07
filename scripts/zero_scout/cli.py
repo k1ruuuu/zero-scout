@@ -10,6 +10,8 @@ import yaml
 from .tool_policy import load_tool_registry, validate_tool_request
 from .report_bundle import FORMATS, build_report, export_report
 from .scoring import score_vector
+from .static_review import review_python_files
+from .host_doctor import inspect_hosts
 
 from .assets import load_inventory, summarize, validate_inventory
 from .candidates import load_candidates, summarize as summarize_candidates, validate_candidates
@@ -102,8 +104,26 @@ def main(argv: list[str] | None = None) -> int:
     score = commands.add_parser("cvss", help="calculate a supplied CVSS 3.1 or 4.0 vector")
     score.add_argument("vector")
 
+    static_review = commands.add_parser("static-review", help="review explicitly selected owned Python source files locally")
+    static_review.add_argument("root")
+    static_review.add_argument("files", nargs="+")
+    static_review.add_argument("--authorization-ref", required=True)
+    commands.add_parser("host-doctor", help="inspect local CLI presence and repository layout; not a runtime smoke test")
+
     args = parser.parse_args(argv)
     data = load_manifest()
+
+    if args.command == "host-doctor":
+        print(json.dumps(inspect_hosts(), indent=2))
+        return 0
+    if args.command == "static-review":
+        try:
+            result = review_python_files(Path(args.root), args.files, authorization_ref=args.authorization_ref)
+            print(json.dumps(result, indent=2))
+        except (OSError, ValueError) as exc:
+            print(f"ERROR {exc}", file=sys.stderr)
+            return 1
+        return 0
 
     if args.command in {"report-export", "cvss"}:
         try:
