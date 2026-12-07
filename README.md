@@ -48,13 +48,14 @@ optional integrity validator; pytest runs the test suite.
 The repository contains the canonical skill, phase definitions, workflow documents,
 security rules, scope snapshot validation, evidence hashing/correlation, attack-surface
 graph tooling, evidence-based triage, conservative deduplication, adaptive research planning,
-resumable engagement state, schemas, templates, and a Python integrity validator. P07/P08 are optional
+resumable engagement state, cross-record integrity checks, workflow/schema contract validation,
+a fail-closed tool invocation policy, versioned schemas, templates, and a Python integrity validator. P07/P08 are optional
 governance workflows, not persistence or anti-forensics capabilities. P11 describes host
 integration metadata; native discovery and tool execution are not claimed as verified
 unless the corresponding host smoke test has passed.
 
-External scanners and MCP integrations remain contracts or planned integration points
-until an executable adapter and its tests are present. See integrations/README.md.
+External scanners and MCP integrations remain contract-only until an executable adapter
+and its tests are present. See integrations/README.md and docs/VERSIONING.md.
 
 ## License
 
