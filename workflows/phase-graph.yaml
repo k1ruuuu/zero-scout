@@ -84,6 +84,7 @@ phases:
     name: Bug Bounty Workflows
     status: available
     built: true
+    optional: true
     depends_on: [P06]
     optional_inputs: [P08]
     entry: skills/zero-scout/phases/P09-bug-bounty.md
