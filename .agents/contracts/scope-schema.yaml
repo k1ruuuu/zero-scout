@@ -5,7 +5,7 @@ top_level_required: [scope_id, program, source_ref, fetched_at, expires_at, entr
 entry_required: [id, pattern, asset_type, disposition]
 entry_optional: [authorization_ref, allowed_techniques, forbidden_techniques, expires_at, parent_id, notes]
 enums:
-  asset_type: [domain, hostname, ip, url, api, repository, mobile_app, device, service, wildcard]
+  asset_type: [domain, subdomain, hostname, ip, url, api, repository, mobile_app, device, service, wildcard]
   disposition: [include, exclude]
   allowed_techniques: [passive, active_read_only, controlled_state_change, high_impact_validation]
   forbidden_techniques: [passive, active_read_only, controlled_state_change, high_impact_validation]
