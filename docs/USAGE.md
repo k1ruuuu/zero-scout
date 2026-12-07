@@ -105,3 +105,9 @@ Each reported finding requires a passed validation and reviewed evidence IDs. Us
 submissions. Raw evidence files are not embedded automatically. Supported formats:
 md, json, html, pdf, docx. The CVSS calculator accepts supplied 3.1 and 4.0 vectors.
 See docs/LOCAL-MCP.md for local MCP setup.
+
+## Local source review and host diagnostics
+
+With optional dependencies installed, use `python -m zero_scout static-review LOCAL_ROOT file.py --authorization-ref OWNED-CODE-REF` for explicitly selected owned Python source files. The local adapter uses Bandit AST analysis and produces unreviewed issue metadata, never confirmed findings. It does not execute source code or connect to a target. It limits file count, input size and execution time, rejects symlinks and omits raw source excerpts.
+
+Run `python -m zero_scout host-doctor` to inspect CLI availability and native skill file presence. Follow docs/HOST-SMOKE-TEST.md to test actual agent behavior.
