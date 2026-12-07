@@ -2,8 +2,8 @@
 
 Zero-Scout is an agent-neutral security research skill framework with optional validation
 tooling. It gives compatible coding agents a shared methodology, authorization rules,
-workflows, schemas, and evidence/reporting contracts without replacing their underlying
-models.
+workflows, schemas, scope decisions, and evidence/reporting contracts without replacing
+their underlying models.
 
 Zero-Scout is not a standalone vulnerability scanner and does not currently ship a fully
 autonomous scanning engine. External tool integrations and host-native discovery must be
@@ -46,7 +46,8 @@ optional integrity validator; pytest runs the test suite.
 ## Implementation status
 
 The repository contains the canonical skill, phase definitions, workflow documents,
-security rules, schemas, templates, and a Python integrity validator. P07/P08 are optional
+security rules, scope snapshot validation, evidence hashing/correlation, schemas, templates,
+and a Python integrity validator. P07/P08 are optional
 governance workflows, not persistence or anti-forensics capabilities. P11 describes host
 integration metadata; native discovery and tool execution are not claimed as verified
 unless the corresponding host smoke test has passed.
