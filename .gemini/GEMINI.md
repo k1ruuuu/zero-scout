@@ -1,4 +1,5 @@
 # Zero-Scout — Gemini CLI adapter
+Canonical skill ID: `zs.core`.
 
 Gemini CLI's native Agent Skill is at
 `.gemini/skills/zero-scout/SKILL.md`. This GEMINI.md file is supplemental workspace
