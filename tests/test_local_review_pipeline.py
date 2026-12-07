@@ -214,3 +214,46 @@ Low: 0
 Informational: 0
 """
     assert report_text(build_report(bundle)).startswith(expected)
+
+
+def test_report_cvss_validation(bundle):
+    from zero_scout.report_bundle import build_report
+    assert build_report(bundle)["findings"][0]["cvss_assessment"]["verification"] == "supplied_score_only"
+    bundle["findings"]["findings"][0]["cvss"] = 11
+    with pytest.raises(ValueError, match="CVSS"):
+        build_report(bundle)
+    pytest.importorskip("cvss")
+    bundle["findings"]["findings"][0]["cvss"] = VECTOR
+    assessment = build_report(bundle)["findings"][0]["cvss_assessment"]
+    assert assessment["score"] == 9.8
+    assert assessment["verification"] == "calculated_from_supplied_vector"
+
+
+def test_review_archive_requires_explicit_selection(bundle, tmp_path):
+    from zipfile import ZipFile
+    from zero_scout.review_archive import export_review_archive
+    output = tmp_path / "review.zip"
+    with pytest.raises(ValueError, match="explicitly select"):
+        export_review_archive(bundle, tmp_path, [], output)
+    with pytest.raises(ValueError, match="referenced"):
+        export_review_archive(bundle, tmp_path, ["MISSING"], output)
+    export_review_archive(bundle, tmp_path, ["E1"], output)
+    with ZipFile(output) as archive:
+        manifest = json.loads(archive.read("manifest.json"))
+        assert manifest["status"] == "review_draft"
+        assert manifest["attachments"][0]["id"] == "E1"
+        assert set(archive.namelist()) == {"report.json", "report.txt", "manifest.json", "evidence/001.txt"}
+        assert archive.read("evidence/001.txt") == (tmp_path / "review.txt").read_bytes()
+    with pytest.raises(FileExistsError):
+        export_review_archive(bundle, tmp_path, ["E1"], output)
+
+
+def test_fixed_mcp_client():
+    pytest.importorskip("mcp")
+    pytest.importorskip("cvss")
+    from zero_scout.mcp_client import call_local_review
+    with pytest.raises(ValueError, match="unsupported"):
+        call_local_review("shell", {})
+    result = call_local_review("cvss_score", {"vector": VECTOR})
+    assert result["ok"]
+    assert "9.8" in json.dumps(result)
