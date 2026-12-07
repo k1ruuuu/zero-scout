@@ -1,0 +1,17 @@
+id: zs.schema.evidence
+name: evidence-bundle-schema
+version: 0.1.0
+top_level_required: [generated_at, evidence]
+evidence_required: [id, kind, captured_at, source, sha256, redaction_status]
+evidence_optional: [artifact_path, request_ref, response_ref, commit, path, line, related_refs, notes, chain_id]
+enums:
+  kind: [http_request, http_response, screenshot, source_excerpt, log_excerpt, poc, video, other]
+  source: [runtime, source_code, tester_note, program_material]
+  redaction_status: [reviewed, pending, not_applicable]
+rules:
+  - Every artifact has a SHA-256 digest and timezone-aware capture timestamp.
+  - Source excerpts include a pinned commit, path, and line.
+  - Request and response references resolve to evidence IDs in the same bundle.
+  - Related references resolve to evidence or engagement record IDs when a reference index is supplied.
+  - Artifact paths are relative and cannot escape the evidence bundle directory.
+  - Secrets and personal data are redacted before evidence is marked reviewed.
