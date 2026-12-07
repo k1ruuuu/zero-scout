@@ -1,14 +1,23 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
-from .schema_tools import validate_collection
+from .schema_tools import load_yaml, validate_collection
 from .validate import load_yaml_file
 
 
 def schema() -> dict:
     return load_yaml_file(".agents/contracts/attack-surface-graph-schema.yaml")
+
+
+def load_attack_surface_graph(path: str | Path) -> Any:
+    return load_yaml(path)
+
+
+def summarize_graph(data: dict[str, Any]) -> str:
+    return f"nodes={len(data.get('nodes') or [])} edges={len(data.get('edges') or [])}"
 
 
 def validate_attack_surface_graph(
@@ -57,14 +66,16 @@ def validate_attack_surface_graph(
             edge_ids.add(edge_id)
         for endpoint in ("from", "to"):
             target_id = edge.get(endpoint)
-            if target_id not in node_ids:
+            if not isinstance(target_id, str) or target_id not in node_ids:
                 errors.append(f"{label}: unresolved {endpoint} node '{target_id}'")
         refs = edge.get("evidence_refs") or []
         if not isinstance(refs, list):
             errors.append(f"{label}: evidence_refs must be a list")
-        elif evidence_ids is not None:
+        else:
             for ref in refs:
-                if ref not in evidence_ids:
+                if not isinstance(ref, str):
+                    errors.append(f"{label}: evidence_refs entries must be strings")
+                elif evidence_ids is not None and ref not in evidence_ids:
                     errors.append(f"{label}: unresolved evidence reference '{ref}'")
 
     for index, node in enumerate(data.get("nodes") or []):
@@ -74,16 +85,22 @@ def validate_attack_surface_graph(
         refs = node.get("evidence_refs") or []
         if not isinstance(refs, list):
             errors.append(f"{label}: evidence_refs must be a list")
-        elif evidence_ids is not None:
+        else:
             for ref in refs:
-                if ref not in evidence_ids:
+                if not isinstance(ref, str):
+                    errors.append(f"{label}: evidence_refs entries must be strings")
+                elif evidence_ids is not None and ref not in evidence_ids:
                     errors.append(f"{label}: unresolved evidence reference '{ref}'")
 
         node_type = node.get("type")
-        if node_type == "surface" and node.get("asset_id") not in node_ids:
-            errors.append(f"{label}: surface requires an existing asset_id")
-        if node_type == "candidate" and node.get("surface_id") not in node_ids:
-            errors.append(f"{label}: candidate requires an existing surface_id")
+        if node_type == "surface":
+            parent = node_ids.get(node.get("asset_id"))
+            if not parent or parent.get("type") not in {"asset", "identity", "service", "repository"}:
+                errors.append(f"{label}: surface requires an existing asset/service/repository asset_id")
+        if node_type == "candidate":
+            parent = node_ids.get(node.get("surface_id"))
+            if not parent or parent.get("type") != "surface":
+                errors.append(f"{label}: candidate requires an existing surface_id")
 
     return errors
 
@@ -115,6 +132,7 @@ def build_attack_surface_graph(
     asset_ids: dict[str, str] = {}
     surface_ids: dict[str, str] = {}
     candidate_ids: dict[str, str] = {}
+    source_lead_ids: dict[str, str] = {}
     edge_counter = 0
 
     def add_edge(source: str, target: str, relation: str) -> None:
@@ -143,11 +161,12 @@ def build_attack_surface_graph(
         node_id = _node_id("surface", surface["id"])
         surface_ids[surface["id"]] = node_id
         parent = asset_ids.get(surface.get("asset_id"))
+        parent_node = next((node for node in nodes if node["id"] == parent), None)
         nodes.append({
             "id": node_id,
             "type": "surface",
             "label": str(surface.get("value", surface["id"])),
-            "scope_status": next((node["scope_status"] for node in nodes if node["id"] == parent), "uncertain"),
+            "scope_status": parent_node.get("scope_status", "uncertain") if parent_node else "uncertain",
             "source_ref": surface.get("source"),
             "asset_id": parent,
             "authorization_ref": surface.get("authorization_ref"),
@@ -177,6 +196,7 @@ def build_attack_surface_graph(
         if not isinstance(lead, dict) or not lead.get("id"):
             continue
         node_id = _node_id("source-lead", lead["id"])
+        source_lead_ids[lead["id"]] = node_id
         nodes.append({
             "id": node_id,
             "type": "source_lead",
@@ -219,6 +239,7 @@ def build_attack_surface_graph(
                 candidate_ids.get(related)
                 or asset_ids.get(related)
                 or surface_ids.get(related)
+                or source_lead_ids.get(related)
                 or _node_id("finding", related)
             )
             if any(node["id"] == target for node in nodes):
