@@ -1,19 +1,21 @@
 # Zero-Scout — OpenCode adapter
 
-This is a thin pointer. The canonical methodology is
-`skills/zero-scout/SKILL.md` (`zs.core`). Do not duplicate it here.
+The native OpenCode Agent Skill is at
+`skills/zero-scout/SKILL.md` under `.opencode/skills/zero-scout/SKILL.md`.
 
 ## Activation
 
-Read `.agents/manifest.yaml`, then load `zs.core`. Apply `zs.rules.authorization` before
-any active testing. Validate with `zs.rules.validation` and capture with
-`zs.rules.evidence`.
+OpenCode discovers the skill by its directory ID, `zero-scout`. Load it with the native
+skill tool or mention `@zero-scout`. The skill points to the canonical methodology at
+`skills/zero-scout/SKILL.md`.
 
-## Native mapping
+Apply `zs.rules.authorization` before active testing, `zs.rules.validation` before
+promotion, and `zs.rules.evidence` for proof handling.
 
-- Discovery: `.agents/AGENTS.md` (universal) + this file.
-- Config: `adapter.json`.
-- Tool placeholder: `zero-scout.ts` (pointers only, no analysis logic).
-- Output: `zs.schema.finding` and `templates/`.
+## Supplemental files
 
-No rules, severity scale, or workflow is defined in this adapter.
+- `adapter.json` is repository metadata, not a native OpenCode configuration file.
+- `zero-scout.ts` is a metadata scaffold, not a registered plugin.
+- Native discovery comes from the directory-based skill above.
+
+Do not claim plugin/tool functionality until a real plugin is registered and smoke-tested.
