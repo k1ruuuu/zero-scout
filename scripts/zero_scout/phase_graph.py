@@ -145,7 +145,7 @@ def validate_phase_graph(graph: dict[str, Any], root: Path) -> list[str]:
         for dependency in dependencies:
             producer = workflows.get(dependency, {})
             produced = set(_as_list(producer.get("produces")))
-            if produced and consumer_inputs and not produced.intersection(consumer_inputs):
+            if produced and not produced.intersection(consumer_inputs):
                 errors.append(
                     f"{phase_id}: required dependency {dependency} has no schema handoff "
                     f"(produces={sorted(produced)}, consumes={sorted(consumer_inputs)})"
@@ -153,7 +153,7 @@ def validate_phase_graph(graph: dict[str, Any], root: Path) -> list[str]:
         for dependency in optional_inputs:
             producer = workflows.get(dependency, {})
             produced = set(_as_list(producer.get("produces")))
-            if produced and consumer_optional_inputs and not produced.intersection(consumer_optional_inputs):
+            if produced and not produced.intersection(consumer_optional_inputs):
                 errors.append(
                     f"{phase_id}: optional input {dependency} has no optional schema handoff "
                     f"(produces={sorted(produced)}, optional_consumes={sorted(consumer_optional_inputs)})"
