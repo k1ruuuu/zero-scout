@@ -71,6 +71,32 @@ def validate_engagement_state(data: Any) -> list[str]:
         if not isinstance(data.get(field), list):
             errors.append(f"{field} must be a list")
 
+    attempts = data.get("research_attempts") or []
+    if not isinstance(attempts, list):
+        errors.append("research_attempts must be a list")
+    else:
+        attempt_ids: set[str] = set()
+        for index, attempt in enumerate(attempts):
+            if not isinstance(attempt, dict):
+                errors.append(f"research_attempts[{index}] must be a mapping")
+                continue
+            for field in ("id", "hypothesis_id", "technique", "variant", "outcome", "attempted_at"):
+                if attempt.get(field) in (None, ""):
+                    errors.append(f"research_attempts[{index}] missing {field}")
+            attempt_id = attempt.get("id")
+            if isinstance(attempt_id, str) and attempt_id in attempt_ids:
+                errors.append(f"research_attempts[{index}] duplicate id {attempt_id}")
+            elif isinstance(attempt_id, str):
+                attempt_ids.add(attempt_id)
+            if attempt.get("outcome") not in {"confirmed", "rejected", "inconclusive", "blocked", "duplicate"}:
+                errors.append(f"research_attempts[{index}] has invalid outcome")
+            try:
+                attempted_at = datetime.fromisoformat(str(attempt.get("attempted_at")).replace("Z", "+00:00"))
+                if attempted_at.tzinfo is None:
+                    raise ValueError("timezone missing")
+            except (TypeError, ValueError):
+                errors.append(f"research_attempts[{index}].attempted_at must include timezone")
+
     checkpoint = data.get("last_checkpoint")
     if checkpoint and not isinstance(checkpoint, dict):
         errors.append("last_checkpoint must be a mapping")
@@ -179,6 +205,7 @@ def resume_plan(state: dict[str, Any]) -> dict[str, Any]:
                     "next_step": step.get("id"),
                     "preserve_evidence_refs": list(state.get("evidence_refs") or []),
                     "preserve_finding_refs": list(state.get("finding_refs") or []),
+                    "preserve_research_attempts": copy.deepcopy(state.get("research_attempts") or []),
                 }
         return {"action": "mark_phase_complete", "phase": phase}
 
@@ -197,6 +224,7 @@ def resume_plan(state: dict[str, Any]) -> dict[str, Any]:
         "eligible_phases": sorted(eligible),
         "preserve_evidence_refs": list(state.get("evidence_refs") or []),
         "preserve_finding_refs": list(state.get("finding_refs") or []),
+        "preserve_research_attempts": copy.deepcopy(state.get("research_attempts") or []),
     }
 
 
