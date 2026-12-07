@@ -21,3 +21,5 @@ client for arbitrary third-party MCP servers. The SDK is restricted to the v1 AP
 upgrade the code and tests before adopting a new major version.
 
 Reference: https://github.com/modelcontextprotocol/python-sdk
+
+The optional client can call the bundled server from the CLI: `PYTHONPATH=scripts python -m zero_scout mcp-local cvss_score arguments.yaml`, where arguments.yaml contains the vector field. It verifies the server's three-tool capability set and enforces a timeout. This is not a general-purpose remote MCP client.
