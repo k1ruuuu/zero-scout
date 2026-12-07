@@ -228,6 +228,14 @@ def evaluate_scope(
 
     allowed = selected.get("allowed_techniques") or PASSIVE_ONLY
     forbidden = selected.get("forbidden_techniques") or []
+    if not isinstance(allowed, list) or not isinstance(forbidden, list):
+        return {
+            "scope_status": "uncertain",
+            "technique_authorized": False,
+            "authorization_ref": authorization_ref,
+            "matched_entry_id": selected.get("id"),
+            "reason": "invalid_technique_allowlist",
+        }
     technique_allowed = technique in allowed and technique not in forbidden
     return {
         "scope_status": "in-scope",
