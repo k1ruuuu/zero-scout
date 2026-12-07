@@ -57,9 +57,11 @@ graph graph.yaml` validates attack-surface graph node, edge, and evidence refere
 `zs.schema.access-session`; `python3 -m zero_scout cleanups cleanups.yaml` validates against
 `zs.schema.cleanup-record`; `python3 -m zero_scout submissions submissions.yaml` validates
 against `zs.schema.submission`; `python3 -m zero_scout findings finding.yaml` validates against
-`zs.schema.finding`; `python3 -m zero_scout state-validate engagement.yaml` checks a
-resumable engagement state; `python3 -m zero_scout resume engagement.yaml` prints the safe
-resume point; `python3 -m zero_scout triage candidate-context.yaml` classifies a candidate;
+`zs.schema.finding`; `templates/engagement-state.yaml` is the checkpoint template;
+`python3 -m zero_scout state-validate engagement.yaml` checks it;
+`python3 -m zero_scout checkpoint engagement.yaml P02 R01 completed --evidence-ref E-001`
+saves progress; `python3 -m zero_scout phase-complete engagement.yaml P02` marks a phase
+done; `python3 -m zero_scout resume engagement.yaml` prints the safe resume point; `python3 -m zero_scout triage candidate-context.yaml` classifies a candidate;
 `python3 -m zero_scout dedup findings.yaml` groups likely duplicates without merging them;
 `python3 -m zero_scout research-plan research-state.yaml` suggests a distinct next step;
 `render finding.yaml` renders `templates/finding.md`.
