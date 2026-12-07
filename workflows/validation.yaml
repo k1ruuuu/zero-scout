@@ -3,6 +3,9 @@ name: zero-scout-validation-workflow
 version: 0.2.0
 canonical_source: true
 phase: P06
+consumes: [zs.schema.candidate]
+optional_consumes: [zs.schema.source-lead]
+produces: [zs.schema.validation, zs.schema.finding]
 skill: zs.phase.exploit-validation
 rules: [zs.rules.authorization, zs.rules.validation, zs.rules.evidence, zs.rules.poc-discipline]
 schema: zs.schema.validation
