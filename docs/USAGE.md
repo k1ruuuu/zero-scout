@@ -45,7 +45,8 @@ PYTHONPATH=scripts python3 -m pytest -q
 
 `python3 -m zero_scout list` prints the registry; `info <id>` shows one unit.
 `python3 -m zero_scout scopes scope.yaml` validates a current scope snapshot against
-`zs.schema.scope`; `python3 -m zero_scout assets inventory.yaml` validates an asset inventory against
+`zs.schema.scope`; `python3 -m zero_scout evidence evidence.yaml` validates evidence
+hashes, timestamps, and record references against `zs.schema.evidence`; `python3 -m zero_scout assets inventory.yaml` validates an asset inventory against
 `zs.schema.asset`; `python3 -m zero_scout surfaces surface-map.yaml` validates against
 `zs.schema.surface`; `python3 -m zero_scout candidates candidates.yaml` validates against
 `zs.schema.candidate`; `python3 -m zero_scout leads leads.yaml` validates against
@@ -54,8 +55,7 @@ PYTHONPATH=scripts python3 -m pytest -q
 `zs.schema.access-session`; `python3 -m zero_scout cleanups cleanups.yaml` validates against
 `zs.schema.cleanup-record`; `python3 -m zero_scout submissions submissions.yaml` validates
 against `zs.schema.submission`; `python3 -m zero_scout findings finding.yaml` validates against
-`zs.schema.finding`; `python3 -m zero_scout evidence evidence.yaml` validates evidence
-hashes, timestamps, and references; `render finding.yaml` renders `templates/finding.md`.
+`zs.schema.finding`; `render finding.yaml` renders `templates/finding.md`.
 `python3 -m zero_scout adapters` lists and verifies host adapters. None of these
 commands contacts a target or submits reports.
 
