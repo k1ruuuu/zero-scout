@@ -125,7 +125,7 @@ def test_vuln_research_workflow_references_resolve():
         if "schema" in step:
             assert step["schema"] in ids
     assert [step["id"] for step in workflow["steps"]] == [
-        "V01", "V02", "V03", "V04", "V05", "V06"
+        "V01", "V02", "V03", "V04", "V05", "V06", "V07"
     ]
 
 
