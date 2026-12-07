@@ -1,0 +1,15 @@
+engagement_id: "{engagement_id}"
+program: "{program}"
+authorization_ref: "{authorization_ref}"
+scope_snapshot_ref: "{scope_snapshot_ref}"
+created_at: "{created_at}"
+updated_at: "{updated_at}"
+current_phase: P01
+phase_status:
+  P01: in_progress
+step_status: {}
+evidence_refs: []
+finding_refs: []
+research_attempts: []
+artifact_refs: []
+notes: ""
