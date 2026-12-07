@@ -104,7 +104,7 @@ def test_adaptive_plan_stops_on_scope_or_authorization_block():
     )
     out_of_scope = plan_next_research_action(
         scope_status="out-of-scope",
-        technique_authorized=True,
+        authorized_techniques=["read_only_compare"],
         available_techniques=["read_only_compare"],
         attempts=[],
     )
