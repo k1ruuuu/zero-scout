@@ -16,6 +16,7 @@ from .manifest import load_manifest, registry_entries
 from .scopes import load_scope_snapshot, summarize_scope, validate_scope_snapshot
 from .sessions import load_sessions, summarize as summarize_sessions, validate_sessions
 from .submissions import load_submissions, summarize as summarize_submissions, validate_submissions
+from .state import load_engagement_state, resume_plan, validate_engagement_state
 from .surfaces import load_surface_map, summarize as summarize_surfaces, validate_surface_map
 from .validate import adapter_files, validate
 from .schema_tools import load_yaml
@@ -57,6 +58,10 @@ def main(argv: list[str] | None = None) -> int:
     dedup_file.add_argument("path")
     plan_file = commands.add_parser("research-plan", help="suggest a distinct next research step without executing it")
     plan_file.add_argument("path")
+    state_file = commands.add_parser("state-validate", help="validate a resumable engagement state file")
+    state_file.add_argument("path")
+    resume_file = commands.add_parser("resume", help="show the safe resume point for an engagement state file")
+    resume_file.add_argument("path")
 
     args = parser.parse_args(argv)
     data = load_manifest()
@@ -82,6 +87,25 @@ def main(argv: list[str] | None = None) -> int:
             attempts=payload.get("attempts") or [],
         )
         print(yaml.safe_dump(result, sort_keys=False), end="")
+        return 0
+
+    if args.command == "state-validate":
+        errors = validate_engagement_state(load_engagement_state(args.path))
+        if errors:
+            for error in errors:
+                print(f"ERROR {error}", file=sys.stderr)
+            return 1
+        print("OK: engagement state is valid")
+        return 0
+
+    if args.command == "resume":
+        state = load_engagement_state(args.path)
+        errors = validate_engagement_state(state)
+        if errors:
+            for error in errors:
+                print(f"ERROR {error}", file=sys.stderr)
+            return 1
+        print(yaml.safe_dump(resume_plan(state), sort_keys=False), end="")
         return 0
 
     if args.command in VALIDATORS:
