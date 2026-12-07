@@ -220,3 +220,34 @@ def save_engagement_state(path: str | Path, state: dict[str, Any]) -> None:
         except OSError:
             pass
         raise
+
+
+
+def record_research_attempt(state: dict[str, Any], attempt: dict[str, Any]) -> dict[str, Any]:
+    required = ("id", "technique", "variant", "outcome", "attempted_at")
+    missing = [field for field in required if attempt.get(field) in (None, "")]
+    if missing:
+        raise ValueError("research attempt missing: " + ", ".join(missing))
+    if attempt.get("outcome") not in {"confirmed", "rejected", "inconclusive", "blocked", "duplicate"}:
+        raise ValueError("research attempt has an invalid outcome")
+    try:
+        timestamp = datetime.fromisoformat(str(attempt["attempted_at"]).replace("Z", "+00:00"))
+        if timestamp.tzinfo is None:
+            raise ValueError("timezone missing")
+    except (TypeError, ValueError) as exc:
+        raise ValueError("attempted_at must be ISO-8601 with timezone") from exc
+
+    updated = copy.deepcopy(state)
+    attempts = updated.setdefault("research_attempts", [])
+    if any(item.get("id") == attempt["id"] for item in attempts if isinstance(item, dict)):
+        raise ValueError(f"research attempt ID already exists: {attempt['id']}")
+    updated_attempt = copy.deepcopy(attempt)
+    forbidden = {_normalized_key(key) for key in FORBIDDEN_KEYS}
+    secret_errors = _find_forbidden_keys(updated_attempt, "research_attempt", forbidden)
+    if secret_errors:
+        raise ValueError("; ".join(secret_errors))
+    if "evidence_refs" in updated_attempt and not isinstance(updated_attempt["evidence_refs"], list):
+        raise ValueError("evidence_refs must be a list")
+    attempts.append(updated_attempt)
+    updated["updated_at"] = timestamp.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+    return updated
