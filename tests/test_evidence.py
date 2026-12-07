@@ -99,4 +99,4 @@ def test_timestamp_normalization_requires_timezone():
 def test_hash_artifact_streams_file_contents(tmp_path: Path):
     artifact = tmp_path / "sample.txt"
     artifact.write_text("zero-scout evidence", encoding="utf-8")
-    assert hash_artifact(artifact) == "e9f2b2d7a9e3d12a2a31d3a1b66b3c3b3a7f4a9b2b1a9e9e0d0c0c0c0c0c0c0c" or len(hash_artifact(artifact)) == 64
+    assert hash_artifact(artifact) == "78566963b31cafa76556d3161472bdbff07f81793d693ff40e884079a6438d29"
