@@ -1,8 +1,8 @@
 schema_version: 1
 id: zero-scout
 name: Zero-Scout
-version: 0.1.0
-description: Universal AI agent security research capability layer.
+version: 0.2.0
+description: Agent-neutral security research skill framework with optional validation tooling.
 language: en
 
 canonical:
@@ -235,7 +235,7 @@ phases:
     skill: zs.phase.exploit-validation
     workflow: zs.workflow.validation
   - id: P07
-    name: Maintaining Access
+    name: Post-Validation Access Governance
     status: optional-available
     skill: zs.phase.maintaining-access
     workflow: zs.workflow.maintaining-access
