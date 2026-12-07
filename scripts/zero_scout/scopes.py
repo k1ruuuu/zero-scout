@@ -54,7 +54,7 @@ def _matches(pattern: str, target: str, asset_type: str, target_type: str) -> bo
     if asset_type == "wildcard":
         return fnmatch.fnmatchcase(target.casefold(), pattern.casefold())
 
-    if asset_type in {"domain", "hostname"} and target_type in {"domain", "hostname", "service"}:
+    if asset_type in {"domain", "hostname"} and target_type in {"domain", "hostname", "service", "url", "api"}:
         host = _target_host(target)
         rule = pattern.lower().rstrip(".")
         if rule.startswith("*."):
@@ -241,3 +241,31 @@ def evaluate_scope(
 
 def summarize_scope(data: dict[str, Any]) -> str:
     return summarize_by(data.get("entries") or [], label="scope_entries", group_key="disposition")
+
+
+def evaluate_redirect_chain(
+    snapshot: dict[str, Any],
+    destinations: list[str],
+    *,
+    technique: str = "active_read_only",
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Re-check every redirect destination and stop at the first unapproved hop."""
+    decisions: list[dict[str, Any]] = []
+    for index, destination in enumerate(destinations):
+        decision = evaluate_scope(
+            snapshot,
+            destination,
+            target_type="url",
+            technique=technique,
+            now=now,
+        )
+        decisions.append({"index": index, "target": destination, **decision})
+        if decision["scope_status"] != "in-scope" or not decision["technique_authorized"]:
+            return {
+                "allowed": False,
+                "checked": decisions,
+                "blocked_at": index,
+                "reason": decision["reason"],
+            }
+    return {"allowed": True, "checked": decisions, "blocked_at": None, "reason": "all_redirects_authorized"}
