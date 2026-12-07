@@ -1,0 +1,113 @@
+from __future__ import annotations
+
+import argparse
+import sys
+
+from .assets import load_inventory, summarize, validate_inventory
+from .candidates import load_candidates, summarize as summarize_candidates, validate_candidates
+from .cleanups import load_cleanups, summarize as summarize_cleanups, validate_cleanups
+from .findings import load_findings, render_finding, summarize as summarize_findings, validate_findings
+from .leads import load_leads, summarize as summarize_leads, validate_leads
+from .manifest import load_manifest, registry_entries
+from .sessions import load_sessions, summarize as summarize_sessions, validate_sessions
+from .submissions import load_submissions, summarize as summarize_submissions, validate_submissions
+from .surfaces import load_surface_map, summarize as summarize_surfaces, validate_surface_map
+from .validate import adapter_files, validate
+from .validations import load_validations, summarize as summarize_validations, validate_validations
+
+VALIDATORS = {
+    "assets": ("validate an asset inventory file", load_inventory, validate_inventory, summarize),
+    "surfaces": ("validate a surface map file", load_surface_map, validate_surface_map, summarize_surfaces),
+    "candidates": ("validate a candidate inventory file", load_candidates, validate_candidates, summarize_candidates),
+    "leads": ("validate a source lead inventory file", load_leads, validate_leads, summarize_leads),
+    "validations": ("validate a validation record file", load_validations, validate_validations, summarize_validations),
+    "sessions": ("validate an access session inventory file", load_sessions, validate_sessions, summarize_sessions),
+    "cleanups": ("validate a cleanup record file", load_cleanups, validate_cleanups, summarize_cleanups),
+    "submissions": ("validate a submission inventory file", load_submissions, validate_submissions, summarize_submissions),
+    "findings": ("validate a finding file", load_findings, validate_findings, summarize_findings),
+}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="zero-scout")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("validate", help="check registry integrity and boundaries")
+    commands.add_parser("list", help="list canonical units and phase ids")
+    info = commands.add_parser("info", help="show a canonical unit or phase")
+    info.add_argument("identifier")
+    for name, (help_text, _, _, _) in VALIDATORS.items():
+        sub = commands.add_parser(name, help=help_text)
+        sub.add_argument("path")
+    render_file = commands.add_parser("render", help="render a finding YAML file to Markdown")
+    render_file.add_argument("path")
+    commands.add_parser("adapters", help="list and verify registered agent adapters")
+
+    args = parser.parse_args(argv)
+    data = load_manifest()
+
+    if args.command in VALIDATORS:
+        _, loader, validator, summarizer = VALIDATORS[args.command]
+        payload = loader(args.path)
+        errors = validator(payload)
+        if errors:
+            for error in errors:
+                print(f"ERROR {error}", file=sys.stderr)
+            return 1
+        print(f"OK: {summarizer(payload)}")
+        return 0
+
+    if args.command == "validate":
+        errors = validate()
+        if errors:
+            for error in errors:
+                print(f"ERROR {error}", file=sys.stderr)
+            print(f"{len(errors)} validation error(s)", file=sys.stderr)
+            return 1
+        print("OK: registry, references, contracts, and boundaries are valid")
+        return 0
+
+    if args.command == "list":
+        for group, item in registry_entries(data):
+            print(f"{item['id']:<32} {group:<10} {item.get('path', '')}")
+        for phase in data.get("phases") or []:
+            print(f"{phase['id']:<32} phase      {phase['name']} ({phase['status']})")
+        return 0
+
+    if args.command == "render":
+        payload = load_findings(args.path)
+        try:
+            print(render_finding(payload), end="")
+        except ValueError as exc:
+            print(f"ERROR {exc}", file=sys.stderr)
+            return 1
+        return 0
+
+    if args.command == "adapters":
+        errors = [err for err in validate() if any(a.get("path", "") in err for a in data.get("adapters") or [])]
+        for adapter in data.get("adapters") or []:
+            print(f"{adapter['id']:<14} {adapter['mechanism']:<18} {adapter['path']}")
+        if errors:
+            for error in errors:
+                print(f"ERROR {error}", file=sys.stderr)
+            return 1
+        return 0
+
+    if args.command == "info":
+        for _, item in registry_entries(data):
+            if item.get("id") == args.identifier:
+                for key, value in item.items():
+                    print(f"{key}: {value}")
+                return 0
+        for phase in data.get("phases") or []:
+            if phase.get("id") == args.identifier or phase.get("name") == args.identifier:
+                for key, value in phase.items():
+                    print(f"{key}: {value}")
+                return 0
+        if args.identifier in adapter_files():
+            print(f"path: {args.identifier}")
+            return 0
+        print(f"unknown identifier: {args.identifier}", file=sys.stderr)
+        return 1
+
+    parser.error("unknown command")
+    return 2
