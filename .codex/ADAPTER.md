@@ -1,18 +1,21 @@
 # Zero-Scout — Codex adapter
 
-This is a thin pointer. The canonical methodology is
-`skills/zero-scout/SKILL.md` (`zs.core`). Do not duplicate it here.
+The native Codex Agent Skill is registered at
+`.agents/skills/zero-scout/SKILL.md`. Codex also reads the repository-root AGENTS.md
+instruction file. This adapter is supplemental metadata only.
 
 ## Activation
 
-Codex discovers `.agents/AGENTS.md` at the repository root. Read `.agents/manifest.yaml`,
-then load `zs.core`. Apply `zs.rules.authorization` before any active testing. Validate
-with `zs.rules.validation` and capture with `zs.rules.evidence`.
+Load the native skill ID `zero-scout`, then follow the canonical methodology at
+`skills/zero-scout/SKILL.md`. Apply `zs.rules.authorization` before active testing,
+`zs.rules.validation` before promotion, and `zs.rules.evidence` for proof handling.
 
-## Native mapping
+## Supplemental mapping
 
-- Discovery: repository `AGENTS.md` convention + this file.
-- TOML mapping: `zero-scout.toml`.
-- Output: `zs.schema.finding` and `templates/`.
+- Native skill: `.agents/skills/zero-scout/SKILL.md`.
+- Repository instructions: `AGENTS.md`.
+- Supplemental TOML: `zero-scout.toml`.
+- Canonical output: `zs.schema.finding`.
 
-No rules, severity scale, or workflow is defined in this adapter.
+TOML metadata is not a native Codex skill-registration mechanism. Do not treat this file
+as proof that the skill has loaded; verify it with Codex's skill listing or invocation.
