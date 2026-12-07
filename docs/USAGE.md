@@ -111,3 +111,9 @@ See docs/LOCAL-MCP.md for local MCP setup.
 With optional dependencies installed, use `python -m zero_scout static-review LOCAL_ROOT file.py --authorization-ref OWNED-CODE-REF` for explicitly selected owned Python source files. The local adapter uses Bandit AST analysis and produces unreviewed issue metadata, never confirmed findings. It does not execute source code or connect to a target. It limits file count, input size and execution time, rejects symlinks and omits raw source excerpts.
 
 Run `python -m zero_scout host-doctor` to inspect CLI availability and native skill file presence. Follow docs/HOST-SMOKE-TEST.md to test actual agent behavior.
+
+### Local evidence archive
+
+`python -m zero_scout report-archive bundle.yaml --bundle-root ./evidence --evidence-id E1 --output review.zip` packages explicitly selected, reviewed artifacts with a manifest and consolidated report. The operator is responsible for confirming redaction before sharing. The report identifies whether CVSS was calculated from a vector or merely supplied as a number.
+
+`python -m zero_scout mcp-local cvss_score arguments.yaml` calls the bundled local stdio server. The client accepts only its three documented capabilities and checks the discovered capability set. No remote server configuration is accepted.
