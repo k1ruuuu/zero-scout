@@ -155,3 +155,62 @@ def test_mcp_stdio_protocol():
                 assert not result.isError
                 assert "9.8" in str(result.content)
     asyncio.run(asyncio.wait_for(run(), timeout=30))
+
+
+def test_host_doctor_never_claims_runtime_verified(monkeypatch):
+    from zero_scout.host_doctor import inspect_hosts
+    monkeypatch.setattr("zero_scout.host_doctor.shutil.which", lambda name: "/fake/" + name)
+    report = inspect_hosts()
+    assert len(report["hosts"]) == 4
+    assert all(host["cli_on_path"] and host["skill_present"] for host in report["hosts"])
+    assert all(host["runtime_verified"] is False for host in report["hosts"])
+    assert report["runtime_verified"] is False
+
+
+def test_offline_scope_checkpoint_to_report(bundle, tmp_path):
+    from datetime import datetime, timezone
+    from zero_scout.scopes import evaluate_scope
+    from zero_scout.state import load_engagement_state
+    snapshot = {"expires_at": "2026-12-08T10:00:00Z", "entries": [{
+        "id": "SCOPE-FIXTURE", "pattern": "fixture.test", "asset_type": "domain",
+        "disposition": "include", "authorization_ref": "AUTH-FIXTURE",
+        "allowed_techniques": ["passive"],
+    }]}
+    decision = evaluate_scope(snapshot, "fixture.test", target_type="hostname",
+                              technique="passive", now=datetime(2026, 12, 7, tzinfo=timezone.utc))
+    assert decision["scope_status"] == "in-scope"
+    denied = evaluate_scope(snapshot, "outside.test", target_type="hostname",
+                            technique="active_read_only", now=datetime(2026, 12, 7, tzinfo=timezone.utc))
+    assert denied["technique_authorized"] is False
+    state = {"engagement_id": "ENG-FIXTURE", "program": "Local synthetic review",
+             "authorization_ref": "AUTH-FIXTURE", "scope_snapshot_ref": "SCOPE-FIXTURE",
+             "created_at": TIME, "updated_at": TIME, "current_phase": "P02",
+             "phase_status": {"P01": "completed", "P02": "in_progress"},
+             "step_status": {}, "evidence_refs": [], "finding_refs": []}
+    saved = checkpoint_state(state, phase="P02", step="R01", result="completed",
+                             timestamp=TIME, evidence_refs=["E1"])
+    state_file = tmp_path / "engagement.yaml"
+    save_engagement_state(state_file, saved)
+    reloaded = load_engagement_state(state_file)
+    assert resume_plan(reloaded)["next_step"] == "R02"
+    assert reloaded["evidence_refs"] == ["E1"]
+    report = build_report(bundle, bundle_root=tmp_path)
+    assert report["findings"][0]["evidence"][0]["id"] in reloaded["evidence_refs"]
+
+
+def test_report_golden_summary(bundle):
+    from zero_scout.report_bundle import report_text
+    expected = """Synthetic control review
+
+REVIEW DRAFT
+Recorded validation and evidence metadata only; human review required. Raw artifacts are not embedded.
+
+Executive summary
+Recorded findings: 1
+Critical: 0
+High: 0
+Medium: 1
+Low: 0
+Informational: 0
+"""
+    assert report_text(build_report(bundle)).startswith(expected)
