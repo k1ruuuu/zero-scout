@@ -3,9 +3,12 @@ name: zero-scout-cleanup-workflow
 version: 0.1.0
 canonical_source: true
 phase: P08
+consumes: [zs.schema.access-session]
+produces: [zs.schema.cleanup]
 optional: true
 skill: zs.phase.cleanup-verification
 rules:
+  - zs.rules.authorization
   - zs.rules.cleanup-integrity
   - zs.rules.evidence
 schema: zs.schema.cleanup-record
