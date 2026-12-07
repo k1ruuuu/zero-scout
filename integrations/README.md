@@ -29,3 +29,7 @@ expiry, and request budgets. It only returns a decision; it never executes a pro
 - TypeScript: host-side glue (see `.opencode/zero-scout.ts`).
 - Go: reserved for future high-performance, concurrent scanners and standalone binaries.
   No Go source exists in this iteration.
+
+## Local review integration
+
+The optional `zero_scout.mcp_server` exposes fixed local record-validation, CVSS and report-preparation functions over stdio. See `docs/LOCAL-MCP.md`. It does not activate the contract-only external tool slots or execute third-party tools.
