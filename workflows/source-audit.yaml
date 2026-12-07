@@ -3,6 +3,8 @@ name: zero-scout-source-audit-workflow
 version: 0.2.0
 canonical_source: true
 phase: P05
+consumes: [zs.schema.surface]
+produces: [zs.schema.source-lead]
 optional: true
 non_blocking: true
 skill: zs.phase.source-audit
