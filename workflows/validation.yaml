@@ -1,0 +1,53 @@
+id: zs.workflow.validation
+name: zero-scout-validation-workflow
+version: 0.2.0
+canonical_source: true
+phase: P06
+skill: zs.phase.exploit-validation
+rules: [zs.rules.authorization, zs.rules.validation, zs.rules.evidence, zs.rules.poc-discipline]
+schema: zs.schema.validation
+input:
+  required: [P04 candidate, authorization_ref]
+  optional: [P05 source lead]
+next: [P07, P09, P10]
+steps:
+  - id: X01
+    name: CANDIDATE INTAKE
+    input: observed P04 candidate, optional correlated P05 source lead, authorization_ref
+    output: eligible validation targets
+    gate: authorization covers asset, account context, and proposed technique
+    on_fail: stop and request written scope clarification
+    rules: [zs.rules.authorization]
+  - id: X02
+    name: RISK CLASSIFICATION AND MINIMAL POC DESIGN
+    input: eligible targets
+    output: risk-tiered one-variable PoC plan with preconditions and rollback
+    gate: PoC tier is allowed by written authorization; high-impact techniques require explicit human approval and isolated testing
+    rules: [zs.rules.poc-discipline]
+    references: [zs.ref.validation.poc]
+  - id: X03
+    name: REPRODUCTION
+    input: approved PoC plan
+    output: reproducible results with timestamps and clean-state notes
+    gate: two runs when safe and technically meaningful; otherwise document why a second run is unsafe
+  - id: X04
+    name: IMPACT PROOF
+    input: reproduced boundary crossing
+    output: observed impact statement and boundary label
+    gate: impact demonstrated using tester-controlled identities and synthetic data
+    references: [zs.ref.validation.impact, zs.ref.vuln.index]
+    rules: [zs.rules.evidence]
+  - id: X05
+    name: SEVEN-QUESTION GATE
+    input: PoC, reproduction, impact statement, evidence bundle
+    output: validation record with seven boolean gate answers
+    gate: passed requires all seven answers true; failed requires a reason; pending is not reportable
+    rules: [zs.rules.validation]
+    schema: zs.schema.validation
+  - id: X06
+    name: FINDING HANDOFF
+    input: passed validation record
+    output: finding using zs.schema.finding
+    gate: only passed records are promoted; failed or pending records are never findings
+    schema: zs.schema.finding
+    next: [P07, P09, P10]
