@@ -41,6 +41,12 @@ def validate_attack_surface_graph(
         for node in data.get("nodes") or []
         if isinstance(node, dict) and isinstance(node.get("id"), str)
     }
+    if evidence_ids is None:
+        evidence_ids = {
+            str(node.get("label"))
+            for node in data.get("nodes") or []
+            if isinstance(node, dict) and node.get("type") == "evidence"
+        }
     edge_schema = {
         "top_level_required": [],
         "enums": {"relation": (graph_schema.get("enums") or {}).get("relation", [])},
@@ -75,7 +81,7 @@ def validate_attack_surface_graph(
             for ref in refs:
                 if not isinstance(ref, str):
                     errors.append(f"{label}: evidence_refs entries must be strings")
-                elif evidence_ids is not None and ref not in evidence_ids:
+                elif ref not in evidence_ids:
                     errors.append(f"{label}: unresolved evidence reference '{ref}'")
 
     for index, node in enumerate(data.get("nodes") or []):
