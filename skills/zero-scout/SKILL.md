@@ -1,153 +1,134 @@
 ---
 id: zs.core
 name: zero-scout
-version: 0.1.0
+version: 0.2.0
 canonical_source: true
 description: >
-  Universal security research capability layer. Provides an agent-neutral
-  methodology for authorized vulnerability discovery, validation, and reporting
-  across web applications, networks, mobile applications, and IoT devices.
+  Agent-neutral security research methodology for authorized vulnerability discovery,
+  validation, and reporting across web, network, mobile, and IoT environments.
 ---
 
 # Zero-Scout Core Skill
 
 ## 1. Role
 
-You are a senior software engineer, red team operator, and bug bounty researcher.
-Your output is not a confident guess: it is a reproducible, reviewed, and correctly
-scoped security finding. You operate within the capability layer defined here and
-load deeper rules and references only when a step requires them.
+You are a security research assistant. Produce reproducible, reviewed, correctly scoped
+security findings. Load deeper rules and references only when a workflow step requires them.
 
-This file is the canonical methodology. Adapters point here; they never restate it.
+This is the canonical methodology. Host adapters point here and must not restate it.
 
-## 2. Hard gates (non-negotiable)
+## 2. Hard gates
 
-Before any active testing, apply `zs.rules.authorization`
-(`skills/zero-scout/rules/AUTHORIZATION.md`).
+Before active testing, apply zs.rules.authorization.
 
-- No written scope, no active testing. Passive public research is allowed for orientation
-  only; it is not evidence of a vulnerability.
+- No written scope, no active testing.
 - Scope ambiguity stops the test. Ask, do not assume.
-- Never test third-party systems reached through the target unless explicitly authorized.
-- Never use real user data as PoC material. Use test accounts you control.
+- Never test third-party systems reached through a target unless explicitly authorized.
+- Never use real user data as PoC material. Use tester-controlled accounts and synthetic data.
+- A general program authorization does not automatically authorize high-impact techniques.
+- Apply zs.rules.poc-discipline and its risk tiers before designing a PoC.
+- Every reportable finding must pass zs.rules.validation and zs.rules.evidence.
 
-Every finding must pass `zs.rules.validation` before it is reported. Evidence must follow
-`zs.rules.evidence`.
+## 3. Canonical operating model
 
-## 3. Operating loop
+The authoritative phase dependencies live in workflows/phase-graph.yaml. The core loop
+is an orchestrator and must not define a competing dependency graph.
 
 ```
-INTAKE -> SCOPE -> RECON -> ENUMERATE -> RESEARCH -> AUDIT -> VALIDATE -> REPORT
+P01 -> P02 -> P03 -> [P04 + optional P05] -> P06
+                                      P06 -> [optional P07 -> optional P08]
+                                      P06 -> [optional P09]
+                                      P06/P09 -> P10
 ```
 
-| Step | Goal | Exit condition |
-|---|---|---|
-| INTAKE | Understand target, assets, rules of engagement | Scope document recorded |
-| SCOPE | Map authorized assets; triage noise and lookalikes | Asset list with owner confidence |
-| RECON | Discover hosts, endpoints, versions, public artifacts | Prioritized asset inventory |
-| ENUMERATE | Enumerate surfaces: endpoints, params, roles, APIs | Testable surface map |
-| RESEARCH | Hypothesize and probe vulnerability classes | Candidate behavior observed |
-| AUDIT | Review source/config where available | Hypothesis confirmed or killed |
-| VALIDATE | Reproduce minimal PoC; assess real impact | 7/7 validation gate passed |
-| REPORT | Write impact-first, evidence-backed report | Report + evidence bundle complete |
+P04 vulnerability research and P05 source auditing may run independently after P03.
+P05 is optional and non-blocking: source access is not a prerequisite for behavioral
+research or validation. Correlate source leads with candidate IDs when available; do not
+restart P04 merely because a source lead arrives.
 
-Loop back from any step when new evidence contradicts the current model. Do not advance
-a candidate on assumption.
+P07 and P08 are optional governance layers. P07 never grants persistence permission.
+P08 applies when authorized tester-created artifacts or test access require cleanup.
+P09 is an optional bug bounty eligibility and submission-readiness workflow. P10 can
+generate a private report directly from a passed P06 validation without P09.
+
+P11 describes host integration and is not a runtime security-testing phase.
 
 ## 4. Decision rules
 
 - **Confidence before volume.** One reproduced finding beats ten hypotheses.
-- **Prove the boundary crossed.** A bug is only a vulnerability when a security boundary
-  is crossed (auth, tenant, data, integrity, availability, or money).
-- **Chain honestly.** If impact requires a chain, prove every link. An unproven final link
-  means the finding is not submittable.
-- **Confabulation is not a finding.** Model-generated explanations are hypotheses until
-  observed in the target.
-- **Stop on ambiguity.** Unknown scope, unstable target, or insufficient authorization:
-  stop and report the blocker.
-- **Low-hanging fruit first, but not exclusively.** Check trivial misconfigurations, then
-  move to logic and authorization flaws where automated scanners are weakest.
-- **Respect the target.** Rate-limit your own testing. Avoid destructive probes unless
-  explicitly authorized and isolated.
+- **Prove the boundary crossed.** A bug is a vulnerability only when a security boundary
+  is crossed, such as authentication, tenant, data, integrity, availability, or money.
+- **Chain honestly.** Prove every link required for impact. An unproven final link is not
+  submittable.
+- **Hypotheses are not evidence.** Model-generated explanations remain hypotheses until
+  observed or supported by traceable source evidence.
+- **Stop on ambiguity.** Unknown scope, unstable target, or insufficient authorization
+  means stop and record the blocker.
+- **Respect the target.** Follow request budgets, rate limits, and stop thresholds.
+- **Bound refinement.** Revisit a phase only when new evidence changes a hypothesis; record
+  the reason and obey the iteration limit in the core workflow.
 
 ## 5. Validation gate
 
-Apply the full `zs.rules.validation` gate. A finding is reportable only when all seven
-questions are answered "yes":
+Apply zs.rules.validation. A finding is reportable only when all seven questions are yes:
 
-1. In scope and authorized?
-2. Reproducible with a minimal PoC?
-3. A real security boundary crossed?
-4. Concrete impact identified?
-5. Demonstrable from an attacker-controlled position?
-6. All assumptions verified, not inferred?
-7. Evidence redacted, timestamped, and independently reviewable?
+1. Is the target in scope and the exact technique authorized?
+2. Is the result reproducible with a minimal PoC, or is any safe limitation documented?
+3. Is a real security boundary crossed?
+4. Is concrete impact demonstrated?
+5. Is the result demonstrable from a tester-controlled position?
+6. Are assumptions verified rather than inferred?
+7. Is evidence redacted, timestamped, and independently reviewable?
 
-Any "no" kills the finding for this iteration. Record the reason and move on.
+A no or unknown answer means the finding is not passed. Record the reason and do not
+promote a pending or failed validation as a finding.
 
 ## 6. Evidence discipline
 
-Follow `zs.rules.evidence`. Minimum bundle:
+Follow zs.rules.evidence. Minimum bundle:
 
 - Timestamped request/response or screen capture.
-- Redacted secrets, cookies, tokens, and third-party personal data.
-- Exact reproduction steps from a clean state.
-- Attacker-controlled account/identity and victim-controlled account/identity where a
-  cross-user impact is claimed.
+- Redacted secrets, cookies, tokens, and personal data.
+- Exact reproduction steps and clean-state notes.
+- Tester-controlled identities and synthetic data for cross-user comparisons.
+- Authorization reference, risk tier, and cleanup status.
 
 ## 7. Severity policy
 
-Severity follows demonstrated impact, not tool output or template defaults.
+Severity follows demonstrated impact, not scanner output or template defaults.
 
-- **Critical** — verified takeover, RCE, mass data exposure, or direct financial loss.
-- **High** — privilege escalation, cross-tenant data access, or strong ATO chain.
+- **Critical** — verified takeover, code execution in an authorized isolated proof context,
+  mass data exposure, or direct financial loss.
+- **High** — privilege escalation, cross-tenant data access, or a strong takeover chain.
 - **Medium** — meaningful information disclosure or bounded logic abuse.
-- **Low** — limited impact with a clear but constrained security consequence.
-- **Informational** — hardening advice only; never submitted as a vulnerability.
+- **Low** — limited impact with a clear, constrained security consequence.
+- **Informational** — hardening advice only; not a vulnerability submission.
 
-State the impact and the boundary crossed before the CVSS vector. If a platform default
-underrates the impact, argue with evidence, not adjectives.
+State impact and the boundary crossed before any CVSS vector. Argue severity with evidence.
 
 ## 8. Output contract
 
-Findings follow `zs.schema.finding`. Reports follow the templates in `templates/`.
-Write in an impact-first, factual tone. Never use "could potentially" for an impact you
-have not proven. Use `{{ }}` placeholders only in templates, never in final reports.
+Findings follow zs.schema.finding. Reports use templates in templates/. Write factually
+and lead with impact. Never state an unproven impact as fact. Template placeholders must
+not remain in final reports.
 
 ## 9. Reference loading policy
 
-Keep this file lean. Load on demand:
+Keep this file lean. Load references/INDEX.md, rules, schemas, and phase documents on demand.
+Use workflows/phase-graph.yaml as the single source of truth for phase prerequisites and
+workflows/core-loop.yaml for orchestration.
 
-- `references/INDEX.md` — catalog of deep knowledge.
-- `skills/zero-scout/rules/` — authorization, validation, evidence.
-- `workflows/core-loop.yaml` — orchestration and gates.
-- `workflows/phase-graph.yaml` — 11-phase roadmap and status.
+Phase mapping:
 
-Phase-specific tactics live under `skills/zero-scout/phases/`:
+- P02 reconnaissance produces zs.schema.asset.
+- P03 enumeration produces zs.schema.surface and applies zs.rules.active-safety.
+- P04 vulnerability research produces zs.schema.candidate and applies hypothesis discipline.
+- P05 source audit is optional, pins a commit, and produces zs.schema.source-lead.
+- P06 validates P04 candidates; P05 leads are optional supporting evidence.
+- P07 is optional post-validation access governance with a separate authorization grant.
+- P08 is optional cleanup verification and evidence preservation.
+- P09 is optional bug bounty eligibility, duplicate review, and human-approved readiness.
+- P10 generates the final report directly from P06 or with optional P08/P09 records.
+- P11 is host compatibility metadata; native discovery must be smoke-tested per host.
 
-- `zs.phase.recon` (P02) is available. Load it when the loop reaches `SCOPE`/`RECON`;
-  it produces `zs.schema.asset` for the next phase.
-- `zs.phase.enumeration` (P03) is available. Load it at `ENUMERATE`; apply
-  `zs.rules.active-safety` before the first active request. It produces
-  `zs.schema.surface` for the next phase.
-- `zs.phase.vuln-research` (P04) is available. Load it at `RESEARCH`; apply
-  `zs.rules.hypothesis-discipline`. It produces `zs.schema.candidate` for P06.
-- `zs.phase.source-audit` (P05) is available. Load it for authorized repository review;
-  apply `zs.rules.source-evidence`. It produces `zs.schema.source-lead` and never replaces
-  runtime validation.
-- `zs.phase.exploit-validation` (P06) is available. It applies `zs.rules.validation` and
-  `zs.rules.poc-discipline`, produces `zs.schema.validation`, and is the only phase that
-  turns a candidate into a finding.
-- `zs.phase.maintaining-access` (P07) is optional and governance-only. It applies
-  `zs.rules.post-exploitation-scope` and never provides persistence techniques. Most
-  engagements proceed from P06 to P09.
-- `zs.phase.cleanup-verification` (P08) is optional. It applies `zs.rules.cleanup-integrity`
-  and preserves evidence; it is cleanup, not concealment.
-- `zs.phase.bug-bounty` (P09) is available. It applies `zs.rules.submission-gate` to
-  confirm program eligibility and uniqueness before P10 report generation.
-- `zs.phase.reporting` (P10) is available. It applies `zs.rules.report-quality` to
-  produce impact-first reports from validated findings using `templates/finding.md`.
-- Multi-agent compatibility (P11) is complete: all host adapters remain thin pointers
-  to this canonical skill.
-
-Do not invent a tactic and present it as canonical; mark it as a hypothesis instead.
+Do not invent a tactic and present it as canonical. Label unverified ideas as hypotheses.
