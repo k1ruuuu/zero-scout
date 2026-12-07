@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import re
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from .schema_tools import load_yaml, validate_collection
@@ -44,8 +44,9 @@ def _safe_relative_path(value: Any) -> bool:
     if not isinstance(value, str) or not value.strip():
         return False
     path = Path(value)
+    normalized = value.replace("\\\\", "/")
     windows_absolute = bool(re.match(r"^[A-Za-z]:", value)) or value.startswith("\\\\")
-    return not windows_absolute and not path.is_absolute() and ".." not in path.parts
+    return not windows_absolute and not path.is_absolute() and ".." not in PurePosixPath(normalized).parts
 
 
 def validate_evidence_bundle(
@@ -65,6 +66,11 @@ def validate_evidence_bundle(
         item_key="evidence",
         required_key="evidence_required",
     )
+    try:
+        normalize_timestamp(data.get("generated_at"))
+    except ValueError as exc:
+        errors.append(f"generated_at: {exc}")
+
     records = data.get("evidence")
     if not isinstance(records, list):
         return errors
@@ -80,6 +86,8 @@ def validate_evidence_bundle(
         if not isinstance(record, dict):
             continue
         label = f"evidence[{index}]"
+        if not isinstance(record.get("id"), str) or not record["id"].strip():
+            errors.append(f"{label}: id must be a non-empty string")
 
         try:
             normalize_timestamp(record.get("captured_at"))
@@ -123,6 +131,9 @@ def validate_evidence_bundle(
             reference = record.get(field)
             if not reference:
                 continue
+            if not isinstance(reference, str):
+                errors.append(f"{label}: {field} must be a string evidence ID")
+                continue
             target = by_id.get(reference)
             if target is None:
                 errors.append(f"{label}: unresolved {field} '{reference}'")
@@ -134,7 +145,9 @@ def validate_evidence_bundle(
             errors.append(f"{label}: related_refs must be a list")
         else:
             for reference in related:
-                if reference not in by_id and reference not in external_refs:
+                if not isinstance(reference, str):
+                    errors.append(f"{label}: related_refs entries must be strings")
+                elif reference not in by_id and reference not in external_refs:
                     errors.append(f"{label}: unresolved related reference '{reference}'")
 
     return errors
