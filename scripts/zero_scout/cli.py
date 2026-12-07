@@ -75,6 +75,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "scope-check":
         snapshot = load_scope_snapshot(args.path)
+        errors = validate_scope_snapshot(snapshot)
+        if errors:
+            for error in errors:
+                print(f"ERROR {error}", file=sys.stderr)
+            return 1
         result = evaluate_scope(snapshot, args.target, target_type=args.target_type, technique=args.technique)
         print(yaml.safe_dump(result, sort_keys=False), end="")
         return 0
