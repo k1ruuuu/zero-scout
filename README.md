@@ -54,8 +54,9 @@ governance workflows, not persistence or anti-forensics capabilities. P11 descri
 integration metadata; native discovery and tool execution are not claimed as verified
 unless the corresponding host smoke test has passed.
 
-External scanners and MCP integrations remain contract-only until an executable adapter
-and its tests are present. See integrations/README.md and docs/VERSIONING.md.
+External scanners remain contract-only. An optional local MCP server exposes record validation,
+CVSS calculation and report draft preparation only. Consolidated review drafts support Markdown,
+JSON, HTML, PDF and DOCX export. See docs/LOCAL-MCP.md, docs/HOST-SMOKE-TEST.md and docs/USAGE.md.
 
 ## License
 
