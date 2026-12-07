@@ -12,6 +12,8 @@ from .report_bundle import FORMATS, build_report, export_report
 from .scoring import score_vector
 from .static_review import review_python_files
 from .host_doctor import inspect_hosts
+from .review_archive import export_review_archive
+from .mcp_client import ALLOWED, call_local_review
 
 from .assets import load_inventory, summarize, validate_inventory
 from .candidates import load_candidates, summarize as summarize_candidates, validate_candidates
@@ -110,8 +112,31 @@ def main(argv: list[str] | None = None) -> int:
     static_review.add_argument("--authorization-ref", required=True)
     commands.add_parser("host-doctor", help="inspect local CLI presence and repository layout; not a runtime smoke test")
 
+    archive = commands.add_parser("report-archive", help="package explicitly selected reviewed local artifacts")
+    archive.add_argument("path")
+    archive.add_argument("--bundle-root", required=True)
+    archive.add_argument("--evidence-id", action="append", required=True)
+    archive.add_argument("--output", required=True)
+    local_mcp = commands.add_parser("mcp-local", help="call a fixed local review MCP tool")
+    local_mcp.add_argument("tool", choices=sorted(ALLOWED))
+    local_mcp.add_argument("path", help="JSON or YAML tool arguments")
+
     args = parser.parse_args(argv)
     data = load_manifest()
+
+    if args.command in {"report-archive", "mcp-local"}:
+        try:
+            payload = load_yaml(args.path)
+            if args.command == "report-archive":
+                export_review_archive(payload, Path(args.bundle_root), args.evidence_id, Path(args.output))
+                print("OK: local review archive exported")
+                return 0
+            result = call_local_review(args.tool, payload)
+            print(json.dumps(result, indent=2))
+            return 0 if result["ok"] else 1
+        except (OSError, ValueError, TypeError, KeyError, ImportError, yaml.YAMLError) as exc:
+            print(f"ERROR {exc}", file=sys.stderr)
+            return 1
 
     if args.command == "host-doctor":
         print(json.dumps(inspect_hosts(), indent=2))
