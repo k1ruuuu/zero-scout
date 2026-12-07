@@ -117,6 +117,8 @@ references:
     path: references/enumeration/RATE-LIMITS.md
   - id: zs.ref.vuln.index
     path: references/vuln/CLASS-INDEX.md
+  - id: zs.ref.vuln.defensive-review
+    path: references/vuln/DEFENSIVE-CONTROLS.md
   - id: zs.ref.vuln.web
     path: references/vuln/WEB.md
   - id: zs.ref.vuln.network
