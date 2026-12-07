@@ -6,6 +6,12 @@ from typing import Any
 import yaml
 
 
+def _as_list(value: Any) -> list[Any]:
+    if value is None:
+        return []
+    return value if isinstance(value, list) else [value]
+
+
 def validate_phase_graph(graph: dict[str, Any], root: Path) -> list[str]:
     """Validate phase identifiers, dependencies, workflow pointers, and DAG integrity."""
     errors: list[str] = []
@@ -32,14 +38,8 @@ def validate_phase_graph(graph: dict[str, Any], root: Path) -> list[str]:
 
     edges: dict[str, list[str]] = {phase_id: [] for phase_id in by_id}
     for phase_id, phase in by_id.items():
-        dependencies = phase.get("depends_on") or []
-        optional_inputs = phase.get("optional_inputs") or []
-        if not isinstance(dependencies, list):
-            errors.append(f"{phase_id}: depends_on must be a list")
-            dependencies = []
-        if not isinstance(optional_inputs, list):
-            errors.append(f"{phase_id}: optional_inputs must be a list")
-            optional_inputs = []
+        dependencies = _as_list(phase.get("depends_on"))
+        optional_inputs = _as_list(phase.get("optional_inputs"))
         for dependency in dependencies + optional_inputs:
             if dependency not in by_id:
                 errors.append(f"{phase_id}: unresolved phase reference '{dependency}'")
@@ -76,7 +76,7 @@ def validate_phase_graph(graph: dict[str, Any], root: Path) -> list[str]:
             continue
         if workflow.get("phase") != phase_id:
             errors.append(f"{phase_id}: workflow '{workflow_path}' declares phase '{workflow.get('phase')}'")
-        for next_phase in workflow.get("next") or []:
+        for next_phase in _as_list(workflow.get("next")):
             if next_phase not in by_id:
                 errors.append(f"{phase_id}: workflow next references unknown phase '{next_phase}'")
     return errors
