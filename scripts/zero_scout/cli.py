@@ -14,6 +14,7 @@ from .findings import load_findings, render_finding, summarize as summarize_find
 from .graph import load_attack_surface_graph, summarize_graph, validate_attack_surface_graph
 from .evidence import load_evidence_bundle, validate_evidence_bundle
 from .leads import load_leads, summarize as summarize_leads, validate_leads
+from .integrity import validate_engagement_bundle
 from .manifest import load_manifest, registry_entries
 from .scopes import evaluate_scope, load_scope_snapshot, summarize_scope, validate_scope_snapshot
 from .sessions import load_sessions, summarize as summarize_sessions, validate_sessions
@@ -86,9 +87,21 @@ def main(argv: list[str] | None = None) -> int:
     research_record.add_argument("attempt_path")
     tool_check = commands.add_parser("tool-check", help="check a tool request against scope, authorization, and integration policy")
     tool_check.add_argument("path")
+    engagement_check = commands.add_parser("engagement-validate", help="validate cross-record references in an engagement bundle")
+    engagement_check.add_argument("path")
 
     args = parser.parse_args(argv)
     data = load_manifest()
+
+    if args.command == "engagement-validate":
+        payload = load_yaml(args.path)
+        errors = validate_engagement_bundle(payload)
+        if errors:
+            for error in errors:
+                print(f"ERROR {error}", file=sys.stderr)
+            return 1
+        print("OK: engagement record references are consistent")
+        return 0
 
     if args.command == "tool-check":
         payload = load_yaml(args.path)
