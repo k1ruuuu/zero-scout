@@ -47,6 +47,7 @@ lead_optional:
   - notes
   - symbol
   - validation_ref
+  - candidate_ref
 
 enums:
   reachability: [confirmed, uncertain, dead-code, test-only]
