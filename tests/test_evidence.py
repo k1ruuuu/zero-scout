@@ -100,3 +100,40 @@ def test_hash_artifact_streams_file_contents(tmp_path: Path):
     artifact = tmp_path / "sample.txt"
     artifact.write_text("zero-scout evidence", encoding="utf-8")
     assert hash_artifact(artifact) == "78566963b31cafa76556d3161472bdbff07f81793d693ff40e884079a6438d29"
+
+
+
+def test_bundle_root_verifies_artifact_hash(tmp_path: Path):
+    artifact = tmp_path / "request.txt"
+    artifact.write_text("request body", encoding="utf-8")
+    record = {
+        "generated_at": "2026-12-07T12:00:00Z",
+        "evidence": [{
+            "id": "REQ-LOCAL",
+            "kind": "http_request",
+            "captured_at": "2026-12-07T11:00:00Z",
+            "source": "runtime",
+            "sha256": hash_artifact(artifact),
+            "redaction_status": "reviewed",
+            "artifact_path": "request.txt",
+        }],
+    }
+    assert validate_evidence_bundle(record, bundle_root=tmp_path) == []
+    artifact.write_text("modified request body", encoding="utf-8")
+    assert any("does not match artifact bytes" in error for error in validate_evidence_bundle(record, bundle_root=tmp_path))
+
+
+def test_windows_absolute_artifact_path_is_rejected():
+    record = {
+        "generated_at": "2026-12-07T12:00:00Z",
+        "evidence": [{
+            "id": "IMG-LOCAL",
+            "kind": "screenshot",
+            "captured_at": "2026-12-07T11:00:00Z",
+            "source": "runtime",
+            "sha256": "e" * 64,
+            "redaction_status": "reviewed",
+            "artifact_path": "C:\\secrets\\capture.png",
+        }],
+    }
+    assert any("safe relative path" in error for error in validate_evidence_bundle(record))
