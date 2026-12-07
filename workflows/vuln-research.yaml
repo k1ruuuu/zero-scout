@@ -1,6 +1,6 @@
 id: zs.workflow.vuln-research
 name: zero-scout-vuln-research-workflow
-version: 0.1.0
+version: 0.2.0
 canonical_source: true
 phase: P04
 skill: zs.phase.vuln-research
@@ -8,6 +8,7 @@ rules:
   - zs.rules.authorization
   - zs.rules.active-safety
   - zs.rules.hypothesis-discipline
+  - zs.rules.scope-intelligence
 schema: zs.schema.candidate
 optional_input: P05 source-audit leads
 next: P06
@@ -15,44 +16,52 @@ next: P06
 steps:
   - id: V01
     name: SURFACE INTAKE
-    input: P03 surface map (zs.schema.surface), authorization_ref
-    output: eligible surfaces with domain labels
-    gate: every surface is in scope with an authorization reference
-    on_fail: exclude surface
-    rules: [zs.rules.authorization, zs.rules.scope-triage]
+    input: P03 surface map, current scope snapshot, authorization_ref
+    output: eligible surfaces with domain labels and scope decision
+    gate: every surface is positively in scope and the proposed observation technique is authorized
+    on_fail: exclude or park surface
+    rules: [zs.rules.authorization, zs.rules.scope-intelligence]
 
   - id: V02
     name: CLASS HYPOTHESIS
-    input: eligible surfaces, optional P05 leads
+    input: eligible surfaces, optional correlated P05 leads
     output: one or more hypotheses with a named boundary per surface
     gate: class is routed from an observed surface; source-only leads stay weak
     references: [zs.ref.vuln.index, zs.ref.vuln.web, zs.ref.vuln.network, zs.ref.vuln.mobile, zs.ref.vuln.iot]
 
   - id: V03
     name: PROBE DESIGN
-    input: hypotheses
+    input: hypotheses and per-technique scope allowlist
     output: minimal one-variable differential observation plan
-    gate: no state change, no credential guessing, within request budget
-    rules: [zs.rules.active-safety]
+    gate: read-only by default, no credential guessing, within request budget
+    rules: [zs.rules.active-safety, zs.rules.scope-intelligence]
 
   - id: V04
     name: DIFFERENTIAL OBSERVATION
     input: approved observation plan
-    output: observed responses from both comparison contexts
+    output: observed responses from both comparison contexts with evidence IDs
     gate: both sides recorded; only one relevant property differs
+    rules: [zs.rules.evidence]
 
   - id: V05
-    name: CANDIDATE CLASSIFICATION
-    input: observations
-    output: candidates labeled hypothesis, observed, or killed
-    gate: kill criteria applied; observed_evidence records facts only
+    name: EVIDENCE-BASED TRIAGE
+    input: observations, scanner output if any, expected behavior, duplicate context
+    output: candidate with triage_classification, root_cause_key, and duplicate_of when known
+    gate: separate expected behavior, configuration issue, scanner false positive, insufficient evidence, duplicate root cause, and likely vulnerability
     rules: [zs.rules.hypothesis-discipline]
     schema: zs.schema.candidate
 
   - id: V06
+    name: ADAPTIVE RESEARCH PLAN
+    input: prior research attempts and current authorized technique allowlist
+    output: next distinct research action or a stop/clarification decision
+    gate: do not repeat rejected technique/variant pairs; stop on scope or authorization blocks
+    references: [zs.ref.vuln.index]
+
+  - id: V07
     name: VALIDATION HANDOFF
-    input: observed candidates with a concrete boundary
-    output: candidate list with validation_ref for P06
-    gate: no candidate is presented as a final finding
+    input: observed candidates with a concrete boundary and evidence references
+    output: candidate list for P06 validation
+    gate: triage is provisional; no candidate is presented as a final finding; P06 remains mandatory
     schema: zs.schema.candidate
     next: P06
