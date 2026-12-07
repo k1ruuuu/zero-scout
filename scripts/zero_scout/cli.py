@@ -7,6 +7,7 @@ from .assets import load_inventory, summarize, validate_inventory
 from .candidates import load_candidates, summarize as summarize_candidates, validate_candidates
 from .cleanups import load_cleanups, summarize as summarize_cleanups, validate_cleanups
 from .findings import load_findings, render_finding, summarize as summarize_findings, validate_findings
+from .graph import load_attack_surface_graph, summarize_graph, validate_attack_surface_graph
 from .evidence import load_evidence_bundle, validate_evidence_bundle
 from .leads import load_leads, summarize as summarize_leads, validate_leads
 from .manifest import load_manifest, registry_entries
@@ -21,6 +22,7 @@ VALIDATORS = {
     "assets": ("validate an asset inventory file", load_inventory, validate_inventory, summarize),
     "scopes": ("validate a scope snapshot file", load_scope_snapshot, validate_scope_snapshot, summarize_scope),
     "evidence": ("validate an evidence bundle", load_evidence_bundle, validate_evidence_bundle, lambda data: "evidence=" + str(len(data.get("evidence") or []))),
+    "graph": ("validate an attack surface graph", load_attack_surface_graph, validate_attack_surface_graph, summarize_graph),
     "surfaces": ("validate a surface map file", load_surface_map, validate_surface_map, summarize_surfaces),
     "candidates": ("validate a candidate inventory file", load_candidates, validate_candidates, summarize_candidates),
     "leads": ("validate a source lead inventory file", load_leads, validate_leads, summarize_leads),
