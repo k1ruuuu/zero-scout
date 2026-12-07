@@ -23,7 +23,7 @@ def validate_tool_request(
     now: datetime | None = None,
 ) -> dict[str, Any]:
     """Authorize a structured tool request. This function never executes a process."""
-    registry = registry or load_tool_registry()
+    registry = load_tool_registry() if registry is None else registry
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     tools = {item.get("id"): item for item in registry.get("tools") or [] if isinstance(item, dict)}
     tool_id = request.get("tool_id")
@@ -41,12 +41,18 @@ def validate_tool_request(
     if not isinstance(target, str) or not target.strip():
         return {"allowed": False, "reason": "missing_target", "tool_id": tool_id}
 
+    if scope_decision.get("target") != target:
+        return {"allowed": False, "reason": "scope_decision_target_mismatch", "tool_id": tool_id}
     if scope_decision.get("scope_status") != "in-scope":
         return {"allowed": False, "reason": "target_not_in_scope", "tool_id": tool_id}
     if scope_decision.get("technique_authorized") is not True:
         return {"allowed": False, "reason": "technique_not_authorized", "tool_id": tool_id}
 
     authorization_ref = request.get("authorization_ref")
+    authorized_targets = authorization.get("authorized_targets")
+    authorized_techniques = authorization.get("authorized_techniques")
+    if not isinstance(authorized_targets, list) or target not in authorized_targets:
+        return {"allowed": False, "reason": "target_not_in_written_authorization", "tool_id": tool_id}
     if (
         authorization.get("approved") is not True
         or not authorization_ref
@@ -64,7 +70,12 @@ def validate_tool_request(
 
     technique = request.get("technique", "passive")
     allowed_techniques = scope_decision.get("allowed_techniques") or ["passive"]
-    if not isinstance(allowed_techniques, list) or technique not in allowed_techniques:
+    if (
+        not isinstance(allowed_techniques, list)
+        or technique not in allowed_techniques
+        or not isinstance(authorized_techniques, list)
+        or technique not in authorized_techniques
+    ):
         return {"allowed": False, "reason": "technique_missing_from_scope_allowlist", "tool_id": tool_id}
 
     if technique in HIGH_RISK_TECHNIQUES:
