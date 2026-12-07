@@ -3,6 +3,8 @@ from __future__ import annotations
 import argparse
 import sys
 
+import yaml
+
 from .assets import load_inventory, summarize, validate_inventory
 from .candidates import load_candidates, summarize as summarize_candidates, validate_candidates
 from .cleanups import load_cleanups, summarize as summarize_cleanups, validate_cleanups
@@ -16,6 +18,8 @@ from .sessions import load_sessions, summarize as summarize_sessions, validate_s
 from .submissions import load_submissions, summarize as summarize_submissions, validate_submissions
 from .surfaces import load_surface_map, summarize as summarize_surfaces, validate_surface_map
 from .validate import adapter_files, validate
+from .schema_tools import load_yaml
+from .triage import classify_candidate, deduplicate_findings, plan_next_research_action
 from .validations import load_validations, summarize as summarize_validations, validate_validations
 
 VALIDATORS = {
@@ -47,9 +51,38 @@ def main(argv: list[str] | None = None) -> int:
     render_file = commands.add_parser("render", help="render a finding YAML file to Markdown")
     render_file.add_argument("path")
     commands.add_parser("adapters", help="list and verify registered agent adapters")
+    triage_file = commands.add_parser("triage", help="classify a candidate using recorded evidence context")
+    triage_file.add_argument("path")
+    dedup_file = commands.add_parser("dedup", help="group findings by conservative root-cause fingerprint")
+    dedup_file.add_argument("path")
+    plan_file = commands.add_parser("research-plan", help="suggest a distinct next research step without executing it")
+    plan_file.add_argument("path")
 
     args = parser.parse_args(argv)
     data = load_manifest()
+
+    if args.command == "triage":
+        payload = load_yaml(args.path)
+        result = classify_candidate(payload.get("candidate") or {}, payload.get("context") or {})
+        print(yaml.safe_dump(result, sort_keys=False), end="")
+        return 0
+
+    if args.command == "dedup":
+        payload = load_yaml(args.path)
+        result = deduplicate_findings(payload.get("findings") or [])
+        print(yaml.safe_dump(result, sort_keys=False), end="")
+        return 0
+
+    if args.command == "research-plan":
+        payload = load_yaml(args.path)
+        result = plan_next_research_action(
+            scope_status=payload.get("scope_status", "uncertain"),
+            technique_authorized=payload.get("technique_authorized") is True,
+            available_techniques=payload.get("available_techniques") or [],
+            attempts=payload.get("attempts") or [],
+        )
+        print(yaml.safe_dump(result, sort_keys=False), end="")
+        return 0
 
     if args.command in VALIDATORS:
         _, loader, validator, summarizer = VALIDATORS[args.command]
