@@ -1,7 +1,6 @@
 id: zs.schema.finding
 name: finding-schema
-version: 0.1.0
-
+version: 0.2.0
 required:
   - id
   - title
@@ -17,20 +16,22 @@ required:
   - reproduction
   - evidence
   - remediation
-
 optional:
   - chain
   - references
   - cwe
   - reported_at
-
+  - root_cause_key
+  - affected_component
+  - candidate_ref
 enums:
   status: [candidate, confirmed, submitted, closed, killed]
   confidence: [confirmed, strong, speculative]
   severity: [critical, high, medium, low, informational]
-
 rules:
-  - "summary states the boundary crossed before any technical detail."
-  - "impact contains observed facts only."
-  - "reproduction starts from a clean state and lists test-account roles."
-  - "evidence lists redacted artifacts with timestamps."
+  - summary states the boundary crossed before any technical detail.
+  - impact contains observed facts only.
+  - reproduction starts from a clean state and lists test-account roles.
+  - evidence lists redacted artifacts with timestamps and evidence IDs.
+  - root_cause_key and affected_component support conservative duplicate correlation.
+  - deduplication never merges or closes findings automatically.
