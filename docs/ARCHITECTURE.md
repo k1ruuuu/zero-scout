@@ -40,13 +40,18 @@ At no point does an adapter rewrite methodology. See [BOUNDARIES.md](BOUNDARIES.
 | Bash | Convenience automation | `scripts/checks.sh` |
 | TypeScript | Agent integration placeholders | `.opencode/` |
 | Go | Future high-performance scanners | reserved |
-| TOML / JSON | Native agent config | `.codex/`, `.opencode/` |
+| TOML / JSON | Host adapter descriptors | `.codex/`, `.opencode/` |
 
 ## Phase graph
 
-All 11 phases are implemented: P01-P06 and P09-P11 are available, and P07-P08 are
-implemented as optional governance layers. See `workflows/phase-graph.yaml` and
-`docs/COMPATIBILITY.md`.
+The manifest and phase graph declare 11 phases. `built` and `available` refer to
+repository definitions; they do not establish runtime support. `core-loop.yaml` is a
+separate description and does not execute the graph. The graph has no machine-readable
+input/output contract. Two known sequencing discrepancies remain: the P04/P05 handoffs
+point back to one another, and P06/P08 can point to P10 even though the graph declares
+P09 as a P10 dependency. P11 describes host integration. P07 records access governance
+and P08 records cleanup evidence. See [COMPATIBILITY.md](COMPATIBILITY.md) and
+[OFFLINE-REVIEW.md](OFFLINE-REVIEW.md).
 
 ## Integrity model
 
@@ -58,7 +63,9 @@ rather than copied. `python3 -m zero_scout validate` checks:
 - the core skill satisfies its contract,
 - adapters contain no duplicated canonical text and stay under their line limit,
 - registered schema templates cover their declared fields,
-- all 11 phases are declared once.
+- graph and manifest declare the same phases, dependencies are acyclic, and declared
+  phase destinations, rule and schema IDs resolve. Authorization rule presence is a
+  static check, not proof of enforcement by a host.
 
 ## Design decision
 

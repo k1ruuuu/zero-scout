@@ -58,7 +58,7 @@ phases:
     deliverable: PoC discipline rule, impact proof references, and validation record schema
 
   - id: P07
-    name: Maintaining Access
+    name: Post-Validation Access Governance
     status: optional-available
     built: true
     depends_on: [P06]

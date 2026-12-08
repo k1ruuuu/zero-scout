@@ -235,7 +235,7 @@ phases:
     skill: zs.phase.exploit-validation
     workflow: zs.workflow.validation
   - id: P07
-    name: Maintaining Access
+    name: Post-Validation Access Governance
     status: optional-available
     skill: zs.phase.maintaining-access
     workflow: zs.workflow.maintaining-access

@@ -18,8 +18,7 @@ It may not:
 
 ## Registry
 
-`tools.yaml` lists reserved tool slots with `planned` status. Do not describe a planned
-slot as available.
+`tools.yaml` lists reserved tool slots with `contract-only` status. All ten slots are definitions; none represents a connected tool.
 
 ## Language allocation
 

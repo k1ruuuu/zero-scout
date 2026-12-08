@@ -1,8 +1,7 @@
 # zero-scout
 
-A universal AI agent security research capability layer. It gives Codex, Claude Code,
-OpenCode, Gemini CLI, and other agents the same methodology, validation rules, and output
-contract without duplicating logic or replacing their models.
+A repository of security review methodology, workflow definitions, schemas, and offline
+validation tools. Native host compatibility is not yet verified.
 
 ## Structure
 
@@ -14,7 +13,7 @@ contract without duplicating logic or replacing their models.
 | `references/` | On-demand deep knowledge |
 | `templates/` | Finding and report templates |
 | `.claude/`, `.opencode/`, `.codex/`, `.gemini/` | Thin host adapters |
-| `integrations/`, `scripts/` | Optional programmatic execution |
+| `integrations/`, `scripts/` | External tool contracts and the offline review CLI |
 | `docs/` | Architecture, boundaries, usage, contributing |
 
 ## Quick start for an agent
@@ -30,15 +29,18 @@ python3 -m pip install pytest
 ./scripts/checks.sh
 ```
 
-Using the skill needs no installation. Python and PyYAML are only for the optional
-integrity validator.
+Using the skill needs no installation. Python and PyYAML support the integrity validator
+and [offline review CLI](docs/OFFLINE-REVIEW.md), including scope checks, evidence
+correlation, and resumable local checkpoints.
 
 ## Status
 
-All 11 phases (P01-P11) are implemented: core, reconnaissance, enumeration, vulnerability
-research, source auditing, validation, optional P07/P08 governance layers (no persistence
-techniques, no anti-forensics), bug bounty workflows, report generation, and multi-agent
-compatibility (`docs/COMPATIBILITY.md`). See `workflows/phase-graph.yaml`.
+All 11 phase definitions (P01–P11) are registered. The canonical skill, rules, workflow
+YAML, schema validators, and Markdown report renderer are available. The phase graph is
+checked as static metadata. No autonomous scanning engine or external tool integration
+is available: the ten entries in `integrations/tools.yaml` are `contract-only`.
+[Host adapters](docs/COMPATIBILITY.md) have repository checks but no end-to-end host
+verification.
 
 ## License
 

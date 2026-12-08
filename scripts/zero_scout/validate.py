@@ -9,6 +9,8 @@ from pathlib import Path
 import yaml
 
 from .manifest import GROUPS, ROOT, load_manifest, registry_entries
+from .local_input import read_local_yaml
+from .phase_metadata import audit_metadata
 
 FRONTMATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 GENERATED_FILES = {
@@ -145,11 +147,28 @@ def validate() -> list[str]:
             if "{" + field + "}" not in template_text and "{{ finding." + field + " }}" not in template_text:
                 errors.append(f"{template_path}: missing field '{field}'")
 
-    phase_ids = [phase.get("id") for phase in data.get("phases") or []]
-    if len(phase_ids) != len(set(phase_ids)):
-        errors.append("phases: duplicate phase ids")
-    if len(phase_ids) != 11:
-        errors.append(f"phases: expected 11 phases, found {len(phase_ids)}")
+    phases = {}
+    graph = {}
+    if type(data.get("schema_version")) is not int or data["schema_version"] != 1:
+        errors.append("manifest: unsupported schema_version")
+    for _, item in registry_entries(data, ("workflows",)):
+        path, identifier = item.get("path"), item.get("id")
+        if not path or not identifier or not (ROOT / path).is_file():
+            continue
+        try:
+            payload = read_local_yaml(ROOT / path)
+        except (yaml.YAMLError, ValueError, UnicodeError, RecursionError):
+            errors.append(f"{path}: malformed workflow YAML")
+            continue
+        if not isinstance(payload, dict):
+            errors.append(f"{path}: expected a YAML mapping")
+        elif identifier == "zs.graph.phases":
+            if payload.get("id") != identifier:
+                errors.append(f"{path}: YAML ID does not match registry")
+            graph = payload
+        else:
+            phases[identifier] = payload
+    errors.extend(audit_metadata(data, graph, phases))
 
     referenced_ids = set()
     for group in GROUPS:
