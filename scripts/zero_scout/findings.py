@@ -3,11 +3,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .schema_tools import load_yaml, summarize_by, validate_collection
+from .schema_tools import load_yaml, records, summarize_by, validate_collection
 from .validate import load_yaml_file, read_text
 
 SPECULATIVE_PHRASES = ("could potentially", "might allow", "in theory")
-CONFIRMED_STATUSES = {"confirmed", "submitted"}
+CONFIRMED_STATUSES = ("confirmed", "submitted")
 
 
 def load_findings(path: str | Path) -> Any:
@@ -44,7 +44,7 @@ def validate_findings(data: Any, finding_schema: dict | None = None) -> list[str
         item_key="findings",
         required_key="required",
     )
-    for index, finding in enumerate(wrapped.get("findings") or []):
+    for index, finding in enumerate(records(wrapped, "findings")):
         if not isinstance(finding, dict):
             continue
         label = f"findings[{index}]"

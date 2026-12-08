@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import yaml
+from .local_input import read_local_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / ".agents" / "manifest.yaml"
@@ -11,8 +11,7 @@ GROUPS = ("canonical", "workflows", "references", "contracts", "adapters")
 
 
 def load_manifest(path: Path = MANIFEST_PATH) -> dict:
-    with Path(path).open(encoding="utf-8") as handle:
-        data = yaml.safe_load(handle)
+    data = read_local_yaml(path)
     if not isinstance(data, dict):
         raise ValueError("manifest must be a mapping")
     return data

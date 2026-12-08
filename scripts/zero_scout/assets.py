@@ -5,11 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .schema_tools import load_yaml, summarize_by, validate_collection
+from .schema_tools import load_yaml, records, summarize_by, validate_collection
 from .validate import load_yaml_file
 
-ACTIVE_SCOPES = {"in-scope"}
-VALID_OWNERSHIP = {"confirmed", "probable"}
+VALID_OWNERSHIP = ("confirmed", "probable")
 
 
 def load_inventory(path: str | Path) -> Any:
@@ -31,10 +30,10 @@ def validate_inventory(data: Any, asset_schema: dict | None = None) -> list[str]
         item_key="assets",
         required_key="asset_required",
     )
-    for index, asset in enumerate(data.get("assets") or []):
+    for index, asset in enumerate(records(data, "assets")):
         if not isinstance(asset, dict):
             continue
-        if asset.get("scope_status") in ACTIVE_SCOPES:
+        if asset.get("scope_status") == "in-scope":
             if asset.get("owner_confidence") not in VALID_OWNERSHIP:
                 errors.append(f"assets[{index}]: in-scope requires confirmed or probable ownership")
     return errors

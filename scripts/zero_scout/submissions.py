@@ -3,10 +3,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .schema_tools import load_yaml, summarize_by, validate_collection
+from .schema_tools import load_yaml, records, summarize_by, validate_collection
 from .validate import load_yaml_file
 
-READY_STATUSES = {"ready", "submitted"}
+READY_STATUSES = ("ready", "submitted")
 SUBMITTED = "submitted"
 REJECTED = "rejected"
 
@@ -30,7 +30,7 @@ def validate_submissions(data: Any, submission_schema: dict | None = None) -> li
         item_key="submissions",
         required_key="submission_required",
     )
-    for index, record in enumerate(data.get("submissions") or []):
+    for index, record in enumerate(records(data, "submissions")):
         if not isinstance(record, dict):
             continue
         label = f"submissions[{index}]"

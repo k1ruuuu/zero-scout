@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .schema_tools import load_yaml, summarize_by, validate_collection
+from .schema_tools import load_yaml, records, summarize_by, validate_collection
 from .validate import load_yaml_file
 
 ACTIVE_SOURCE = "active-authorized"
@@ -28,7 +28,7 @@ def validate_surface_map(data: Any, surface_schema: dict | None = None) -> list[
         item_key="surfaces",
         required_key="surface_required",
     )
-    for index, surface in enumerate(data.get("surfaces") or []):
+    for index, surface in enumerate(records(data, "surfaces")):
         if not isinstance(surface, dict):
             continue
         if "auth_required" in surface and not isinstance(surface["auth_required"], bool):
