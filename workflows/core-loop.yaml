@@ -11,6 +11,8 @@ rules:
   - zs.rules.evidence
 schema: zs.schema.finding
 consumes: []
+consumes_required: []
+consumes_any: []
 produces: []
 
 steps:

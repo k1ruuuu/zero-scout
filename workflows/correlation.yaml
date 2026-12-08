@@ -9,6 +9,8 @@ rules:
   - zs.rules.source-evidence
 schema: zs.schema.correlation
 consumes: [zs.schema.candidate, zs.schema.source-lead]
+consumes_required: []
+consumes_any: [zs.schema.candidate, zs.schema.source-lead]
 produces: [zs.schema.correlation]
 input: [P04 candidate inventory, P05 source lead inventory]
 next: P06

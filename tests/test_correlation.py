@@ -76,7 +76,8 @@ def test_phases_four_and_five_are_parallel_before_correlation():
     by_id = {phase["id"]: phase for phase in graph["phases"]}
     assert by_id["P04"]["depends_on"] == ["P03"]
     assert by_id["P05"]["depends_on"] == ["P03"]
-    assert set(by_id["P06"]["depends_on"]) == {"P04", "P05"}
+    assert by_id["P06"]["depends_on"] == ["P04"]
+    assert by_id["P06"]["optional_depends_on"] == ["P05"]
     for phase_id in ("P04", "P05", "P06"):
         assert by_id[phase_id]["correlation"] == "zs.workflow.correlation"
 

@@ -11,6 +11,8 @@ rules:
   - zs.rules.poc-discipline
 schema: zs.schema.validation
 consumes: [zs.schema.correlation]
+consumes_required: [zs.schema.correlation]
+consumes_any: []
 produces: [zs.schema.finding]
 input: [P04 candidate, P05 source lead, P06 correlation record]
 correlation: zs.workflow.correlation

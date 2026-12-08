@@ -11,6 +11,8 @@ rules:
   - zs.rules.adaptive-strategy
 schema: zs.schema.candidate
 consumes: [zs.schema.surface]
+consumes_required: [zs.schema.surface]
+consumes_any: []
 produces: [zs.schema.candidate]
 correlation: zs.workflow.correlation
 next: P06

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 PHASES = {f'P{number:02d}' for number in range(1, 12)}
-GATED = {'P02', 'P03', 'P04', 'P05', 'P06', 'P07', 'P09'}
+GATED = {'P02', 'P03', 'P04', 'P05', 'P06', 'P07', 'P08', 'P09'}
 
 
 def audit_metadata(manifest: dict, graph: dict, workflows: dict[str, dict]) -> list[str]:
@@ -73,10 +73,29 @@ def audit_metadata(manifest: dict, graph: dict, workflows: dict[str, dict]) -> l
         payload = workflows.get(workflow_id)
         if not isinstance(payload, dict):
             errors.append(f'{workflow_id}: workflow is not registered for IO checks')
-            return set(), set()
-        consumed = known(payload.get('consumes'), kinds['schema'], f'{workflow_id} consumes')
+            return set(), set(), set()
+        required = known(payload.get('consumes_required'), kinds['schema'], f'{workflow_id} consumes_required')
+        any_of = known(payload.get('consumes_any'), kinds['schema'], f'{workflow_id} consumes_any')
         produced = known(payload.get('produces'), kinds['schema'], f'{workflow_id} produces')
-        return consumed, produced
+        return required, any_of, produced
+
+    def check_io(source, target, via, label):
+        source_out = io(source)[2]
+        available = source_out
+        if via is not None:
+            bridge_required, bridge_any, bridge_out = io(via)
+            missing = [item for item in bridge_required if item not in source_out]
+            if missing:
+                errors.append(f'{label}: bridge requires unavailable input {sorted(missing)}')
+            if bridge_any and not bridge_any & source_out:
+                errors.append(f'{label}: bridge requires one of {sorted(bridge_any)}')
+            available = bridge_out
+        target_required, target_any, _ = io(target)
+        missing = [item for item in target_required if item not in available]
+        if missing:
+            errors.append(f'{label}: required input unavailable {sorted(missing)}')
+        if target_any and not target_any & available:
+            errors.append(f'{label}: requires one of {sorted(target_any)}')
 
     for row in transitions if isinstance(transitions, list) else []:
         if not isinstance(row, dict):
@@ -85,23 +104,25 @@ def audit_metadata(manifest: dict, graph: dict, workflows: dict[str, dict]) -> l
         target = phases.get(row.get('to'), {}).get('workflow')
         if not isinstance(source, str) or not isinstance(target, str):
             continue
-        via = row.get('via')
-        source_out = io(source)[1]
-        if isinstance(via, str):
-            bridge_in, bridge_out = io(via)
-            target_in = io(target)[0]
-            if bridge_in and not source_out & bridge_in:
-                errors.append(f'{row["from"]} -> {via}: output does not match bridge input')
-            if target_in and not bridge_out & target_in:
-                errors.append(f'{via} -> {row["to"]}: bridge output does not match input')
-        else:
-            target_in = io(target)[0]
-            if target_in and not source_out & target_in:
-                errors.append(f'{row["from"]} -> {row["to"]}: workflow output does not match input')
+        label = f'{row["from"]} -> {row["to"]}'
+        check_io(source, target, row.get('via'), label)
+
+    outgoing: dict[str, set[str]] = {phase: set() for phase in graph_phases}
+    for row in transitions if isinstance(transitions, list) else []:
+        if isinstance(row, dict) and row.get('from') in outgoing and row.get('to') in graph_phases:
+            outgoing[row['from']].add(row['to'])
+    pending = dict(outgoing)
+    while pending:
+        leaves = {item for item, targets in pending.items() if not targets}
+        if not leaves:
+            errors.append('phase graph: cyclic transitions')
+            break
+        pending = {item: targets - leaves for item, targets in pending.items() if item not in leaves}
 
     dependencies = {}
     for identifier, row in graph_phases.items():
         dependencies[identifier] = known(row.get('depends_on', []), graph_phases, f'{identifier} depends_on')
+        known(row.get('optional_depends_on', []), graph_phases, f'{identifier} optional_depends_on')
         if identifier not in phases:
             continue
         registered = phases[identifier]
@@ -146,6 +167,9 @@ def audit_metadata(manifest: dict, graph: dict, workflows: dict[str, dict]) -> l
             for field, ids in kinds.items():
                 if field in block:
                     known(block[field], ids, f'{label} {field}', allow_single=field in ('schema', 'skill'))
+            for field in ('consumes', 'consumes_required', 'consumes_any', 'produces'):
+                if field in block:
+                    known(block[field], kinds['schema'], f'{label} {field}')
             for field in ('correlation', 'handoff'):
                 if field in block:
                     known(block[field], set(path_by_id), f'{label} {field}', allow_single=True)

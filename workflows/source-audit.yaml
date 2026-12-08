@@ -9,6 +9,8 @@ rules:
   - zs.rules.source-evidence
 schema: zs.schema.source-lead
 consumes: [zs.schema.asset, zs.schema.surface]
+consumes_required: []
+consumes_any: []
 produces: [zs.schema.source-lead]
 correlation: zs.workflow.correlation
 handoff: [zs.workflow.correlation]

@@ -10,6 +10,8 @@ rules:
   - zs.rules.evidence
 schema: zs.schema.submission
 consumes: [zs.schema.finding, zs.schema.cleanup-record]
+consumes_required: []
+consumes_any: [zs.schema.finding, zs.schema.cleanup-record]
 produces: [zs.schema.submission]
 input: P06 passed validation record
 next: P10

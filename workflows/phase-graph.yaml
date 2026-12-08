@@ -29,6 +29,9 @@ transitions:
   - from: P06
     to: P07
     condition: optional post-validation access is explicitly authorized
+  - from: P06
+    to: P08
+    condition: authorized validation produced state changes that require cleanup
   - from: P07
     to: P08
     condition: access session ended
@@ -93,7 +96,8 @@ phases:
     name: Exploit Validation
     status: available
     built: true
-    depends_on: [P04, P05]
+    depends_on: [P04]
+    optional_depends_on: [P05]
     correlation: zs.workflow.correlation
     entry: skills/zero-scout/phases/P06-exploit-validation.md
     workflow: workflows/validation.yaml
@@ -112,7 +116,9 @@ phases:
     name: Cleanup and Evidence Integrity
     status: optional-available
     built: true
-    depends_on: [P07]
+    depends_on: [P06]
+    optional_depends_on: [P07]
+    trigger: authorized-state-change
     entry: skills/zero-scout/phases/P08-cleanup-verification.md
     workflow: workflows/cleanup.yaml
     deliverable: optional cleanup integrity rule, verification reference, and cleanup record schema

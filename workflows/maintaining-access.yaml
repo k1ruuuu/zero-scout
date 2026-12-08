@@ -10,6 +10,8 @@ rules:
   - zs.rules.post-exploitation-scope
 schema: zs.schema.access-session
 consumes: [zs.schema.finding]
+consumes_required: [zs.schema.finding]
+consumes_any: []
 produces: [zs.schema.access-session]
 next: P08
 

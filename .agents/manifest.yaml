@@ -291,6 +291,8 @@ phases:
     skill: zs.phase.exploit-validation
     workflow: zs.workflow.validation
     correlation: zs.workflow.correlation
+    depends_on: [P04]
+    optional_depends_on: [P05]
   - id: P07
     name: Post-Validation Access Governance
     status: optional-available
@@ -301,6 +303,9 @@ phases:
     status: optional-available
     skill: zs.phase.cleanup-verification
     workflow: zs.workflow.cleanup
+    depends_on: [P06]
+    optional_depends_on: [P07]
+    trigger: authorized-state-change
   - id: P09
     name: Bug Bounty Workflows
     status: available

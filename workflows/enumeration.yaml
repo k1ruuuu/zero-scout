@@ -10,6 +10,8 @@ rules:
   - zs.rules.scope-triage
 schema: zs.schema.surface
 consumes: [zs.schema.asset]
+consumes_required: [zs.schema.asset]
+consumes_any: []
 produces: [zs.schema.surface]
 mode: non-destructive
 

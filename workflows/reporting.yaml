@@ -9,6 +9,8 @@ rules:
   - zs.rules.evidence
 schema: zs.schema.finding
 consumes: [zs.schema.submission, zs.schema.finding]
+consumes_required: []
+consumes_any: [zs.schema.submission, zs.schema.finding]
 produces: [zs.schema.finding]
 input: [P06 passed validation, optional P09 ready submission]
 
