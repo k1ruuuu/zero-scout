@@ -179,6 +179,12 @@ references:
     path: references/graph/ATTACK-SURFACE-GRAPH.md
   - id: zs.ref.research.adaptive
     path: references/research/ADAPTIVE-STRATEGY.md
+  - id: zs.ref.taxonomy.registry
+    path: references/taxonomy/CLASS-REGISTRY.yaml
+  - id: zs.ref.taxonomy.aliases
+    path: references/taxonomy/CLASS-ALIASES.yaml
+  - id: zs.ref.taxonomy.cwe
+    path: references/taxonomy/CWE-MAPPING.yaml
 
 contracts:
   - id: zs.contract.skill

@@ -30,7 +30,10 @@ def audit_versions() -> tuple[list[str], list[tuple[str, str, str]]]:
             metadata = frontmatter(path) if path.endswith((".md",)) else load_yaml_file(path)
             version = metadata.get("version") if isinstance(metadata, dict) else None
             rows.append((identifier, group, str(version)))
-            if group == "adapters" and version is None:
+            if version is None and group == "adapters":
+                continue
+            if version is None and group == "references" and metadata.get("schema_version") == contract["schema_version"]:
+                rows[-1] = (identifier, group, f"schema_version {metadata['schema_version']}")
                 continue
             if version not in allowed:
                 errors.append(f"{identifier}: version {version!r} is not supported for {group}")

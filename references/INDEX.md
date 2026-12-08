@@ -45,6 +45,9 @@ current step needs it. A reference never decides scope or severity on its own.
 | `zs.ref.vuln.supply-chain` | Supply chain playbook | Reviewing dependencies and CI artifacts |
 | `zs.rules.adaptive-strategy` | Failure classification and pivot rules | After a hypothesis fails |
 | `zs.ref.research.adaptive` | Decision order and anti-patterns | Choosing the next research branch |
+| `zs.ref.taxonomy.registry` | Canonical class registry with CWE hints | Naming a candidate class |
+| `zs.ref.taxonomy.aliases` | Alias-to-class routing | Resolving IDOR/BOLA/BAC terminology |
+| `zs.ref.taxonomy.cwe` | CWE to class mapping | Crosswalking taxonomy without assuming identity |
 | `zs.rules.source-evidence` | Commit pinning and reachability evidence | Recording a source lead |
 | `zs.phase.source-audit` | Source auditing methodology | Running P05 |
 | `zs.ref.audit.reachability` | Entry points, call paths, and gating | Verifying a source lead |

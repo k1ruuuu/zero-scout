@@ -1,0 +1,27 @@
+schema_version: 1
+aliases:
+  idor: CL-AUTHZ-OBJECT
+  bola: CL-AUTHZ-OBJECT
+  insecure-direct-object-reference: CL-AUTHZ-OBJECT
+  broken-object-level-authorization: CL-AUTHZ-OBJECT
+  broken-access-control: CL-AUTHZ-FUNCTION
+  missing-authorization: CL-AUTHZ-FUNCTION
+  incorrect-authorization: CL-AUTHZ-FUNCTION
+  session-fixation: CL-AUTH-SESSION
+  mfa-bypass: CL-AUTH-SESSION
+  ssrf: CL-SSRF
+  xss: CL-XSS
+  csrf: CL-CSRF
+  unsafe-deserialization: CL-DESERIALIZATION
+  xxe: CL-XXE
+  race-condition: CL-RACE
+  toctou: CL-RACE
+  business-logic: CL-BUSINESS
+  api-authorization: CL-API
+  public-bucket: CL-CLOUD
+  weak-signature: CL-CRYPTO
+  nonce-reuse: CL-CRYPTO
+  dependency-confusion: CL-SUPPLY
+  typosquat: CL-SUPPLY
+  n-day: CL-NDAY
+  zero-day: CL-NDAY
