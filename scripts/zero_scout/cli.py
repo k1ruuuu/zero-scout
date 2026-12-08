@@ -11,6 +11,7 @@ from .documents import VALIDATORS
 from .findings import load_findings, render_finding
 from .local_input import read_local_yaml
 from .manifest import load_manifest, registry_entries
+from .review import review_bundle
 from .scope import evaluate_scope
 from .validate import adapter_files, validate
 
@@ -28,7 +29,11 @@ def main(argv: list[str] | None = None) -> int:
     render_file = commands.add_parser("render", help="render a finding YAML file to Markdown")
     render_file.add_argument("path")
     commands.add_parser("adapters", help="list and verify registered agent adapters")
-    commands.add_parser("scope-check", help="evaluate owner-supplied scope metadata offline").add_argument("path", type=Path)
+    for name, text in (
+        ("scope-check", "evaluate owner-supplied scope metadata offline"),
+        ("review-bundle", "check an offline evidence bundle and its references"),
+    ):
+        commands.add_parser(name, help=text).add_argument("path", type=Path)
 
     args = parser.parse_args(argv)
     try:
@@ -47,6 +52,10 @@ def main(argv: list[str] | None = None) -> int:
 def dispatch(args: argparse.Namespace) -> int:
     if args.command == "scope-check":
         print(json.dumps(evaluate_scope(read_local_yaml(args.path)), sort_keys=True))
+        return 0
+    if args.command == "review-bundle":
+        normalized, _ = review_bundle(read_local_yaml(args.path), args.path.parent)
+        print(serialize(normalized))
         return 0
 
     data = load_manifest()
