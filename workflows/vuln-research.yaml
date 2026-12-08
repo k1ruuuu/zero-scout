@@ -9,7 +9,7 @@ rules:
   - zs.rules.active-safety
   - zs.rules.hypothesis-discipline
 schema: zs.schema.candidate
-optional_input: P05 source-audit leads
+correlation: zs.workflow.correlation
 next: P06
 
 steps:
@@ -23,7 +23,7 @@ steps:
 
   - id: V02
     name: CLASS HYPOTHESIS
-    input: eligible surfaces, optional P05 leads
+    input: eligible surfaces
     output: one or more hypotheses with a named boundary per surface
     gate: class is routed from an observed surface; source-only leads stay weak
     references: [zs.ref.vuln.index, zs.ref.vuln.web, zs.ref.vuln.network, zs.ref.vuln.mobile, zs.ref.vuln.iot]
@@ -52,7 +52,7 @@ steps:
   - id: V06
     name: VALIDATION HANDOFF
     input: observed candidates with a concrete boundary
-    output: candidate list with validation_ref for P06
-    gate: no candidate is presented as a final finding
+    output: candidate list for correlation with P05
+    gate: no candidate is presented as a final finding; no P05 input is consumed here
     schema: zs.schema.candidate
     next: P06

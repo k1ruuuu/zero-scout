@@ -35,6 +35,7 @@ phases:
     status: available
     built: true
     depends_on: [P03]
+    correlation: zs.workflow.correlation
     entry: skills/zero-scout/phases/P04-vuln-research.md
     workflow: workflows/vuln-research.yaml
     deliverable: four domain playbooks, hypothesis rule, and candidate schema
@@ -43,7 +44,8 @@ phases:
     name: Source Code Auditing
     status: available
     built: true
-    depends_on: [P04]
+    depends_on: [P03]
+    correlation: zs.workflow.correlation
     entry: skills/zero-scout/phases/P05-source-audit.md
     workflow: workflows/source-audit.yaml
     deliverable: source-evidence rule, reachability and pattern references, source-lead schema
@@ -53,6 +55,7 @@ phases:
     status: available
     built: true
     depends_on: [P04, P05]
+    correlation: zs.workflow.correlation
     entry: skills/zero-scout/phases/P06-exploit-validation.md
     workflow: workflows/validation.yaml
     deliverable: PoC discipline rule, impact proof references, and validation record schema

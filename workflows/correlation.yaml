@@ -1,0 +1,44 @@
+id: zs.workflow.correlation
+name: zero-scout-correlation-workflow
+version: 0.1.0
+canonical_source: true
+skill: zs.phase.vuln-research
+rules:
+  - zs.rules.candidate-correlation
+  - zs.rules.hypothesis-discipline
+  - zs.rules.source-evidence
+schema: zs.schema.correlation
+input: [P04 candidate inventory, P05 source lead inventory]
+next: P06
+
+steps:
+  - id: C01
+    name: INTAKE
+    input: candidate inventory, source lead inventory, authorization_ref
+    output: two indexed record sets
+    gate: both inventories carry the same authorization_ref
+    on_fail: stop and report the mismatch
+    rules: [zs.rules.candidate-correlation]
+
+  - id: C02
+    name: ROOT-CAUSE MATCH
+    input: indexed records
+    output: matched pairs with shared identifiers
+    gate: no merge based on a single weak signal
+    references: [zs.ref.correlation.method]
+
+  - id: C03
+    name: DISPOSITION
+    input: matched pairs
+    output: merged, independent, conflicting, or insufficient labels
+    gate: conflicting and insufficient records are not handed off
+    rules: [zs.rules.candidate-correlation]
+    schema: zs.schema.correlation
+
+  - id: C04
+    name: CORRELATION HANDOFF
+    input: merged and independent records
+    output: correlation record for P06
+    gate: no record is promoted to a finding here
+    schema: zs.schema.correlation
+    next: P06

@@ -1,0 +1,45 @@
+id: zs.schema.correlation
+name: correlation-record-schema
+version: 0.1.0
+template: templates/correlation-record.md
+template_fields:
+  - generated_at
+  - authorization_ref
+  - id
+  - candidate_ref
+  - lead_ref
+  - root_cause
+  - disposition
+  - status
+  - next_action
+  - notes
+  - merged_candidate_ref
+  - validation_ref
+
+top_level_required:
+  - generated_at
+  - authorization_ref
+  - correlations
+
+correlation_required:
+  - id
+  - candidate_ref
+  - lead_ref
+  - root_cause
+  - disposition
+  - status
+  - next_action
+
+correlation_optional:
+  - notes
+  - merged_candidate_ref
+  - validation_ref
+
+enums:
+  status: [pending, correlated, killed]
+  disposition: [merged, independent, conflicting, insufficient]
+
+rules:
+  - "Killed correlations must record a reason in notes."
+  - "Correlated records must not be presented as findings."
+  - "A validation_ref may only be added by P06."

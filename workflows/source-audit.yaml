@@ -8,7 +8,8 @@ rules:
   - zs.rules.authorization
   - zs.rules.source-evidence
 schema: zs.schema.source-lead
-handoff: [P04, P06]
+correlation: zs.workflow.correlation
+handoff: [zs.workflow.correlation]
 
 steps:
   - id: A01
@@ -53,4 +54,4 @@ steps:
     output: source lead inventory matching zs.schema.source-lead
     gate: no lead presented as a runtime finding; secrets redacted
     schema: zs.schema.source-lead
-    next: P04
+    next: P06

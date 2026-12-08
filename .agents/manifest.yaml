@@ -48,6 +48,9 @@ canonical:
   - id: zs.phase.exploit-validation
     kind: phase
     path: skills/zero-scout/phases/P06-exploit-validation.md
+  - id: zs.rules.candidate-correlation
+    kind: rule
+    path: skills/zero-scout/rules/CANDIDATE-CORRELATION.md
   - id: zs.rules.post-exploitation-scope
     kind: rule
     path: skills/zero-scout/rules/POST-EXPLOITATION-SCOPE.md
@@ -96,6 +99,8 @@ workflows:
     path: workflows/bounty.yaml
   - id: zs.workflow.reporting
     path: workflows/reporting.yaml
+  - id: zs.workflow.correlation
+    path: workflows/correlation.yaml
 
 references:
   - id: zs.ref.index
@@ -142,6 +147,8 @@ references:
     path: references/reporting/REPORT-STYLE.md
   - id: zs.ref.reporting.severity
     path: references/reporting/SEVERITY-ARGUMENTS.md
+  - id: zs.ref.correlation.method
+    path: references/correlation/CORRELATION.md
 
 contracts:
   - id: zs.contract.skill
@@ -179,6 +186,10 @@ contracts:
     path: .agents/contracts/cleanup-schema.yaml
     template: templates/cleanup-record.md
     template_fields: [generated_at, authorization_ref, id, session_ref, cleanup_owner, verification_method, status, completed_at, verification_ref, artifacts_removed, notes, next_action]
+  - id: zs.schema.correlation
+    path: .agents/contracts/correlation-schema.yaml
+    template: templates/correlation-record.md
+    template_fields: [generated_at, authorization_ref, id, candidate_ref, lead_ref, root_cause, disposition, status, next_action, notes, merged_candidate_ref, validation_ref]
   - id: zs.schema.submission
     path: .agents/contracts/submission-schema.yaml
     template: templates/submission.md
@@ -224,16 +235,19 @@ phases:
     status: available
     skill: zs.phase.vuln-research
     workflow: zs.workflow.vuln-research
+    correlation: zs.workflow.correlation
   - id: P05
     name: Source Code Auditing
     status: available
     skill: zs.phase.source-audit
     workflow: zs.workflow.source-audit
+    correlation: zs.workflow.correlation
   - id: P06
     name: Exploit Validation
     status: available
     skill: zs.phase.exploit-validation
     workflow: zs.workflow.validation
+    correlation: zs.workflow.correlation
   - id: P07
     name: Post-Validation Access Governance
     status: optional-available

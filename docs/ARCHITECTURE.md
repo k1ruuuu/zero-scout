@@ -22,8 +22,8 @@ Agent -> universal entry -> manifest -> zs.core -> rules/references -> finding -
                                   |
                                   +-> P02 recon -> asset inventory
                                   +-> P03 enumeration -> surface map
-                                  +-> P04 research -> candidates -> P06 validation
-                                  +-> P05 source audit -> source leads -> P04/P06
+                                  +-> P04 research -> candidates ------+
+                                  +-> P05 source audit -> source leads -+-> correlation -> P06
                                   +-> P06 validation -> finding -> P09/P10
                                   +-> P07 optional access governance -> P08 cleanup -> P09
                                   +-> P09 bug bounty triage -> P10 report generation

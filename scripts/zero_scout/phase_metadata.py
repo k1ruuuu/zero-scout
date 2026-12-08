@@ -88,4 +88,7 @@ def audit_metadata(manifest: dict, graph: dict, workflows: dict[str, dict]) -> l
             for field, ids in kinds.items():
                 if field in block:
                     known(block[field], ids, f'{label} {field}', allow_single=field in ('schema', 'skill'))
+            for field in ('correlation', 'handoff'):
+                if field in block:
+                    known(block[field], set(path_by_id), f'{label} {field}', allow_single=True)
     return errors

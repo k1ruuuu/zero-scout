@@ -12,8 +12,10 @@
 7. Load other `references/` only as needed.
 8. Load `zs.phase.enumeration` and `workflows/enumeration.yaml` for P03; apply
    `zs.rules.active-safety` before the first active request.
-9. Load `zs.phase.vuln-research` and `workflows/vuln-research.yaml` for P04; apply
-   `zs.rules.hypothesis-discipline` and load the domain playbook you need.
+9. From P03, run P04 (`zs.phase.vuln-research`) and optional P05
+   (`zs.phase.source-audit`) in parallel. Neither consumes the other's output.
+10. Load `workflows/correlation.yaml` and apply `zs.rules.candidate-correlation` to merge
+    behavioral candidates with source leads before P06.
 10. For authorized repositories, load `zs.phase.source-audit` and
     `workflows/source-audit.yaml`; apply `zs.rules.source-evidence` and pin the commit.
 11. Load `zs.phase.exploit-validation` and `workflows/validation.yaml` for P06; apply

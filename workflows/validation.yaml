@@ -10,15 +10,16 @@ rules:
   - zs.rules.evidence
   - zs.rules.poc-discipline
 schema: zs.schema.validation
-input: [P04 candidate, P05 source lead]
+input: [P04 candidate, P05 source lead, P06 correlation record]
+correlation: zs.workflow.correlation
 next: [P09, P10]
 
 steps:
   - id: X01
     name: CANDIDATE INTAKE
-    input: observed candidate or verified source lead, authorization_ref
+    input: merged or independent correlation record, authorization_ref
     output: eligible validation targets
-    gate: authorization covers the exact PoC technique
+    gate: authorization covers the exact PoC technique; correlation disposition is usable
     on_fail: stop and ask for scope
     rules: [zs.rules.authorization]
 
