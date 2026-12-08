@@ -48,12 +48,16 @@ validation_optional:
   - reproduction_count
   - finding_ref
   - notes
+  - poc_tier
+  - isolation_ref
 
 enums:
   status: [pending, passed, failed]
+  poc_tier: [read-only, controlled-state, high-impact, prohibited]
 
 rules:
   - "passed requires all seven gate fields to be true and a finding_ref."
   - "failed requires a recorded reason in notes."
   - "Gate fields map to zs.rules.validation; this schema does not restate the rule."
+  - "Tier prohibited is never valid; state-changing tiers require isolation_ref."
   - "No credential, cookie, or personal data may appear in a validation record."

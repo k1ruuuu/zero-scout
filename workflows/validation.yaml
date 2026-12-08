@@ -26,8 +26,8 @@ steps:
   - id: X02
     name: MINIMAL POC DESIGN
     input: eligible targets
-    output: one-variable PoC plan with clean preconditions
-    gate: no real user data, no unauthorized state change, no reused secret
+    output: one-variable PoC plan with clean preconditions and a declared tier
+    gate: tier declared; controlled-state and high-impact carry isolation_ref; no real user data or reused secret
     rules: [zs.rules.poc-discipline]
     references: [zs.ref.validation.poc]
 
@@ -35,7 +35,7 @@ steps:
     name: REPRODUCTION
     input: approved PoC plan
     output: two clean-state results with timestamps
-    gate: same preconditions and same result on both runs
+    gate: same preconditions and same result on both runs; tier constraints respected
 
   - id: X04
     name: IMPACT PROOF

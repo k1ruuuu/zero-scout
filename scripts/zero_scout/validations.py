@@ -44,6 +44,12 @@ def validate_validations(data: Any, validation_schema: dict | None = None) -> li
             if gate in record and not isinstance(record[gate], bool):
                 errors.append(f"{label}: {gate} must be a boolean")
 
+        tier = record.get("poc_tier")
+        if tier == "prohibited":
+            errors.append(f"{label}: poc tier 'prohibited' is never valid")
+        if tier in ("controlled-state", "high-impact") and not record.get("isolation_ref"):
+            errors.append(f"{label}: {tier} PoC requires an isolation_ref")
+
         status = record.get("status")
         if status == "passed":
             missing = [gate for gate in GATE_FIELDS if record.get(gate) is not True]
