@@ -48,6 +48,30 @@ current step needs it. A reference never decides scope or severity on its own.
 | `zs.ref.taxonomy.registry` | Canonical class registry with CWE hints | Naming a candidate class |
 | `zs.ref.taxonomy.aliases` | Alias-to-class routing | Resolving IDOR/BOLA/BAC terminology |
 | `zs.ref.taxonomy.cwe` | CWE to class mapping | Crosswalking taxonomy without assuming identity |
+| `zs.ref.foundaries.boundaries` | Boundary classes and evidence standard | Naming the boundary in a candidate |
+| `zs.ref.foundations.trust` | Principals, assets, controls and assumptions | Building a trust model |
+| `zs.ref.foundations.threat-model` | Ranked hypothesis method | Choosing what to test next |
+| `zs.ref.foundations.invariants` | Conditions that must hold across operations | Writing impact as an invariant breach |
+| `zs.ref.foundations.evidence` | Evidence quality ladder | Deciding if proof is sufficient |
+| `zs.ref.standards.sources` | Verifiable external standards catalog | Citing CWE/OWASP/NIST/NVD/GHSA |
+| `zs.ref.standards.coverage` | Playbook to standard coverage map | Reviewing depth targets |
+| `zs.ref.research.advisory` | Advisory applicability analysis | Handling CVE and patch status |
+| `zs.ref.correlation.method` | Parallel branch correlation | Merging P04 candidates with P05 leads |
+| `zs.ref.graph.attack-surface` | Static attack surface graph | Finding coverage gaps and provenance |
+| `zs.ref.platforms.root` | Platform directory guide | Selecting Android/iOS/container/cloud context |
+| `zs.ref.frameworks.root` | Framework directory guide | Loading stack-specific source context |
+| `zs.ref.remediation.root` | Root-cause remediation structure | Writing remediation sections |
+| `zs.ref.case-studies.root` | Synthetic case study template | Adding lab examples |
+| `zs.ref.platform.android` | Android context | Reviewing Android apps |
+| `zs.ref.platform.ios` | iOS context | Reviewing iOS apps |
+| `zs.ref.platform.containers` | Container context | Reviewing container workloads |
+| `zs.ref.platform.cloud` | Cloud context | Reviewing cloud resources |
+| `zs.ref.framework.python` | Python context | Auditing Python services |
+| `zs.ref.framework.javascript` | JavaScript context | Auditing JS/TS services |
+| `zs.ref.framework.php` | PHP context | Auditing PHP services |
+| `zs.ref.framework.golang` | Go context | Auditing Go services |
+| `zs.ref.framework.java` | Java context | Auditing Java services |
+| `zs.ref.framework.dotnet` | .NET context | Auditing .NET services |
 | `zs.rules.source-evidence` | Commit pinning and reachability evidence | Recording a source lead |
 | `zs.phase.source-audit` | Source auditing methodology | Running P05 |
 | `zs.ref.audit.reachability` | Entry points, call paths, and gating | Verifying a source lead |

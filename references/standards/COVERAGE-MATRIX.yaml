@@ -1,0 +1,46 @@
+schema_version: 1
+coverage:
+  - playbook: zs.ref.vuln.web
+    standards: [MITRE-CWE, OWASP-WSTG, OWASP-ASVS, OWASP-CHEATSHEET]
+    depth_target: 4
+  - playbook: zs.ref.vuln.network
+    standards: [MITRE-CWE, OWASP-ASVS, NIST-SSDF]
+    depth_target: 3
+  - playbook: zs.ref.vuln.mobile
+    standards: [MITRE-CWE, OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.iot
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 3
+  - playbook: zs.ref.vuln.api
+    standards: [MITRE-CWE, OWASP-API, OWASP-WSTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.auth-session
+    standards: [MITRE-CWE, OWASP-ASVS, OWASP-CHEATSHEET]
+    depth_target: 4
+  - playbook: zs.ref.vuln.authz-idor
+    standards: [MITRE-CWE, OWASP-ASVS, OWASP-API]
+    depth_target: 4
+  - playbook: zs.ref.vuln.business-logic
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 3
+  - playbook: zs.ref.vuln.cloud
+    standards: [MITRE-CWE, OWASP-ASVS, NIST-SSDF]
+    depth_target: 3
+  - playbook: zs.ref.vuln.crypto
+    standards: [MITRE-CWE, OWASP-ASVS, OWASP-CHEATSHEET]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deserialization
+    standards: [MITRE-CWE, OWASP-WSTG, OWASP-CHEATSHEET]
+    depth_target: 4
+  - playbook: zs.ref.vuln.race
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 3
+  - playbook: zs.ref.vuln.supply-chain
+    standards: [MITRE-CWE, NIST-SSDF, GHSA]
+    depth_target: 3
+  - playbook: zs.ref.vuln.nday
+    standards: [MITRE-CWE, NVD, GHSA]
+    depth_target: 3
+notes:
+  - "depth_target is a planning target, not a claim that the playbook has reached that depth."

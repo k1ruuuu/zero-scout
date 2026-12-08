@@ -32,8 +32,10 @@ def audit_versions() -> tuple[list[str], list[tuple[str, str, str]]]:
             rows.append((identifier, group, str(version)))
             if version is None and group == "adapters":
                 continue
-            if version is None and group == "references" and metadata.get("schema_version") == contract["schema_version"]:
-                rows[-1] = (identifier, group, f"schema_version {metadata['schema_version']}")
+            if version is None and group == "references":
+                schema = metadata.get("schema_version") if isinstance(metadata, dict) else None
+                if schema == contract["schema_version"]:
+                    rows[-1] = (identifier, group, f"schema_version {schema}")
                 continue
             if version not in allowed:
                 errors.append(f"{identifier}: version {version!r} is not supported for {group}")

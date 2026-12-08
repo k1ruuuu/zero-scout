@@ -1,0 +1,45 @@
+schema_version: 1
+sources:
+  - id: MITRE-CWE
+    name: MITRE CWE
+    use: weakness taxonomy and class identifiers
+    version_note: cite the CWE identifier and version year when available
+  - id: OWASP-ASVS
+    name: OWASP Application Security Verification Standard
+    use: expected security controls and verification requirements
+    version_note: cite the ASVS version and control number
+  - id: OWASP-WSTG
+    name: OWASP Web Security Testing Guide
+    use: web testing methodology
+    version_note: cite the WSTG version and test identifier
+  - id: OWASP-API
+    name: OWASP API Security Top 10
+    use: API risk categories
+    version_note: cite the publication year
+  - id: OWASP-MASVS
+    name: OWASP Mobile Application Security Verification Standard
+    use: mobile security requirements
+    version_note: cite the MASVS version and control identifier
+  - id: OWASP-MASTG
+    name: OWASP Mobile Application Security Testing Guide
+    use: mobile testing methodology
+    version_note: cite the MASTG version and test identifier
+  - id: OWASP-CHEATSHEET
+    name: OWASP Cheat Sheet Series
+    use: secure implementation and mitigation guidance
+    version_note: cite the cheat sheet title and revision date
+  - id: NIST-SSDF
+    name: NIST Secure Software Development Framework
+    use: build and supply-chain process controls
+    version_note: cite the SSDF version and practice identifier
+  - id: NVD
+    name: National Vulnerability Database
+    use: advisory applicability and affected versions
+    version_note: cite the CVE identifier and evaluation date
+  - id: GHSA
+    name: GitHub Security Advisories
+    use: dependency advisories and patched versions
+    version_note: cite the advisory identifier and package version
+rules:
+  - "No generated URLs are stored here; supply exact identifiers from an authoritative source."
+  - "A standard name is not evidence that the target complies with it."

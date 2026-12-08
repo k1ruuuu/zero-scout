@@ -185,6 +185,50 @@ references:
     path: references/taxonomy/CLASS-ALIASES.yaml
   - id: zs.ref.taxonomy.cwe
     path: references/taxonomy/CWE-MAPPING.yaml
+  - id: zs.ref.foundaries.boundaries
+    path: references/foundations/SECURITY-BOUNDARIES.md
+  - id: zs.ref.foundations.trust
+    path: references/foundations/TRUST-MODEL.md
+  - id: zs.ref.foundations.threat-model
+    path: references/foundations/THREAT-MODELING.md
+  - id: zs.ref.foundations.invariants
+    path: references/foundations/SECURITY-INVARIANTS.md
+  - id: zs.ref.foundations.evidence
+    path: references/foundations/EVIDENCE-QUALITY.md
+  - id: zs.ref.standards.sources
+    path: references/standards/SOURCES.yaml
+  - id: zs.ref.standards.coverage
+    path: references/standards/COVERAGE-MATRIX.yaml
+  - id: zs.ref.research.advisory
+    path: references/research/ADVISORY-ANALYSIS.md
+  - id: zs.ref.platforms.root
+    path: references/platforms/README.md
+  - id: zs.ref.platform.android
+    path: references/platforms/android/README.md
+  - id: zs.ref.platform.ios
+    path: references/platforms/ios/README.md
+  - id: zs.ref.platform.containers
+    path: references/platforms/containers/README.md
+  - id: zs.ref.platform.cloud
+    path: references/platforms/cloud/README.md
+  - id: zs.ref.frameworks.root
+    path: references/frameworks/README.md
+  - id: zs.ref.framework.python
+    path: references/frameworks/python/README.md
+  - id: zs.ref.framework.javascript
+    path: references/frameworks/javascript/README.md
+  - id: zs.ref.framework.php
+    path: references/frameworks/php/README.md
+  - id: zs.ref.framework.golang
+    path: references/frameworks/golang/README.md
+  - id: zs.ref.framework.java
+    path: references/frameworks/java/README.md
+  - id: zs.ref.framework.dotnet
+    path: references/frameworks/dotnet/README.md
+  - id: zs.ref.remediation.root
+    path: references/remediation/README.md
+  - id: zs.ref.case-studies.root
+    path: references/case-studies/README.md
 
 contracts:
   - id: zs.contract.skill
