@@ -17,6 +17,7 @@ from .review import review_bundle
 from .scope import evaluate_scope
 from .state import read_checkpoint, save_checkpoint, serialize
 from .validate import adapter_files, validate
+from .versions import audit_versions
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,6 +34,7 @@ def main(argv: list[str] | None = None) -> int:
     render_file.add_argument("path")
     commands.add_parser("dedup", help="fingerprint findings for duplicate review").add_argument("path", type=Path)
     commands.add_parser("adapters", help="list and verify registered agent adapters")
+    commands.add_parser("versions", help="check component and adapter version compatibility")
     for name, text in (
         ("scope-check", "evaluate owner-supplied scope metadata offline"),
         ("review-bundle", "check an offline evidence bundle and its references"),
@@ -138,6 +140,16 @@ def dispatch(args: argparse.Namespace) -> int:
         errors = [err for err in validate() if any(a.get("path", "") in err for a in data.get("adapters") or [])]
         for adapter in data.get("adapters") or []:
             print(f"{adapter['id']:<14} {adapter['mechanism']:<18} {adapter['path']}")
+        if errors:
+            for error in errors:
+                print(f"ERROR {error}", file=sys.stderr)
+            return 1
+        return 0
+
+    if args.command == "versions":
+        errors, rows = audit_versions()
+        for identifier, group, version in rows:
+            print(f"{identifier:<36} {group:<10} {version}")
         if errors:
             for error in errors:
                 print(f"ERROR {error}", file=sys.stderr)

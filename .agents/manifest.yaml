@@ -158,6 +158,8 @@ contracts:
     path: .agents/contracts/skill-contract.yaml
   - id: zs.contract.adapter
     path: .agents/contracts/adapter-contract.yaml
+  - id: zs.contract.version
+    path: .agents/contracts/version-contract.yaml
   - id: zs.schema.finding
     path: .agents/contracts/finding-schema.yaml
     template: templates/finding.md
