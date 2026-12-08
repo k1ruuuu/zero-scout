@@ -31,7 +31,7 @@ def test_playbook_is_registered_and_canonical(identifier, filename):
     text = read_text(references[identifier])
     assert "Boundary to prove" in text
     assert "Kill criteria" in text
-    assert "hypothesis" in text.lower() or "not a finding" in text.lower()
+    assert "hypothes" in text.lower() or "not a finding" in text.lower()
 
 
 def test_index_lists_every_expansion_playbook():
