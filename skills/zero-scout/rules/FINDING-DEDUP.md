@@ -22,13 +22,16 @@ Compute SHA-256 over a JSON array of, in order:
 3. `root_cause` — the underlying defect, not the symptom.
 4. `class` — finding class from `zs.schema.finding`.
 
-Use compact JSON separators and no sorting. Two records with the same digest are
-`possible_duplicates`, not confirmed duplicates.
+Normalize each field by collapsing whitespace and lowercasing before hashing so spelling
+variants of the same root cause do not split a duplicate group. Use compact JSON separators
+and preserve field order. Two records with the same digest are `possible_duplicates`, not
+confirmed duplicates.
 
 ## Evidence fingerprint
 
-Compute a separate SHA-256 over the sorted set of evidence digests. It distinguishes
-findings that share a root cause but were proven with different artifacts.
+Compute a separate SHA-256 over the sorted, de-duplicated set of evidence digests as a
+compact JSON array. Repeating a digest in a record must not change the fingerprint, while
+different artifact sets still produce different values.
 
 ## Decision
 

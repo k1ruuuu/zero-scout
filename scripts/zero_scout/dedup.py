@@ -20,11 +20,15 @@ def schema() -> dict:
     return load_yaml_file(".agents/contracts/dedup-schema.yaml")
 
 
+def normalize(value: Any) -> str:
+    return " ".join(str(value).split()).casefold()
+
+
 def fingerprints(record: dict) -> dict[str, str]:
-    root_fields = [record[key] for key in ("component", "endpoint", "root_cause", "class")]
+    root_fields = [normalize(record[key]) for key in ("component", "endpoint", "root_cause", "class")]
     root = sha256(json.dumps(root_fields, separators=(",", ":")).encode()).hexdigest()
-    digests = record["evidence_digests"]
-    evidence = sha256("".join(sorted(digests)).encode()).hexdigest()
+    digests = sorted(set(record["evidence_digests"]))
+    evidence = sha256(json.dumps(digests, separators=(",", ":")).encode()).hexdigest()
     return {"root_fingerprint": root, "evidence_fingerprint": evidence}
 
 
