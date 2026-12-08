@@ -5,6 +5,7 @@ import yaml
 from helpers import copy_data, run_cli
 from test_enumeration import VALID_SURFACE_MAP
 from test_recon import VALID_INVENTORY
+from test_reporting import VALID_FINDING
 from test_validation_phase import VALID_RECORDS
 from test_vuln_research import VALID_CANDIDATES
 from zero_scout.graph import build_graph
@@ -16,6 +17,7 @@ DOCUMENTS = {
     "surfaces": copy_data(VALID_SURFACE_MAP),
     "candidates": copy_data(VALID_CANDIDATES),
     "validations": copy_data(VALID_RECORDS),
+    "findings": copy_data(VALID_FINDING),
 }
 
 
