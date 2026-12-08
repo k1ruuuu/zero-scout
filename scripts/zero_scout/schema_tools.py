@@ -7,7 +7,7 @@ from typing import Any
 from .local_input import read_local_yaml
 
 FORBIDDEN_KEYS = {"cookie", "token", "password", "authorization", "secret", "api_key"}
-LIST_FIELDS = {"artifacts_removed", "evidence", "evidence_ids", "references", "tags"}
+LIST_FIELDS = {"artifacts_removed", "evidence", "evidence_digests", "evidence_ids", "references", "tags"}
 TIMESTAMP_FIELDS = {"generated_at", "discovered_at", "started_at", "expires_at", "completed_at", "reported_at"}
 INTEGER_FIELDS = {"line": 1, "reproduction_count": 0}
 

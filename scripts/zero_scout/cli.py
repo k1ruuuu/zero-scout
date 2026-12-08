@@ -8,6 +8,7 @@ import sys
 
 import yaml
 
+from .dedup import deduplicate, load_inventory as load_dedup
 from .documents import VALIDATORS
 from .findings import load_findings, render_finding
 from .local_input import read_local_yaml
@@ -30,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_argument("path")
     render_file = commands.add_parser("render", help="render a finding YAML file to Markdown")
     render_file.add_argument("path")
+    commands.add_parser("dedup", help="fingerprint findings for duplicate review").add_argument("path", type=Path)
     commands.add_parser("adapters", help="list and verify registered agent adapters")
     for name, text in (
         ("scope-check", "evaluate owner-supplied scope metadata offline"),
@@ -112,6 +114,15 @@ def dispatch(args: argparse.Namespace) -> int:
             print(f"{item['id']:<32} {group:<10} {item.get('path', '')}")
         for phase in data.get("phases") or []:
             print(f"{phase['id']:<32} phase      {phase['name']} ({phase['status']})")
+        return 0
+
+    if args.command == "dedup":
+        errors, result = deduplicate(load_dedup(args.path))
+        if errors:
+            for error in errors:
+                print(f"ERROR {error}", file=sys.stderr)
+            return 1
+        print(json.dumps(result, sort_keys=True))
         return 0
 
     if args.command == "render":

@@ -51,6 +51,9 @@ canonical:
   - id: zs.rules.candidate-correlation
     kind: rule
     path: skills/zero-scout/rules/CANDIDATE-CORRELATION.md
+  - id: zs.rules.finding-dedup
+    kind: rule
+    path: skills/zero-scout/rules/FINDING-DEDUP.md
   - id: zs.rules.post-exploitation-scope
     kind: rule
     path: skills/zero-scout/rules/POST-EXPLOITATION-SCOPE.md
@@ -186,6 +189,10 @@ contracts:
     path: .agents/contracts/cleanup-schema.yaml
     template: templates/cleanup-record.md
     template_fields: [generated_at, authorization_ref, id, session_ref, cleanup_owner, verification_method, status, completed_at, verification_ref, artifacts_removed, notes, next_action]
+  - id: zs.schema.dedup
+    path: .agents/contracts/dedup-schema.yaml
+    template: templates/dedup-inventory.md
+    template_fields: [generated_at, authorization_ref, id, component, endpoint, root_cause, class, evidence_digests, notes]
   - id: zs.schema.correlation
     path: .agents/contracts/correlation-schema.yaml
     template: templates/correlation-record.md

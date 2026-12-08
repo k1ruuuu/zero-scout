@@ -1,0 +1,34 @@
+id: zs.schema.dedup
+name: dedup-inventory-schema
+version: 0.1.0
+template: templates/dedup-inventory.md
+template_fields:
+  - generated_at
+  - authorization_ref
+  - id
+  - component
+  - endpoint
+  - root_cause
+  - class
+  - evidence_digests
+  - notes
+
+top_level_required:
+  - generated_at
+  - authorization_ref
+  - records
+
+record_required:
+  - id
+  - component
+  - endpoint
+  - root_cause
+  - class
+  - evidence_digests
+
+record_optional:
+  - notes
+
+rules:
+  - "Fingerprints are review hints; never auto-close a record."
+  - "evidence_digests must be lowercase SHA-256 values."
