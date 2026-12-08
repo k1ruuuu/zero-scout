@@ -1,31 +1,18 @@
 from __future__ import annotations
 
 import argparse
+import json
+from pathlib import Path
 import sys
 
-from .assets import load_inventory, summarize, validate_inventory
-from .candidates import load_candidates, summarize as summarize_candidates, validate_candidates
-from .cleanups import load_cleanups, summarize as summarize_cleanups, validate_cleanups
-from .findings import load_findings, render_finding, summarize as summarize_findings, validate_findings
-from .leads import load_leads, summarize as summarize_leads, validate_leads
-from .manifest import load_manifest, registry_entries
-from .sessions import load_sessions, summarize as summarize_sessions, validate_sessions
-from .submissions import load_submissions, summarize as summarize_submissions, validate_submissions
-from .surfaces import load_surface_map, summarize as summarize_surfaces, validate_surface_map
-from .validate import adapter_files, validate
-from .validations import load_validations, summarize as summarize_validations, validate_validations
+import yaml
 
-VALIDATORS = {
-    "assets": ("validate an asset inventory file", load_inventory, validate_inventory, summarize),
-    "surfaces": ("validate a surface map file", load_surface_map, validate_surface_map, summarize_surfaces),
-    "candidates": ("validate a candidate inventory file", load_candidates, validate_candidates, summarize_candidates),
-    "leads": ("validate a source lead inventory file", load_leads, validate_leads, summarize_leads),
-    "validations": ("validate a validation record file", load_validations, validate_validations, summarize_validations),
-    "sessions": ("validate an access session inventory file", load_sessions, validate_sessions, summarize_sessions),
-    "cleanups": ("validate a cleanup record file", load_cleanups, validate_cleanups, summarize_cleanups),
-    "submissions": ("validate a submission inventory file", load_submissions, validate_submissions, summarize_submissions),
-    "findings": ("validate a finding file", load_findings, validate_findings, summarize_findings),
-}
+from .documents import VALIDATORS
+from .findings import load_findings, render_finding
+from .local_input import read_local_yaml
+from .manifest import load_manifest, registry_entries
+from .scope import evaluate_scope
+from .validate import adapter_files, validate
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -41,8 +28,27 @@ def main(argv: list[str] | None = None) -> int:
     render_file = commands.add_parser("render", help="render a finding YAML file to Markdown")
     render_file.add_argument("path")
     commands.add_parser("adapters", help="list and verify registered agent adapters")
+    commands.add_parser("scope-check", help="evaluate owner-supplied scope metadata offline").add_argument("path", type=Path)
 
     args = parser.parse_args(argv)
+    try:
+        return dispatch(args)
+    except yaml.YAMLError as exc:
+        mark = getattr(exc, "problem_mark", None)
+        message = f"invalid YAML at line {mark.line + 1}" if mark is not None else "invalid YAML"
+    except (UnicodeError, RecursionError):
+        message = "invalid text encoding or excessive document nesting"
+    except (OSError, ValueError) as exc:
+        message = str(exc)
+    print(f"ERROR {message}", file=sys.stderr)
+    return 1
+
+
+def dispatch(args: argparse.Namespace) -> int:
+    if args.command == "scope-check":
+        print(json.dumps(evaluate_scope(read_local_yaml(args.path)), sort_keys=True))
+        return 0
+
     data = load_manifest()
 
     if args.command in VALIDATORS:
@@ -109,5 +115,4 @@ def main(argv: list[str] | None = None) -> int:
         print(f"unknown identifier: {args.identifier}", file=sys.stderr)
         return 1
 
-    parser.error("unknown command")
-    return 2
+    raise ValueError("unknown command")
