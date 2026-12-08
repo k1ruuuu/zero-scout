@@ -50,6 +50,7 @@ validation_optional:
   - notes
   - poc_tier
   - isolation_ref
+  - correlation_ref
 
 enums:
   status: [pending, passed, failed]
@@ -60,4 +61,5 @@ rules:
   - "failed requires a recorded reason in notes."
   - "Gate fields map to zs.rules.validation; this schema does not restate the rule."
   - "Tier prohibited is never valid; state-changing tiers require isolation_ref."
+  - "correlation_ref, when present, must match a registered correlation record."
   - "No credential, cookie, or personal data may appear in a validation record."

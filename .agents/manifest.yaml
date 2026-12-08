@@ -177,7 +177,7 @@ contracts:
   - id: zs.schema.validation
     path: .agents/contracts/validation-schema.yaml
     template: templates/validation-record.md
-    template_fields: [generated_at, authorization_ref, id, candidate_ref, poc_ref, status, poc_tier, isolation_ref, gate_scope, gate_reproducibility, gate_boundary, gate_impact, gate_attacker_position, gate_assumptions, gate_evidence, reproduction_count, impact_statement, boundary, finding_ref, notes, next_action]
+    template_fields: [generated_at, authorization_ref, id, candidate_ref, correlation_ref, poc_ref, status, poc_tier, isolation_ref, gate_scope, gate_reproducibility, gate_boundary, gate_impact, gate_attacker_position, gate_assumptions, gate_evidence, reproduction_count, impact_statement, boundary, finding_ref, notes, next_action]
   - id: zs.schema.access-session
     path: .agents/contracts/access-session-schema.yaml
     template: templates/access-session.md
