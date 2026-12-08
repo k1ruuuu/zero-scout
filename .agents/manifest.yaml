@@ -208,12 +208,16 @@ adapters:
   - id: opencode
     path: .opencode/ADAPTER.md
     mechanism: config-and-tool
+    native_agent: .opencode/agents/zero-scout.md
+    native_list_command: "opencode agent list"
   - id: codex
     path: .codex/ADAPTER.md
     mechanism: config-toml
   - id: gemini_cli
     path: .gemini/GEMINI.md
     mechanism: gemini-md
+    native_skill: .gemini/skills/zero-scout/SKILL.md
+    native_list_command: "gemini skills list --all"
 
 phases:
   - id: P01

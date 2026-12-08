@@ -14,6 +14,12 @@ thin host adapters. Two evidence levels are distinguished:
 L0 does **not** prove that an installed host discovers, loads, or enforces anything. L1 is
 skipped by default. A full workflow run (L2) is not claimed.
 
+Native listing probes are additionally available with `ZS_HOST_NATIVE_TESTS=1`. On the
+development machine these were executed: `opencode agent list` reported
+`zero-scout (primary)`, and `gemini skills list --all` reported `zero-scout [Enabled]` after
+linking the repository skill. These prove repository discovery only, not that a model
+followed the authorization gate.
+
 ## Compatibility matrix
 
 | Host | Repository entry | What the repository contains |
@@ -32,7 +38,8 @@ skipped by default. A full workflow run (L2) is not claimed.
 | Claude Code | `.claude/CLAUDE.md`, `.claude/skills/zero-scout/SKILL.md` | verified by tests | opt-in |
 | OpenCode | `.opencode/ADAPTER.md`, `adapter.json`, `zero-scout.ts` | verified by tests | opt-in |
 | Codex | `.codex/ADAPTER.md`, `zero-scout.toml`, root `AGENTS.md` | verified by tests | opt-in |
-| Gemini CLI | `.gemini/GEMINI.md` | verified by tests | opt-in |
+| Gemini CLI | `.gemini/GEMINI.md`, `.gemini/skills/zero-scout/SKILL.md` | verified by tests | `gemini skills list --all` shows `zero-scout [Enabled]` after `gemini skills link .gemini/skills/zero-scout` |
+| OpenCode | `.opencode/ADAPTER.md`, `adapter.json`, `zero-scout.ts`, `.opencode/agents/zero-scout.md` | verified by tests | `opencode agent list` shows `zero-scout (primary)` |
 
 ## Adding a new adapter
 
