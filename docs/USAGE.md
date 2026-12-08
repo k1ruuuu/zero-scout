@@ -56,8 +56,11 @@ PYTHONPATH=scripts python3 -m pytest -q
 `zs.schema.cleanup-record`; `python3 -m zero_scout submissions submissions.yaml` validates
 against `zs.schema.submission`; `python3 -m zero_scout findings finding.yaml` validates against
 `zs.schema.finding` and `render finding.yaml` renders `templates/finding.md`.
-`python3 -m zero_scout adapters` lists and verifies host adapters. None of these
-commands contacts a target or submits reports.
+`python3 -m zero_scout adapters` lists and verifies host adapters,
+`python3 -m zero_scout versions` checks component version compatibility,
+`python3 -m zero_scout dedup records.yaml` fingerprints duplicate candidates,
+and `python3 -m zero_scout graph bundle.yaml` builds an attack surface graph.
+None of these commands contacts a target or submits reports.
 
 ## Host adapters
 
