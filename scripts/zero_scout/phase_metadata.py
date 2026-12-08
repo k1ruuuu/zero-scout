@@ -69,6 +69,36 @@ def audit_metadata(manifest: dict, graph: dict, workflows: dict[str, dict]) -> l
             errors.append(f'{label}: unknown reference')
         return {item for item in entries if isinstance(item, str) and item in allowed}
 
+    def io(workflow_id):
+        payload = workflows.get(workflow_id)
+        if not isinstance(payload, dict):
+            errors.append(f'{workflow_id}: workflow is not registered for IO checks')
+            return set(), set()
+        consumed = known(payload.get('consumes'), kinds['schema'], f'{workflow_id} consumes')
+        produced = known(payload.get('produces'), kinds['schema'], f'{workflow_id} produces')
+        return consumed, produced
+
+    for row in transitions if isinstance(transitions, list) else []:
+        if not isinstance(row, dict):
+            continue
+        source = phases.get(row.get('from'), {}).get('workflow')
+        target = phases.get(row.get('to'), {}).get('workflow')
+        if not isinstance(source, str) or not isinstance(target, str):
+            continue
+        via = row.get('via')
+        source_out = io(source)[1]
+        if isinstance(via, str):
+            bridge_in, bridge_out = io(via)
+            target_in = io(target)[0]
+            if bridge_in and not source_out & bridge_in:
+                errors.append(f'{row["from"]} -> {via}: output does not match bridge input')
+            if target_in and not bridge_out & target_in:
+                errors.append(f'{via} -> {row["to"]}: bridge output does not match input')
+        else:
+            target_in = io(target)[0]
+            if target_in and not source_out & target_in:
+                errors.append(f'{row["from"]} -> {row["to"]}: workflow output does not match input')
+
     dependencies = {}
     for identifier, row in graph_phases.items():
         dependencies[identifier] = known(row.get('depends_on', []), graph_phases, f'{identifier} depends_on')

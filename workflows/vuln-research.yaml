@@ -9,6 +9,8 @@ rules:
   - zs.rules.active-safety
   - zs.rules.hypothesis-discipline
 schema: zs.schema.candidate
+consumes: [zs.schema.surface]
+produces: [zs.schema.candidate]
 correlation: zs.workflow.correlation
 next: P06
 

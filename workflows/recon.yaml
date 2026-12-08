@@ -9,6 +9,8 @@ rules:
   - zs.rules.scope-triage
   - zs.rules.evidence
 schema: zs.schema.asset
+consumes: []
+produces: [zs.schema.asset]
 mode: passive-by-default
 
 steps:

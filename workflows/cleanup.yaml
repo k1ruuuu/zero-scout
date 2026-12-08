@@ -9,6 +9,8 @@ rules:
   - zs.rules.cleanup-integrity
   - zs.rules.evidence
 schema: zs.schema.cleanup-record
+consumes: [zs.schema.access-session]
+produces: [zs.schema.cleanup-record]
 input: P07 access session or no continued access
 next: [P09, P10]
 

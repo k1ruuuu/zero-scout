@@ -9,6 +9,8 @@ rules:
   - zs.rules.active-safety
   - zs.rules.scope-triage
 schema: zs.schema.surface
+consumes: [zs.schema.asset]
+produces: [zs.schema.surface]
 mode: non-destructive
 
 steps:

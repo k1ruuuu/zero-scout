@@ -9,6 +9,8 @@ rules:
   - zs.rules.authorization
   - zs.rules.post-exploitation-scope
 schema: zs.schema.access-session
+consumes: [zs.schema.finding]
+produces: [zs.schema.access-session]
 next: P08
 
 steps:
