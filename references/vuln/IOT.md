@@ -8,6 +8,80 @@ domain: iot
 
 # IoT Playbook
 
+## Overview
+
+IoT reviews span digital interfaces, device identity, update systems and physical actuators.
+Information security and physical safety require separate treatment.
+
+## Security Model
+
+Device, cloud service, mobile companion and operator are distinct principals. Firmware,
+configuration and actuator commands cross trust boundaries that depend on signatures and
+provisioning identity.
+
+## Technical Background
+
+Local web interfaces, MQTT/CoAP, OTA pipelines, debug ports and device-to-cloud credentials
+each have different trust assumptions. Secure boot and hardware roots of trust determine
+whether firmware integrity claims are meaningful.
+
+## Classification
+
+Use `zs.ref.taxonomy.registry` with CL-CLOUD for cloud linkage and CL-NDAY for known firmware
+advisories; keep physical-safety observations in a separate finding.
+
+## Root Cause
+
+Unauthenticated local interfaces, unsigned or rollback-able updates, shared device identity,
+and debug interfaces enabled in production builds.
+
+## Preconditions
+
+Owned device or lab instance, written scope covering physical testing, and an isolated
+network. Do not disrupt production devices.
+
+## Security Controls
+
+Signature verification, secure boot, rollback protection, unique per-device credentials,
+provisioning revocation, network isolation and safety interlocks.
+
+## Evidence Requirements
+
+Show device identity, the update or command path, and the resulting state change on the
+owned device. A physical safety claim needs a safety-specific observation.
+
+## False Positive
+
+A documented local-only service, a default credential already changed on the unit, or an
+unsigned artifact that never reaches the update path.
+
+## False Negative
+
+Update checks may run only at boot; debug ports may be physically disabled but logically enabled.
+
+## Impact Analysis
+
+Separate confidentiality/integrity consequences from physical safety consequences. Quantify
+which devices share an identity or firmware image.
+
+## Lab Case Studies
+
+- Local interface accepting commands without auth on a lab device: management boundary crossed.
+- Update endpoint accepting an unsigned image: firmware trust failure in isolation.
+- Shared device token accepted by another owned device: tenant-style identity confusion.
+
+## Remediation
+
+Enforce signed updates with rollback protection, unique credentials and disabled production debug.
+
+## Regression Testing
+
+Attempt the same update, command and identity reuse after the fix on the same lab unit.
+
+## References
+
+MITRE CWE, NIST SSDF, OWASP IoT guidance; consult `references/platforms/containers/`.
+
 Prefer a device you own or a lab instance supplied for testing. Do not disrupt a
 production device or any service it controls. Each row is a hypothesis, not a finding.
 

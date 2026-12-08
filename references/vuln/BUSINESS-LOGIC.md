@@ -8,6 +8,77 @@ domain: web
 
 # Business Logic Playbook
 
+## Overview
+
+Business logic abuse uses a valid workflow in an unintended way. The defect is in the model
+of allowed transitions, roles and quantities, not in a parser.
+
+## Security Model
+
+Define which roles may perform which transitions, what invariants bound quantities, and
+which state combinations are impossible. The server owns those rules; the client only proposes.
+
+## Technical Background
+
+Workflows (cart, approval, redemption, entitlement) are state machines. Rules live in domain
+services, policy engines and databases; a client-side check is not enforcement.
+
+## Classification
+
+CL-BUSINESS (CWE-840) in `zs.ref.taxonomy.registry`; distinguish money, integrity and
+authorization boundaries.
+
+## Root Cause
+
+Trusting client amounts, assuming step order, missing invariant checks, or applying a discount
+outside the transaction that validates it.
+
+## Preconditions
+
+Owned accounts and fixtures, a documented expected workflow, and authorization covering any
+controlled-state test.
+
+## Security Controls
+
+Server-side recomputation, role-conditioned transitions, single-use tokens, quantity bounds,
+idempotency and an audit trail for state changes.
+
+## Evidence Requirements
+
+Show expected state, submitted difference, resulting state and the rule that should have
+rejected it. Quantify from owned fixtures.
+
+## False Positive
+
+A discount legitimately available to the role, a staged workflow that defers validation, or
+an internal tool with broader permissions by design.
+
+## False Negative
+
+Validation may occur asynchronously; a rejected UI may still have persisted server state.
+
+## Impact Analysis
+
+State money, entitlement or integrity impact with the exact amount and affected role.
+
+## Lab Case Studies
+
+- Price field changed on an owned order while server total stayed correct: no finding.
+- Coupon replayed on two owned orders with no idempotency: business logic flaw.
+- Approval step skipped by direct request: workflow bypass.
+
+## Remediation
+
+Enforce invariants in the domain service and derive all client values from server state.
+
+## Regression Testing
+
+Replay each transition after the fix and confirm rejected values are not persisted.
+
+## References
+
+OWASP ASVS, MITRE CWE, `zs.ref.foundations.invariants`.
+
 Rows are hypotheses, not findings.
 
 | Class | Signal | Boundary to prove | Safe observation | Kill criteria |

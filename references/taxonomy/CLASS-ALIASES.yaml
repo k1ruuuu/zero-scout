@@ -11,6 +11,9 @@ aliases:
   mfa-bypass: CL-AUTH-SESSION
   ssrf: CL-SSRF
   xss: CL-XSS
+  stored-xss: CL-XSS
+  reflected-xss: CL-XSS
+  dom-xss: CL-XSS
   csrf: CL-CSRF
   unsafe-deserialization: CL-DESERIALIZATION
   xxe: CL-XXE

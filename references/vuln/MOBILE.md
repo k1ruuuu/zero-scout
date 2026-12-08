@@ -8,6 +8,81 @@ domain: mobile
 
 # Mobile (Android / iOS) Playbook
 
+## Overview
+
+Mobile findings may be local or server-backed. Android and iOS differ in sandbox, intent
+delivery, storage and identity mechanisms; load the matching platform context.
+
+## Security Model
+
+The app is a principal with permissions; other apps, local storage, the network and the
+backend are separate trust boundaries. A local boundary can be violated without a server.
+
+## Technical Background
+
+Android uses exported components, intents, providers and permissions; iOS uses entitlements,
+app groups, Keychain, universal links and URL schemes. WebViews and certificate pinning
+change how content and transport trust are decided.
+
+## Classification
+
+Use `zs.ref.taxonomy.registry` and the platform directories. Local data exposure is a valid
+boundary crossing; CWE hints are supporting metadata, not the class itself.
+
+## Root Cause
+
+Over-broad component export, missing local encryption, trusting deep-link input, or assuming
+client-held privilege flags are authoritative.
+
+## Preconditions
+
+Authorized test package, pinned build, controlled device or emulator, and owned accounts.
+Do not reuse credentials or data captured from another user.
+
+## Security Controls
+
+Least-privilege manifest/entitlements, sandbox-safe storage, input validation on deep links,
+WebView origin restrictions, and transport trust verified by the platform.
+
+## Evidence Requirements
+
+Show the local artifact, the cross-app or cross-user access path, and the before state.
+Absence of pinning is a hardening gap unless a downgraded trust decision is demonstrated.
+
+## False Positive
+
+A hardcoded public identifier, a debug build exception, or an unexported component with no
+reachable caller.
+
+## False Negative
+
+iOS app group sharing and Android content providers can be missed by static review alone;
+server behavior may hide a client-side defect.
+
+## Impact Analysis
+
+State affected local data, other apps reached, or privileged in-app action triggered. A
+server-side consequence is not required.
+
+## Lab Case Studies
+
+- Exported activity reached by a second owned app: local authorization boundary crossed.
+- Unencrypted token in app storage read by a test harness: local confidentiality failure.
+- Deep link reaching a protected screen without re-auth: client-side flow bypass.
+
+## Remediation
+
+Reduce exports, use platform keystores, validate deep-link input, and enforce privilege on
+the server where applicable.
+
+## Regression Testing
+
+Rebuild with the fix and replay the same intent, deep link and local-read case on a clean device.
+
+## References
+
+OWASP MASVS, OWASP MASTG, MITRE CWE; see `references/platforms/android/` and `ios/`.
+
 Applies to applications you are authorized to analyze. Static inspection of a test package
 is preferred; no credential reuse or real user data. Each row is a hypothesis, not a finding.
 

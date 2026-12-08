@@ -55,6 +55,7 @@ current step needs it. A reference never decides scope or severity on its own.
 | `zs.ref.foundations.evidence` | Evidence quality ladder | Deciding if proof is sufficient |
 | `zs.ref.standards.sources` | Verifiable external standards catalog | Citing CWE/OWASP/NIST/NVD/GHSA |
 | `zs.ref.standards.coverage` | Playbook to standard coverage map | Reviewing depth targets |
+| `zs.ref.standards.playbook` | Fifteen-section playbook standard | Authoring or reviewing a playbook |
 | `zs.ref.research.advisory` | Advisory applicability analysis | Handling CVE and patch status |
 | `zs.ref.correlation.method` | Parallel branch correlation | Merging P04 candidates with P05 leads |
 | `zs.ref.graph.attack-surface` | Static attack surface graph | Finding coverage gaps and provenance |

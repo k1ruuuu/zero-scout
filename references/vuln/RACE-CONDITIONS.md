@@ -8,6 +8,79 @@ domain: web
 
 # Race Condition Playbook
 
+## Overview
+
+A race occurs when concurrent operations observe the same shared state before either commits.
+The defect is in transaction isolation, not in the endpoint name.
+
+## Security Model
+
+Shared state (balance, coupon, approval, token) has an invariant that must hold across
+concurrent actors. Locks, idempotency keys and database isolation are controls, not proof.
+
+## Technical Background
+
+TOCTOU, lost updates, read-modify-write sequences and distributed consistency all produce
+races. A single-request idempotency key helps only if it is enforced atomically and scoped to
+the same resource.
+
+## Classification
+
+CL-RACE (CWE-362/CWE-367) in `zs.ref.taxonomy.registry`; money impact may also involve
+CL-BUSINESS.
+
+## Root Cause
+
+Check-then-act without atomic commitment, non-unique idempotency scope, or a lock that does
+not cover the full transaction.
+
+## Preconditions
+
+Owned fixtures, documented invariant, request budget from `zs.ref.enum.rate-limits`, and
+P06 tier 2 with an isolation_ref for any concurrent proof.
+
+## Security Controls
+
+Atomic compare-and-set, transactions with appropriate isolation, unique idempotency keys,
+distributed locks with correct scope and single-use enforcement in the data layer.
+
+## Evidence Requirements
+
+Show the invariant, the interleaving, the resulting duplicated state and the clean-state
+repeat. Presence of a key or lock alone is not evidence of safety.
+
+## False Positive
+
+A key/lock that is correctly atomic and scoped; a queue that serializes the operation; a UI
+disable that is backed by server enforcement.
+
+## False Negative
+
+Single-threaded replay may miss a distributed race; a lock may exist only at the gateway; an
+idempotency key may be per-session rather than per-resource.
+
+## Impact Analysis
+
+Quantify duplicated money, votes or approvals using owned fixtures only.
+
+## Lab Case Studies
+
+- Two owned coupon uses with non-atomic check: double redemption in lab.
+- Per-session key reused across resources: idempotency scope failure.
+- Approval endpoint without transaction isolation: duplicated state change.
+
+## Remediation
+
+Move enforcement into the atomic data-layer operation and scope keys to the resource.
+
+## Regression Testing
+
+Repeat the interleaving after the fix under the same budget and verify the invariant holds.
+
+## References
+
+MITRE CWE, OWASP ASVS, `zs.ref.foundations.invariants`.
+
 Rows are hypotheses, not findings.
 
 | Class | Signal | Boundary to prove | Safe observation | Kill criteria |

@@ -8,6 +8,80 @@ domain: web
 
 # Cryptographic Implementation Playbook
 
+## Overview
+
+Cryptographic failures come from using the wrong primitive or violating its contract, not
+from a primitive's name. Hashing, encryption, signing, MAC, KDF and authenticated encryption
+serve different purposes.
+
+## Security Model
+
+Keys, nonces, signatures and certificates are trust carriers. The boundary is broken when an
+actor can forge origin, predict a value, or decrypt content they should not read.
+
+## Technical Background
+
+Hashing is one-way integrity comparison; encryption provides confidentiality; signing proves
+origin; MAC authenticates with a shared key; KDF derives keys; AEAD binds ciphertext to
+integrity. Some algorithms require nonce uniqueness, not randomness.
+
+## Classification
+
+CL-CRYPTO in `zs.ref.taxonomy.registry` (CWE-327, CWE-330, CWE-347) and CL-AUTH-SESSION for
+token lifecycle failures.
+
+## Root Cause
+
+Algorithm confusion, weak randomness, nonce reuse, missing expiry/audience checks, poor key
+lifecycle and misplaced certificate trust.
+
+## Preconditions
+
+Owned tokens or ciphertexts, pinned source or configuration, and authorization for local
+decoding. Never forge a live token against another user.
+
+## Security Controls
+
+Algorithm allowlists, authenticated encryption, unique nonces per primitive rules, secure
+randomness, key rotation, expiry/audience validation and a managed certificate chain.
+
+## Evidence Requirements
+
+Show the decoded claim structure, the manipulated value and the server's observed decision.
+A decoded token alone is not proof.
+
+## False Positive
+
+A token without an expiry that is invalidated server-side; a repeated nonce in a primitive
+that only requires uniqueness and is unique in practice; a self-signed cert in a lab.
+
+## False Negative
+
+Signature verification may occur at a gateway; key material may be rotated; a MAC may cover
+only part of the payload.
+
+## Impact Analysis
+
+State which identity or data was exposed or forged and for how long the key or token remained valid.
+
+## Lab Case Studies
+
+- Token with `alg: none` rejected by server: control holds, no finding.
+- Reused nonce with AEAD in owned records: confidentiality failure candidate.
+- Expired token still accepted for an owned account: lifecycle failure.
+
+## Remediation
+
+Replace the primitive or its usage, rotate keys, enforce algorithm and claim checks centrally.
+
+## Regression Testing
+
+Replay the token and nonce cases after the fix, including gateway-level verification.
+
+## References
+
+OWASP ASVS, OWASP Cheat Sheet Series, MITRE CWE.
+
 Rows are hypotheses, not findings.
 
 | Class | Signal | Boundary to prove | Safe observation | Kill criteria |

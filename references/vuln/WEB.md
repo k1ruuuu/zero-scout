@@ -8,6 +8,89 @@ domain: web
 
 # Web Application Playbook
 
+## Overview
+
+Web vulnerabilities arise when a browser-facing component trusts input that crosses a
+boundary it was supposed to validate. This playbook is an entry point; load a deep-dive
+playbook when the mechanism matters.
+
+## Security Model
+
+The server holds assets (sessions, tenant data, money, files). The browser is an untrusted
+principal even when it belongs to a legitimate user. Trust boundaries exist at routing,
+authentication middleware, object lookup, rendering, and outbound fetch.
+
+## Technical Background
+
+Requests pass through proxy, framework routing, middleware, handler, data layer, and
+renderer. A control can be enforced at any layer; a mismatch between layers is a common
+source of boundary failures. DOM XSS, SSRF, and template injection have different sinks
+and therefore different evidence requirements.
+
+## Classification
+
+Use `zs.ref.taxonomy.registry` for class names and CWE hints. XSS → CWE-79, SSRF → CWE-918,
+CSRF → CWE-352, deserialization → CWE-502. A shared CWE does not make two classes identical.
+
+## Root Cause
+
+Missing or inconsistent enforcement at a trust boundary: client-supplied identity used for
+authorization, untrusted data treated as code, or server-side fetch destination trusted from
+request input.
+
+## Preconditions
+
+In-scope host, owned test accounts, authorization_ref, and a P03 surface map. State-changing
+proof requires P06 tier 2 with an isolation_ref; P04 stays read-only.
+
+## Security Controls
+
+Canonical input validation, output encoding by context, CSRF tokens with SameSite cookies,
+object-ownership checks in the data layer, fetch allowlists, secure cache keys, and a
+Content Security Policy that reduces the impact of injected markup.
+
+## Evidence Requirements
+
+Baseline response, one-variable change, both comparison contexts, redacted request/response
+pair, and a clean-state repeat. DOM and stored XSS need a control artifact showing the
+marker was not present before the change.
+
+## False Positive
+
+A version banner, missing header, reflected string without execution, or callback absence
+alone does not cross a boundary. Confirm the sink and the boundary before reporting.
+
+## False Negative
+
+Blind SSRF may not call back. Cached or stateful behavior can hide on the first run.
+A sanitizer in a wrapper outside the searched file can invalidate a source-only hypothesis.
+
+## Impact Analysis
+
+State who can do what to whom: another user's data, an authenticated action, or a changed
+server-side value. Quantify from owned test fixtures, never from production records.
+
+## Lab Case Studies
+
+- Stored marker in an owned profile rendered in another owned account's view: control artifact proves the marker was absent pre-write.
+- Object ID changed between two owned accounts: only B's object returned for A's session.
+- Fetch parameter pointed at an owned callback: request arrived, proving server-side egress.
+
+## Remediation
+
+Fix at the boundary: centralize object-ownership checks, encode by output context, restrict
+outbound destinations, and key cache entries by user or tenant.
+
+## Regression Testing
+
+Replay the same minimal PoC after the fix, confirm all seven validation gates, and check that
+the control is present in every route sharing the same handler.
+
+## References
+
+MITRE CWE, OWASP WSTG, OWASP ASVS, OWASP Cheat Sheet Series. Record exact versions in
+`references/standards/SOURCES.yaml`; do not infer compliance from a standard's name.
+
 Observation-oriented class guidance. A row is a hypothesis source, not a finding.
 
 | Class | Signal from surface | Boundary to prove | Safe observation | Kill criteria |

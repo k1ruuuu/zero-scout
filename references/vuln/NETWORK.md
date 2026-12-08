@@ -8,6 +8,83 @@ domain: network
 
 # Network / Internet Playbook
 
+## Overview
+
+Network findings come from exposed services, unsafe protocol configuration, and misplaced
+trust between network zones. A banner alone is not a finding.
+
+## Security Model
+
+Management plane and data plane have different trust requirements. Public listeners,
+internal segments, and administrative networks are separated by controls that should
+prevent an external actor from reaching management functions.
+
+## Technical Background
+
+Service discovery, TLS negotiation, DNS delegation, mail relay behavior and proxy routing
+each expose different observations. Public information, unsafe configuration, a crossed
+boundary, and demonstrable risk are four distinct levels; do not collapse them.
+
+## Classification
+
+Use `zs.ref.taxonomy.registry`: exposed service, default configuration, TLS/DNS weakness,
+or cloud misconfiguration (CL-CLOUD) with the appropriate CWE hint.
+
+## Root Cause
+
+Services bound to the wrong interface, missing authentication on management endpoints,
+legacy protocol defaults, or implicit trust between zones.
+
+## Preconditions
+
+Written scope covering the exact host and technique, P03 asset inventory, and read-only
+observation first. Active probes follow `zs.rules.active-safety`.
+
+## Security Controls
+
+Network segmentation, authenticated management plane, TLS with valid hostname, restricted
+relay, DNS transfer controls, and centralized logging of administrative access.
+
+## Evidence Requirements
+
+Separate (1) publicly visible service metadata from (2) unsafe configuration from (3) an
+observed anonymous read of protected data. Only level 3 supports a boundary claim.
+
+## False Positive
+
+Version exposure without a reachable affected path, an intentionally public service, or a
+default banner already changed by the owner.
+
+## False Negative
+
+Management interfaces behind a proxy can hide on the public address; a relay may be closed
+only to external senders; TLS mismatch may be resolved at a load balancer.
+
+## Impact Analysis
+
+Show that an unauthenticated or low-privilege actor reached a management function, internal
+data, or a trust relationship the design says should be inaccessible.
+
+## Lab Case Studies
+
+- Public admin panel with anonymous read of configuration: boundary crossed at management plane.
+- Open relay observed only from an owned sender: configuration risk, not yet external abuse.
+- NTLM challenge leaking an internal domain name: information disclosure with limited impact.
+
+## Remediation
+
+Restrict binding and segmentation, require authentication on management endpoints, remove
+legacy protocol defaults, and validate proxy forwarding rules.
+
+## Regression Testing
+
+Re-test the exact anonymous request after the fix and confirm that public metadata no
+longer includes internal topology.
+
+## References
+
+MITRE CWE, OWASP ASVS, NIST SSDF. Advisory applicability follows `zs.ref.research.advisory`.
+
 Read-only orientation and boundary hypotheses for exposed services. Version banners alone
 are never findings. Each row is a hypothesis, not a finding.
 

@@ -199,6 +199,8 @@ references:
     path: references/standards/SOURCES.yaml
   - id: zs.ref.standards.coverage
     path: references/standards/COVERAGE-MATRIX.yaml
+  - id: zs.ref.standards.playbook
+    path: references/standards/PLAYBOOK-STANDARD.md
   - id: zs.ref.research.advisory
     path: references/research/ADVISORY-ANALYSIS.md
   - id: zs.ref.platforms.root
