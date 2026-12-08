@@ -44,4 +44,4 @@ verification.
 
 ## License
 
-The `LICENSE` file is currently empty. Choose a license before distribution.
+No license file is included. Choose and add a license before distribution.

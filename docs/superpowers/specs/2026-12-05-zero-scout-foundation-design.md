@@ -27,7 +27,7 @@ model remains the customer's own model; Zero-Scout supplies capability, not infe
 - No deep `references/` content beyond index + glossary.
 - No fully functional Go scanner, TypeScript integration, or Bash automation.
 - No post-exploitation (Phase 07) or track-clearing (Phase 08) content — contracts only.
-- No decision about the repository `LICENSE` (currently empty; owner must choose).
+- No license file is included; the owner must choose one before distribution.
 
 ## 4. Architecture
 
@@ -125,7 +125,7 @@ All committed content is English. User-facing conversation may be in Indonesian.
 
 ## 10. Risks / decisions deferred
 
-- `LICENSE` is empty — owner must select a license.
+- No `LICENSE` file exists — owner must select a license.
 - Gemini CLI adapter currently relies on the universal `AGENTS.md`; a native adapter can be
   added later without changing the core.
 - Adapter files must stay thin as the framework grows; the boundary test enforces this.

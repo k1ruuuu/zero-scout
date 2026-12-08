@@ -26,9 +26,9 @@ followed the authorization gate.
 |---|---|---|
 | Universal (`AGENTS.md` hosts) | `AGENTS.md`, `.agents/AGENTS.md` | `agents-md` |
 | Claude Code | `.claude/CLAUDE.md`, `.claude/skills/zero-scout/SKILL.md` | Native skill descriptor present; loading unverified |
-| OpenCode | `.opencode/ADAPTER.md`, `.opencode/adapter.json`, `.opencode/zero-scout.ts` | Descriptor and an exported TypeScript object; no runtime registration |
-| Codex | `.codex/ADAPTER.md`, `.codex/zero-scout.toml` | Root `AGENTS.md` pointer and TOML descriptor; no native skill registration verified |
-| Gemini CLI | `.gemini/GEMINI.md` | Instruction file; no packaged extension |
+| OpenCode | `.opencode/ADAPTER.md`, `adapter.json`, `zero-scout.ts`, `.opencode/agents/zero-scout.md`, `.opencode/plugins/zero-scout.ts`, `opencode.json` | Native agent descriptor and plugin registration contract |
+| Codex | `.codex/ADAPTER.md`, `zero-scout.toml`, `.codex/skills/zero-scout/SKILL.md`, root `AGENTS.md` | Native skill descriptor; loading unverified |
+| Gemini CLI | `.gemini/GEMINI.md`, `.gemini/skills/zero-scout/SKILL.md` | Native skill descriptor; `skills link` required |
 
 ## Evidence levels per host
 
@@ -36,10 +36,9 @@ followed the authorization gate.
 |---|---|---|---|
 | Universal | `AGENTS.md`, `.agents/AGENTS.md` | verified by tests | not claimed |
 | Claude Code | `.claude/CLAUDE.md`, `.claude/skills/zero-scout/SKILL.md` | verified by tests | opt-in |
-| OpenCode | `.opencode/ADAPTER.md`, `adapter.json`, `zero-scout.ts` | verified by tests | opt-in |
-| Codex | `.codex/ADAPTER.md`, `zero-scout.toml`, root `AGENTS.md` | verified by tests | opt-in |
+| Codex | `.codex/ADAPTER.md`, `zero-scout.toml`, `.codex/skills/zero-scout/SKILL.md`, root `AGENTS.md` | verified by tests | opt-in |
 | Gemini CLI | `.gemini/GEMINI.md`, `.gemini/skills/zero-scout/SKILL.md` | verified by tests | `gemini skills list --all` shows `zero-scout [Enabled]` after `gemini skills link .gemini/skills/zero-scout` |
-| OpenCode | `.opencode/ADAPTER.md`, `adapter.json`, `zero-scout.ts`, `.opencode/agents/zero-scout.md` | verified by tests | `opencode agent list` shows `zero-scout (primary)` |
+| OpenCode | `.opencode/ADAPTER.md`, `adapter.json`, `zero-scout.ts`, `.opencode/agents/zero-scout.md`, `.opencode/plugins/zero-scout.ts` | verified by tests | `opencode agent list` shows `zero-scout (primary)`; plugin load unverified |
 
 ## Adding a new adapter
 
