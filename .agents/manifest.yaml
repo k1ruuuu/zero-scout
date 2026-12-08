@@ -128,6 +128,26 @@ references:
     path: references/vuln/MOBILE.md
   - id: zs.ref.vuln.iot
     path: references/vuln/IOT.md
+  - id: zs.ref.vuln.nday
+    path: references/vuln/NDAY-ZERODAY.md
+  - id: zs.ref.vuln.auth-session
+    path: references/vuln/AUTH-SESSION.md
+  - id: zs.ref.vuln.authz-idor
+    path: references/vuln/AUTHZ-IDOR.md
+  - id: zs.ref.vuln.business-logic
+    path: references/vuln/BUSINESS-LOGIC.md
+  - id: zs.ref.vuln.api
+    path: references/vuln/API-SECURITY.md
+  - id: zs.ref.vuln.cloud
+    path: references/vuln/CLOUD-INFRA.md
+  - id: zs.ref.vuln.race
+    path: references/vuln/RACE-CONDITIONS.md
+  - id: zs.ref.vuln.crypto
+    path: references/vuln/CRYPTOGRAPHY.md
+  - id: zs.ref.vuln.deserialization
+    path: references/vuln/DESERIALIZATION.md
+  - id: zs.ref.vuln.supply-chain
+    path: references/vuln/SUPPLY-CHAIN.md
   - id: zs.ref.audit.reachability
     path: references/audit/REACHABILITY.md
   - id: zs.ref.audit.patterns

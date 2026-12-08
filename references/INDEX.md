@@ -33,6 +33,16 @@ current step needs it. A reference never decides scope or severity on its own.
 | `zs.ref.vuln.network` | Network/Internet class playbook | Testing host and service surfaces |
 | `zs.ref.vuln.mobile` | Android/iOS class playbook | Testing app surfaces |
 | `zs.ref.vuln.iot` | IoT class playbook | Testing device surfaces |
+| `zs.ref.vuln.nday` | N-day and 0-day playbook | Checking known vulnerable components |
+| `zs.ref.vuln.auth-session` | Authentication and session playbook | Testing session lifecycle |
+| `zs.ref.vuln.authz-idor` | Authorization and IDOR playbook | Comparing owned user or tenant contexts |
+| `zs.ref.vuln.business-logic` | Business logic playbook | Testing price, coupon and workflow invariants |
+| `zs.ref.vuln.api` | API security playbook | Testing GraphQL, REST and deprecated versions |
+| `zs.ref.vuln.cloud` | Cloud and infrastructure playbook | Testing storage, metadata and orchestration |
+| `zs.ref.vuln.race` | Race condition playbook | Testing single-use and idempotency controls |
+| `zs.ref.vuln.crypto` | Cryptographic implementation playbook | Reviewing token and cipher handling |
+| `zs.ref.vuln.deserialization` | Deserialization playbook | Reviewing object loaders and XML parsers |
+| `zs.ref.vuln.supply-chain` | Supply chain playbook | Reviewing dependencies and CI artifacts |
 | `zs.rules.source-evidence` | Commit pinning and reachability evidence | Recording a source lead |
 | `zs.phase.source-audit` | Source auditing methodology | Running P05 |
 | `zs.ref.audit.reachability` | Entry points, call paths, and gating | Verifying a source lead |
