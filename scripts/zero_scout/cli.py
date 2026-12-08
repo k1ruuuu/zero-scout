@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import sqlite3
 import sys
 
 import yaml
@@ -13,6 +14,7 @@ from .local_input import read_local_yaml
 from .manifest import load_manifest, registry_entries
 from .review import review_bundle
 from .scope import evaluate_scope
+from .state import read_checkpoint, save_checkpoint, serialize
 from .validate import adapter_files, validate
 
 
@@ -34,6 +36,16 @@ def main(argv: list[str] | None = None) -> int:
         ("review-bundle", "check an offline evidence bundle and its references"),
     ):
         commands.add_parser(name, help=text).add_argument("path", type=Path)
+    save = commands.add_parser("state-save", help="append a local review checkpoint")
+    save.add_argument("database", type=Path)
+    save.add_argument("path", type=Path)
+    save.add_argument("--expected-revision", required=True, type=int)
+    resume = commands.add_parser("state-resume", help="read and verify a saved review checkpoint")
+    resume.add_argument("database", type=Path)
+    resume.add_argument("--revision", type=int)
+    output = resume.add_mutually_exclusive_group()
+    output.add_argument("--evidence-id", help="write the selected saved evidence bytes to stdout")
+    output.add_argument("--checkpoint-input", action="store_true", help="output an editable state-save input")
 
     args = parser.parse_args(argv)
     try:
@@ -43,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
         message = f"invalid YAML at line {mark.line + 1}" if mark is not None else "invalid YAML"
     except (UnicodeError, RecursionError):
         message = "invalid text encoding or excessive document nesting"
-    except (OSError, ValueError) as exc:
+    except (OSError, sqlite3.Error, ValueError) as exc:
         message = str(exc)
     print(f"ERROR {message}", file=sys.stderr)
     return 1
@@ -56,6 +68,20 @@ def dispatch(args: argparse.Namespace) -> int:
     if args.command == "review-bundle":
         normalized, _ = review_bundle(read_local_yaml(args.path), args.path.parent)
         print(serialize(normalized))
+        return 0
+    if args.command == "state-save":
+        checkpoint = save_checkpoint(args.database, read_local_yaml(args.path), args.path.parent,
+                                     expected_revision=args.expected_revision)
+        print(json.dumps({key: checkpoint[key] for key in ("engagement_id", "revision", "saved_at")}))
+        return 0
+    if args.command == "state-resume":
+        checkpoint = read_checkpoint(args.database, args.revision, evidence_id=args.evidence_id)
+        if isinstance(checkpoint, bytes):
+            sys.stdout.buffer.write(checkpoint)
+        elif args.checkpoint_input:
+            print(serialize({key: checkpoint[key] for key in ("state_version", "engagement_id", "progress", "bundle")}))
+        else:
+            print(serialize(checkpoint))
         return 0
 
     data = load_manifest()
