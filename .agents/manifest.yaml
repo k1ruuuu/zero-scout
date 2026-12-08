@@ -152,6 +152,8 @@ references:
     path: references/reporting/SEVERITY-ARGUMENTS.md
   - id: zs.ref.correlation.method
     path: references/correlation/CORRELATION.md
+  - id: zs.ref.graph.attack-surface
+    path: references/graph/ATTACK-SURFACE-GRAPH.md
 
 contracts:
   - id: zs.contract.skill
@@ -191,6 +193,8 @@ contracts:
     path: .agents/contracts/cleanup-schema.yaml
     template: templates/cleanup-record.md
     template_fields: [generated_at, authorization_ref, id, session_ref, cleanup_owner, verification_method, status, completed_at, verification_ref, artifacts_removed, notes, next_action]
+  - id: zs.schema.attack-graph
+    path: .agents/contracts/attack-graph-schema.yaml
   - id: zs.schema.dedup
     path: .agents/contracts/dedup-schema.yaml
     template: templates/dedup-inventory.md

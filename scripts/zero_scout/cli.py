@@ -11,6 +11,7 @@ import yaml
 from .dedup import deduplicate, load_inventory as load_dedup
 from .documents import VALIDATORS
 from .findings import load_findings, render_finding
+from .graph import build_graph, load_bundle
 from .local_input import read_local_yaml
 from .manifest import load_manifest, registry_entries
 from .review import review_bundle
@@ -35,6 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("dedup", help="fingerprint findings for duplicate review").add_argument("path", type=Path)
     commands.add_parser("adapters", help="list and verify registered agent adapters")
     commands.add_parser("versions", help="check component and adapter version compatibility")
+    commands.add_parser("graph", help="build an attack surface graph from a review bundle").add_argument("path", type=Path)
     for name, text in (
         ("scope-check", "evaluate owner-supplied scope metadata offline"),
         ("review-bundle", "check an offline evidence bundle and its references"),
@@ -144,6 +146,16 @@ def dispatch(args: argparse.Namespace) -> int:
             for error in errors:
                 print(f"ERROR {error}", file=sys.stderr)
             return 1
+        return 0
+
+    if args.command == "graph":
+        bundle = load_bundle(args.path)
+        try:
+            result = build_graph(bundle.get("documents", bundle) if isinstance(bundle, dict) else bundle)
+        except ValueError as exc:
+            print(f"ERROR {exc}", file=sys.stderr)
+            return 1
+        print(json.dumps(result, sort_keys=True))
         return 0
 
     if args.command == "versions":
