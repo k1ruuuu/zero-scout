@@ -13,6 +13,7 @@ while collecting proof.
 
 - Discovery: `.agents/AGENTS.md` (universal) + this file.
 - Universal contract: `.agents/AGENTS.md`.
-- Output: `zs.schema.finding` and `templates/`.
+- Workflows: `workflows/core-loop.yaml`, `workflows/phase-graph.yaml`.
+- Output: `zs.schema.finding` via `templates/finding.md`.
 
 No rules, severity scale, or workflow is defined in this adapter.

@@ -14,6 +14,7 @@ any active testing. Validate with `zs.rules.validation` and capture with
 - Discovery: `.agents/AGENTS.md` (universal) + this file.
 - Config: `adapter.json`.
 - Tool placeholder: `zero-scout.ts` (pointers only, no analysis logic).
-- Output: `zs.schema.finding` and `templates/`.
+- Workflows: `workflows/core-loop.yaml`, `workflows/phase-graph.yaml`.
+- Output: `zs.schema.finding` via `templates/finding.md`.
 
 No rules, severity scale, or workflow is defined in this adapter.

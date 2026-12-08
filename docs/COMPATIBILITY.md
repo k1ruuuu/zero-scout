@@ -1,9 +1,18 @@
 # Multi-Agent Compatibility
 
 Zero-Scout keeps all security methodology in `skills/zero-scout/` and exposes it through
-thin host adapters. Repository checks verify pointers and configuration syntax. They do
-not prove that an installed host discovers an adapter, loads any rules or workflows, or
-enforces authorization. No host is end-to-end verified.
+thin host adapters. Two evidence levels are distinguished:
+
+- **L0 — repository contract** (verified by `pytest`): the host has a discovery entry, that
+  entry points to the canonical skill, authorization rule, registered workflows, and output
+  schema, and contains no authorization bypass instruction.
+- **L1 — live host smoke** (opt-in): an installed host is actually invoked with a prompt and
+  must print the canonical skill ID and path. Enable with `ZS_HOST_LIVE_TESTS=1` and provide
+  `ZS_HOST_<HOST>_CMD` (and optionally `ZS_HOST_<HOST>_AUTH_CMD`) as a non-interactive
+  command template.
+
+L0 does **not** prove that an installed host discovers, loads, or enforces anything. L1 is
+skipped by default. A full workflow run (L2) is not claimed.
 
 ## Compatibility matrix
 
@@ -14,6 +23,16 @@ enforces authorization. No host is end-to-end verified.
 | OpenCode | `.opencode/ADAPTER.md`, `.opencode/adapter.json`, `.opencode/zero-scout.ts` | Descriptor and an exported TypeScript object; no runtime registration |
 | Codex | `.codex/ADAPTER.md`, `.codex/zero-scout.toml` | Root `AGENTS.md` pointer and TOML descriptor; no native skill registration verified |
 | Gemini CLI | `.gemini/GEMINI.md` | Instruction file; no packaged extension |
+
+## Evidence levels per host
+
+| Host | Repository entry | L0 | L1 |
+|---|---|---|---|
+| Universal | `AGENTS.md`, `.agents/AGENTS.md` | verified by tests | not claimed |
+| Claude Code | `.claude/CLAUDE.md`, `.claude/skills/zero-scout/SKILL.md` | verified by tests | opt-in |
+| OpenCode | `.opencode/ADAPTER.md`, `adapter.json`, `zero-scout.ts` | verified by tests | opt-in |
+| Codex | `.codex/ADAPTER.md`, `zero-scout.toml`, root `AGENTS.md` | verified by tests | opt-in |
+| Gemini CLI | `.gemini/GEMINI.md` | verified by tests | opt-in |
 
 ## Adding a new adapter
 
