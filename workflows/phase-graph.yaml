@@ -3,6 +3,44 @@ name: zero-scout-phase-graph
 version: 0.1.0
 canonical_source: true
 skill: zs.core
+entry_workflow: zs.workflow.core-loop
+
+transitions:
+  - from: P01
+    to: P02
+    condition: authorization and scope document exist
+  - from: P02
+    to: P03
+    condition: in-scope asset inventory exists
+  - from: P03
+    to: P04
+    condition: surface map exists
+  - from: P03
+    to: P05
+    condition: authorized repository and pinned commit exist
+  - from: P04
+    to: P06
+    via: zs.workflow.correlation
+    condition: correlation record is usable
+  - from: P05
+    to: P06
+    via: zs.workflow.correlation
+    condition: correlation record is usable
+  - from: P06
+    to: P07
+    condition: optional post-validation access is explicitly authorized
+  - from: P07
+    to: P08
+    condition: access session ended
+  - from: P08
+    to: P09
+    condition: cleanup verified or no access was used
+  - from: P06
+    to: P09
+    condition: finding passed validation; no optional access used
+  - from: P09
+    to: P10
+    condition: submission gate passed or human owner requested a report
 
 phases:
   - id: P01
@@ -10,6 +48,7 @@ phases:
     status: active
     built: true
     entry: skills/zero-scout/SKILL.md
+    workflow: workflows/core-loop.yaml
     deliverable: one canonical skill and three canonical rules
 
   - id: P02
@@ -100,6 +139,7 @@ phases:
     name: Multi-Agent Compatibility
     status: available
     built: true
+    layer: integration
     depends_on: [P01]
     entry: docs/COMPATIBILITY.md
     deliverable: thin adapters for Codex, Claude Code, OpenCode, Gemini CLI, and universal hosts

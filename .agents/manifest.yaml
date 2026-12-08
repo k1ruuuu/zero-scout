@@ -220,6 +220,7 @@ phases:
     name: Core Skill Architecture
     status: active
     skill: zs.core
+    workflow: zs.workflow.core-loop
   - id: P02
     name: Reconnaissance Engine
     status: available
@@ -271,6 +272,7 @@ phases:
   - id: P11
     name: Multi-Agent Compatibility
     status: available
+    layer: integration
     entry: docs/COMPATIBILITY.md
 
 compatibility:

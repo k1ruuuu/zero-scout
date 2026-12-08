@@ -27,6 +27,31 @@ def audit_metadata(manifest: dict, graph: dict, workflows: dict[str, dict]) -> l
     phases = phase_index(manifest, 'manifest')
     graph_phases = phase_index(graph, 'phase graph')
     path_by_id = {row['id']: row['path'] for row in manifest.get('workflows', []) if 'id' in row and 'path' in row}
+
+    entry = graph.get('entry_workflow')
+    if not isinstance(entry, str) or entry not in path_by_id:
+        errors.append('phase graph: entry_workflow is not registered')
+    elif phases.get('P01', {}).get('workflow') != entry:
+        errors.append('phase graph: entry_workflow must be the P01 workflow')
+
+    transitions = graph.get('transitions')
+    if not isinstance(transitions, list) or not transitions:
+        errors.append('phase graph: transitions must be a nonempty list')
+    else:
+        for index, row in enumerate(transitions):
+            label = f'transition[{index}]'
+            if not isinstance(row, dict):
+                errors.append(f'{label}: transition must be a mapping')
+                continue
+            for field in ('from', 'to'):
+                value = row.get(field)
+                if not isinstance(value, str) or value not in graph_phases or value == 'P11':
+                    errors.append(f'{label}: invalid {field} phase')
+            via = row.get('via')
+            if via is not None and (not isinstance(via, str) or via not in path_by_id):
+                errors.append(f'{label}: via is not a registered workflow')
+            if not isinstance(row.get('condition'), str) or not row['condition'].strip():
+                errors.append(f'{label}: condition is required')
     canonical_paths = {row['id']: row['path'] for row in manifest.get('canonical', []) if 'id' in row and 'path' in row}
     kinds = {
         'rules': {row['id'] for row in manifest.get('canonical', []) if row.get('kind') == 'rule'},
@@ -69,6 +94,9 @@ def audit_metadata(manifest: dict, graph: dict, workflows: dict[str, dict]) -> l
         pending = {item: deps - leaves for item, deps in pending.items() if item not in leaves}
 
     for identifier, workflow in workflows.items():
+        truth = workflow.get('source_of_truth')
+        if truth is not None and truth != 'zs.graph.phases':
+            errors.append(f'{identifier}: source_of_truth must be zs.graph.phases')
         if workflow.get('id') != identifier:
             errors.append(f'{identifier}: YAML ID does not match registry')
         phase = workflow.get('phase')
