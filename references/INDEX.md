@@ -43,6 +43,8 @@ current step needs it. A reference never decides scope or severity on its own.
 | `zs.ref.vuln.crypto` | Cryptographic implementation playbook | Reviewing token and cipher handling |
 | `zs.ref.vuln.deserialization` | Deserialization playbook | Reviewing object loaders and XML parsers |
 | `zs.ref.vuln.supply-chain` | Supply chain playbook | Reviewing dependencies and CI artifacts |
+| `zs.rules.adaptive-strategy` | Failure classification and pivot rules | After a hypothesis fails |
+| `zs.ref.research.adaptive` | Decision order and anti-patterns | Choosing the next research branch |
 | `zs.rules.source-evidence` | Commit pinning and reachability evidence | Recording a source lead |
 | `zs.phase.source-audit` | Source auditing methodology | Running P05 |
 | `zs.ref.audit.reachability` | Entry points, call paths, and gating | Verifying a source lead |

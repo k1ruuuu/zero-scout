@@ -63,6 +63,8 @@ a candidate on assumption.
   means the finding is not submittable.
 - **Confabulation is not a finding.** Model-generated explanations are hypotheses until
   observed in the target.
+- **Adapt after failure.** Apply `zs.rules.adaptive-strategy`; never replay an unchanged
+  attempt or raise a PoC tier just to force success.
 - **Stop on ambiguity.** Unknown scope, unstable target, or insufficient authorization:
   stop and report the blocker.
 - **Low-hanging fruit first, but not exclusively.** Check trivial misconfigurations, then

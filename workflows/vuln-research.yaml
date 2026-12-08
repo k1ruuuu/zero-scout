@@ -8,6 +8,7 @@ rules:
   - zs.rules.authorization
   - zs.rules.active-safety
   - zs.rules.hypothesis-discipline
+  - zs.rules.adaptive-strategy
 schema: zs.schema.candidate
 consumes: [zs.schema.surface]
 produces: [zs.schema.candidate]
@@ -28,6 +29,8 @@ steps:
     input: eligible surfaces
     output: one or more hypotheses with a named boundary per surface
     gate: class is routed from an observed surface; source-only leads stay weak
+    on_fail: reclassify using zs.ref.vuln.index
+    strategy: zs.rules.adaptive-strategy
     references: [zs.ref.vuln.index, zs.ref.vuln.web, zs.ref.vuln.network, zs.ref.vuln.mobile, zs.ref.vuln.iot]
 
   - id: V03
@@ -42,6 +45,8 @@ steps:
     input: approved observation plan
     output: observed responses from both comparison contexts
     gate: both sides recorded; only one relevant property differs
+    on_fail: classify failure and pivot; never replay an unchanged attempt
+    strategy: zs.rules.adaptive-strategy
 
   - id: V05
     name: CANDIDATE CLASSIFICATION

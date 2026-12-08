@@ -54,6 +54,9 @@ canonical:
   - id: zs.rules.finding-dedup
     kind: rule
     path: skills/zero-scout/rules/FINDING-DEDUP.md
+  - id: zs.rules.adaptive-strategy
+    kind: rule
+    path: skills/zero-scout/rules/ADAPTIVE-STRATEGY.md
   - id: zs.rules.post-exploitation-scope
     kind: rule
     path: skills/zero-scout/rules/POST-EXPLOITATION-SCOPE.md
@@ -174,6 +177,8 @@ references:
     path: references/correlation/CORRELATION.md
   - id: zs.ref.graph.attack-surface
     path: references/graph/ATTACK-SURFACE-GRAPH.md
+  - id: zs.ref.research.adaptive
+    path: references/research/ADAPTIVE-STRATEGY.md
 
 contracts:
   - id: zs.contract.skill
