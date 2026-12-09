@@ -118,6 +118,8 @@ Reference: [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725.html), [NIST SP 800
 
 ## References
 
+For GCM-specific key/IV requirements consult [NIST SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final) (2007 final edition; consult revision status and applicable requirements).
+
 OWASP ASVS, OWASP Cheat Sheet Series, MITRE CWE.
 
 Rows are hypotheses, not findings.

@@ -42,6 +42,8 @@ Maintain defense in depth: application-level typed query binding, server-owned a
 
 ## References
 
+- [NGINX project](https://nginx.org/en/): server and reverse proxy roles.
+
 - [OWASP CRS project](https://owasp.org/projects/crs): rule collection and project scope.
 - [OWASP ModSecurity developer guide](https://devguide.owasp.org/en/09-operations/03-modsecurity/): engine and deployment configuration context.
 - [OWASP Virtual Patching](https://cheatsheetseries.owasp.org/cheatsheets/Virtual_Patching_Cheat_Sheet.html): compensating control lifecycle.

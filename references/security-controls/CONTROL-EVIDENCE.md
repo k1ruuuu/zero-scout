@@ -48,4 +48,5 @@ Record explicit uncertainty, scope and control evidence. Verify valid behavior a
 
 - [RFC 9110 sections 15.5.4 and 15.5.7](https://www.rfc-editor.org/rfc/rfc9110.html).
 - [RFC 6585 section 4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4).
+- [NIST SP 800-53A Rev. 5](https://csrc.nist.gov/Pubs/sp/800/53/a/r5/final), assessment methods; release 5.2.0 is noted on the publication page.
 - [NIST RMF assessment step](https://csrc.nist.gov/projects/risk-management/about-rmf/assess-step).
