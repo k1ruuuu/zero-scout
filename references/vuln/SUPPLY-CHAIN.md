@@ -24,6 +24,14 @@ SBOM records dependencies; provenance records how an artifact was built; signing
 identity to bytes; lockfiles pin transitive versions; reproducible builds allow independent
 verification. CI permissions and transitive dependencies expand the trust surface.
 
+### Build integrity and dependency lifecycle
+
+Separate package identity, resolved artifact, source commit and build output. A lockfile records resolution but does not automatically authenticate the contents of every artifact. Use approved registries, immutable references where supported, verification of expected publisher and integrity metadata, and controlled dependency updates. An SBOM describes components; provenance describes how an artifact was produced; signing binds an artifact or statement to an identity under a defined trust policy. They are complementary.
+
+CI/CD should use least-privilege workflow permissions, isolated runners where appropriate, protected branches and review of changes to build logic. Avoid placing credentials in logs or artifacts and use short-lived identities. Evaluate transitive dependencies and vendor advisories by applicability, not by name similarity alone. Review build reproducibility as a separate property from source review.
+
+Local regression and release checks should verify expected lockfile resolution, pinned build references, artifact digests and signature/provenance policy. Record tool versions and non-sensitive metadata. Never publish a test package to a third-party registry or claim a namespace as a demonstration.
+
 ## Classification
 
 CL-SUPPLY (CWE-829/CWE-494) in `zs.ref.taxonomy.registry`; attach CL-NDAY for a known advisory.
@@ -37,6 +45,8 @@ CI permissions and unverified artifacts.
 
 Authorized repository and registry metadata, pinned commit, and no package publishing or
 namespace claim. Active tests can affect unrelated systems and need explicit written scope.
+
+**Phase boundary:** P04 is read-only and limited to authorized source/configuration review or already supplied redacted observations. State-changing checks, if required, are P06 only, with explicit written authorization, isolation, owner review and cleanup obligations. No live exploitation, credential reuse, real user data or destructive activity is authorized by this playbook.
 
 ## Security Controls
 

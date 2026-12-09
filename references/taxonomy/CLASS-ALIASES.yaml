@@ -28,3 +28,33 @@ aliases:
   typosquat: CL-SUPPLY
   n-day: CL-NDAY
   zero-day: CL-NDAY
+  'idor / bola': CL-AUTHZ-OBJECT
+  sql-injection: CL-SQL
+  sqli: CL-SQL
+  nosql-injection: CL-NOSQL
+  command-injection: CL-CMD
+  os-command-injection: CL-CMD
+  ssti: CL-SSTI
+  server-side-template-injection: CL-SSTI
+  http-request-parsing: CL-HTTP-PARSING
+  http-request-smuggling: CL-HTTP-PARSING
+  prototype-pollution: CL-PROTOTYPE
+  path-traversal: CL-PATH
+  directory-traversal: CL-PATH
+  file-upload: CL-UPLOAD
+  unrestricted-file-upload: CL-UPLOAD
+  cors: CL-CORS
+  cors-misconfiguration: CL-CORS
+  host-header-handling: CL-HOST
+  host-header: CL-HOST
+  cache-isolation: CL-CACHE
+  open-redirect: CL-REDIRECT
+  configuration: CL-CONFIG
+  framework-configuration: CL-CONFIG
+  mobile-platform: CL-MOBILE
+  insecure-local-storage: CL-MOBILE
+  exported-component: CL-MOBILE
+  iot-control: CL-IOT
+  firmware-integrity: CL-IOT
+  network-configuration: CL-NETWORK
+  exposed-service: CL-NETWORK

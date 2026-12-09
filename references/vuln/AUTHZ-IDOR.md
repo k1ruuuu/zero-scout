@@ -24,6 +24,14 @@ Checks may live in routing middleware, controller, service, query layer or objec
 A check in one layer does not guarantee coverage in another. Direct object references and
 function routes fail differently.
 
+### Policy modeling and implementation
+
+A policy decision relates subject, action, resource and context. RBAC groups permissions by role, ABAC considers attributes such as ownership and tenant, and relationship-based policy expresses relationships such as project membership. The policy should specify intended grants, denials, exceptions and inheritance. A role name alone does not prove privilege. Authentication middleware cannot replace authorization at a resource or operation.
+
+Prefer deny by default, explicit ownership and tenant constraints in data access, consistent decisions across list/detail/export operations, and allowlisted input/output fields. Avoid using caller-provided tenant or identity fields as authoritative context. Shared objects and delegation may be legitimate; owner-approved policy is the baseline. Mass assignment is distinct from object authorization: the set of fields that can be changed should be explicit.
+
+Create local policy regression fixtures for owner, authorized collaborator, unrelated user, expired membership and administrative role. Check both allowed and denied outcomes and ensure no unrelated records appear. Record only synthetic identifiers and policy version; use findings for policy violations, not for differences in legitimate permissions.
+
 ## Classification
 
 CL-AUTHZ-OBJECT (CWE-639) and CL-AUTHZ-FUNCTION (CWE-862/CWE-863) in
@@ -38,6 +46,8 @@ inherited permission that should not apply to the current role or tenant.
 
 Two owned identities or tenants, in-scope object IDs, clean sessions and a documented
 expected permission model.
+
+**Phase boundary:** P04 is read-only and limited to authorized source/configuration review or already supplied redacted observations. State-changing checks, if required, are P06 only, with explicit written authorization, isolation, owner review and cleanup obligations. No live exploitation, credential reuse, real user data or destructive activity is authorized by this playbook.
 
 ## Security Controls
 
@@ -89,7 +99,7 @@ Rows are hypotheses, not findings.
 | Object-level IDOR | Object ID in path, query or body | Authorization: user A reads/writes user B object | Compare owned test accounts A and B on the same object ID | Both accounts only see their own objects |
 | Function-level bypass | Admin or internal route | Authorization: low-privilege role reaches privileged action | Request route as owned low-privilege account | Denied consistently |
 | Tenant isolation gap | Tenant ID or organization header | Tenant: cross-organization data returned | Use two owned test tenants | Server scopes query to authenticated tenant |
-| Mass assignment | Extra fields accepted on profile or order | Integrity: client sets privileged field | Submit inert extra field on owned account | Server ignores or rejects unknown fields |
+| Mass assignment | Extra fields accepted on profile or order | Integrity: client sets privileged field | Review field allowlist and local synthetic regression fixtures | Server ignores or rejects unknown fields |
 
 Record both sides of every comparison. Write impact requires PoC tier 2 with an
 `isolation_ref` per `zs.rules.poc-discipline`.

@@ -24,6 +24,16 @@ Android uses exported components, intents, providers and permissions; iOS uses e
 app groups, Keychain, universal links and URL schemes. WebViews and certificate pinning
 change how content and transport trust are decided.
 
+### Android security model
+
+Android isolates apps with UIDs and permissions. An exported component is an intentional IPC entry point only if its caller and permitted operation match the design. Prefer non-exported components for internal functionality and enforce permissions plus object-level authorization where sharing is intended. Review intent and URI handling, provider grants, backup policy, app-specific storage, Keystore-backed key protection and the release manifest. A key held by Android Keystore is not a substitute for access control over plaintext data. Consult [Android component access control](https://developer.android.com/privacy-and-security/risks/access-control-to-exported-components) and the platform guide in references/platforms/android/.
+
+### iOS security model
+
+Review entitlements, signing, App Groups, Keychain access groups, Data Protection classes, Universal Links, custom URL schemes and WKWebView configuration separately. App Groups permit intentional sharing, so a shared container is not automatically a defect. Keychain accessibility must match the application's background and unlock requirements. ATS is a transport policy; optional pinning depends on the threat model and service lifecycle. Server-side authorization remains necessary for remote operations but is independent of local confidentiality. See references/platforms/ios/.
+
+For both platforms, compare release versus debug build settings, target OS, backup behavior and device threat model before making claims. Regression evidence should include the build identity and a clean, controlled device. A modified or rooted device is not evidence of an ordinary unprivileged app's access without an appropriate threat model.
+
 ## Classification
 
 Use `zs.ref.taxonomy.registry` and the platform directories. Local data exposure is a valid
@@ -31,13 +41,15 @@ boundary crossing; CWE hints are supporting metadata, not the class itself.
 
 ## Root Cause
 
-Over-broad component export, missing local encryption, trusting deep-link input, or assuming
+Over-broad component export, inadequate local data protection, trusting deep-link input, or assuming
 client-held privilege flags are authoritative.
 
 ## Preconditions
 
 Authorized test package, pinned build, controlled device or emulator, and owned accounts.
 Do not reuse credentials or data captured from another user.
+
+**Phase boundary:** P04 is read-only and limited to authorized source/configuration review or already supplied redacted observations. State-changing checks, if required, are P06 only, with explicit written authorization, isolation, owner review and cleanup obligations. No live exploitation, credential reuse, real user data or destructive activity is authorized by this playbook.
 
 ## Security Controls
 
@@ -91,7 +103,7 @@ is preferred; no credential reuse or real user data. Each row is a hypothesis, n
 | Exported component | Activity, service, or provider exported in manifest | Authorization: external app triggers internal action | Read manifest/entitlements; observe which components are exported | Exported component has no privileged capability |
 | Deep link / URL scheme | Custom scheme or universal link handler | Authentication/authorization: external link reaches protected flow | Open inert test links on a controlled device | Handler validates origin and requires authenticated session |
 | Hardcoded secret | Key, token, or endpoint string in package | Authentication: a live credential grants unintended access | Extract and classify locally; never authenticate with it | Value is a public identifier or already rotated/inactive |
-| Insecure local storage | Plaintext file, database, or preferences | Tenant: another local app or backup can read session data | Inspect test-device storage owned by the tester | Data encrypted or sandbox-protected |
+| Insecure local storage | Plaintext file, database, or preferences | Tenant: another local app or backup can read session data | Inspect test-device storage owned by the tester | Data protection appropriate to documented local threat model |
 | WebView / JS bridge | WebView with exposed bridge or file access | Integrity: remote content reaches native privileged calls | Review authorized source/config; observe with inert local page | Bridge restricted to trusted origins |
 | Certificate pinning / ATS | Pin set or transport exceptions | Authentication: interception changes a trust decision | Document configuration from the package | Absence of pinning alone is a hardening gap, not a finding; show a downgraded trust decision |
 | Client-side authorization | Role or entitlement flags held in the app | Authorization: client flag controls server behavior | Compare server responses with different owned accounts | Server re-checks entitlements on every request |

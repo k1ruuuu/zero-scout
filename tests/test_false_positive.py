@@ -32,7 +32,7 @@ def test_idempotency_key_presence_is_not_proof():
 
 
 def test_unknown_patch_status_is_insufficient_evidence():
-    text = read_text("references/vuln/NDAY-ZERODAY.md")
+    text = read_text("references/research/NDAY-ZERODAY.md")
     assert "mark insufficient evidence, do not kill" in text
 
 

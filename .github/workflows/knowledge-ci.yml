@@ -1,0 +1,31 @@
+name: Offline knowledge integrity
+
+on:
+  push:
+    branches:
+      - fix/zero-scout-knowledge-review
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Configure SHA-256 repository format
+        run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - name: Verify checked-out commit
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install offline review dependencies
+        run: python -m pip install -r scripts/requirements.txt pytest
+      - name: Run repository checks
+        run: bash scripts/checks.sh

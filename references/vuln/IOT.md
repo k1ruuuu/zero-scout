@@ -25,6 +25,14 @@ Local web interfaces, MQTT/CoAP, OTA pipelines, debug ports and device-to-cloud 
 each have different trust assumptions. Secure boot and hardware roots of trust determine
 whether firmware integrity claims are meaningful.
 
+### Device lifecycle and safety
+
+Separate device, physical interface, local network, update service and cloud account boundaries. Secure provisioning binds unique device identity to the intended owner and supports revocation and safe re-enrollment. A firmware signature protects authenticity only when verified with a trusted key before use; secure boot and rollback protection protect different lifecycle stages. Update failure behavior and recovery must preserve safety and availability.
+
+Design debug interfaces for the production threat model, use least-privilege broker/topic policies and protect sensitive local configuration. Network isolation is defense in depth, not a replacement for authentication when physical or network adversaries are in scope. Review data sensitivity, consent, retention and device-to-cloud authorization separately.
+
+Use owner-supplied firmware metadata and synthetic device configurations in an isolated environment. Check expected version and signature policy, safe update rejection, owner transfer and credential lifecycle without operating real actuators or changing production firmware. Physical safety hazards require specialist review and stop conditions.
+
 ## Classification
 
 Use `zs.ref.taxonomy.registry` with CL-CLOUD for cloud linkage and CL-NDAY for known firmware
@@ -39,6 +47,8 @@ and debug interfaces enabled in production builds.
 
 Owned device or lab instance, written scope covering physical testing, and an isolated
 network. Do not disrupt production devices.
+
+**Phase boundary:** P04 is read-only and limited to authorized source/configuration review or already supplied redacted observations. State-changing checks, if required, are P06 only, with explicit written authorization, isolation, owner review and cleanup obligations. No live exploitation, credential reuse, real user data or destructive activity is authorized by this playbook.
 
 ## Security Controls
 

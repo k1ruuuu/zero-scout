@@ -24,6 +24,14 @@ TOCTOU, lost updates, read-modify-write sequences and distributed consistency al
 races. A single-request idempotency key helps only if it is enforced atomically and scoped to
 the same resource.
 
+### Concurrency, atomicity and consistency
+
+A race exists when an outcome depends on the ordering of operations accessing shared state. Define the protected invariant and the transaction boundary before attributing a defect. A database isolation level, row lock, compare-and-set operation, uniqueness constraint and idempotency policy solve different problems. A lock is meaningful only when every writer respects it and the protected state is covered. An idempotency key must have a documented scope, retention policy and consistent association with the committed operation.
+
+Distributed services add delivery retries and uncertain outcomes: distinguish at-least-once delivery from application-level duplicate effects. Keep ledger changes and deduplication state consistent, and use reconciliation where external operations cannot share a transaction. TOCTOU describes a separation between a check and subsequent use; not every intermittent error is a race.
+
+Use deterministic local concurrency tests with controlled scheduling and synthetic state to verify invariants. Check final database state and audit records, not response order. Do not use production load, real payments, or indiscriminate parallel requests as evidence.
+
 ## Classification
 
 CL-RACE (CWE-362/CWE-367) in `zs.ref.taxonomy.registry`; money impact may also involve
@@ -38,6 +46,8 @@ not cover the full transaction.
 
 Owned fixtures, documented invariant, request budget from `zs.ref.enum.rate-limits`, and
 P06 tier 2 with an isolation_ref for any concurrent proof.
+
+**Phase boundary:** P04 is read-only and limited to authorized source/configuration review or already supplied redacted observations. State-changing checks, if required, are P06 only, with explicit written authorization, isolation, owner review and cleanup obligations. No live exploitation, credential reuse, real user data or destructive activity is authorized by this playbook.
 
 ## Security Controls
 
@@ -85,7 +95,7 @@ Rows are hypotheses, not findings.
 
 | Class | Signal | Boundary to prove | Safe observation | Kill criteria |
 |---|---|---|---|---|
-| Double redemption | Coupon, credit, gift card endpoint | Money: single-use value consumed twice | Understand sequence from owned test fixtures | Key or lock present but atomicity and scope still unverified |
+| Double redemption | Coupon, credit, gift card endpoint | Money: single-use value consumed twice | Understand sequence from owned test fixtures | Atomicity and scope independently verified; key presence alone leaves atomicity and scope still unverified |
 | Double approval | Approval or vote endpoint | Integrity: one identity counted twice | Use distinct owned test accounts | Server enforces one action per identity |
 | Token reuse race | One-time token endpoint | Authentication: token accepted twice | Inspect token lifecycle in owned account | Token invalidated atomically |
 

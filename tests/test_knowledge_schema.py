@@ -1,5 +1,5 @@
 from zero_scout.manifest import load_manifest
-from zero_scout.validate import frontmatter, read_text
+from zero_scout.validate import frontmatter, read_text, load_yaml_file
 
 FOUNDATIONS = {
     "zs.ref.foundaries.boundaries": "Security Boundaries",
@@ -21,10 +21,16 @@ def test_foundations_are_canonical_and_substantive():
         assert len(text.splitlines()) >= 20
 
 
-def test_standards_catalog_has_no_generated_urls():
-    text = read_text("references/standards/SOURCES.yaml")
-    assert "http://" not in text and "https://" not in text
-    assert "MITRE-CWE" in text and "OWASP-ASVS" in text and "NIST-SSDF" in text
+def test_standards_catalog_has_authoritative_https_sources():
+    from urllib.parse import urlparse
+    sources = load_yaml_file("references/standards/SOURCES.yaml")["sources"]
+    domains = {"cwe.mitre.org", "asvs.owasp.org", "owasp.org", "mas.owasp.org",
+               "cheatsheetseries.owasp.org", "csrc.nist.gov", "nvd.nist.gov", "github.com"}
+    for row in sources:
+        url = urlparse(row["url"])
+        assert url.scheme == "https" and url.hostname in domains
+        assert row["version_note"]
+    assert {"MITRE-CWE", "OWASP-ASVS", "NIST-SSDF"} <= {row["id"] for row in sources}
 
 
 def test_platform_and_framework_contexts_exist():

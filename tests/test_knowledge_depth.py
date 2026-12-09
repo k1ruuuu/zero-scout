@@ -16,7 +16,7 @@ PLAYBOOKS = [
     "zs.ref.vuln.api", "zs.ref.vuln.auth-session", "zs.ref.vuln.authz-idor",
     "zs.ref.vuln.business-logic", "zs.ref.vuln.cloud", "zs.ref.vuln.crypto",
     "zs.ref.vuln.deserialization", "zs.ref.vuln.nday", "zs.ref.vuln.race",
-    "zs.ref.vuln.supply-chain",
+    "zs.ref.vuln.supply-chain", "zs.ref.vuln.xxe",
 ]
 
 
@@ -37,6 +37,7 @@ def test_playbook_has_all_fifteen_sections_in_order(identifier):
 def test_playbook_is_substantive(identifier):
     text = playbook_text(identifier)
     assert len(text.splitlines()) >= 60, identifier
+    assert "P04 is read-only" in text and "P06" in text
     assert "False Positive" in text and "False Negative" in text
 
 

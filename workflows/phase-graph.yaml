@@ -40,7 +40,7 @@ transitions:
     condition: cleanup verified or no access was used
   - from: P06
     to: P09
-    condition: finding passed validation; no optional access used
+    condition: finding passed validation; no optional access used and no cleanup remains required
   - from: P09
     to: P10
     condition: submission gate passed or human owner requested a report

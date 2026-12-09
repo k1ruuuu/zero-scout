@@ -132,7 +132,7 @@ references:
   - id: zs.ref.vuln.iot
     path: references/vuln/IOT.md
   - id: zs.ref.vuln.nday
-    path: references/vuln/NDAY-ZERODAY.md
+    path: references/research/NDAY-ZERODAY.md
   - id: zs.ref.vuln.auth-session
     path: references/vuln/AUTH-SESSION.md
   - id: zs.ref.vuln.authz-idor
@@ -149,6 +149,8 @@ references:
     path: references/vuln/CRYPTOGRAPHY.md
   - id: zs.ref.vuln.deserialization
     path: references/vuln/DESERIALIZATION.md
+  - id: zs.ref.vuln.xxe
+    path: references/vuln/XXE.md
   - id: zs.ref.vuln.supply-chain
     path: references/vuln/SUPPLY-CHAIN.md
   - id: zs.ref.audit.reachability
