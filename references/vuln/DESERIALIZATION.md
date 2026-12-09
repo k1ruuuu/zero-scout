@@ -32,6 +32,14 @@ In Python avoid untrusted pickle and use safe data loaders; in PHP prefer JSON a
 
 For remediation, migrate data formats with explicit compatibility handling; avoid silently falling back to unsafe legacy loading when the new format is rejected. Add local regression tests for accepted valid data, rejected unknown types and bounded malformed inputs without executing commands or accessing external resources. See [OWASP Deserialization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet).
 
+### Serialization contracts and runtime semantics
+
+A data-only representation should describe permitted fields and values; application code should decide how to construct domain objects. Native object serialization may include type identity, object graph semantics and runtime behavior. Polymorphic data binding can be legitimate when the accepted types are explicit and appropriate to the application. Prefer a restrictive schema with versioned compatibility and bounded size/depth; validate the resulting domain invariants after parsing.
+
+Distinguish authenticity of serialized bytes from safety of their interpretation. A valid signature establishes a property under a particular key and verification policy; it does not make a loader safe, establish all producer behavior or guarantee appropriate domain state. A safe data format does not automatically prevent resource exhaustion or application-level logic defects.
+
+Language-specific considerations differ: Python data-only loaders and native object reconstruction are distinct; Java native serialization and explicit DTO binding have different trust models; .NET serializer behavior depends on library configuration and supported runtime; PHP native object handling differs from explicit JSON mapping. Evaluate the exact supported API and effective configuration. XML external resolution belongs to the dedicated XML playbook.
+
 ## Classification
 
 CL-DESERIALIZATION (CWE-502) and CL-XXE (CWE-611) are separate classes. Use `zs.ref.taxonomy.registry`
@@ -53,6 +61,19 @@ observation. Command execution proof belongs to P06 tier 3.
 
 Type allowlists, signed and validated payloads, disabled external entities, parser hardening
 and serialization format minimization.
+
+### Defensive serialization matrix
+
+| Control | Expected property | Evidence | Local regression |
+|---|---|---|---|
+| Format selection | Data-only where feasible | Interface contract | Valid synthetic data accepted |
+| Type restriction | Only application-approved types | Serializer settings and schema | Unknown type rejected |
+| Shape validation | Required fields and bounded structure | Versioned schema | Invalid shapes rejected |
+| Domain validation | Business invariants preserved | Construction policy | Invalid domain state not accepted |
+| Integrity/authenticity | Verified where required by protocol | Key policy and trust design | Synthetic integrity checks |
+| Migration | No unsafe compatibility fallback | Versioned format policy | Unsupported legacy format rejected |
+
+A function name in source is insufficient evidence of unsafe behavior; identify its role in a documented interface and configuration. A type restriction must be reviewed against the permitted types, not presumed safe because an allowlist exists.
 
 ## Evidence Requirements
 
@@ -86,6 +107,12 @@ Replace object serialization with data-only formats and enforce a restrictive sc
 ## Regression Testing
 
 Replay the inert marker and entity cases after the fix with the pinned library version.
+
+### Case judgment and fix strategy
+
+An invented service reads a trusted internal configuration format and a separate user-submitted data format. A source inventory shows a native serializer, but does not establish which interface uses it. Keep applicability uncertain until owner-reviewed architecture identifies the relevant input and loader policy. If the untrusted interface uses unrestricted reconstruction contrary to its design, replace it with explicit data mapping, version the migration and keep local tests for legitimate historical data. No executable behavior, external resource retrieval or command execution is needed to assess the corrective control.
+
+Reference: [OWASP Deserialization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html), plus installed runtime/library documentation.
 
 ## References
 

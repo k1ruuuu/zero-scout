@@ -31,6 +31,14 @@ Define explicit request and response schemas, maximum sizes and documented cost 
 
 Regression checks cover role-based expected outcomes, schema conformance, intentional public fields, backward compatibility and removal or equal protection of retired versions. Use mock services and fixed fixtures for resource-budget assertions; never infer unbounded availability impact from a single expensive operation.
 
+### Contract and transport independence
+
+An API contract defines shape and semantics; it cannot by itself establish identity or permission. REST exposes operations through HTTP semantics, GraphQL through fields/resolvers, gRPC through service methods, and WebSocket through a connection plus subsequent messages. The owner should identify the enforcement points for each transport and how authorization context is established, refreshed and revoked. Gateway policy is useful for broad access and quotas, but service-level resource and field policy remains essential.
+
+Schema conformance includes type, presence, range and size constraints; semantic constraints depend on the business domain. Treat upstream service and webhook data as untrusted unless an explicit authenticated trust relationship and validation contract say otherwise. Webhook integrity, freshness and deduplication serve different purposes. Version inventories should include deployment ownership, intended consumers, support state and equivalent controls for still-supported versions.
+
+Resource control uses owner-defined cost and size budgets. Per-identity quotas, overall service capacity, pagination bounds and application timeouts address different failure modes. A valid expensive operation does not itself demonstrate an availability failure. Use local budget models and supplied metrics rather than stress testing external endpoints.
+
 ## Classification
 
 CL-API in `zs.ref.taxonomy.registry`; CWE hints are supporting metadata and may overlap with
@@ -52,6 +60,21 @@ read-only probe.
 
 Field-level authorization, strict schema validation, allowlisted origins, webhook signatures,
 per-method rate limits and an API inventory with lifecycle ownership.
+
+### API control coverage
+
+| Risk family (OWASP 2023) | Design control | Regression artifact |
+|---|---|---|
+| API1/API3/API5 authorization | Object, field and function policy | Local permission decision matrix |
+| API2 authentication | Verified identity and credential lifecycle | Synthetic authentication state tests |
+| API4 resource consumption | Explicit cost, size and timeout budgets | Local bounded-input contract tests |
+| API6 sensitive business flows | Owner-defined invariant and allowed workflow | Synthetic transition tests |
+| API7 outbound request policy | Constrained destinations and service identity | Mock outbound policy tests |
+| API8 configuration | Reviewed effective deployment policy | Configuration snapshot assertions |
+| API9 inventory | Approved version inventory and retirement process | Contract coverage per supported version |
+| API10 upstream trust | Response validation and authenticated integrations | Mock upstream success and rejection cases |
+
+API risk categories are broad descriptions, not one-to-one CWE mappings. A case may involve several controls; identify the primary root cause and cite evidence for each distinct impact.
 
 ## Evidence Requirements
 
@@ -86,6 +109,12 @@ retire shadow versions.
 ## Regression Testing
 
 Test each transport and version after the fix, including batched queries and subscriptions.
+
+### Evidence interpretation
+
+An invented API exposes a public product field and a restricted internal cost field. The schema lists both. That schema is inventory evidence, not proof of unauthorized disclosure. A local test report with documented role policy and actual synthetic field visibility can establish whether the control holds. The owner should test authorized clients as well as denied field access and preserve compatibility for legitimate consumers. No external requests are needed.
+
+Reference: [OWASP API Security Top 10 2023](https://owasp.org/projects/api-security-project/) and [ASVS 5.0.0](https://asvs.owasp.org/downloads/).
 
 ## References
 

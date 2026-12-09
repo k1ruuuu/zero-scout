@@ -28,3 +28,28 @@ precede them, but it is not a substitute for the reasoning material.
 
 Depth targets are in `references/standards/COVERAGE-MATRIX.yaml`. This structure improves
 reasoning; it does not by itself guarantee technical accuracy.
+
+## Advanced acceptance criteria
+
+Level 4 is a human-reviewed content quality target, not OWASP ASVS Level 4 (ASVS uses its
+own verification levels). A playbook should demonstrate the following independently:
+
+| Dimension | Advanced acceptance criterion |
+|---|---|
+| Technical background | Explains mechanisms, trust assumptions, and multiple implementation contexts |
+| Control design | Names control ownership, enforcement location, limitations, and design tradeoffs |
+| Classification | Separates root cause, class, symptom, and publication status; avoids unsupported CWE assignments |
+| Evidence | Defines expected policy, positive/negative evidence, uncertainty and deployment applicability |
+| Remediation | Corrects the responsible control and preserves legitimate functionality |
+| Regression | Provides specific local control assertions and synthetic cases, with no live target activity |
+| Sources | Uses authoritative, versioned guidance; maps specific claims to relevant provisions when verified |
+
+Rate each dimension 0 (absent), 1 (introductory), 2 (foundational), 3 (intermediate),
+4 (advanced), or 5 (expert). Require every dimension to reach at least 4 before claiming
+Level 4 for an individual playbook. Record reviewer, commit, source edition, outstanding
+uncertainty and review date. Structural checks are only a necessary condition.
+
+The matrices added to the playbooks are control coverage guidance. They do not authorize
+additional testing, prescribe live-target probes or claim that a reviewed system is secure.
+For model evaluation, use held-out synthetic evidence, independent reviewer labels, and
+score incorrect findings, unsupported conclusions and missed uncertainty separately.

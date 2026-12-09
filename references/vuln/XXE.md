@@ -20,6 +20,14 @@ The application owns the XML parser configuration and permitted resource resolve
 
 XML supports document type definitions and entity references; libraries vary in whether they resolve external resources and support schema or XInclude processing. Safe configuration depends on the exact API, parser version and effective resolver. XML parsing can also consume resources; availability controls are separate from external-resource policy.
 
+### XML trust contracts
+
+An XML document can be well-formed without satisfying the application's schema or security policy. Parsing, validation, transformation and inclusion may involve separate libraries and resource-resolution settings. DTD, entity resolution, schema imports and XInclude are different features; restrictive configuration for one parser instance does not automatically apply to another component.
+
+For services that do not require external resources, prefer a parser configuration that disables unnecessary document features and uses a resolver that denies external access. Where a legitimate schema or transformation requires references, define approved local resources and explicit resolution policy. Resource bounds are separate from external access and should cover document size and implementation-supported limits. The owner should identify the exact parser API and version rather than assume defaults.
+
+A parser may be used in a local import utility, a web service, a message processor or a document transformation pipeline. Document which configuration is effective in each context. XML support is not itself a vulnerability, and a parse exception does not prove that a resource was accessed.
+
 ## Classification
 
 CL-XXE, CWE-611. Use the actual observed weakness and do not classify all XML errors as XXE.
@@ -35,6 +43,18 @@ Review the pinned parser version, owning component, trusted configuration and in
 ## Security Controls
 
 Disable DTD processing and external entity resolution where not required. Use restrictive resolvers and explicitly managed local schemas for legitimate needs. Apply bounded document sizes and parser resource limits, and keep dependencies supported.
+
+### Parser control matrix
+
+| Component | Expected control | Owner evidence | Offline regression |
+|---|---|---|---|
+| Document parser | Unnecessary DTD and external resolution disabled | Effective parser factory configuration | Mock resolver receives no prohibited requests |
+| Schema validation | Approved local schemas and explicit resolver | Schema provenance and validation policy | Valid fixture accepted; unavailable external dependency rejected |
+| Transformation | Controlled resource resolution | Transformation configuration | Local synthetic resource policy enforced |
+| Inclusion | Explicitly required and constrained features | Feature settings | Unsupported include rejected |
+| Resource handling | Bounded processing according to policy | Parser limits and service contract | Local bounded-input unit tests |
+
+Use a mocked resolver and synthetic resources only. Do not read actual files, internal metadata, credentials or contact external endpoints. Evidence of a mock's decision supports the tested configuration, not necessarily the production deployment.
 
 ## Evidence Requirements
 
@@ -63,6 +83,12 @@ Centralize restrictive parser creation, disable unnecessary XML features, use su
 ## Regression Testing
 
 Use offline tests with a mocked resolver and synthetic documents. Assert expected valid input succeeds, denied external resolution remains denied and resource limits are enforced. No outbound traffic or real files are needed.
+
+### Case interpretation
+
+A fictitious XML import service requires a local schema but forbids network resolution. The owner provides a unit report demonstrating accepted valid local documents and rejection of unsupported resource requests. This supports the local control for the tested parser instance. A second transformation component has no supplied configuration: record missing coverage rather than extending the first result to it. Remediation should centralize restrictive settings and inventory all XML-consuming components, then validate legitimate documents still work.
+
+Reference: [OWASP XML External Entity Prevention](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html) and [MITRE CWE-611](https://cwe.mitre.org/data/definitions/611.html).
 
 ## References
 

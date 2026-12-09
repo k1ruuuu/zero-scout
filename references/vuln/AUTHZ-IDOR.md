@@ -32,6 +32,14 @@ Prefer deny by default, explicit ownership and tenant constraints in data access
 
 Create local policy regression fixtures for owner, authorized collaborator, unrelated user, expired membership and administrative role. Check both allowed and denied outcomes and ensure no unrelated records appear. Record only synthetic identifiers and policy version; use findings for policy violations, not for differences in legitimate permissions.
 
+### Policy semantics and enforcement placement
+
+Express authorization as a decision over subject, resource, action and context. The owner should define the source of each attribute, especially tenant, membership and resource ownership. An RBAC role may permit a category of operation while a relationship or attribute limits which resources are eligible. Inheritance must be explicit: organization membership, project sharing, delegation and temporary access are not interchangeable.
+
+A policy enforcement point obtains a decision from a local or central policy decision component. The application must bind that decision to the actual operation and resource. Data filtering, object retrieval, field selection, bulk operations and asynchronous tasks may have different enforcement points. A decision cached for efficiency must be invalidated according to the membership and revocation policy. Default deny is preferable for unknown subjects, actions or resources.
+
+Separate field-level access from object access and mass assignment from general input validation. A legitimate collaborator can have limited field visibility or edit permissions. Administrative cross-tenant access may be intentional, narrowly scoped and audited. Never infer policy from a naming convention or HTTP status alone.
+
 ## Classification
 
 CL-AUTHZ-OBJECT (CWE-639) and CL-AUTHZ-FUNCTION (CWE-862/CWE-863) in
@@ -53,6 +61,19 @@ expected permission model.
 
 Server-side object ownership checks, centralized policy decision points, field-level
 authorization, deny-by-default inheritance and tenant scoping in the query layer.
+
+### Synthetic authorization matrix
+
+| Context | Intended read | Intended edit | Review condition |
+|---|---|---|---|
+| Owner | Yes | Yes, permitted fields | Positive control |
+| Read-only collaborator | Yes | No | Permission scope preserved |
+| Unrelated member | No | No | Object isolation |
+| Member of another tenant | No | No | Tenant isolation |
+| Expired grant | No | No | Revocation effective under owner policy |
+| Service identity | As explicitly granted | As explicitly granted | Workload privilege is not user privilege |
+
+The matrix is a fictitious example; substitute owner-approved policy rather than assuming these defaults. Review local policy test outputs for both decisions and resulting data scope. A status difference is not necessarily an authorization failure; a successful response can still contain only permitted public data. Evidence should record a policy revision and synthetic resource identity, not real customer information.
 
 ## Evidence Requirements
 
@@ -87,6 +108,12 @@ Move decisions to a centralized policy layer and scope every query by the authen
 ## Regression Testing
 
 Replay both identities after the fix and test each related route that shares the helper.
+
+### Remediation design and tradeoffs
+
+Central policies improve consistency but can introduce availability dependencies and stale decisions. Fail-closed behavior for sensitive operations and documented cache invalidation should be explicit. Database tenant predicates or row-level security can provide defense in depth, but application authorization remains necessary for operation-specific decisions. Prefer reusable policy tests with positive and negative fixtures over route-specific patches that hide symptoms. Verify asynchronous work uses an appropriate service authority and cannot accidentally inherit an unrelated user's context.
+
+Reference: [OWASP ASVS 5.0.0](https://asvs.owasp.org/downloads/) and [OWASP API Security Top 10 2023](https://owasp.org/projects/api-security-project/), particularly API1, API3 and API5 as risk categories rather than proof of noncompliance.
 
 ## References
 

@@ -31,6 +31,14 @@ Use authoritative server data for prices, currency, rounding and authorization. 
 
 Regression tests should use synthetic orders and ledgers, deterministic rounding, explicit state transitions and no real payments. Verify that normal flows succeed and invalid transitions fail without leaving inconsistent records. Prefer transaction-level assertions of final state over a success response alone.
 
+### Formalize business invariants
+
+Business correctness is defined by the owner-approved domain rules, not by the request structure. Describe each entity with a lifecycle, authoritative data sources, allowed actors, permissible transitions and side effects. Separate state invariants (what must be true at rest), transition invariants (what must be true before and after a change) and conservation invariants (what quantity may move between records but cannot appear or disappear unexpectedly).
+
+For monetary data, use a documented currency and precision model; decide how discounts, rounding, taxation, refunds and adjustments are represented. A successful refund may legitimately differ from a purchase total according to policy. Preserve auditability for manual overrides. A transition that is valid in one state may not be valid in another; avoid relying on client UI state or cached eligibility as the authority.
+
+For entitlements, invitations and approvals, define ownership, grant lifetime, use limits and the conditions for revocation. Distinguish validation, authorization and transactional commitment. In asynchronous systems, define when an operation is accepted, committed, retried, reconciled or compensated. The system may be temporarily inconsistent while still satisfying a documented eventual invariant.
+
 ## Classification
 
 CL-BUSINESS (CWE-840) in `zs.ref.taxonomy.registry`; distinguish money, integrity and
@@ -52,6 +60,19 @@ controlled-state test.
 
 Server-side recomputation, role-conditioned transitions, single-use tokens, quantity bounds,
 idempotency and an audit trail for state changes.
+
+### Domain invariant examples (fictional)
+
+| Domain | Owner-defined rule | Control design | Local regression assertion |
+|---|---|---|---|
+| Orders | Price computed from approved catalog and discount policy | Server-owned pricing calculation | Expected synthetic total equals committed total |
+| Inventory | Reserved quantity cannot exceed available units | Atomic reservation and reconciliation | Quantities remain conserved |
+| Entitlement | Grant only valid during its approved lifetime | Server-enforced lifecycle | Expired grant not accepted |
+| Approval | Only eligible decision-makers can approve | State transition and role policy | Unauthorized transitions leave state unchanged |
+| Refund | Refund amount follows documented ledger rules | Validated ledger operation | Final ledger reconciles with approved adjustment |
+| Invitation | One grant maps to intended recipient and use policy | Explicit binding and atomic consumption | Duplicate local event does not create extra grant |
+
+Amounts and identities must be synthetic. Review the final domain state and audit records, not just response status. The existence of an idempotency key does not prove these invariants.
 
 ## Evidence Requirements
 
@@ -84,6 +105,12 @@ Enforce invariants in the domain service and derive all client values from serve
 ## Regression Testing
 
 Replay each transition after the fix and confirm rejected values are not persisted.
+
+### Remediation tradeoffs and evidence
+
+If an invented order fixture computes a different total from an independently specified owner rule, first verify rounding and permitted adjustments. A mismatch without the authoritative rule is inconclusive. If the mismatch violates a confirmed invariant, move the decision to the authoritative service and use transactional tests for all legitimate paths, including retries and cancellations. Preserve audit trails for financial changes. Do not use real purchases or irreversible side effects to gather evidence.
+
+Reference: [OWASP ASVS 5.0.0](https://asvs.owasp.org/downloads/) as a requirements framework; the application's approved business policy remains the primary authority for domain invariants.
 
 ## References
 
