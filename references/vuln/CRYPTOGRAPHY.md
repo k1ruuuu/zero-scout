@@ -33,6 +33,14 @@ Key management includes generation, storage, access control, rotation, retiremen
 
 Use approved library test vectors and synthetic keys in local unit tests. Assert rejection of invalid authentication tags, expired credentials where required by the protocol, and incorrect trust context. Keep raw keys, plaintext and production token material outside evidence records.
 
+### Select the correct primitive and trust context
+
+A collision-resistant digest identifies data with probabilistic uniqueness; it does not authenticate a message without an appropriate trust mechanism. A MAC authenticates data using a shared secret, while a digital signature supports verification with a public key under a defined trust model. Encryption provides confidentiality; authenticated encryption additionally protects integrity of covered data. Password verification has different cost and storage requirements from key derivation for an encryption protocol.
+
+Nonce requirements are algorithm-specific. Some authenticated-encryption constructions require uniqueness under a key; others impose unpredictability or additional constraints. Key/nonce lifecycle must be considered across processes, restarts and deployments. Additional authenticated data can bind metadata to ciphertext, but it is not automatically confidential. Prefer reviewed protocol libraries and documented algorithm profiles instead of composing primitives independently.
+
+Key custody includes generation, permitted operations, storage, rotation, versioning, backup and destruction. Separate key purpose and environment; a key identifier is not a secret. A certificate trust decision includes identity and validation policy, not simply whether bytes can be decrypted. A token format can be cryptographically valid yet unacceptable for a particular application context.
+
 ## Classification
 
 CL-CRYPTO in `zs.ref.taxonomy.registry` (CWE-327, CWE-330, CWE-347) and CL-AUTH-SESSION for
@@ -54,6 +62,19 @@ decoding. Never forge a live token against another user.
 
 Algorithm allowlists, authenticated encryption, unique nonces per primitive rules, secure
 randomness, key rotation, expiry/audience validation and a managed certificate chain.
+
+### Cryptographic verification matrix
+
+| Purpose | Control | Owner evidence | Offline regression |
+|---|---|---|---|
+| Password verification | Suitable password KDF with documented policy | Configuration and migration design | Synthetic valid/invalid credential behavior |
+| Data encryption | Approved authenticated encryption and nonce policy | Library profile and key lifecycle | Published library vectors and local integrity checks |
+| Message authenticity | Appropriate MAC/signature with context binding | Verification policy and key ownership | Wrong synthetic trust context rejected |
+| Token validation | Explicit expected algorithm and claims | Protocol contract and library settings | Local verification outcomes for synthetic fixtures |
+| Transport identity | Trusted anchors and intended service identity | TLS policy and certificate lifecycle | Local trust-policy tests |
+| Key management | Scoped key operations, rotation and retirement | Key metadata without key material | Rotation/retirement behavior with mock key provider |
+
+Do not implement production cryptography in review fixtures. Use vetted libraries, published vectors and mock key management. Record exact version and policy; a test passing in a mock does not certify a deployment.
 
 ## Evidence Requirements
 
@@ -87,6 +108,12 @@ Replace the primitive or its usage, rotate keys, enforce algorithm and claim che
 ## Regression Testing
 
 Replay the token and nonce cases after the fix, including gateway-level verification.
+
+### Impact and uncertainty
+
+A local report showing a repeated nonce is not enough to quantify confidentiality impact without knowing the primitive, key context and operation. Likewise, a visible public key is not a leaked secret. If deployment configuration or key lifecycle is absent, describe the uncertainty and request non-secret owner evidence. Corrections may require a versioned migration, re-encryption, retirement of old keys and rollback planning. Verify compatibility without preserving an unsafe fallback.
+
+Reference: [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725.html), [NIST SP 800-63B-4](https://csrc.nist.gov/pubs/sp/800/63/B/4/final) for authentication-specific requirements and [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) for implementation guidance.
 
 ## References
 

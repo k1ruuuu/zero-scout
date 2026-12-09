@@ -37,6 +37,16 @@ Treat authentication, authorization and rendering as separate responsibilities. 
 
 See [OWASP Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html) and RFC 9112 for HTTP message framing.
 
+### Control architecture: parsing, interpretation and trust
+
+Web systems contain several independent interpreters: the HTTP stack, URL parser, database query engine, template engine, browser DOM and sometimes a process launcher. Treat each grammar separately. Validation establishes a permitted data shape; parameter binding preserves data/code separation; contextual output encoding preserves the intended interpretation at a rendering sink. One control is not a universal substitute for another.
+
+HTTP framing must have consistent semantics across ingress, proxy and origin. The owner should document protocol translation, message size limits, supported versions, and handling of invalid or ambiguous messages. Canonicalization must happen before policy decisions, with the same interpretation used for routing and authorization. Do not send ambiguous messages to shared systems as a control check.
+
+Browser protections are also distinct. CSP limits certain execution paths but does not replace contextual output handling. SameSite cookies reduce some cross-site credential flows but do not express application intent. CORS governs cross-origin browser reads rather than server-side authorization. Cache policy must cover private responses and shared intermediaries; disabling application caching does not necessarily change CDN policy.
+
+An outbound fetch feature should apply an explicit destination and resource policy, enforce it consistently throughout the request lifecycle, and use constrained network identity. Process invocation should prefer a library API; a fixed process interface and validated arguments are separate from privilege containment. For object merges, make permitted properties explicit and distinguish own properties from inherited state.
+
 ## Classification
 
 Use `zs.ref.taxonomy.registry` for class names and CWE hints. XSS → CWE-79, SSRF → CWE-918,
@@ -60,6 +70,22 @@ proof requires P06 tier 2 with an isolation_ref; P04 stays read-only.
 Canonical input validation, output encoding by context, CSRF tokens with SameSite cookies,
 object-ownership checks in the data layer, fetch allowlists, secure cache keys, and a
 Content Security Policy that reduces the impact of injected markup.
+
+### Control verification matrix
+
+| Control family | Expected implementation | Owner-supplied evidence | Independent regression invariant |
+|---|---|---|---|
+| SQL and NoSQL | Typed query parameters and allowlisted structure | Reviewed query adapter and schema | Valid queries preserve results; unsupported fields rejected |
+| XSS and templates | Fixed template source and context-specific output handling | Renderer contract and local DOM test report | Synthetic text stays data across each supported output context |
+| CSRF | Intent validation for browser credential flows | Route policy, token lifecycle and cookie configuration | Legitimate action permitted; missing intent denied in local fixture |
+| SSRF | Approved destinations and constrained service identity | Effective destination policy and network design | Mock transport receives only policy-approved destinations |
+| Path and upload | Confined storage, type and size policy | Storage mapping and access rules | Local fixture cannot address resources outside its allowed root |
+| HTTP parsing | Consistent strict parser policy | Proxy/origin configuration and integration report | Invalid messages rejected by owner-maintained local harness |
+| Cache and CORS | Explicit origin and sharing policy | Effective CDN and response policy | Private synthetic records never reused across identities |
+| Prototype pollution | Explicit schema mapping and own-property decisions | Merge library and data model | Unexpected object properties rejected or ignored without changing policy |
+| Process execution | Fixed executable interface and bounded privileges | Process abstraction and deployment identity | Mock launcher receives only approved typed arguments |
+
+Framework variation matters: server-rendered and SPA applications can have different output contexts; reverse proxies and serverless gateways may own different parts of request normalization. Establish the effective deployment topology, not just framework defaults. Evidence of an intentional public response is different from evidence of an unauthorized read.
 
 ## Evidence Requirements
 
@@ -97,6 +123,12 @@ outbound destinations, and key cache entries by user or tenant.
 
 Replay the same minimal PoC after the fix, confirm all seven validation gates, and check that
 the control is present in every route sharing the same handler.
+
+### Decision and remediation review
+
+Example: an invented customer portal stores a public product description and a private order note. A local report shows the public description is rendered to every customer; a separate report shows private notes scoped to their owners. Sharing the first is expected and says nothing about the second. If only a source snippet or missing header is supplied, record the actual control uncertainty, not a confirmed finding. If a private synthetic note appears outside its defined policy in a local fixture, the owner can trace and correct the responsible control, then verify authorized reads still work. Apply regression checks to all paths sharing the affected control.
+
+References for control selection: [OWASP ASVS 5.0.0](https://asvs.owasp.org/downloads/) (requirements, not certification), [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) and [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html) (HTTP/1.1 framing).
 
 ## References
 
