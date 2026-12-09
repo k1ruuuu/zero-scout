@@ -14,6 +14,8 @@ Authorization: {authorization_ref}
 | Boundary | {boundary} |
 | Status | {status} |
 | Confidence | {confidence} |
+| Control observation (optional) | {control_observation} |
+| Supplied control evidence reference (optional) | {control_evidence_ref} |
 
 ## Hypothesis
 

@@ -269,7 +269,7 @@ contracts:
   - id: zs.schema.candidate
     path: .agents/contracts/candidate-schema.yaml
     template: templates/candidate.md
-    template_fields: [generated_at, surface_ref, authorization_ref, id, surface_id, class, domain, hypothesis, boundary, status, confidence, observed_evidence, next_action, notes, validation_ref]
+    template_fields: [generated_at, surface_ref, authorization_ref, id, surface_id, class, domain, hypothesis, boundary, status, confidence, observed_evidence, next_action, notes, validation_ref, control_observation, control_evidence_ref]
   - id: zs.schema.source-lead
     path: .agents/contracts/source-lead-schema.yaml
     template: templates/source-lead.md

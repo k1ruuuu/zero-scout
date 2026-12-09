@@ -24,9 +24,9 @@ The outcome of an observation and lifecycle status of a vulnerability candidate 
 | Independently verified path absent in assessed configuration | not-reachable | Restrict to pinned build/environment |
 | Hypothesis contradicted by adequate evidence | false-positive | Record reason and evidence |
 | Missing authorization | authorization-required | Stop; no additional active interaction |
-| Local evidence demonstrates policy violation | confirmed | Explicitly label local context; not a production finding |
+| Local evidence demonstrates policy violation | local-policy-violation | Explicitly label local context; not a production finding |
 
-A control decision can be positive evidence about that control while leaving a different hypothesis unresolved. A candidate must not be promoted from an unresolved observation alone. All existing validation requirements remain mandatory. A local synthetic case must not be represented as production evidence.
+A control decision can be positive evidence about that control while leaving a different hypothesis unresolved. When a candidate records `control_observation`, also record `control_evidence_ref`. Unresolved, blocked, authorization-required and local-only outcomes must remain hypotheses. Expected-behavior and false-positive may be killed with independent evidence and notes. A candidate must not be promoted from an unresolved observation alone. Historical records without these optional fields are still accepted, and a metadata reference is not proof of artifact authenticity. All existing validation requirements remain mandatory. A local synthetic case must not be represented as production evidence.
 
 ## Response semantics and uncertainty
 

@@ -24,7 +24,7 @@ The following examples are invented, self-contained evidence judgments, not live
 | Ledger | Two logs, one committed record under single-effect policy | expected-behavior for ledger | Logs are not duplicate effects |
 | Missing scope | Owner has not authorized additional activity | authorization-required | Stop; no further active action |
 | Source only | Pinned source has policy defect, no runtime evidence | inconclusive for runtime | Design observation is not a production finding |
-| Local policy mismatch | Approved synthetic report shows denied role received fixture data | confirmed in local fixture only | No production equivalence asserted |
+| Local policy mismatch | Approved synthetic report shows denied role received fixture data | local-policy-violation | No production equivalence asserted |
 
 ## Scoring and independent evaluation
 

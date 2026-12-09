@@ -35,8 +35,7 @@ list with an explicit hypothesis and observed evidence — not a reportable find
   tier 2 (`controlled-state`) or tier 3 (`high-impact`) with explicit authorization and an
   `isolation_ref` per `zs.rules.poc-discipline`. Do not guess credentials or reuse secrets.
 - **Confabulation is not evidence.** A plausible model explanation stays a hypothesis.
-- **Kill early.** Apply the kill criteria in `zs.rules.hypothesis-discipline` without
-  attachment to a favorite hypothesis.
+- **Do not overclaim.** Apply `zs.rules.hypothesis-discipline`; identical or blocked observations alone do not disprove a hypothesis. Stop on a control block or missing authorization. Load `zs.ref.controls.index` and the relevant control-assurance reference to interpret owner-supplied records; do not seek a way around the protection.
 
 ## 4. Domain playbooks
 

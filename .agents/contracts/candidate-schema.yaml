@@ -18,6 +18,8 @@ template_fields:
   - next_action
   - notes
   - validation_ref
+  - control_observation
+  - control_evidence_ref
 
 top_level_required:
   - generated_at
@@ -45,10 +47,13 @@ enums:
   status: [hypothesis, observed, killed, promoted]
   confidence: [strong, weak, speculative]
   domain: [web, network, mobile, iot]
+  control_observation: [blocked-by-control, suspected-filtering, inconclusive, not-reachable, expected-behavior, false-positive, authorization-required, local-policy-violation]
 
 class_registry: references/taxonomy/CLASS-REGISTRY.yaml
 class_aliases: references/taxonomy/CLASS-ALIASES.yaml
 rules:
+  - "Optional control_observation describes supplied evidence, not a finding or authorization. When present, control_evidence_ref is required."
+  - "Unresolved, blocked, authorization-required and local-only outcomes remain hypotheses; expected-behavior and false-positive may be killed with independent evidence."
   - "class must resolve to a registered class ID or explicit alias; CL-NDAY is publication metadata, not a candidate class."
   - "CL-UNCLASSIFIED is restricted to hypothesis and killed status pending human classification."
   - "A killed candidate must record a reason in notes."
