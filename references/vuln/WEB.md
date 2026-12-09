@@ -37,6 +37,10 @@ Treat authentication, authorization and rendering as separate responsibilities. 
 
 See [OWASP Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html) and RFC 9112 for HTTP message framing.
 
+### Advanced mechanism and trust model
+
+A modern web deployment includes browser origin, reverse proxy, application, persistence, cache, and outbound service trust. Document the effective boundary at each layer. The browser's same-origin model controls script access, not server-side authorization; TLS protects a channel, not application data permissions. Trace intended ownership of controls through a versioned architecture diagram, and distinguish the application contract from gateway behavior.
+
 ## Classification
 
 Use `zs.ref.taxonomy.registry` for class names and CWE hints. XSS → CWE-79, SSRF → CWE-918,
@@ -60,6 +64,18 @@ proof requires P06 tier 2 with an isolation_ref; P04 stays read-only.
 Canonical input validation, output encoding by context, CSRF tokens with SameSite cookies,
 object-ownership checks in the data layer, fetch allowlists, secure cache keys, and a
 Content Security Policy that reduces the impact of injected markup.
+
+### Advanced control assurance
+
+| Control area | Design invariant and rationale | Defensive verification evidence |
+|---|---|---|
+| Injection (SQL, NoSQL, command, template) | Data must not acquire interpreter semantics; bind data values and select query structure, commands and templates from application-owned definitions. | Review typed APIs and local valid/invalid input fixtures; confirm intended queries and rendering still work. |
+| Browser rendering (XSS) | HTML, attribute, script, URL and DOM contexts have different encoding rules. Use safe DOM APIs, contextual escaping and reviewed sanitization for intended rich content. CSP is defense in depth. | Review render policy and synthetic UI snapshots; assert user text remains text and permitted rich content retains only permitted structure. |
+| HTTP message interpretation | Proxy and origin must agree on message boundaries and normalized semantics. Use supported protocol implementations and reject ambiguous messages consistently. | Review deployed proxy versions and framing policy; consume pre-recorded isolated integration-test results, not live malformed traffic. |
+| Outbound fetch and redirects | A network destination is a policy decision distinct from input syntax. Prefer fixed service destinations and enforce destination policy at the egress boundary. | Review owner-supplied egress policy and mocked transport assertions. A permitted external callback is not proof of protected network access. |
+| Object and field authorization | Authorization must be bound to authenticated identity and the resource/action. Request validation and unpredictable IDs are not substitutes for permission enforcement. | Review the owner-approved access matrix and synthetic policy regression records including legitimate delegated access. |
+| CSRF, CORS and cache | Cross-site request intent, cross-origin response readability and cached response isolation are separate controls. Private response cacheability must be explicit. | Inspect documented credential flows, origin policy and cache partitioning; compare local expected allow/deny and public/private response contracts. |
+| File and configuration handling | Validate path confinement, approved content types and storage visibility; production configuration should not expose secret-bearing diagnostics. Object merge should preserve explicit schema and trusted properties. | Review effective deployment config and local storage/field mapping tests; exclude credentials and real files from evidence. |
 
 ## Evidence Requirements
 
@@ -88,6 +104,12 @@ server-side value. Quantify from owned test fixtures, never from production reco
 - Object ID changed between two owned accounts: only B's object returned for A's session.
 - Fetch parameter pointed at an owned callback: request arrived, proving server-side egress.
 
+### Worked assurance case
+
+A synthetic project application declares a private project to be visible to its owner and named collaborators. A saved fixture shows both can see it and an unrelated identity is denied. This is expected behavior, despite equal response codes for owner and collaborator. If the fixture omits a proxy or cache configuration, claims about deployed cache isolation remain unverified. A rendering review should separately verify safe output semantics, not infer execution from a reflected marker.
+
+**Decision rule:** distinguish a documented control defect, expected behavior, insufficient evidence and a confirmed defect in a synthetic fixture. Never infer production impact from the fixture alone.
+
 ## Remediation
 
 Fix at the boundary: centralize object-ownership checks, encode by output context, restrict
@@ -98,7 +120,14 @@ outbound destinations, and key cache entries by user or tenant.
 Replay the same minimal PoC after the fix, confirm all seven validation gates, and check that
 the control is present in every route sharing the same handler.
 
+### Acceptance and regression contract
+
+Preserve positive and negative local controls; record version, policy identifier, fixture provenance, expected result, actual result and remaining coverage gaps. A passing test covers only its stated invariant. P04 remains read-only; changes to real deployments require separate owner authorization and rollback.
+
 ## References
+
+[OWASP ASVS 5.0.0](https://asvs.owasp.org/downloads/), [WSTG v4.2](https://wstg.owasp.org/v4.2/), [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html). These provide verification and protocol context; do not claim whole-standard compliance from an individual control.
+
 
 MITRE CWE, OWASP WSTG, OWASP ASVS, OWASP Cheat Sheet Series. Record exact versions in
 `references/standards/SOURCES.yaml`; do not infer compliance from a standard's name.

@@ -32,6 +32,10 @@ Distributed services add delivery retries and uncertain outcomes: distinguish at
 
 Use deterministic local concurrency tests with controlled scheduling and synthetic state to verify invariants. Check final database state and audit records, not response order. Do not use production load, real payments, or indiscriminate parallel requests as evidence.
 
+### Advanced mechanism and trust model
+
+Concurrency safety is about ordering and shared invariants, not request volume. Distinguish a language memory data race from a business-level race, a database isolation anomaly, and duplicate delivery. A process lock may protect only one process. A database constraint or transaction can establish stronger invariants across workers when used correctly. External effects require explicit coordination and reconciliation.
+
 ## Classification
 
 CL-RACE (CWE-362/CWE-367) in `zs.ref.taxonomy.registry`; money impact may also involve
@@ -53,6 +57,17 @@ P06 tier 2 with an isolation_ref for any concurrent proof.
 
 Atomic compare-and-set, transactions with appropriate isolation, unique idempotency keys,
 distributed locks with correct scope and single-use enforcement in the data layer.
+
+### Advanced control assurance
+
+| Control area | Design invariant and rationale | Defensive verification evidence |
+|---|---|---|
+| Atomic transition | A protected invariant must remain true across the full commit boundary. | Review transaction design and deterministic local final-state tests using synthetic records. |
+| Database isolation | Isolation guarantees vary by database and configuration; application-level correctness depends on actual transaction semantics. | Review versioned database configuration and developer-provided integration records, not timing-only observations. |
+| Idempotency | Scope the key to the intended operation and bind its result to committed state; document retention and retry policy. | Review local duplicate-delivery fixture outcomes and audit ledger consistency. |
+| Locks and constraints | Locks protect only resources and writers covered by the lock scope. Uniqueness constraints enforce a distinct property. | Review owner-provided design and tests across supported execution contexts. |
+| TOCTOU and state lifecycle | The state used for a decision must still satisfy the policy when the action commits. | Review local state-transition assertions and transaction boundary design. |
+| Distributed effects | Retries, queues and uncertain outcomes require durable state and reconciliation; exactly-once claims need precise scope. | Use deterministic mocked event delivery and check final effects, not response order. |
 
 ## Evidence Requirements
 
@@ -79,6 +94,12 @@ Quantify duplicated money, votes or approvals using owned fixtures only.
 - Per-session key reused across resources: idempotency scope failure.
 - Approval endpoint without transaction isolation: duplicated state change.
 
+### Worked assurance case
+
+A mock service receives two deliveries with the same operation identity. Its policy allows delivery retries but requires exactly one committed ledger effect. The saved local test shows one effect and two acknowledgement records. This is expected behavior. If only acknowledgements are available, final-state safety remains unverified.
+
+**Decision rule:** distinguish a documented control defect, expected behavior, insufficient evidence and a confirmed defect in a synthetic fixture. Never infer production impact from the fixture alone.
+
 ## Remediation
 
 Move enforcement into the atomic data-layer operation and scope keys to the resource.
@@ -87,7 +108,14 @@ Move enforcement into the atomic data-layer operation and scope keys to the reso
 
 Repeat the interleaving after the fix under the same budget and verify the invariant holds.
 
+### Acceptance and regression contract
+
+Preserve positive and negative local controls; record version, policy identifier, fixture provenance, expected result, actual result and remaining coverage gaps. A passing test covers only its stated invariant. P04 remains read-only; changes to real deployments require separate owner authorization and rollback.
+
 ## References
+
+[OWASP ASVS 5.0.0](https://asvs.owasp.org/downloads/) for application control context; consult the deployed database's exact transaction-isolation documentation for guarantees. No load or live concurrency testing is authorized.
+
 
 MITRE CWE, OWASP ASVS, `zs.ref.foundations.invariants`.
 

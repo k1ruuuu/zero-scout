@@ -31,6 +31,10 @@ Use authoritative server data for prices, currency, rounding and authorization. 
 
 Regression tests should use synthetic orders and ledgers, deterministic rounding, explicit state transitions and no real payments. Verify that normal flows succeed and invalid transitions fail without leaving inconsistent records. Prefer transaction-level assertions of final state over a success response alone.
 
+### Advanced mechanism and trust model
+
+Define an owner-approved business state machine, not just technical request validation. Each transition has a subject, source state, precondition, permitted changes, side effects and audit record. Invariants include conservation of value, allowed entitlement states, and separation of duties. A legitimate override or exception can be authorized even if it violates an ordinary user's workflow; document exception policy and approval evidence.
+
 ## Classification
 
 CL-BUSINESS (CWE-840) in `zs.ref.taxonomy.registry`; distinguish money, integrity and
@@ -52,6 +56,17 @@ controlled-state test.
 
 Server-side recomputation, role-conditioned transitions, single-use tokens, quantity bounds,
 idempotency and an audit trail for state changes.
+
+### Advanced control assurance
+
+| Control area | Design invariant and rationale | Defensive verification evidence |
+|---|---|---|
+| Price, quantity and currency | Server-owned pricing, currency precision, rounding and tax rules determine accepted totals; representation and authorization are separate. | Use local synthetic order tests with known expected totals and permitted discounts. |
+| Entitlement lifecycle | Grants, renewals, revocation and expiry follow approved product policy. Separate eligibility from activation and actual access. | Review synthetic state transition tables and fixed-clock tests. |
+| Approval and separation of duties | Define which actor can propose, approve, cancel or finalize, including exceptional administrative actions. | Review local permission/state fixtures and audit records for documented allowed/denied actions. |
+| Idempotency and accounting | An operation's final effects must match its identity and transaction semantics. A response alone is not sufficient. | Use deterministic local ledger fixtures and reconcile final committed effects. |
+| Validation of limits | Numeric syntax, type, range and semantic limits are distinct. Rounding and unit conversion should be intentional and consistent. | Review local boundary-value tests supplied by developers without sending live transactions. |
+| External workflow consistency | When services cannot share a transaction, define reconciliation, compensating action and durable audit responsibilities. | Review mocked service outcomes and synthetic reconciliation results, including intended retries. |
 
 ## Evidence Requirements
 
@@ -77,6 +92,12 @@ State money, entitlement or integrity impact with the exact amount and affected 
 - Coupon replayed on two owned orders with no idempotency: business logic flaw.
 - Approval step skipped by direct request: workflow bypass.
 
+### Worked assurance case
+
+A fictitious billing policy permits a support supervisor to approve a documented goodwill credit. The fixture includes the authorization record and audit event, so the credit is expected, not a pricing flaw. A local order fixture with a mismatch between server-approved price and recorded ledger total supports a control defect in that fixture; deployment impact requires independent evidence.
+
+**Decision rule:** distinguish a documented control defect, expected behavior, insufficient evidence and a confirmed defect in a synthetic fixture. Never infer production impact from the fixture alone.
+
 ## Remediation
 
 Enforce invariants in the domain service and derive all client values from server state.
@@ -85,7 +106,14 @@ Enforce invariants in the domain service and derive all client values from serve
 
 Replay each transition after the fix and confirm rejected values are not persisted.
 
+### Acceptance and regression contract
+
+Preserve positive and negative local controls; record version, policy identifier, fixture provenance, expected result, actual result and remaining coverage gaps. A passing test covers only its stated invariant. P04 remains read-only; changes to real deployments require separate owner authorization and rollback.
+
 ## References
+
+[OWASP ASVS 5.0.0](https://asvs.owasp.org/downloads/), [OWASP API Security 2023](https://api-security.owasp.org/editions/2023/en/0x11-t10/) API6 is a related risk category. Business invariants must come from the system owner.
+
 
 OWASP ASVS, MITRE CWE, `zs.ref.foundations.invariants`.
 

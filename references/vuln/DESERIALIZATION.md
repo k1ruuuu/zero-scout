@@ -32,6 +32,10 @@ In Python avoid untrusted pickle and use safe data loaders; in PHP prefer JSON a
 
 For remediation, migrate data formats with explicit compatibility handling; avoid silently falling back to unsafe legacy loading when the new format is rejected. Add local regression tests for accepted valid data, rejected unknown types and bounded malformed inputs without executing commands or accessing external resources. See [OWASP Deserialization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet).
 
+### Advanced mechanism and trust model
+
+Distinguish wire syntax, parsed data, domain mapping and runtime object reconstruction. A data-only format can still create unsafe behavior through application logic, but arbitrary type reconstruction increases trust in serialized inputs. Integrity signatures authenticate bytes under a key policy; they do not authorize object behavior. Review runtime and dependency versions because defaults vary.
+
 ## Classification
 
 CL-DESERIALIZATION (CWE-502) and CL-XXE (CWE-611) are separate classes. Use `zs.ref.taxonomy.registry`
@@ -53,6 +57,17 @@ observation. Command execution proof belongs to P06 tier 3.
 
 Type allowlists, signed and validated payloads, disabled external entities, parser hardening
 and serialization format minimization.
+
+### Advanced control assurance
+
+| Control area | Design invariant and rationale | Defensive verification evidence |
+|---|---|---|
+| Data contract | Use explicit schema and typed domain construction from validated primitive data. | Review accepted/rejected local fixture shapes and migration policy. |
+| Native object formats | Avoid accepting untrusted behavior-bearing native serialization formats. If legacy format cannot be removed, document strict trust boundary and type policy. | Review the owner's migration plan and local tests for permitted data-only representations. |
+| Polymorphic types | Type selection belongs to an application-owned allowlist with documented semantics. | Review configuration and local tests rejecting unsupported type labels without behavior execution. |
+| Integrity and replay | Signing is not authorization or structural validation. Define intended trust, lifetime and message binding independently. | Review synthetic verification results and schema validation records using test keys only. |
+| Resource bounds | Bound document size, depth and collection lengths based on contract. | Review bounded local parser tests; no resource exhaustion attempts. |
+| Version and fallback | Do not silently fall back to a legacy unsafe loader after modern parsing fails; ensure all supported entry paths share the policy. | Review pinned versions and local regression fixtures across intended compatibility paths. |
 
 ## Evidence Requirements
 
@@ -79,6 +94,12 @@ Separate parser configuration findings from object-injection findings.
 - Inert marker deserialized into an owned test object: type influence observed.
 - Signed cookie with unrestricted loader: signing does not remove the risk.
 
+### Worked assurance case
+
+A mock signed settings document has a valid signature but fails a documented allowed-field schema. The correct behavior is rejection, demonstrating that signature verification and structure policy are independent. A saved source excerpt from an inactive migration utility does not by itself prove deployed exposure.
+
+**Decision rule:** distinguish a documented control defect, expected behavior, insufficient evidence and a confirmed defect in a synthetic fixture. Never infer production impact from the fixture alone.
+
 ## Remediation
 
 Replace object serialization with data-only formats and enforce a restrictive schema. For XML, consult `zs.ref.vuln.xxe`.
@@ -87,7 +108,14 @@ Replace object serialization with data-only formats and enforce a restrictive sc
 
 Replay the inert marker and entity cases after the fix with the pinned library version.
 
+### Acceptance and regression contract
+
+Preserve positive and negative local controls; record version, policy identifier, fixture provenance, expected result, actual result and remaining coverage gaps. A passing test covers only its stated invariant. P04 remains read-only; changes to real deployments require separate owner authorization and rollback.
+
 ## References
+
+[ASVS 5.0.0](https://asvs.owasp.org/downloads/), [WSTG v4.2](https://wstg.owasp.org/v4.2/); XML resource resolution is separately covered by zs.ref.vuln.xxe.
+
 
 MITRE CWE, OWASP WSTG, OWASP Cheat Sheet Series.
 

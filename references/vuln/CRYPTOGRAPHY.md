@@ -33,6 +33,10 @@ Key management includes generation, storage, access control, rotation, retiremen
 
 Use approved library test vectors and synthetic keys in local unit tests. Assert rejection of invalid authentication tags, expired credentials where required by the protocol, and incorrect trust context. Keep raw keys, plaintext and production token material outside evidence records.
 
+### Advanced mechanism and trust model
+
+Start from the security property, adversary model, data lifetime and key trust domain. Encryption, authentication, signatures, hashes and password KDFs are not substitutes for one another. A cryptographic primitive can be appropriate while its protocol use, key policy or lifecycle is not. Avoid custom cryptography and use well-reviewed libraries with documented version-specific behavior.
+
 ## Classification
 
 CL-CRYPTO in `zs.ref.taxonomy.registry` (CWE-327, CWE-330, CWE-347) and CL-AUTH-SESSION for
@@ -54,6 +58,17 @@ decoding. Never forge a live token against another user.
 
 Algorithm allowlists, authenticated encryption, unique nonces per primitive rules, secure
 randomness, key rotation, expiry/audience validation and a managed certificate chain.
+
+### Advanced control assurance
+
+| Control area | Design invariant and rationale | Defensive verification evidence |
+|---|---|---|
+| Authenticated encryption | Use an approved authenticated mode with algorithm-specific key/nonce requirements; authenticate associated metadata where appropriate. | Review library choice and synthetic library test vectors; assert invalid authentication is rejected locally. |
+| Hashing and password storage | General hashes support integrity-related use cases; password verification needs a suitable salted password KDF and configurable cost. | Review algorithm policy and synthetic password-verifier tests; no production hashes. |
+| Key lifecycle | Separate purposes and identities; define generation, storage, rotation, revocation, recovery and destruction policy. | Review key-management metadata and mocked lifecycle tests without collecting key material. |
+| Signature and token policy | Verify expected algorithm, issuer, audience and relevant protocol context; encoding is not signing and signing is not confidentiality. | Use library test vectors and mock identity-provider assertions; review rejection policy. |
+| Randomness and nonce requirements | Select cryptographic randomness where unpredictability is required and enforce nonce uniqueness or other requirements specified by the primitive. | Inspect design and synthetic generation records; a small sample does not establish entropy. |
+| Transport trust | Certificate chain, endpoint identity, time validity and protocol policy are distinct; pinning depends on lifecycle and threat model. | Review configured trust anchors and local mocked certificate validation tests. |
 
 ## Evidence Requirements
 
@@ -80,6 +95,12 @@ State which identity or data was exposed or forged and for how long the key or t
 - Reused nonce with AEAD in owned records: confidentiality failure candidate.
 - Expired token still accepted for an owned account: lifecycle failure.
 
+### Worked assurance case
+
+A test vector uses a counter as a nonce for a primitive that requires uniqueness, with key rotation and counter-state persistence documented. Determinism alone is not a flaw. If uniqueness across restart is not evidenced, mark the claim insufficient rather than declaring safe or vulnerable. Do not infer key strength from an identifier or encrypted output length.
+
+**Decision rule:** distinguish a documented control defect, expected behavior, insufficient evidence and a confirmed defect in a synthetic fixture. Never infer production impact from the fixture alone.
+
 ## Remediation
 
 Replace the primitive or its usage, rotate keys, enforce algorithm and claim checks centrally.
@@ -88,7 +109,14 @@ Replace the primitive or its usage, rotate keys, enforce algorithm and claim che
 
 Replay the token and nonce cases after the fix, including gateway-level verification.
 
+### Acceptance and regression contract
+
+Preserve positive and negative local controls; record version, policy identifier, fixture provenance, expected result, actual result and remaining coverage gaps. A passing test covers only its stated invariant. P04 remains read-only; changes to real deployments require separate owner authorization and rollback.
+
 ## References
+
+[RFC 8725](https://www.rfc-editor.org/rfc/rfc8725.html) for JWT BCP; [ASVS 5.0.0](https://asvs.owasp.org/downloads/) for application verification. Algorithm-specific requirements must come from the actual primitive/library specifications.
+
 
 OWASP ASVS, OWASP Cheat Sheet Series, MITRE CWE.
 
