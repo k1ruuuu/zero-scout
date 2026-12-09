@@ -25,6 +25,14 @@ Service discovery, TLS negotiation, DNS delegation, mail relay behavior and prox
 each expose different observations. Public information, unsafe configuration, a crossed
 boundary, and demonstrable risk are four distinct levels; do not collapse them.
 
+### Segmentation and service trust
+
+Define management, application, storage and monitoring planes with explicit owners and expected reachability. A publicly reachable endpoint may be intentional; the control question is whether an unauthorized principal can access a protected capability or data. Prefer owner-provided diagrams, firewall and access policy snapshots, service configuration and certificate metadata. Keep visibility separate from authorization.
+
+TLS identity verification requires a trusted chain, correct identity, valid time and appropriate protocol/cipher policy. A valid certificate alone does not establish that every protocol setting meets the policy. DNS visibility and mail routing are intentional in many deployments; classify disclosures against information sensitivity and intended audience. Internal network location should not be the sole authentication control.
+
+Regression checks can use offline policy evaluation and isolated integration fixtures to confirm intended access and denied access. Document network policy scope, effective service identity and deployment version. Do not infer a vulnerability from a banner or a missing response, and avoid active tests that disrupt services.
+
 ## Classification
 
 Use `zs.ref.taxonomy.registry`: exposed service, default configuration, TLS/DNS weakness,
@@ -39,6 +47,8 @@ legacy protocol defaults, or implicit trust between zones.
 
 Written scope covering the exact host and technique, P03 asset inventory, and read-only
 observation first. Active probes follow `zs.rules.active-safety`.
+
+**Phase boundary:** P04 is read-only and limited to authorized source/configuration review or already supplied redacted observations. State-changing checks, if required, are P06 only, with explicit written authorization, isolation, owner review and cleanup obligations. No live exploitation, credential reuse, real user data or destructive activity is authorized by this playbook.
 
 ## Security Controls
 
@@ -95,7 +105,7 @@ are never findings. Each row is a hypothesis, not a finding.
 | Version / component exposure | Banner, header, or error naming a version | Integrity: a specific known flaw is reachable and exploitable | Fingerprint from public data; check advisory applicability | Version alone with no demonstrated affected behavior |
 | Unauthenticated protocol | Public SNMP, LDAP, Redis, Memcached, Docker, or K8s API response | Tenant/integrity: anonymous read or write on internal data | Observe whether anonymous queries return data; no writes | Authentication required; data is intentionally public |
 | Mail relay abuse | Open relay signal from published configuration | Integrity: third-party message sending without authorization | Review DNS and published policy; do not send mail | Relay restricted to authorized domains |
-| TLS / certificate misconfiguration | Certificate chain, hostname mismatch, weak protocol | Authentication: identity cannot be verified | Inspect certificate metadata from public observation | Certificate valid and hostname matches |
+| TLS / certificate misconfiguration | Certificate chain, hostname mismatch, weak protocol | Authentication: identity cannot be verified | Inspect certificate metadata from public observation | Certificate, trust chain, identity and configured protocol policy verified |
 | DNS / zone exposure | Zone transfer or public record listing internal names | Tenant: internal topology disclosed to anonymous party | Observe whether a public transfer is accepted | Transfer denied; records are intentionally public |
 | VPN / gateway appliance | Remote-access login page or version endpoint | Authentication: pre-auth flaw on a public gateway | Fingerprint version from public response; match to advisory | No reachable affected endpoint; version inconclusive |
 | NTLM / negotiate disclosure | `WWW-Authenticate: NTLM` or `Negotiate` anonymously | Tenant: internal domain and host names leaked | Capture the anonymous challenge headers | Challenge omitted; information already public |

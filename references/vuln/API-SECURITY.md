@@ -23,6 +23,14 @@ validation, field-level authorization and rate policy are separate controls.
 GraphQL resolvers, REST handlers, gRPC interceptors and WebSocket upgrade/subscribe all
 resolve authorization differently. Batching and cost accounting change resource consumption.
 
+### API control model
+
+Treat the contract (OpenAPI, GraphQL schema or protobuf definition) as a description, not an authorization boundary. REST resources, GraphQL resolvers, gRPC methods and WebSocket messages have different dispatch and lifecycle models. Enforce authentication and object/function/field authorization at the appropriate application boundary for each; a successful connection does not authorize every subsequent message.
+
+Define explicit request and response schemas, maximum sizes and documented cost limits. For GraphQL, distinguish depth/complexity from authorization; use bounded local contract tests rather than load tests. For webhooks, validate origin authenticity, message integrity, freshness and replay handling according to the provider contract. Maintain an owner-approved inventory of versions and deprecation dates. Third-party response data should be validated like other untrusted input.
+
+Regression checks cover role-based expected outcomes, schema conformance, intentional public fields, backward compatibility and removal or equal protection of retired versions. Use mock services and fixed fixtures for resource-budget assertions; never infer unbounded availability impact from a single expensive operation.
+
 ## Classification
 
 CL-API in `zs.ref.taxonomy.registry`; CWE hints are supporting metadata and may overlap with
@@ -37,6 +45,8 @@ checks, unversioned inventory and implicit trust between dependent services.
 
 Owned roles, API schema or specification, inventory of versions, and authorization for any
 read-only probe.
+
+**Phase boundary:** P04 is read-only and limited to authorized source/configuration review or already supplied redacted observations. State-changing checks, if required, are P06 only, with explicit written authorization, isolation, owner review and cleanup obligations. No live exploitation, credential reuse, real user data or destructive activity is authorized by this playbook.
 
 ## Security Controls
 

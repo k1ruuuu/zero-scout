@@ -23,6 +23,24 @@ that connects them. A callback proves egress, not internal metadata access.
 IAM policies, workload identity, secret stores, network isolation and logging differ by
 provider. Container namespaces and orchestration RBAC add another layer above the host.
 
+### AWS
+
+Review organization and account boundaries, IAM principal and resource policies, permissions boundaries and service control policies. Evaluate effective permissions rather than a single policy fragment. Prefer short-lived role credentials and explicitly owned resources. For S3, combine appropriate account/bucket Block Public Access settings with explicit resource access policy and data classification. Keep CloudTrail records and configuration snapshots available to the owner. See [Amazon S3 security best practices](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html).
+
+### Azure
+
+Separate Microsoft Entra tenant identities from Azure subscription, resource group and resource scopes. Azure RBAC assignment and service-specific data-plane permission may differ. Prefer managed identities, narrow role assignments, appropriately private storage and Key Vault access, and review effective policy and logs with the owner. See [Azure identity and access management best practices](https://learn.microsoft.com/en-us/azure/security/fundamentals/identity-management-best-practices).
+
+### Google Cloud
+
+Organization, folder, project and resource levels determine policy inheritance. Separate service-account identity from the workload using it and from people authorized to administer it. Prefer workload identity and short-lived credentials over exported keys, narrow roles and appropriate storage access controls. See [Google Cloud service account best practices](https://docs.cloud.google.com/iam/docs/best-practices-service-accounts).
+
+### Kubernetes
+
+A namespace is not a complete security boundary. Use least-privilege RBAC, an appropriate Pod Security Standard, network policies supported by the network implementation, scoped workload identities and protected secret storage. Distinguish control-plane access from container runtime isolation. Review owner-supplied manifests and policy evaluation; do not assume a declared NetworkPolicy is enforced. See [Kubernetes security checklist](https://kubernetes.io/docs/concepts/security/security-checklist/).
+
+All providers: record resource identifiers and policy provenance without exposing credentials or personal data. Configuration evidence alone supports a control assessment, not automatic proof of exploitability.
+
 ## Classification
 
 CL-CLOUD in `zs.ref.taxonomy.registry` (CWE-732/CWE-668); keep advisory findings under
@@ -37,6 +55,8 @@ workload identity, or missing network isolation.
 
 Written scope for the exact account or cluster, owner-supplied configuration, and read-only
 observation. Do not use discovered credentials.
+
+**Phase boundary:** P04 is read-only and limited to authorized source/configuration review or already supplied redacted observations. State-changing checks, if required, are P06 only, with explicit written authorization, isolation, owner review and cleanup obligations. No live exploitation, credential reuse, real user data or destructive activity is authorized by this playbook.
 
 ## Security Controls
 

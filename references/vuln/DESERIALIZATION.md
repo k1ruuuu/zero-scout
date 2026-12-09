@@ -11,7 +11,7 @@ domain: web
 ## Overview
 
 Data parsing and object deserialization are different operations. Parsing yields data;
-deserialization can instantiate behavior. Only the latter can create code-execution risk.
+deserialization can instantiate behavior. Both parsing and object reconstruction can have security implications; their mechanisms differ.
 
 ## Security Model
 
@@ -24,10 +24,18 @@ Object loaders may invoke constructors, property setters or callbacks. XML parse
 resolve external entities. Runtime characteristics (language, library version, filters)
 determine which structures are dangerous.
 
+### Data-only formats and runtime behavior
+
+Parsing can itself have security risks, even when no object is instantiated. Object deserialization introduces additional risks when a runtime accepts behavior-bearing types or invokes lifecycle callbacks. Prefer a data-only representation with explicit schema, bounded depth and size, and application-owned construction of domain objects. Restrict polymorphic type selection; a signature authenticates bytes within the limits of key trust, but it does not establish that arbitrary object graphs are safe.
+
+In Python avoid untrusted pickle and use safe data loaders; in PHP prefer JSON and explicit mapping to domain objects; in Java avoid accepting native serialized objects from untrusted sources; in .NET prefer modern data serializers and avoid obsolete unrestricted object serializers. Check the library and runtime version, not the function name alone. Separate XML parser configuration from object deserialization; XML-specific controls live in the dedicated XXE reference.
+
+For remediation, migrate data formats with explicit compatibility handling; avoid silently falling back to unsafe legacy loading when the new format is rejected. Add local regression tests for accepted valid data, rejected unknown types and bounded malformed inputs without executing commands or accessing external resources. See [OWASP Deserialization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet).
+
 ## Classification
 
 CL-DESERIALIZATION (CWE-502) and CL-XXE (CWE-611) are separate classes. Use `zs.ref.taxonomy.registry`
-and load `zs.ref.vuln.deserialization` for the parser-specific deep dive.
+and use the dedicated XML reference for parser-specific guidance.
 
 ## Root Cause
 
@@ -38,6 +46,8 @@ resolution enabled, or trusting a signature as a substitute for type restriction
 
 Authorized source review or inert marker input, pinned library version, and read-only
 observation. Command execution proof belongs to P06 tier 3.
+
+**Phase boundary:** P04 is read-only and limited to authorized source/configuration review or already supplied redacted observations. State-changing checks, if required, are P06 only, with explicit written authorization, isolation, owner review and cleanup obligations. No live exploitation, credential reuse, real user data or destructive activity is authorized by this playbook.
 
 ## Security Controls
 
@@ -67,13 +77,11 @@ Separate parser configuration findings from object-injection findings.
 ## Lab Case Studies
 
 - Inert marker deserialized into an owned test object: type influence observed.
-- External entity resolving to an owned callback: parser configuration failure.
 - Signed cookie with unrestricted loader: signing does not remove the risk.
 
 ## Remediation
 
-Replace object serialization with data-only formats, enforce type allowlists and disable
-external entity resolution.
+Replace object serialization with data-only formats and enforce a restrictive schema. For XML, consult the dedicated parser reference.
 
 ## Regression Testing
 
@@ -87,9 +95,8 @@ Rows are hypotheses, not findings.
 
 | Class | Signal | Boundary to prove | Safe observation | Kill criteria |
 |---|---|---|---|---|
-| Unsafe object load | `pickle`, `yaml.load`, `unserialize`, `BinaryFormatter` in pinned source | Integrity: attacker-controlled structure reaches loader | Trace entry point and call path with inert marker | Safe loader or signed input only |
+| Unsafe object load | `pickle`, `yaml.load`, `unserialize`, `BinaryFormatter` in pinned source | Integrity: attacker-controlled structure reaches loader | Trace entry point and call path with inert marker | Data-only loader or restrictive type policy verified; signature alone does not remove deserialization risk |
 | Signed cookie structure | Serialized session payload | Authentication: payload tampering accepted | Decode owned cookie locally; observe rejection on inert change | Type-restricted loader; a signature alone does not remove deserialization risk |
-| XML external entity | XML upload or SOAP endpoint | Tenant: external file or URL resolved | Use owned callback with inert content | External entities disabled |
 
 Do not execute commands or read real files to prove impact. Command-execution proof belongs
 to P06 tier 3 with separate written sign-off and an isolated target.

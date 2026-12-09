@@ -25,6 +25,14 @@ Hashing is one-way integrity comparison; encryption provides confidentiality; si
 origin; MAC authenticates with a shared key; KDF derives keys; AEAD binds ciphertext to
 integrity. Some algorithms require nonce uniqueness, not randomness.
 
+### Cryptographic control selection
+
+Hashing, encryption, message authentication and digital signatures serve different purposes. A password verifier should use a suitable password KDF with unique salt and configured cost, not reversible encryption or a general-purpose fast hash. Authenticated encryption protects confidentiality and integrity under the primitive's key and nonce requirements; uniqueness and unpredictability are not interchangeable. Use established libraries and algorithm-specific requirements, never invent a cipher or token format.
+
+Key management includes generation, storage, access control, rotation, retirement and recovery. Document key purpose and separation, trust anchors and certificate hostname verification. The presence of an algorithm name in a package is not evidence of its insecure use. Token claims and signature policy must be evaluated under the actual protocol; a decoded token alone is not proof of acceptance.
+
+Use approved library test vectors and synthetic keys in local unit tests. Assert rejection of invalid authentication tags, expired credentials where required by the protocol, and incorrect trust context. Keep raw keys, plaintext and production token material outside evidence records.
+
 ## Classification
 
 CL-CRYPTO in `zs.ref.taxonomy.registry` (CWE-327, CWE-330, CWE-347) and CL-AUTH-SESSION for
@@ -39,6 +47,8 @@ lifecycle and misplaced certificate trust.
 
 Owned tokens or ciphertexts, pinned source or configuration, and authorization for local
 decoding. Never forge a live token against another user.
+
+**Phase boundary:** P04 is read-only and limited to authorized source/configuration review or already supplied redacted observations. State-changing checks, if required, are P06 only, with explicit written authorization, isolation, owner review and cleanup obligations. No live exploitation, credential reuse, real user data or destructive activity is authorized by this playbook.
 
 ## Security Controls
 

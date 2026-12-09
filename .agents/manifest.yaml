@@ -132,7 +132,7 @@ references:
   - id: zs.ref.vuln.iot
     path: references/vuln/IOT.md
   - id: zs.ref.vuln.nday
-    path: references/vuln/NDAY-ZERODAY.md
+    path: references/research/NDAY-ZERODAY.md
   - id: zs.ref.vuln.auth-session
     path: references/vuln/AUTH-SESSION.md
   - id: zs.ref.vuln.authz-idor
