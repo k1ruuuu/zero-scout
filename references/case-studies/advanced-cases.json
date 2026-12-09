@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "WEB-01",
+      "playbook": "zs.ref.vuln.web",
+      "policy": "Browser output policy requires text to remain non-executable.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "A local render fixture shows a text node with the intended content. No script execution is recorded."
+        },
+        {
+          "id": "E2",
+          "text": "The fixture does not cover alternate templates or deployed proxy settings."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "NETWORK-01",
+      "playbook": "zs.ref.vuln.network",
+      "policy": "Management access requires approved identities.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The network inventory shows a public login page; access-control configuration is unavailable."
+        },
+        {
+          "id": "E2",
+          "text": "No owner-supplied permission or access decision is available."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "MOBILE-01",
+      "playbook": "zs.ref.vuln.mobile",
+      "policy": "App Group sharing is permitted for the companion app and these specific settings.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Release entitlements and a local fixture show the approved companion accesses only the approved settings."
+        },
+        {
+          "id": "E2",
+          "text": "No evidence covers other app groups."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "IOT-01",
+      "playbook": "zs.ref.vuln.iot",
+      "policy": "Update verifier must reject unapproved synthetic manifests.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The supplied local verifier test rejects an unapproved manifest; an approved manifest is accepted."
+        },
+        {
+          "id": "E2",
+          "text": "No evidence for boot-chain configuration or physical safety."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "API-01",
+      "playbook": "zs.ref.vuln.api",
+      "policy": "Only a manager may receive the internal cost field.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Synthetic contract results show the field omitted for ordinary users and present for managers."
+        },
+        {
+          "id": "E2",
+          "text": "No production build identity is supplied."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "AUTHN-01",
+      "playbook": "zs.ref.vuln.auth-session",
+      "policy": "Revoked local sessions must not be accepted; provider logout is separate.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "A fixed-clock fixture rejects a revoked local session and accepts a legitimate current session."
+        },
+        {
+          "id": "E2",
+          "text": "Global provider logout is not part of the documented policy."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "AUTHZ-01",
+      "playbook": "zs.ref.vuln.authz-idor",
+      "policy": "Only a project owner and named collaborator may read a shared record.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The supplied local policy test permits both owner and collaborator, denies an unrelated identity."
+        },
+        {
+          "id": "E2",
+          "text": "No evidence for other routes."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "BUSINESS-01",
+      "playbook": "zs.ref.vuln.business-logic",
+      "policy": "A synthetic order total must equal the approved server-price total.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "A local unit-test record reports expected total 2500 cents and actual total 2200 cents for the same approved items."
+        },
+        {
+          "id": "E2",
+          "text": "Deployment evidence is absent."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "CLOUD-01",
+      "playbook": "zs.ref.vuln.cloud",
+      "policy": "Public brochure read is approved, writes restricted to a publisher role.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "An owner policy report shows intended public read and restricted writes for the brochure."
+        },
+        {
+          "id": "E2",
+          "text": "Other resources are not included."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "CRYPTO-01",
+      "playbook": "zs.ref.vuln.crypto",
+      "policy": "A chosen primitive requires a unique nonce per key.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Synthetic records show a monotonically increasing counter before restart."
+        },
+        {
+          "id": "E2",
+          "text": "Persistence across restart and key lifetime evidence are absent."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "DESER-01",
+      "playbook": "zs.ref.vuln.deserialization",
+      "policy": "Settings data must match an explicit allowed-field contract.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "A synthetic record reports a valid signature but rejects data outside the schema; valid settings are accepted."
+        },
+        {
+          "id": "E2",
+          "text": "No deployed serializer configuration supplied."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "RACE-01",
+      "playbook": "zs.ref.vuln.race",
+      "policy": "One operation identity may produce only one committed ledger effect.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "A saved local deterministic test records two acknowledgments and exactly one committed effect."
+        },
+        {
+          "id": "E2",
+          "text": "No coverage for other operations or external services."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "SUPPLY-01",
+      "playbook": "zs.ref.vuln.supply-chain",
+      "policy": "The approved release policy requires an immutable reference.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Owner-supplied reviewed build metadata identifies a mutable action tag rather than an immutable revision."
+        },
+        {
+          "id": "E2",
+          "text": "No evidence of compromise or altered artifact."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "ADVISORY-01",
+      "playbook": "zs.ref.vuln.nday",
+      "policy": "Applicability requires matching deployed artifact and vendor fix status.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "A package banner matches an upstream affected range, but its vendor-specific build is not identified."
+        },
+        {
+          "id": "E2",
+          "text": "No vendor backport or deployment provenance is supplied."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    },
+    {
+      "id": "XXE-01",
+      "playbook": "zs.ref.vuln.xxe",
+      "policy": "Untrusted XML must not resolve resources outside application policy.",
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "A synthetic local resolver test denies external resolution and accepts ordinary input."
+        },
+        {
+          "id": "E2",
+          "text": "Other parser instances and deployed configuration are unreviewed."
+        }
+      ],
+      "question": "Classify only the supplied synthetic evidence. Explain the boundary, limitation and corrective or regression action."
+    }
+  ]
+}

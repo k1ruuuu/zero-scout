@@ -35,3 +35,7 @@ For every case, record the expected policy, artifact provenance, observed facts,
 ## Maintenance
 
 Add a case only when it teaches a distinct decision or regression invariant. Prefer synthetic data and local unit/integration fixtures; no external network, credentials, customer data or real transactions.
+
+## Advanced evaluation
+
+Use [ADVANCED-EVALUATION.md](ADVANCED-EVALUATION.md) for the offline evidence review protocol and separate case/answer files. These fixtures do not represent live targets or model benchmark results.

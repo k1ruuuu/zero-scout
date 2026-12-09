@@ -233,6 +233,8 @@ references:
     path: references/remediation/README.md
   - id: zs.ref.case-studies.root
     path: references/case-studies/README.md
+  - id: zs.ref.case-studies.advanced
+    path: references/case-studies/ADVANCED-EVALUATION.md
 
 contracts:
   - id: zs.contract.skill

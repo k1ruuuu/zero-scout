@@ -8,16 +8,19 @@ sources:
   - id: OWASP-ASVS
     url: https://asvs.owasp.org/downloads/
     name: OWASP Application Security Verification Standard
+    baseline: '5.0.0'
     use: expected security controls and verification requirements
     version_note: cite the ASVS version and control number
   - id: OWASP-WSTG
     url: https://owasp.org/www-project-web-security-testing-guide/
     name: OWASP Web Security Testing Guide
+    baseline: '4.2'
     use: web testing methodology
     version_note: cite the WSTG version and test identifier
   - id: OWASP-API
     url: https://owasp.org/www-project-api-security/
     name: OWASP API Security Top 10
+    baseline: '2023'
     use: API risk categories
     version_note: cite the publication year
   - id: OWASP-MASVS
@@ -38,6 +41,7 @@ sources:
   - id: NIST-SSDF
     url: https://csrc.nist.gov/projects/ssdf
     name: NIST Secure Software Development Framework
+    baseline: 'SP 800-218, version 1.1'
     use: build and supply-chain process controls
     version_note: cite the SSDF version and practice identifier
   - id: NVD
@@ -51,5 +55,6 @@ sources:
     use: dependency advisories and patched versions
     version_note: cite the advisory identifier and package version
 rules:
+  - "Baselines are selected references, not claims of latest versions or full coverage."
   - "Use only authoritative source URLs; record exact document versions and identifiers for individual control claims."
   - "A standard name is not evidence that the target complies with it."

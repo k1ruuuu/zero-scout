@@ -64,6 +64,7 @@ current step needs it. A reference never decides scope or severity on its own.
 | `zs.ref.frameworks.root` | Framework directory guide | Loading stack-specific source context |
 | `zs.ref.remediation.root` | Root-cause remediation structure | Writing remediation sections |
 | `zs.ref.case-studies.root` | Synthetic case study template | Adding lab examples |
+| `zs.ref.case-studies.advanced` | Advanced offline evidence evaluation | Assessing review reasoning on synthetic cases |
 | `zs.ref.platform.android` | Android context | Reviewing Android apps |
 | `zs.ref.platform.ios` | iOS context | Reviewing iOS apps |
 | `zs.ref.platform.containers` | Container context | Reviewing container workloads |

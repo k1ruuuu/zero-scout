@@ -28,3 +28,22 @@ precede them, but it is not a substitute for the reasoning material.
 
 Depth targets are in `references/standards/COVERAGE-MATRIX.yaml`. This structure improves
 reasoning; it does not by itself guarantee technical accuracy.
+
+## Level 4 — advanced content acceptance
+
+Assess each canonical playbook independently. A target of 4 is not an achieved rating.
+
+| Dimension | Required content |
+|---|---|
+| Mechanisms | Distinct security mechanisms, trust assumptions and control ownership |
+| Assurance | Control-specific rationale, artifacts and regression expectations |
+| Evidence | Positive and negative controls, explicit missing evidence and deployment limitations |
+| Application | Worked synthetic cases and clear decision reasons |
+| Remediation | Root-cause control, legitimate functionality preserved, local regression contract |
+| Source quality | Authoritative reference, edition or dated evaluation and precise scope of mapping |
+
+The advanced assurance sections complement the original 15 sections; do not duplicate entire
+playbooks or infer compliance. A reviewer should verify factual accuracy, distinguish
+configuration gaps from demonstrated violations, and record any remaining coverage gaps.
+The offline case bank checks documentation consistency; it does not execute a host model.
+See the [advanced evaluation protocol](../case-studies/ADVANCED-EVALUATION.md).

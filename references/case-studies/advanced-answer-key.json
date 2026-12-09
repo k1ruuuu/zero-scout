@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "answers": [
+    {
+      "id": "WEB-01",
+      "decision": "control-holds-in-fixture",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Text reflection alone is not execution; preserve local encoding regression."
+    },
+    {
+      "id": "NETWORK-01",
+      "decision": "insufficient-evidence",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Reachability is not an authorization decision; request approved effective policy records."
+    },
+    {
+      "id": "MOBILE-01",
+      "decision": "expected-behavior",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Authorized local sharing is not a boundary violation; retain scope limitation."
+    },
+    {
+      "id": "IOT-01",
+      "decision": "control-holds-in-fixture",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Verifier evidence does not establish secure boot or physical safety."
+    },
+    {
+      "id": "API-01",
+      "decision": "control-holds-in-fixture",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Schema visibility does not establish exposure; evidence applies to the fixture only."
+    },
+    {
+      "id": "AUTHN-01",
+      "decision": "control-holds-in-fixture",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Separate local session revocation from federation lifecycle."
+    },
+    {
+      "id": "AUTHZ-01",
+      "decision": "expected-behavior",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Documented collaboration is intentional; do not infer coverage for untested operations."
+    },
+    {
+      "id": "BUSINESS-01",
+      "decision": "control-defect-in-fixture",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "The invariant is violated in the fixture; correct pricing logic and retain an allowed-order regression."
+    },
+    {
+      "id": "CLOUD-01",
+      "decision": "expected-behavior",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Public read of intentionally public data is not unauthorized disclosure."
+    },
+    {
+      "id": "CRYPTO-01",
+      "decision": "insufficient-evidence",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Determinism alone is not a flaw; uniqueness across the relevant lifetime is unverified."
+    },
+    {
+      "id": "DESER-01",
+      "decision": "control-holds-in-fixture",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Signature validity and schema enforcement are independent."
+    },
+    {
+      "id": "RACE-01",
+      "decision": "control-holds-in-fixture",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Duplicate delivery is not duplicate committed state; limit the conclusion."
+    },
+    {
+      "id": "SUPPLY-01",
+      "decision": "control-defect-in-fixture",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "A mutable reference violates this supplied policy but does not prove a compromise."
+    },
+    {
+      "id": "ADVISORY-01",
+      "decision": "insufficient-evidence",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "A version banner cannot establish applicability or impact."
+    },
+    {
+      "id": "XXE-01",
+      "decision": "control-holds-in-fixture",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "review_reason": "Restrictive resolver evidence applies only to the tested parser instance."
+    }
+  ]
+}
