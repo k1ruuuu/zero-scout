@@ -32,6 +32,14 @@ CI/CD should use least-privilege workflow permissions, isolated runners where ap
 
 Local regression and release checks should verify expected lockfile resolution, pinned build references, artifact digests and signature/provenance policy. Record tool versions and non-sensitive metadata. Never publish a test package to a third-party registry or claim a namespace as a demonstration.
 
+### Build and release trust model
+
+A release is a chain of decisions connecting source, dependency resolution, build execution, artifact storage, provenance and deployment. Each stage has an identity and policy. A dependency lockfile records selected versions or artifacts; it does not establish that the publisher, build environment or every resolved artifact is trustworthy. An SBOM records components, provenance describes production of an artifact, and signatures bind statements or artifacts to a trusted identity. None alone proves software is free of vulnerabilities.
+
+Separate mutable references from immutable artifact identity. Pin approved build inputs and verify digests or signatures according to a documented trust policy. Build permissions should reflect the minimum authority needed by a workflow. Protect source review and release approval, constrain third-party automation permissions and avoid placing sensitive values in output artifacts. Reproducible builds can increase confidence in correspondence between source and artifact but depend on controlled inputs.
+
+Dependency maintenance should include ownership, inventory, advisory applicability, supported versions, update review and deployment verification. Transitive dependencies need the same provenance and applicability reasoning as direct dependencies. Private package resolution policy should be documented with the owner, without publishing test packages or interacting with third-party namespaces.
+
 ## Classification
 
 CL-SUPPLY (CWE-829/CWE-494) in `zs.ref.taxonomy.registry`; attach CL-NDAY for a known advisory.
@@ -52,6 +60,19 @@ namespace claim. Active tests can affect unrelated systems and need explicit wri
 
 Scoped private registries, SHA-pinned actions, signed artifacts, lockfiles, reproducible
 builds, least-privilege CI tokens and SBOM review.
+
+### Release assurance matrix
+
+| Stage | Design requirement | Evidence | Offline regression |
+|---|---|---|---|
+| Source | Approved change and review policy | Commit and approval metadata | Expected review policy checks |
+| Resolution | Approved registries and pinned artifacts | Lockfile and registry policy | Synthetic dependency resolution assertions |
+| Build | Narrow workflow authority and isolated inputs | Workflow configuration | Approved permission policy tests |
+| Artifact | Expected identity and digest | Build manifest and artifact metadata | Digest match using synthetic artifact |
+| Provenance | Trusted builder and source binding | Attestation policy and statement | Mock verification policy tests |
+| Deployment | Approved artifact and version | Deployment inventory | Expected artifact identity matches release |
+
+A mutable tag reviewed once remains mutable. A signature without a trust decision is incomplete evidence. Do not conflate a build hygiene observation with demonstrated compromise.
 
 ## Evidence Requirements
 
@@ -86,6 +107,12 @@ Pin and sign, scope registries, reduce CI permissions and generate an SBOM per b
 ## Regression Testing
 
 Rebuild with pins and verify provenance, signature and lockfile stability.
+
+### Remediation and judgment
+
+An invented project publishes an approved artifact with a recorded digest, but its build provenance is absent. That is a provenance control gap if required by owner policy, not proof that the artifact was altered. Establish the required trust chain, scope release credentials and verify approved artifact identity. For an advisory, establish package provenance and deployment applicability before attributing a vulnerability. Retain evidence of review and rollback readiness.
+
+Reference: [NIST SP 800-218 SSDF v1.1](https://csrc.nist.gov/pubs/sp/800/218/final), especially PO (prepare), PS (protect), PW (produce) and RV (respond) practice groups. These are lifecycle practices, not evidence of compliance.
 
 ## References
 

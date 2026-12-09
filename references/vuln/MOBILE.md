@@ -34,6 +34,14 @@ Review entitlements, signing, App Groups, Keychain access groups, Data Protectio
 
 For both platforms, compare release versus debug build settings, target OS, backup behavior and device threat model before making claims. Regression evidence should include the build identity and a clean, controlled device. A modified or rooted device is not evidence of an ordinary unprivileged app's access without an appropriate threat model.
 
+### Platform-specific control ownership
+
+Android and iOS both isolate applications but their IPC, signing, data-protection and lifecycle models are distinct. For Android, the release manifest and target API affect component visibility and permission behavior; review effective merged manifests rather than an isolated source fragment. The app's private storage, backup policy, URI grants and OS-managed key protection are separate controls. A native-to-web bridge needs an explicit trust contract for what content may call which native functions.
+
+For iOS, signing and entitlements define capabilities, while sandbox policy and access groups govern sharing. Data Protection classes control file accessibility under device lock conditions; Keychain accessibility has its own semantics and may be affected by background execution requirements. Review the actual signed entitlements rather than assuming development settings apply to release builds.
+
+Both platforms have link association, local authentication, application state and transport security mechanisms. A verified link association establishes a destination relationship, not authorization to change application state. A local biometric decision is not a substitute for remote authorization. Pinning may be appropriate for a documented threat model but adds key and certificate rotation obligations. Avoid treating root/jailbreak-dependent findings as ordinary sandbox violations unless that environment is explicitly in scope.
+
 ## Classification
 
 Use `zs.ref.taxonomy.registry` and the platform directories. Local data exposure is a valid
@@ -55,6 +63,20 @@ Do not reuse credentials or data captured from another user.
 
 Least-privilege manifest/entitlements, sandbox-safe storage, input validation on deep links,
 WebView origin restrictions, and transport trust verified by the platform.
+
+### Mobile security control matrix
+
+| Control domain | Android context | iOS context | Local regression artifact |
+|---|---|---|---|
+| Storage | App-private files, backup policy, Keystore | Data Protection, Keychain | Synthetic data access by intended context only |
+| IPC | Components, providers, permissions | Entitlements, sharing groups | Policy-approved caller access |
+| Links | App Links, intent handling | Universal Links, URL schemes | Accepted and rejected synthetic destinations |
+| Embedded web | WebView origin/bridge contract | WKWebView content/bridge contract | Local fixture enforces allowed content |
+| Transport | Network Security Config | ATS and trust policy | Platform trust configuration test |
+| Build | Merged release manifest and signing | Signed release entitlements | Build-specific policy assertions |
+| Data disclosure | Logs, clipboard, notifications | Logs, pasteboard, notifications | Synthetic sensitive fields excluded |
+
+Record target OS, build identity, signing configuration, device state and owner-defined threat model. Separate local confidentiality, local authorization and backend effects. MASVS groups provide coverage categories, not automatic severity.
 
 ## Evidence Requirements
 
@@ -90,6 +112,12 @@ the server where applicable.
 ## Regression Testing
 
 Rebuild with the fix and replay the same intent, deep link and local-read case on a clean device.
+
+### Mobile evidence judgment
+
+An invented app intentionally stores a public help article in a shared container. This is not a local data exposure by itself. A test report showing a synthetic private note accessible outside the owner-approved access group supports a local boundary failure if the tested build and device state are representative of the stated threat model. If the report only describes an unencrypted file, the actual access policy and data sensitivity are still necessary. Remediation should reduce unnecessary sharing, preserve legitimate background functionality and verify the release configuration.
+
+Reference: [OWASP MASVS](https://mas.owasp.org/MASVS/), [Android security guidance](https://developer.android.com/privacy-and-security/security-tips) and [Apple Platform Security](https://support.apple.com/guide/security/welcome/web). Record the applicable version of each platform control.
 
 ## References
 

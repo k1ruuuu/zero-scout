@@ -33,6 +33,14 @@ Design debug interfaces for the production threat model, use least-privilege bro
 
 Use owner-supplied firmware metadata and synthetic device configurations in an isolated environment. Check expected version and signature policy, safe update rejection, owner transfer and credential lifecycle without operating real actuators or changing production firmware. Physical safety hazards require specialist review and stop conditions.
 
+### Device lifecycle and physical threat model
+
+IoT products often have a long support lifecycle and several independently administered components: hardware and firmware, local management, provisioning service, message broker, cloud account and update infrastructure. Document which principal owns each, what data and control commands it may access, and how that authority changes during installation, transfer, maintenance and decommissioning.
+
+A secure boot chain and an authenticated update process are related but distinct. Secure boot checks authorized code at startup; update verification checks authenticity and integrity of a candidate release; rollback policy determines whether older software is still acceptable. Failure handling should preserve safe operation and recovery. The owner should define supported versions, signing-key lifecycle and emergency update policy. Physical interface exposure must be interpreted against the device's intended deployment and threat model.
+
+Device identity should be specific to the device and bind to its approved ownership lifecycle. Broker topic policy and cloud authorization should restrict access according to device identity and role. Local isolation is defense in depth, not a replacement for authenticated management when the threat model includes nearby untrusted principals. Safety-critical devices require separate hazard analysis and owner-approved specialist testing.
+
 ## Classification
 
 Use `zs.ref.taxonomy.registry` with CL-CLOUD for cloud linkage and CL-NDAY for known firmware
@@ -54,6 +62,20 @@ network. Do not disrupt production devices.
 
 Signature verification, secure boot, rollback protection, unique per-device credentials,
 provisioning revocation, network isolation and safety interlocks.
+
+### Lifecycle control matrix
+
+| Stage | Control | Owner evidence | Local regression |
+|---|---|---|---|
+| Manufacturing | Trusted release and unique identity | Build provenance and provisioning policy | Synthetic identity uniqueness |
+| Provisioning | Approved ownership binding | State diagram and account policy | Expected transitions only |
+| Operation | Scoped command and telemetry policy | Broker and cloud permissions | Mock policy decisions |
+| Update | Authenticated release and version policy | Signing metadata and update design | Synthetic release acceptance/rejection |
+| Recovery | Safe fallback and authorized recovery | Recovery specification | Mock recovery state transitions |
+| Ownership transfer | Revocation and re-enrollment | Transfer policy | Previous synthetic owner no longer authorized |
+| Decommissioning | Data and identity retirement | Retention and disposal policy | Local policy lifecycle assertions |
+
+Avoid operating actuators, modifying device firmware or interacting with production hardware as an evidence shortcut. A safety claim requires evidence appropriate to the device and hazard, not an assumption based on a software class.
 
 ## Evidence Requirements
 
@@ -87,6 +109,12 @@ Enforce signed updates with rollback protection, unique credentials and disabled
 ## Regression Testing
 
 Attempt the same update, command and identity reuse after the fix on the same lab unit.
+
+### Case interpretation
+
+An invented sensor supports two synthetic owners over its lifetime. The owner-approved policy requires previous access to be revoked after transfer. A local identity-lifecycle test shows the previous owner is denied but does not cover cached cloud grants. Mark the latter unverified. Remediation should address all relevant identity consumers and preserve the legitimate new owner's access. Keep physical safety and availability requirements separate from confidentiality and authorization conclusions.
+
+Reference: [NIST SSDF v1.1](https://csrc.nist.gov/pubs/sp/800/218/final) for development lifecycle practices and applicable device/vendor security requirements. SSDF is not a device safety certification.
 
 ## References
 

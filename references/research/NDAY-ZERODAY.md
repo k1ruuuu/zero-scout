@@ -30,6 +30,14 @@ Track the ecosystem and exact component identity, package provenance, vendor adv
 
 Distinguish known affected, known fixed, not applicable and insufficient evidence. Lack of deployment evidence cannot justify an unaffected verdict; a scanner match cannot justify a confirmed vulnerability. Record provenance for every assertion. Owners should prioritize patching with an inventory, approved change window, rollback plan, dependency and deployment verification, and responsible disclosure process. Do not use publication status as a substitute for the underlying weakness. This document is a research and advisory classification reference rather than an exploitation guide.
 
+### Applicability as an evidence problem
+
+An advisory describes an affected component and conditions under which a weakness exists. Establish component identity (ecosystem, package, vendor and build), version or patch provenance, deployed feature and configuration, and the underlying weakness. Upstream version ranges can differ from a distribution's supported backport status. A release label and the package actually loaded may differ. An advisory's publication date and evaluation date are distinct; preserve both when available.
+
+CVE identifiers, CWE weakness categories and CVSS severity information serve different purposes. An advisory identifier does not establish local exposure; a CWE does not establish severity; CVSS assumptions may not match an application's environment. Use authoritative vendor advisories and distribution records for applicability, while treating database records as supporting references. Resolve conflicting records by documenting the discrepancy and seeking owner-provided evidence.
+
+Publication status is separate from technical class. An unclassified observation may need specialist review before it can be assigned a concrete weakness. Do not infer novelty from the absence of a matching public advisory. Responsible disclosure should follow the owner or program's authorized reporting process, avoiding public release of sensitive details.
+
 ## Classification
 
 CL-NDAY has no CWE and a cross-cutting boundary; attach CL-SSRF, CL-XSS or another concrete
@@ -51,6 +59,19 @@ evaluation date.
 
 Dependency pinning, patch management, backport tracking, configuration hardening and
 verification that the fix is deployed.
+
+### Applicability decision matrix
+
+| Evidence state | Permissible conclusion | What remains uncertain |
+|---|---|---|
+| Version banner only | Component lead | Actual build, patch, reachability |
+| Vendor confirms affected package/build | Affected component metadata | Deployment configuration and local impact |
+| Owner confirms backport applied | Patch evidence | Whether affected build is still deployed elsewhere |
+| Feature documented as disabled | Possible non-applicability | Effective configuration and alternative uses |
+| Conflicting vendor/database records | Insufficient evidence | Authoritative applicability |
+| Owner-supplied local regression passes | Control holds in tested fixture | Deployment equivalence and coverage |
+
+Use independent fields for advisory applicability and validated impact. Avoid treating an affected component as a confirmed exploit path, or an absent public advisory as proof of zero-day status.
 
 ## Evidence Requirements
 
@@ -85,6 +106,12 @@ Apply the fixed version or backport, verify load paths and disable vulnerable co
 ## Regression Testing
 
 Re-check version, path and configuration after the patch; cite the advisory evaluation date.
+
+### Patch and disclosure review
+
+A fictitious distribution advertises an older upstream version but supplies a signed package advisory confirming a backported fix. An owner deployment inventory identifies the exact installed build. This supports patch applicability; it does not prove unrelated configuration is secure. If a second deployment's build is unknown, classify that deployment separately. Remediation should record the accepted package, rollout plan, compatibility impact and evidence that the approved version is actually loaded.
+
+References: [NVD](https://nvd.nist.gov/), [GitHub Security Advisories](https://github.com/advisories) and [NIST SSDF v1.1](https://csrc.nist.gov/pubs/sp/800/218/final). Cite specific vendor advisories and evaluation dates rather than relying on these portal names alone.
 
 ## References
 

@@ -33,6 +33,14 @@ TLS identity verification requires a trusted chain, correct identity, valid time
 
 Regression checks can use offline policy evaluation and isolated integration fixtures to confirm intended access and denied access. Document network policy scope, effective service identity and deployment version. Do not infer a vulnerability from a banner or a missing response, and avoid active tests that disrupt services.
 
+### Network architecture and effective trust
+
+Document the owner-defined connectivity model as a relationship between source identity or network, destination service, protocol, purpose and expected control. A perimeter firewall, security group, host firewall, reverse proxy and application authentication each enforce different properties. A network rule allowing access to a service does not grant authorization within that service. Segmentation can reduce blast radius but does not turn every internal principal into a trusted administrator.
+
+Distinguish a control-plane endpoint used to configure infrastructure from a data-plane endpoint serving application traffic. Management traffic should have a narrowly approved access model, appropriate strong identity verification and audit logging. Network address translation and load balancing can obscure the actual destination; use owner-provided topology and policy records rather than treating hostnames or banners as proof of resource ownership.
+
+TLS authenticates a service under a specified trust policy and protects transport data. Certificate validity, service identity, trust-anchor selection and supported protocol policy are separate questions. A plaintext protocol may be intentionally confined to an isolated environment, but that design requires a documented threat model. DNS public records and internal names should be classified by sensitivity and intended audience.
+
 ## Classification
 
 Use `zs.ref.taxonomy.registry`: exposed service, default configuration, TLS/DNS weakness,
@@ -54,6 +62,19 @@ observation first. Active probes follow `zs.rules.active-safety`.
 
 Network segmentation, authenticated management plane, TLS with valid hostname, restricted
 relay, DNS transfer controls, and centralized logging of administrative access.
+
+### Control and evidence matrix
+
+| Area | Expected design | Evidence from owner | Local verification |
+|---|---|---|---|
+| Management plane | Explicit administrative identity and restricted reachability | Access policy and topology | Allowed/denied synthetic policy decisions |
+| Segmentation | Documented zone and workload access | Effective ingress/egress rules | Policy evaluation over invented identities |
+| TLS | Appropriate trust and service identity | Certificate policy and listener configuration | Library trust tests with synthetic certificates |
+| DNS | Intentional public/private visibility | Zone ownership and publication policy | Expected record classification |
+| Mail routing | Documented relay and identity policy | Approved mail configuration | Local policy unit tests, no mail sent |
+| Service configuration | Supported and owner-approved access policy | Configuration and deployment version | Expected anonymous/authenticated outcomes |
+
+Review evidence at the actual enforcement layer. A diagram may be stale; a configuration excerpt may not be effective; a public banner may be produced by an intermediary. A missing response does not establish a deny rule.
 
 ## Evidence Requirements
 
@@ -90,6 +111,12 @@ legacy protocol defaults, and validate proxy forwarding rules.
 
 Re-test the exact anonymous request after the fix and confirm that public metadata no
 longer includes internal topology.
+
+### Remediation and decision
+
+In a fictitious deployment, the owner intentionally exposes a public status page while its administration interface is restricted. A public record for the status service is expected, not a vulnerability. A local configuration test may demonstrate a divergence from the documented administration policy, but real deployment applicability requires effective configuration evidence. Preserve intended client connectivity when tightening policy and test rollback with the owner. Do not infer availability impact from an unsupported configuration claim.
+
+Reference: [RFC 9325](https://datatracker.ietf.org/doc/html/rfc9325) for TLS/DTLS guidance (consult current errata and updates), and the relevant vendor documentation for the installed product and version.
 
 ## References
 

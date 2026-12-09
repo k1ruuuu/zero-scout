@@ -41,6 +41,14 @@ A namespace is not a complete security boundary. Use least-privilege RBAC, an ap
 
 All providers: record resource identifiers and policy provenance without exposing credentials or personal data. Configuration evidence alone supports a control assessment, not automatic proof of exploitability.
 
+### Effective permissions and shared responsibility
+
+Cloud access is evaluated within provider-specific hierarchies and policy models. An identity may have permission to administer a resource without being entitled to read its data, or vice versa. Establish the exact account or project, resource, principal, inherited policy, conditions, effective access and owner-approved purpose. Do not combine policies from different tenants or deployment versions. The provider's responsibility varies by service model; the customer must verify its own assigned controls.
+
+AWS policy assessment should consider applicable identity and resource policies, organization controls, permissions boundaries and the service's evaluation semantics. Azure separates tenant identity, management-plane RBAC and service data-plane controls; inheritance and conditions need service-specific context. Google Cloud IAM inheritance and resource hierarchy should be considered alongside service account and workload identity policy. Kubernetes authorization, admission, workload execution and network policy are distinct layers; an object admitted to a cluster is not necessarily authorized to perform every runtime operation.
+
+Secrets should be managed with scoped identity, restricted access and rotation. Logging requires suitable retention and protection, not merely enabling a service. Public network access and public data access are different; an explicitly published object may be legitimate. Review effective controls and data classification without obtaining credential material.
+
 ## Classification
 
 CL-CLOUD in `zs.ref.taxonomy.registry` (CWE-732/CWE-668); keep advisory findings under
@@ -62,6 +70,18 @@ observation. Do not use discovered credentials.
 
 Least-privilege IAM, private resources, workload identity binding, secret management, network
 isolation, audit logging and resource ownership tags.
+
+### Provider-specific assurance matrix
+
+| Provider | Policy context | Owner-provided evidence | Local regression focus |
+|---|---|---|---|
+| AWS | Account, role and resource policy | Approved identity/resource policy and effective access report | Synthetic principal/resource decisions |
+| Azure | Entra tenant, subscription and data-plane authority | Role assignment and service policy export | Scope and role separation |
+| GCP | Organization, folder, project and workload identity | IAM inheritance and approved service account policy | Synthetic resource access decisions |
+| Kubernetes | Cluster, namespace, service account and admission | Effective RBAC, admission and network policy snapshots | Approved workload and denied policy fixtures |
+| Containers | Image provenance and runtime containment | Digest, deployment security settings and owner justification | Local deployment-policy assertions |
+
+Owner-supplied policy simulations are useful evidence of expected decisions but may omit dynamic conditions or a service-specific authorization layer. Record what the evaluation covers. A declared Kubernetes NetworkPolicy is not proof that a compatible network implementation enforces it.
 
 ## Evidence Requirements
 
@@ -95,6 +115,12 @@ Restrict policy, isolate the network, rotate exposed workload identity and enabl
 ## Regression Testing
 
 Re-test the anonymous request and confirm the policy change is effective at the resource scope.
+
+### Remediation and applicability
+
+An invented storage account contains a public brochure and a private synthetic report. Public read is approved for the brochure only. A policy statement alone may be insufficient to show the effective access of either object; compare the intended data classification and supplied effective access decisions. Correct at the appropriate resource/identity boundary, verify legitimate access is preserved, and monitor owner-approved policy drift. Do not inspect metadata credentials, other tenants' resources or real sensitive records to establish a claim.
+
+Provider references are already linked in this playbook; use the exact service and policy version applicable to the deployment. See [Kubernetes security checklist](https://kubernetes.io/docs/concepts/security/security-checklist/) for cluster control coverage.
 
 ## References
 
