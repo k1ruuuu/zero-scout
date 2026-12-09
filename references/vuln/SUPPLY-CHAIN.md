@@ -42,7 +42,7 @@ Dependency maintenance should include ownership, inventory, advisory applicabili
 
 ## Classification
 
-CL-SUPPLY (CWE-829/CWE-494) in `zs.ref.taxonomy.registry`; attach CL-NDAY for a known advisory.
+CL-SUPPLY (CWE-829/CWE-494) in `zs.ref.taxonomy.registry`; record known-advisory status separately; CL-NDAY is not a candidate class.
 
 ## Root Cause
 
@@ -79,10 +79,13 @@ A mutable tag reviewed once remains mutable. A signature without a trust decisio
 Show the manifest reference, resolved artifact, provenance or signature state and the trust
 boundary crossed. A reviewed mutable tag remains a lead, not a closed issue.
 
+### Control-assurance interpretation
+
+Signature verification, provenance, inventory and deployment identity prove different properties. Assess the owner's release records and approved trust policy without manipulating build or package resolution. An unverified trust claim remains a gap, not evidence of compromise. See zs.ref.controls.lifecycle and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+
 ## False Positive
 
-A typosquat that is not actually resolved; a private scope correctly configured; a build
-artifact that is verified by signature at deploy time.
+A typosquat that is not actually resolved; a private scope correctly configured; an artifact whose identity and intended trust policy are independently verified for the specific integrity claim. A valid signature does not rule out other supply-chain defects.
 
 ## False Negative
 
@@ -124,7 +127,7 @@ Rows are hypotheses, not findings.
 |---|---|---|---|---|
 | Dependency confusion | Internal package name in public registry | Integrity: build resolves attacker-controlled package | Check published names from public metadata only | Scope locked to private registry |
 | Unpinned CI action | Action reference by mutable tag | Integrity: workflow can change without review | Read pinned workflow in authorized repository | SHA-pinned; a reviewed mutable tag is still a lead |
-| Build artifact leakage | Source map, `.env`, `.git`, CI log | Tenant: secret or internal route disclosed | Read only within authorized scope | Artifact contains no live secret |
+| Build artifact leakage | Source map, `.env`, `.git`, CI log | Tenant: secret or internal route disclosed | Read only within authorized scope | Verified absence of the protected data or unintended disclosure claimed; no live secret alone does not establish all data are public |
 | Typosquat dependency | Similar package name in manifest | Integrity: wrong package installed | Compare name with official documentation | Package verified and benign |
 
 Never publish a package or claim a namespace to test this class. Supply-chain actions can

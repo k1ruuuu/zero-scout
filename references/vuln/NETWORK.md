@@ -79,7 +79,11 @@ Review evidence at the actual enforcement layer. A diagram may be stale; a confi
 ## Evidence Requirements
 
 Separate (1) publicly visible service metadata from (2) unsafe configuration from (3) an
-observed anonymous read of protected data. Only level 3 supports a boundary claim.
+observed anonymous read of protected data. A boundary claim requires evidence appropriate to the claimed control: protected data exposure is one example, while independently established integrity, authentication or configuration violations require their own evidence.
+
+### Control-assurance interpretation
+
+A network ACL decision proves a bounded connectivity outcome, not identity or application authorization. Match owner-approved topology to effective policy and preserve uncertainty about unresolved deployment configuration. Do not seek alternate paths around a restriction. See zs.ref.controls.platform and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 
@@ -129,12 +133,12 @@ are never findings. Each row is a hypothesis, not a finding.
 |---|---|---|---|---|
 | Exposed management interface | Admin panel, console, or dashboard on a public host | Authentication: management plane reachable without intended controls | Observe login page, published docs, and access restrictions | Interface is intentionally public with accepted authentication |
 | Default configuration | Factory banner or unconfigured service response | Authentication: shipped credentials or open policy still active | Compare against vendor documentation only; do not guess credentials | Owner confirms configuration changed; no undocumented access |
-| Version / component exposure | Banner, header, or error naming a version | Integrity: a specific known flaw is reachable and exploitable | Fingerprint from public data; check advisory applicability | Version alone with no demonstrated affected behavior |
+| Version / component exposure | Banner, header, or error naming a version | Integrity: a specific known flaw is reachable and exploitable | Fingerprint from public data; check advisory applicability | Version alone is insufficient; independent non-applicability evidence is required to dismiss the specific hypothesis |
 | Unauthenticated protocol | Public SNMP, LDAP, Redis, Memcached, Docker, or K8s API response | Tenant/integrity: anonymous read or write on internal data | Observe whether anonymous queries return data; no writes | Authentication required; data is intentionally public |
 | Mail relay abuse | Open relay signal from published configuration | Integrity: third-party message sending without authorization | Review DNS and published policy; do not send mail | Relay restricted to authorized domains |
 | TLS / certificate misconfiguration | Certificate chain, hostname mismatch, weak protocol | Authentication: identity cannot be verified | Inspect certificate metadata from public observation | Certificate, trust chain, identity and configured protocol policy verified |
 | DNS / zone exposure | Zone transfer or public record listing internal names | Tenant: internal topology disclosed to anonymous party | Observe whether a public transfer is accepted | Transfer denied; records are intentionally public |
-| VPN / gateway appliance | Remote-access login page or version endpoint | Authentication: pre-auth flaw on a public gateway | Fingerprint version from public response; match to advisory | No reachable affected endpoint; version inconclusive |
+| VPN / gateway appliance | Remote-access login page or version endpoint | Authentication: pre-auth flaw on a public gateway | Fingerprint version from public response; match to advisory | Verified non-applicability in the assessed deployment; unknown reachability or version stays inconclusive |
 | NTLM / negotiate disclosure | `WWW-Authenticate: NTLM` or `Negotiate` anonymously | Tenant: internal domain and host names leaked | Capture the anonymous challenge headers | Challenge omitted; information already public |
 | Redirect / proxy misconfiguration | Proxy headers or path-based routing observed | Authorization: internal route reachable from public entry | Observe routing difference with benign paths | Internal routes blocked; headers ignored |
 

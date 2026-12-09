@@ -21,9 +21,7 @@ actor can forge origin, predict a value, or decrypt content they should not read
 
 ## Technical Background
 
-Hashing is one-way integrity comparison; encryption provides confidentiality; signing proves
-origin; MAC authenticates with a shared key; KDF derives keys; AEAD binds ciphertext to
-integrity. Some algorithms require nonce uniqueness, not randomness.
+Cryptographic hashing produces a digest, not origin authentication; encryption provides confidentiality under its security assumptions; signatures and MACs authenticate data under their respective trust models; KDFs derive keys; AEAD provides confidentiality and authenticity for covered data under algorithm-specific requirements. Some algorithms require nonce uniqueness, not randomness.
 
 ### Cryptographic control selection
 
@@ -81,10 +79,13 @@ Do not implement production cryptography in review fixtures. Use vetted librarie
 Show the decoded claim structure, the manipulated value and the server's observed decision.
 A decoded token alone is not proof.
 
+### Control-assurance interpretation
+
+A token rejected by one service does not establish the key and claims policy of another. Keep algorithm-specific requirements, trust context and actual enforcement distinct. Use owner-supplied library verification records and synthetic trust-policy cases rather than modifying protected credentials. See zs.ref.controls.lifecycle and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+
 ## False Positive
 
-A token without an expiry that is invalidated server-side; a repeated nonce in a primitive
-that only requires uniqueness and is unique in practice; a self-signed cert in a lab.
+An opaque session credential with server-enforced lifetime when its protocol does not require an expiry claim; the same nonce under different independent keys where the primitive permits it; a self-signed certificate explicitly trusted under the approved lab policy. Repetition under a key that requires nonce uniqueness is not harmless.
 
 ## False Negative
 
@@ -125,7 +126,7 @@ Rows are hypotheses, not findings.
 |---|---|---|---|---|
 | Weak signature algorithm | Token header with `alg: none` or HS/RS confusion | Authentication: forged token accepted | Decode owned token locally; observe server rejection | Signature verified with expected algorithm |
 | Predictable secret | Short or static signing key in authorized source | Authentication: attacker can forge token | Classify key material from pinned source; do not forge live tokens | Key entropy sufficient and secret managed |
-| IV or nonce reuse | Repeated nonce in owned test records | Confidentiality/integrity: deterministic ciphertext reveals structure | Compare owned ciphertexts only | Nonce unique per encryption; randomness is required only where the primitive demands it |
+| IV or nonce reuse | Repeated nonce in owned test records | Confidentiality/integrity: violation of the primitive-specific nonce contract; impact depends on algorithm and key context | Compare owned ciphertexts only | Nonce unique per encryption; randomness is required only where the primitive demands it |
 | Missing expiry or audience | Token without `exp` or `aud` check | Authentication: stale token accepted | Inspect owned token claims and server behavior | Expiry and audience enforced |
 
 A decoded token is observation, not proof. P06 must show that a manipulated token crosses a

@@ -40,8 +40,7 @@ Publication status is separate from technical class. An unclassified observation
 
 ## Classification
 
-CL-NDAY has no CWE and a cross-cutting boundary; attach CL-SSRF, CL-XSS or another concrete
-class for the actual finding.
+CL-NDAY is publication-status metadata with no CWE. Record the actual weakness as a concrete registry class; do not use CL-NDAY as the candidate class.
 
 ## Root Cause
 
@@ -77,6 +76,10 @@ Use independent fields for advisory applicability and validated impact. Avoid tr
 
 Advisory ID, affected version, fixed version, reachable path, configuration state and the
 observation that proves applicability. Unknown patch state is insufficient evidence, not a kill.
+
+### Control-assurance interpretation
+
+A protective control can reduce exposure without changing the installed package version. Keep advisory applicability, patch state, control outcome and demonstrated impact separate. Use authoritative vendor and owner deployment records, not attempts to evade the compensating control. See zs.ref.controls.evidence and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 
@@ -122,7 +125,7 @@ path and demonstrated impact.
 
 | Class | Signal | Boundary to prove | Safe observation | Kill criteria |
 |---|---|---|---|---|
-| Known vulnerable component | Version banner, dependency manifest | Public component with a confirmed reachable call path | Match version against advisory from public data; locate affected path in authorized source | Version only; no reachable affected route |
+| Known vulnerable component | Version banner, dependency manifest | Public component with a confirmed reachable call path | Match version against advisory from public data; locate affected path in authorized source | Version only is insufficient; independently established non-applicability resolves the assessed component hypothesis |
 | Patch-gap regression | Diff between deployed and patched version | Authentication or authorization bypass reintroduced | Compare public changelog with pinned source | Patch status unknown: mark insufficient evidence, do not kill |
 | Unpatched 0-day candidate | Behavior not explained by known classes | Integrity or tenant boundary crossed by novel input | Record differential response with inert input | No observed boundary; only a hypothesis |
 

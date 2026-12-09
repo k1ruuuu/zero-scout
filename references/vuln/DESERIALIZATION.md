@@ -47,8 +47,7 @@ and use `zs.ref.vuln.xxe` for parser-specific guidance.
 
 ## Root Cause
 
-Allowing attacker-influenced type selection, missing type allowlists, external entity
-resolution enabled, or trusting a signature as a substitute for type restriction.
+Unrestricted reconstruction of objects from untrusted data, unsafe permitted types, inadequate domain validation or trusting authenticity as a substitute for safe interpretation. XML external resolution is a separate mechanism covered in zs.ref.vuln.xxe.
 
 ## Preconditions
 
@@ -80,10 +79,13 @@ A function name in source is insufficient evidence of unsafe behavior; identify 
 Trace entry point → parser → sink with an inert marker, record library version, and show the
 response difference. Avoid reading real files or executing commands to prove the class.
 
+### Control-assurance interpretation
+
+An edge rejection and serialized-data authenticity do not establish loader safety. Require the owner's effective loader policy, version and approved domain-type model. Record the scope of synthetic acceptance and rejection results. See zs.ref.controls.interpretation and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+
 ## False Positive
 
-A safe parser with a type allowlist; a signed payload that is still type-restricted; an XML
-parser with external entities disabled.
+An independently reviewed data-only mapping with an appropriate restrictive schema and verified domain constraints. A signature or type allowlist alone does not establish safe interpretation.
 
 ## False Negative
 

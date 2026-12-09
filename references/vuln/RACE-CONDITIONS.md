@@ -10,8 +10,7 @@ domain: web
 
 ## Overview
 
-A race occurs when concurrent operations observe the same shared state before either commits.
-The defect is in transaction isolation, not in the endpoint name.
+A race occurs when correctness depends on the relative ordering of operations. Security-relevant races violate a documented boundary or invariant; causes include unsynchronized access, non-atomic transitions and coordination failures. Transaction isolation is one possible control, not the definition.
 
 ## Security Model
 
@@ -80,6 +79,10 @@ Owner-maintained local tests should use deterministic state and bounded scheduli
 Show the invariant, the interleaving, the resulting duplicated state and the clean-state
 repeat. Presence of a key or lock alone is not evidence of safety.
 
+### Control-assurance interpretation
+
+Rate limiting controls workload admission, not atomicity. A sequential dictionary example cannot prove concurrent correctness. Require a supplied deterministic integration report with final committed state and documented invariant before judging the concurrency control. See zs.ref.controls.lifecycle and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+
 ## False Positive
 
 A key/lock that is correctly atomic and scoped; a queue that serializes the operation; a UI
@@ -102,7 +105,7 @@ Quantify duplicated money, votes or approvals using owned fixtures only.
 
 ## Remediation
 
-Move enforcement into the atomic data-layer operation and scope keys to the resource.
+Move enforcement into the atomic data-layer operation and scope operation identity according to the approved domain and retry policy.
 
 ## Regression Testing
 

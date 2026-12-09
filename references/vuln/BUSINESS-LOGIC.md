@@ -79,6 +79,10 @@ Amounts and identities must be synthetic. Review the final domain state and audi
 Show expected state, submitted difference, resulting state and the rule that should have
 rejected it. Quantify from owned fixtures.
 
+### Control-assurance interpretation
+
+An HTTP rejection or UI error does not establish that asynchronous effects were rolled back. The owner should supply the intended invariant and final synthetic state. Distinguish accepted requests, durable commitment, reconciliation and legitimate compensation. See zs.ref.controls.lifecycle and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+
 ## False Positive
 
 A discount legitimately available to the role, a staged workflow that defers validation, or
@@ -123,7 +127,7 @@ Rows are hypotheses, not findings.
 | Price or quantity tampering | Price, quantity, discount field in request | Money: server trusts client amount | Compare displayed total with server-side total using owned test order | Server recomputes and rejects mismatch |
 | Coupon or credit reuse | Redeem or apply endpoint | Money: single-use value reused | Inspect single-use semantics from owned test account | Atomic single-use invariant independently verified |
 | Workflow step skip | Multi-step checkout or approval | Authorization: later step reached without earlier one | Navigate steps with owned test account | Each step validates prior state |
-| Negative or fractional value | Numeric field accepting unusual values | Integrity: value breaks invariant | Review owner-supplied local validation fixtures | Server clamps and validates |
+| Negative or fractional value | Numeric field accepting unusual values | Integrity: value breaks invariant | Review owner-supplied local validation fixtures | Authoritative domain policy and committed-state regression establish allowed handling |
 
 Avoid destructive concurrency or real financial transactions. Quantify impact from a
 controlled test fixture, never from production data.

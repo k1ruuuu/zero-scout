@@ -43,8 +43,7 @@ Device identity should be specific to the device and bind to its approved owners
 
 ## Classification
 
-Use `zs.ref.taxonomy.registry` with CL-CLOUD for cloud linkage and CL-NDAY for known firmware
-advisories; keep physical-safety observations in a separate finding.
+Use `zs.ref.taxonomy.registry` with CL-IOT or a more specific concrete weakness and CL-CLOUD where appropriate. CL-NDAY is advisory metadata, not a candidate class. Keep physical safety claims separate and supported by appropriate evidence.
 
 ## Root Cause
 
@@ -82,10 +81,13 @@ Avoid operating actuators, modifying device firmware or interacting with product
 Show device identity, the update or command path, and the resulting state change on the
 owned device. A physical safety claim needs a safety-specific observation.
 
+### Control-assurance interpretation
+
+Physical isolation is not equivalent to identity assurance. Distinguish a signed release, accepted version policy, actual loaded firmware and physical safety. Assess supplied release records without altering devices or firmware. See zs.ref.controls.lifecycle and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+
 ## False Positive
 
-A documented local-only service, a default credential already changed on the unit, or an
-unsigned artifact that never reaches the update path.
+A local-only service explicitly permitted by the documented threat model with verified effective controls, a default credential already changed on the assessed unit, or an unsigned artifact that never reaches the approved update path.
 
 ## False Negative
 
@@ -125,7 +127,7 @@ production device or any service it controls. Each row is a hypothesis, not a fi
 
 | Class | Signal from surface | Boundary to prove | Safe observation | Kill criteria |
 |---|---|---|---|---|
-| Unauthenticated management interface | Device web UI without login | Authentication: configuration readable or writable anonymously | Observe which pages are reachable read-only | Interface intentionally local-only with network isolation |
+| Unauthenticated management interface | Device web UI without login | Authentication: configuration readable or writable anonymously | Observe which pages are reachable read-only | Owner-approved local threat model and independently verified access policy establish intended behavior; isolation alone does not establish authentication |
 | Default / weak credential | Vendor default documented publicly | Authentication: shipped credential still active | Verify only on an owned lab device | Credential changed on the tested unit |
 | Local API / MQTT / CoAP | Local service or broker endpoint | Authorization: unauthenticated topic or command access | Subscribe to non-sensitive topics on an owned device | Authentication and topic ACLs enforced |
 | Firmware / OTA exposure | Firmware download or update endpoint | Integrity: unsigned or mutable update artifact | Inspect metadata and signatures without applying updates | Signed and integrity-checked |

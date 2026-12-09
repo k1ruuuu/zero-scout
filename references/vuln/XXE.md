@@ -60,6 +60,10 @@ Use a mocked resolver and synthetic resources only. Do not read actual files, in
 
 Record effective parser settings, version, intended resource policy and local synthetic regression output. A parser error or XML support alone is not a finding. A source configuration defect does not establish real deployment impact without deployment evidence.
 
+### Control-assurance interpretation
+
+A denied resource resolution can establish a bounded resolver outcome, not coverage of every XML-processing component. Evaluate document parsing, schema validation and transformation with separate owner-provided configuration and local regression artifacts. See zs.ref.controls.interpretation and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+
 ## False Positive
 
 The parser configuration is reviewed in a development-only path, or the effective resolver disallows external resources despite a permissive setting elsewhere.
