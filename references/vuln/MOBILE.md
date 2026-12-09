@@ -85,7 +85,7 @@ Absence of pinning is a hardening gap unless a downgraded trust decision is demo
 
 ### Control-assurance interpretation
 
-Mobile integrity protections, transport trust and server-side authorization are distinct. A release build's denied action does not establish the underlying application control. Use approved platform and release evidence, not disabled runtime protections. See zs.ref.controls.platform and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+Mobile integrity protections, transport trust and server-side authorization are distinct. A release build's denied action does not establish the underlying application control. Use approved platform and release evidence, not disabled runtime protections. See zs.ref.controls.platform and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

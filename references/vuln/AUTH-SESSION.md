@@ -82,7 +82,7 @@ logout, or pre-MFA request to a post-MFA endpoint.
 
 ### Control-assurance interpretation
 
-A revocation decision must be tied to the issuing system's documented invalidation events and propagation policy. A denied request at an intermediary does not establish that the session store actually revoked the credential. See zs.ref.controls.lifecycle and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+A revocation decision must be tied to the issuing system's documented invalidation events and propagation policy. A denied request at an intermediary does not establish that the session store actually revoked the credential. See zs.ref.controls.lifecycle and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

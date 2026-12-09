@@ -89,7 +89,7 @@ sensitive data or metadata. A callback alone is insufficient.
 
 ### Control-assurance interpretation
 
-Policy simulation and effective deployment decisions are different evidence classes. A public read grant for an approved document says nothing about write rights or other resources. Review owner-provided resource policy and approved data classification without accessing external tenants or credentials. See zs.ref.controls.platform and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+Policy simulation and effective deployment decisions are different evidence classes. A public read grant for an approved document says nothing about write rights or other resources. Review owner-provided resource policy and approved data classification without accessing external tenants or credentials. See zs.ref.controls.platform and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

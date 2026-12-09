@@ -81,7 +81,7 @@ rejected it. Quantify from owned fixtures.
 
 ### Control-assurance interpretation
 
-An HTTP rejection or UI error does not establish that asynchronous effects were rolled back. The owner should supply the intended invariant and final synthetic state. Distinguish accepted requests, durable commitment, reconciliation and legitimate compensation. See zs.ref.controls.lifecycle and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+An HTTP rejection or UI error does not establish that asynchronous effects were rolled back. The owner should supply the intended invariant and final synthetic state. Distinguish accepted requests, durable commitment, reconciliation and legitimate compensation. See zs.ref.controls.lifecycle and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

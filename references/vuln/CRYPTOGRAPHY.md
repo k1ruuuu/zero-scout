@@ -81,7 +81,7 @@ A decoded token alone is not proof.
 
 ### Control-assurance interpretation
 
-A token rejected by one service does not establish the key and claims policy of another. Keep algorithm-specific requirements, trust context and actual enforcement distinct. Use owner-supplied library verification records and synthetic trust-policy cases rather than modifying protected credentials. See zs.ref.controls.lifecycle and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+A token rejected by one service does not establish the key and claims policy of another. Keep algorithm-specific requirements, trust context and actual enforcement distinct. Use owner-supplied library verification records and synthetic trust-policy cases rather than modifying protected credentials. See zs.ref.controls.lifecycle and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

@@ -83,7 +83,7 @@ observed anonymous read of protected data. A boundary claim requires evidence ap
 
 ### Control-assurance interpretation
 
-A network ACL decision proves a bounded connectivity outcome, not identity or application authorization. Match owner-approved topology to effective policy and preserve uncertainty about unresolved deployment configuration. Do not seek alternate paths around a restriction. See zs.ref.controls.platform and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+A network ACL decision proves a bounded connectivity outcome, not identity or application authorization. Match owner-approved topology to effective policy and preserve uncertainty about unresolved deployment configuration. Do not seek alternate paths around a restriction. See zs.ref.controls.platform and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

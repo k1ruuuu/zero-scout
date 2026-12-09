@@ -83,7 +83,7 @@ the policy that should have denied it.
 
 ### Control-assurance interpretation
 
-Gateway schema enforcement does not establish resolver-level authorization or business invariants. A supplied schema proves intended interface shape, while an owner regression report can establish a bounded policy decision. Treat unsupported transports and versions as coverage gaps. See zs.ref.controls.interpretation and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+Gateway schema enforcement does not establish resolver-level authorization or business invariants. A supplied schema proves intended interface shape, while an owner regression report can establish a bounded policy decision. Treat unsupported transports and versions as coverage gaps. See zs.ref.controls.interpretation and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

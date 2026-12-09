@@ -95,7 +95,7 @@ marker was not present before the change.
 
 ### Control-assurance interpretation
 
-The same HTTP refusal may originate from a gateway, WAF or application policy. Require an owner-correlated decision record before attributing the refusal to a particular layer. A verified edge block does not establish that application query binding is correct; assess each control claim separately. See zs.ref.controls.waf and zs.ref.controls.interpretation and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+The same HTTP refusal may originate from a gateway, WAF or application policy. Require an owner-correlated decision record before attributing the refusal to a particular layer. A verified edge block does not establish that application query binding is correct; assess each control claim separately. See zs.ref.controls.waf and zs.ref.controls.interpretation and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

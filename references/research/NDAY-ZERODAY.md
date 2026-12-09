@@ -79,7 +79,7 @@ observation that proves applicability. Unknown patch state is insufficient evide
 
 ### Control-assurance interpretation
 
-A protective control can reduce exposure without changing the installed package version. Keep advisory applicability, patch state, control outcome and demonstrated impact separate. Use authoritative vendor and owner deployment records, not attempts to evade the compensating control. See zs.ref.controls.evidence and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+A protective control can reduce exposure without changing the installed package version. Keep advisory applicability, patch state, control outcome and demonstrated impact separate. Use authoritative vendor and owner deployment records, not attempts to evade the compensating control. See zs.ref.controls.evidence and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

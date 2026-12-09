@@ -47,7 +47,7 @@ and use `zs.ref.vuln.xxe` for parser-specific guidance.
 
 ## Root Cause
 
-Unrestricted reconstruction of objects from untrusted data, unsafe permitted types, inadequate domain validation or trusting authenticity as a substitute for safe interpretation. XML external resolution is a separate mechanism covered in zs.ref.vuln.xxe.
+Unrestricted reconstruction of objects from untrusted data, unsafe permitted types, inadequate domain validation or trusting authenticity as a substitute for safe interpretation. XML external resolution is a separate mechanism covered in `zs.ref.vuln.xxe`.
 
 ## Preconditions
 
@@ -81,7 +81,7 @@ response difference. Avoid reading real files or executing commands to prove the
 
 ### Control-assurance interpretation
 
-An edge rejection and serialized-data authenticity do not establish loader safety. Require the owner's effective loader policy, version and approved domain-type model. Record the scope of synthetic acceptance and rejection results. See zs.ref.controls.interpretation and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+An edge rejection and serialized-data authenticity do not establish loader safety. Require the owner's effective loader policy, version and approved domain-type model. Record the scope of synthetic acceptance and rejection results. See zs.ref.controls.interpretation and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

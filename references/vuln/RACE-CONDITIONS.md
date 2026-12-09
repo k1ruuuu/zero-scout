@@ -81,7 +81,7 @@ repeat. Presence of a key or lock alone is not evidence of safety.
 
 ### Control-assurance interpretation
 
-Rate limiting controls workload admission, not atomicity. A sequential dictionary example cannot prove concurrent correctness. Require a supplied deterministic integration report with final committed state and documented invariant before judging the concurrency control. See zs.ref.controls.lifecycle and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+Rate limiting controls workload admission, not atomicity. A sequential dictionary example cannot prove concurrent correctness. Require a supplied deterministic integration report with final committed state and documented invariant before judging the concurrency control. See zs.ref.controls.lifecycle and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

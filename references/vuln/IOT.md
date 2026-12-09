@@ -83,7 +83,7 @@ owned device. A physical safety claim needs a safety-specific observation.
 
 ### Control-assurance interpretation
 
-Physical isolation is not equivalent to identity assurance. Distinguish a signed release, accepted version policy, actual loaded firmware and physical safety. Assess supplied release records without altering devices or firmware. See zs.ref.controls.lifecycle and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+Physical isolation is not equivalent to identity assurance. Distinguish a signed release, accepted version policy, actual loaded firmware and physical safety. Assess supplied release records without altering devices or firmware. See zs.ref.controls.lifecycle and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

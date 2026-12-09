@@ -82,7 +82,7 @@ policy that should have denied A. Write impact needs P06 tier 2 with an isolatio
 
 ### Control-assurance interpretation
 
-A denied edge operation is distinct from the application's object or field authorization. Require owner-approved relationship and role policy; an authorized collaborator is not an authorization violation. Limit the judgment to the evidence's scope. See zs.ref.controls.platform and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+A denied edge operation is distinct from the application's object or field authorization. Require owner-approved relationship and role policy; an authorized collaborator is not an authorization violation. Limit the judgment to the evidence's scope. See zs.ref.controls.platform and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 

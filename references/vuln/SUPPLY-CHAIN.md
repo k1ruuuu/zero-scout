@@ -81,7 +81,7 @@ boundary crossed. A reviewed mutable tag remains a lead, not a closed issue.
 
 ### Control-assurance interpretation
 
-Signature verification, provenance, inventory and deployment identity prove different properties. Assess the owner's release records and approved trust policy without manipulating build or package resolution. An unverified trust claim remains a gap, not evidence of compromise. See zs.ref.controls.lifecycle and zs.ref.controls.evidence. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+Signature verification, provenance, inventory and deployment identity prove different properties. Assess the owner's release records and approved trust policy without manipulating build or package resolution. An unverified trust claim remains a gap, not evidence of compromise. See zs.ref.controls.lifecycle and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 
