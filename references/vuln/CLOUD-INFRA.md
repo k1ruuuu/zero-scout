@@ -51,8 +51,7 @@ Secrets should be managed with scoped identity, restricted access and rotation. 
 
 ## Classification
 
-CL-CLOUD in `zs.ref.taxonomy.registry` (CWE-732/CWE-668); keep advisory findings under
-CL-NDAY with a concrete class.
+CL-CLOUD in `zs.ref.taxonomy.registry` (CWE-732/CWE-668); record CL-NDAY only as advisory metadata, never as a candidate class.
 
 ## Root Cause
 
@@ -87,6 +86,10 @@ Owner-supplied policy simulations are useful evidence of expected decisions but 
 
 Show the anonymous or unauthorized principal, the resource reached, and the content proving
 sensitive data or metadata. A callback alone is insufficient.
+
+### Control-assurance interpretation
+
+Policy simulation and effective deployment decisions are different evidence classes. A public read grant for an approved document says nothing about write rights or other resources. Review owner-provided resource policy and approved data classification without accessing external tenants or credentials. See zs.ref.controls.platform and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
 
 ## False Positive
 
@@ -130,7 +133,7 @@ Rows are hypotheses, not findings.
 
 | Class | Signal | Boundary to prove | Safe observation | Kill criteria |
 |---|---|---|---|---|
-| Public storage bucket | Public read or write policy | Tenant: anonymous access to organization data | Read-only public metadata from owner-supplied records | Policy intentionally public and contains no sensitive data |
+| Public storage bucket | Public read or write policy | Tenant: anonymous access to organization data | Read-only public metadata from owner-supplied records | Read and write permissions separately match the owner-approved data classification and access policy |
 | IMDS reachable via fetch feature | URL parameter naming an internal address | Integrity: server fetches internal metadata | Use owned callback only; no metadata credential use | A callback proves egress, not internal metadata access; require response content and an allowlist check |
 | Exposed orchestration API | Unauthenticated Kubernetes or Docker endpoint | Authentication: anonymous read or exec | Observe anonymous read-only response | Authentication enforced |
 | IAM trust confusion | Role assumption with external principal | Authorization: unrelated principal assumes role | Review policy text from authorized source | Trust policy restricted |

@@ -81,6 +81,10 @@ API risk categories are broad descriptions, not one-to-one CWE mappings. A case 
 Show the request shape, the field or method crossed, the response under two owned roles and
 the policy that should have denied it.
 
+### Control-assurance interpretation
+
+Gateway schema enforcement does not establish resolver-level authorization or business invariants. A supplied schema proves intended interface shape, while an owner regression report can establish a bounded policy decision. Treat unsupported transports and versions as coverage gaps. See zs.ref.controls.interpretation and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+
 ## False Positive
 
 An unlisted route that is intentionally public; a validation error that is safely handled;
@@ -103,7 +107,7 @@ Name the exposed data, mutation or resource cost and the roles affected.
 
 ## Remediation
 
-Centralize authorization in resolvers/interceptors, validate schemas, sign webhooks and
+Centralize authorization in resolvers/interceptors, validate schemas, authenticate webhook messages according to the integration contract and
 retire shadow versions.
 
 ## Regression Testing

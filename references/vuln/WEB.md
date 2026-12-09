@@ -93,10 +93,13 @@ Baseline response, one-variable change, both comparison contexts, redacted reque
 pair, and a clean-state repeat. DOM and stored XSS need a control artifact showing the
 marker was not present before the change.
 
+### Control-assurance interpretation
+
+The same HTTP refusal may originate from a gateway, WAF or application policy. Require an owner-correlated decision record before attributing the refusal to a particular layer. A verified edge block does not establish that application query binding is correct; assess each control claim separately. See zs.ref.controls.waf and zs.ref.controls.interpretation and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+
 ## False Positive
 
-A version banner, missing header, reflected string without execution, or callback absence
-alone does not cross a boundary. Confirm the sink and the boundary before reporting.
+A version banner, missing header, reflected string without execution, or callback absence alone does not establish a boundary violation. Confirm the sink and the boundary before reporting.
 
 ## False Negative
 
@@ -143,7 +146,7 @@ Observation-oriented class guidance. A row is a hypothesis source, not a finding
 | Function-level auth bypass | `api_route` with admin prefix; `http_method` | Authorization: unprivileged role reaches privileged action | Request the route as a low-privilege test account; observe status and body | Route returns denial consistently; feature is public by design |
 | Reflected/stored XSS | `parameter` reflected into HTML or attribute | Integrity: untrusted input becomes executable in another browser | Observe reflection and encoding with inert marker text | Output is escaped; no other user can see the value |
 | SSRF / URL fetch | Parameter naming url, host, callback, or import | Integrity/tenant: server fetches attacker-chosen destination | Use an owned callback endpoint; observe whether a request arrives | Callback absence alone does not kill the hypothesis; record insufficient evidence unless destination controls are independently verified |
-| SQL / NoSQL injection | Parameter used in search, sort, or filter | Integrity: query structure influenced by input | Observe error shape and boolean/ordering differences with benign values | Identical results; errors are generic; no structural change |
+| SQL / NoSQL injection | Parameter used in search, sort, or filter | Integrity: query structure influenced by input | Observe error shape and boolean/ordering differences with benign values | Independent review establishes the intended query contract and effective controls; identical or blocked responses alone are inconclusive |
 | CSRF / GET state change | State-changing route reachable by GET | Authentication: action performs without user intent | Inspect method handling with a test account; no real submission | Requires same-site token or custom header absent from cross-site requests |
 | File upload / traversal | Upload form; filename parameter | Integrity: server writes outside intended directory | Observe accepted types and where files are served from | Extension and path normalized; file stored in isolated storage |
 | XML external entity processing | XML configuration | Confidentiality or integrity: unintended resource resolution | Review owner-provided parser configuration | External resolution disabled for every applicable parser |

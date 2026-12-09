@@ -47,14 +47,15 @@ steps:
     input: approved observation plan
     output: observed responses from both comparison contexts
     gate: both sides recorded; only one relevant property differs
-    on_fail: classify failure and pivot; never replay an unchanged attempt
+    on_fail: classify failure from supplied records; stop on blocks or unwanted interaction; never replay an unchanged attempt
     strategy: zs.rules.adaptive-strategy
+    references: [zs.ref.controls.index, zs.ref.controls.evidence]
 
   - id: V05
     name: CANDIDATE CLASSIFICATION
     input: observations
     output: candidates labeled hypothesis, observed, or killed
-    gate: kill criteria applied; observed_evidence records facts only
+    gate: independent contradiction required to kill; blocked or unresolved control observations stay hypotheses; observed_evidence records facts only
     rules: [zs.rules.hypothesis-discipline]
     schema: zs.schema.candidate
 

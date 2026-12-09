@@ -42,8 +42,7 @@ Federated login has an identity provider and relying party, each with explicit t
 
 ## Classification
 
-Use CL-AUTH-SESSION in `zs.ref.taxonomy.registry` (CWE-384, CWE-613, CWE-287) and the
-account-lifecycle classes from the taxonomy when recovery or provisioning is involved.
+Use CL-AUTH-SESSION in `zs.ref.taxonomy.registry` (CWE-384, CWE-613, CWE-287) when recovery or provisioning concerns an authentication boundary; classify by the actual weakness.
 
 ## Root Cause
 
@@ -81,6 +80,10 @@ Record whether a control is implemented locally, delegated to a provider, or enf
 Show both sides of the state comparison: identifier before/after login, old session after
 logout, or pre-MFA request to a post-MFA endpoint.
 
+### Control-assurance interpretation
+
+A revocation decision must be tied to the issuing system's documented invalidation events and propagation policy. A denied request at an intermediary does not establish that the session store actually revoked the credential. See zs.ref.controls.lifecycle and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+
 ## False Positive
 
 A cookie without SameSite but with a server-side CSRF token; a long session with enforced
@@ -89,7 +92,7 @@ server expiry; MFA skipped for a genuinely public route.
 ## False Negative
 
 Revocation may be lazy; refresh-token reuse detection may trigger only on the second use;
-recovery tokens may expire at the email layer.
+recovery tokens may expire according to the issuing service's policy; email delivery alone does not enforce server expiry.
 
 ## Impact Analysis
 
@@ -128,7 +131,7 @@ Rows are hypotheses, not findings.
 |---|---|---|---|---|
 | Session fixation | Session ID accepted before and after login | Authentication: pre-auth identifier survives privilege change | Use two owned test sessions and compare identifiers | ID regenerated on login |
 | Missing invalidation | Old session still valid after logout or password change | Authentication: revoked credential remains usable | Use owned test account and test old session read-only | Server invalidates on every state change |
-| Predictable token | Sequential or short token | Authentication: token guessable from owned samples | Inspect structure of owned tokens locally | entropy sufficient; no observable pattern |
+| Predictable token | Sequential or short token | Authentication: token guessable from owned samples | Inspect structure of owned tokens locally | Owner-reviewed generator and lifecycle meet the documented security requirements; no visible pattern alone is insufficient |
 | MFA step skip | Post-MFA endpoint reachable pre-MFA | Authentication: state transition bypassed | Navigate with owned test account in pre-MFA state | Middleware blocks consistently |
 
 Never reuse a token or cookie captured from another user. P06 validates any state-changing

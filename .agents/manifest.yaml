@@ -233,6 +233,20 @@ references:
     path: references/remediation/README.md
   - id: zs.ref.case-studies.root
     path: references/case-studies/README.md
+  - id: zs.ref.controls.index
+    path: references/security-controls/README.md
+  - id: zs.ref.controls.waf
+    path: references/security-controls/WAF-ARCHITECTURE.md
+  - id: zs.ref.controls.interpretation
+    path: references/security-controls/PARSER-AND-INPUT-CONTROLS.md
+  - id: zs.ref.controls.evidence
+    path: references/security-controls/CONTROL-EVIDENCE.md
+  - id: zs.ref.controls.platform
+    path: references/security-controls/PLATFORM-PROTECTIONS.md
+  - id: zs.ref.controls.lifecycle
+    path: references/security-controls/LIFECYCLE-INTEGRITY.md
+  - id: zs.ref.controls.cases
+    path: references/security-controls/SYNTHETIC-CASES.md
 
 contracts:
   - id: zs.contract.skill
@@ -255,7 +269,7 @@ contracts:
   - id: zs.schema.candidate
     path: .agents/contracts/candidate-schema.yaml
     template: templates/candidate.md
-    template_fields: [generated_at, surface_ref, authorization_ref, id, surface_id, class, domain, hypothesis, boundary, status, confidence, observed_evidence, next_action, notes, validation_ref]
+    template_fields: [generated_at, surface_ref, authorization_ref, id, surface_id, class, domain, hypothesis, boundary, status, confidence, observed_evidence, next_action, notes, validation_ref, control_observation, control_evidence_ref]
   - id: zs.schema.source-lead
     path: .agents/contracts/source-lead-schema.yaml
     template: templates/source-lead.md

@@ -5,6 +5,7 @@ on:
     branches:
       - fix/zero-scout-knowledge-review
       - fix/zero-scout-knowledge-advanced
+      - fix/zero-scout-control-assurance
       - fix/zero-scout-flowlogic
   workflow_dispatch:
 
@@ -20,7 +21,7 @@ jobs:
         run: git config --global init.defaultObjectFormat sha256
       - uses: actions/checkout@v6
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Verify checked-out commit
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"

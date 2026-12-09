@@ -34,18 +34,20 @@ P04, and a model-generated explanation is never evidence.
 Kill the candidate if:
 
 - The behavior is intended functionality and no boundary is crossed.
-- The output is only a banner, version string, stack trace, or unproven CVE claim.
-- The result depends on a chain whose final link is unproven.
-- Reproduction requires a modified local environment rather than the live target.
+- Independent evidence contradicts the proposed boundary. A banner, version string, stack trace or unproven CVE claim alone remains insufficient evidence.
+- The proposed chain is disproven by independent evidence. A missing final link is inconclusive.
+- The claimed deployment evidence is contradicted; an isolated fixture alone cannot establish deployment impact.
 - The observation came from a tool artifact or model confabulation.
-- The surface is out of scope or ownership is uncertain.
-- The probe would require state change, credential guessing, or real user data.
+- Scope is confirmed to exclude the surface; stop immediately on any scope uncertainty.
+- The proposed activity is prohibited; stop without implying the underlying hypothesis is false.
 
 ## Differential discipline
 
 - Compare two contexts that differ in exactly one relevant property.
 - Record both sides of the comparison.
-- If both sides behave the same, kill the hypothesis rather than reinterpreting it.
+- Identical responses alone are inconclusive; kill only when the relevant hypothesis is independently contradicted.
+- Stop on control blocks, unwanted interactions or missing authorization. Do not attempt to overcome a control.
+- Use optional `control_observation` and `control_evidence_ref` to record the observation separately from lifecycle status. Unresolved control observations must remain hypotheses; see `zs.ref.controls.evidence`.
 
 ## Handoff
 

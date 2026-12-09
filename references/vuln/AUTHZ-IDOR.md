@@ -80,6 +80,10 @@ The matrix is a fictitious example; substitute owner-approved policy rather than
 Compare the same request under A and B. Show the object B owns, A's response, and the
 policy that should have denied A. Write impact needs P06 tier 2 with an isolation_ref.
 
+### Control-assurance interpretation
+
+A denied edge operation is distinct from the application's object or field authorization. Require owner-approved relationship and role policy; an authorized collaborator is not an authorization violation. Limit the judgment to the evidence's scope. See zs.ref.controls.platform and `zs.ref.controls.evidence`. These references do not authorize overcoming protections. In legacy lookup tables, a kill criterion is only valid with independent evidence of the assessed hypothesis; a blocked or identical response alone is inconclusive.
+
 ## False Positive
 
 A permission explicitly granted to A by configuration; a shared object intentionally visible
@@ -103,7 +107,7 @@ Distinguish read from write.
 
 ## Remediation
 
-Move decisions to a centralized policy layer and scope every query by the authenticated owner.
+Move decisions to a centralized policy layer and scope data access by the authorized subject, resource, action and applicable sharing policy.
 
 ## Regression Testing
 
@@ -124,7 +128,7 @@ Rows are hypotheses, not findings.
 | Class | Signal | Boundary to prove | Safe observation | Kill criteria |
 |---|---|---|---|---|
 | Object-level IDOR | Object ID in path, query or body | Authorization: user A reads/writes user B object | Compare owned test accounts A and B on the same object ID | Both accounts only see their own objects |
-| Function-level bypass | Admin or internal route | Authorization: low-privilege role reaches privileged action | Request route as owned low-privilege account | Denied consistently |
+| Function-level bypass | Admin or internal route | Authorization: low-privilege role reaches privileged action | Request route as owned low-privilege account | Owner-approved policy and effective enforcement are independently established for the assessed context; denial alone is inconclusive |
 | Tenant isolation gap | Tenant ID or organization header | Tenant: cross-organization data returned | Use two owned test tenants | Server scopes query to authenticated tenant |
 | Mass assignment | Extra fields accepted on profile or order | Integrity: client sets privileged field | Review field allowlist and local synthetic regression fixtures | Server ignores or rejects unknown fields |
 

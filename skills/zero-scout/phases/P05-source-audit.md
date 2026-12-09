@@ -42,6 +42,8 @@ Use `zs.ref.audit.patterns` for language-specific signals and
 Python is the primary reference language; TypeScript/JavaScript, Go, and Bash are covered
 as supporting languages. The methodology is independent of any language runtime.
 
+For owner-supplied control configurations use `zs.ref.controls.index` and `zs.ref.controls.evidence`. Distinguish source design from actual deployment policy and document unknown gates without attempting to defeat them.
+
 ## 5. Procedure
 
 The orchestration is `zs.workflow.source-audit` (`workflows/source-audit.yaml`):
