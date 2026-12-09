@@ -5,6 +5,7 @@ from typing import Any
 
 from .schema_tools import load_yaml, summarize_by, validate_collection, validate_status_requirements
 from .validate import load_yaml_file
+from .taxonomy import validate_candidate_classes
 
 
 def load_candidates(path: str | Path) -> Any:
@@ -29,6 +30,7 @@ def validate_candidates(data: Any, candidate_schema: dict | None = None) -> list
     errors.extend(
         validate_status_requirements(data, item_key="candidates", noun="candidate")
     )
+    errors.extend(validate_candidate_classes(data))
     return errors
 
 

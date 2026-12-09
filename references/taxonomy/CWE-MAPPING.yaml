@@ -22,6 +22,17 @@ mapping:
   CWE-863: [CL-AUTHZ-FUNCTION]
   CWE-918: [CL-SSRF]
   CWE-327: [CL-CRYPTO]
+  CWE-89: [CL-SQL]
+  CWE-943: [CL-NOSQL]
+  CWE-78: [CL-CMD]
+  CWE-1336: [CL-SSTI]
+  CWE-444: [CL-HTTP-PARSING]
+  CWE-1321: [CL-PROTOTYPE]
+  CWE-22: [CL-PATH]
+  CWE-434: [CL-UPLOAD]
+  CWE-942: [CL-CORS]
+  CWE-524: [CL-CACHE]
+  CWE-601: [CL-REDIRECT]
 rules:
   - "A CWE may map to more than one class; never infer identity from a shared CWE alone."
   - "A class without a CWE (for example CL-NDAY) must still name a concrete boundary class."

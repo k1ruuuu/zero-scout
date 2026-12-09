@@ -46,7 +46,7 @@ registry:
     label: XML external entity processing
     aliases: [xxe, xml-external-entity]
     cwe: [CWE-611]
-    playbook: zs.ref.vuln.deserialization
+    playbook: zs.ref.vuln.xxe
     boundary: tenant
   - id: CL-RACE
     label: Race condition or TOCTOU
@@ -90,6 +90,109 @@ registry:
     cwe: []
     playbook: zs.ref.vuln.nday
     boundary: cross-cutting
+  - id: CL-SQL
+    label: SQL query construction failure
+    aliases: [sql-injection, sqli]
+    cwe: [CWE-89]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-NOSQL
+    label: NoSQL query construction failure
+    aliases: [nosql-injection]
+    cwe: [CWE-943]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-CMD
+    label: OS command interpretation failure
+    aliases: [command-injection, os-command-injection]
+    cwe: [CWE-78]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-SSTI
+    label: Server-side template interpretation failure
+    aliases: [ssti, server-side-template-injection]
+    cwe: [CWE-1336]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-HTTP-PARSING
+    label: HTTP request interpretation inconsistency
+    aliases: [http-request-parsing, http-request-smuggling]
+    cwe: [CWE-444]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-PROTOTYPE
+    label: Prototype pollution
+    aliases: [prototype-pollution]
+    cwe: [CWE-1321]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-PATH
+    label: Path confinement failure
+    aliases: [path-traversal, directory-traversal]
+    cwe: [CWE-22]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-UPLOAD
+    label: Unrestricted file upload
+    aliases: [file-upload, unrestricted-file-upload]
+    cwe: [CWE-434]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-CORS
+    label: Cross-origin policy failure
+    aliases: [cors, cors-misconfiguration]
+    cwe: [CWE-942]
+    playbook: zs.ref.vuln.web
+    boundary: confidentiality
+  - id: CL-HOST
+    label: Host trust policy failure
+    aliases: [host-header-handling, host-header]
+    cwe: []
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-CACHE
+    label: Cache isolation failure
+    aliases: [cache-isolation]
+    cwe: [CWE-524]
+    playbook: zs.ref.vuln.web
+    boundary: confidentiality
+  - id: CL-REDIRECT
+    label: Untrusted redirect destination
+    aliases: [open-redirect]
+    cwe: [CWE-601]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-CONFIG
+    label: Security configuration failure
+    aliases: [configuration, framework-configuration]
+    cwe: []
+    playbook: zs.ref.vuln.web
+    boundary: cross-cutting
+  - id: CL-MOBILE
+    label: Mobile platform control failure
+    aliases: [mobile-platform, insecure-local-storage, exported-component]
+    cwe: []
+    playbook: zs.ref.vuln.mobile
+    boundary: cross-cutting
+  - id: CL-IOT
+    label: Device control failure
+    aliases: [iot-control, firmware-integrity]
+    cwe: []
+    playbook: zs.ref.vuln.iot
+    boundary: cross-cutting
+  - id: CL-NETWORK
+    label: Network service control failure
+    aliases: [network-configuration, exposed-service]
+    cwe: []
+    playbook: zs.ref.vuln.network
+    boundary: cross-cutting
+  - id: CL-UNCLASSIFIED
+    label: Unclassified review observation
+    aliases: []
+    cwe: []
+    playbook: zs.ref.vuln.index
+    boundary: cross-cutting
 notes:
   - "Aliases are routing hints, not identities: CWE-862 and CWE-863 can share a label while differing in root cause."
   - "CL-NDAY is a publication status, not a vulnerability class; use it with a concrete class from this registry."
+  - "Broad classes are review categories, not automatic CWE assignments. CL-UNCLASSIFIED is a placeholder for hypothesis or killed records only."

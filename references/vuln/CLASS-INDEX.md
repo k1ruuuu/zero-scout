@@ -25,7 +25,8 @@ vulnerability exists.
 | `dependency`, `ci_config` | Dependency confusion, mutable build reference, artifact leak | `zs.ref.vuln.supply-chain` | `zs.ref.vuln.nday` |
 | `token`, `cookie`, `nonce` | Signature, nonce, key lifecycle failure | `zs.ref.vuln.crypto` | `zs.ref.vuln.auth-session` |
 | `queue`, `coupon`, `balance` | Double-spend, idempotency, transaction isolation | `zs.ref.vuln.race` | `zs.ref.vuln.business-logic` |
-| `xml`, `serialized_cookie` | Unsafe object load, external entity, parser config | `zs.ref.vuln.deserialization` | `zs.ref.vuln.web` |
+| `xml` | XML parser configuration | `zs.ref.vuln.xxe` | `zs.ref.vuln.web` |
+| `serialized_cookie` | Object serialization policy | `zs.ref.vuln.deserialization` | `zs.ref.vuln.web` |
 
 ## Boundary categories
 
@@ -36,6 +37,8 @@ Every candidate must name the boundary it would cross:
 | Authentication | Can an unauthenticated actor reach an authenticated action? |
 | Authorization | Can user A act on user B's object or function? |
 | Tenant isolation | Can one organization read another's data? |
+| Confidentiality | Can protected information be read by an unintended principal? |
+| Physical safety | Does the device preserve its safety invariant? |
 | Integrity | Can untrusted input change server-side state or logic? |
 | Availability | Can a bounded input cause disproportionate resource use? |
 | Money | Can a price, balance, or entitlement change without authorization? |
@@ -51,4 +54,4 @@ Every candidate must name the boundary it would cross:
 Use the entry playbook for initial routing, then load the deep dive only when the
 hypothesis needs mechanism-level reasoning. Classification names and aliases are governed
 by `zs.ref.taxonomy.registry` and `zs.ref.taxonomy.aliases`; a shared CWE does not make two
-classes identical. Phase P06 owns proof of impact.
+classes identical. Phase P06 owns proof of impact. CL-UNCLASSIFIED is a review placeholder, not a confirmed vulnerability; keep it a hypothesis or killed record until a human reviewer assigns a concrete class. Advisory publication status is not a class.

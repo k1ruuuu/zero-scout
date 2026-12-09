@@ -35,7 +35,7 @@ For remediation, migrate data formats with explicit compatibility handling; avoi
 ## Classification
 
 CL-DESERIALIZATION (CWE-502) and CL-XXE (CWE-611) are separate classes. Use `zs.ref.taxonomy.registry`
-and use the dedicated XML reference for parser-specific guidance.
+and use `zs.ref.vuln.xxe` for parser-specific guidance.
 
 ## Root Cause
 
@@ -81,7 +81,7 @@ Separate parser configuration findings from object-injection findings.
 
 ## Remediation
 
-Replace object serialization with data-only formats and enforce a restrictive schema. For XML, consult the dedicated parser reference.
+Replace object serialization with data-only formats and enforce a restrictive schema. For XML, consult `zs.ref.vuln.xxe`.
 
 ## Regression Testing
 

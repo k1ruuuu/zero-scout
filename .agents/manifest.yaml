@@ -149,6 +149,8 @@ references:
     path: references/vuln/CRYPTOGRAPHY.md
   - id: zs.ref.vuln.deserialization
     path: references/vuln/DESERIALIZATION.md
+  - id: zs.ref.vuln.xxe
+    path: references/vuln/XXE.md
   - id: zs.ref.vuln.supply-chain
     path: references/vuln/SUPPLY-CHAIN.md
   - id: zs.ref.audit.reachability

@@ -42,5 +42,8 @@ coverage:
   - playbook: zs.ref.vuln.nday
     standards: [MITRE-CWE, NVD, GHSA]
     depth_target: 3
+  - playbook: zs.ref.vuln.xxe
+    standards: [MITRE-CWE, OWASP-WSTG, OWASP-CHEATSHEET]
+    depth_target: 4
 notes:
   - "depth_target is a planning target, not a claim that the playbook has reached that depth."
