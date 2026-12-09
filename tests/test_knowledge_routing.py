@@ -5,7 +5,7 @@ PLAYBOOK_IDS = [
     "zs.ref.vuln.api", "zs.ref.vuln.auth-session", "zs.ref.vuln.authz-idor",
     "zs.ref.vuln.business-logic", "zs.ref.vuln.cloud", "zs.ref.vuln.crypto",
     "zs.ref.vuln.deserialization", "zs.ref.vuln.nday", "zs.ref.vuln.race",
-    "zs.ref.vuln.supply-chain",
+    "zs.ref.vuln.supply-chain", "zs.ref.vuln.xxe",
 ]
 
 

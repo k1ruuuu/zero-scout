@@ -14,6 +14,7 @@ PLAYBOOKS = {
     "zs.ref.vuln.crypto": "CRYPTOGRAPHY.md",
     "zs.ref.vuln.deserialization": "DESERIALIZATION.md",
     "zs.ref.vuln.supply-chain": "SUPPLY-CHAIN.md",
+    "zs.ref.vuln.xxe": "XXE.md",
 }
 
 
@@ -24,7 +25,8 @@ def registered_references():
 @pytest.mark.parametrize("identifier, filename", PLAYBOOKS.items())
 def test_playbook_is_registered_and_canonical(identifier, filename):
     references = registered_references()
-    assert references[identifier] == f"references/vuln/{filename}"
+    folder = "research" if identifier == "zs.ref.vuln.nday" else "vuln"
+    assert references[identifier] == f"references/{folder}/{filename}"
     metadata = frontmatter(references[identifier])
     assert metadata["id"] == identifier
     assert metadata["canonical_source"] is True

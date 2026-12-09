@@ -76,7 +76,7 @@ steps:
     optional_phase: P08
     input: validated finding, optional post-validation authorization
     output: optional access session or direct reporting route
-    gate: P07/P08 only with explicit authorization; otherwise go to P09
+    gate: P07 requires separate authorization; P08 is required when an authorized state change needs cleanup, including changes during P06; proceed to P09 only after required cleanup is verified
     next: [P07, P08, P09]
 
   - id: S09
@@ -90,7 +90,7 @@ steps:
   - id: S10
     name: REPORT
     phase: P10
-    input: ready finding and redacted evidence bundle
+    input: validated finding and redacted evidence bundle, submission decision when applicable
     output: report and redacted evidence bundle
     gate: schema and template fields complete
     schema: zs.schema.finding
