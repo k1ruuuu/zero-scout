@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - fix/zero-scout-knowledge-review
+      - fix/zero-scout-knowledge-advanced
+      - fix/zero-scout-flowlogic
   workflow_dispatch:
 
 permissions:

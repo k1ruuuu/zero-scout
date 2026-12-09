@@ -35,3 +35,16 @@ For every case, record the expected policy, artifact provenance, observed facts,
 ## Maintenance
 
 Add a case only when it teaches a distinct decision or regression invariant. Prefer synthetic data and local unit/integration fixtures; no external network, credentials, customer data or real transactions.
+
+## Executable local control examples
+
+The repository includes `tests/test_advanced_control_examples.py`. These tests exercise
+small synthetic policy and data models: authorization decisions, session expiry, field
+selection, money precision, ledger uniqueness, document-shape constraints, network policy
+decisions, mobile sharing policy, release identity and patch applicability. They are
+educational regression examples only. They do not run a real application, initiate network
+traffic, test exploitability, or demonstrate that an AI agent follows the playbooks.
+
+For a real review, an owner should implement equivalent regression assertions in the
+application's own test suite and provide the relevant configuration, build and policy
+provenance. Do not infer deployment security from a toy model.
