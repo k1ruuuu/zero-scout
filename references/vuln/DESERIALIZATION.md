@@ -114,7 +114,7 @@ Preserve positive and negative local controls; record version, policy identifier
 
 ## References
 
-[ASVS 5.0.0](https://asvs.owasp.org/downloads/), [WSTG v4.2](https://wstg.owasp.org/v4.2/); XML resource resolution is separately covered by zs.ref.vuln.xxe.
+[ASVS 5.0.0](https://asvs.owasp.org/downloads/), [WSTG v4.2](https://wstg.owasp.org/v4.2/); XML resource resolution is separately covered by `zs.ref.vuln.xxe`.
 
 
 MITRE CWE, OWASP WSTG, OWASP Cheat Sheet Series.
