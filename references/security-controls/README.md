@@ -34,6 +34,6 @@ Outcome labels are descriptive, not permission grants. A block or ambiguous resu
 
 ## Assessment quality
 
-Use the Advanced rubric in zs.ref.standards.playbook. A verified source mapping, independent reviewer and held-out evaluation are still required to claim Level 4. The control references do not define a new vulnerability class. Use concrete classes from zs.ref.taxonomy.registry, with publication status kept separate.
+Use the Advanced rubric in `zs.ref.standards.playbook`. A verified source mapping, independent reviewer and held-out evaluation are still required to claim Level 4. The control references do not define a new vulnerability class. Use concrete classes from zs.ref.taxonomy.registry, with publication status kept separate.
 
 References: [NIST assessment step](https://csrc.nist.gov/projects/risk-management/about-rmf/assess-step), [OWASP Secure Code Review](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html).

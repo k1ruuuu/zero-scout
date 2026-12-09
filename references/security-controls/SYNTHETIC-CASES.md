@@ -32,4 +32,4 @@ A future independent benchmark must freeze a separate set of unseen synthetic ca
 
 ## Sources
 
-Use the source and evidence requirements in zs.ref.controls.evidence and the Advanced acceptance rubric in zs.ref.standards.playbook.
+Use the source and evidence requirements in zs.ref.controls.evidence and the Advanced acceptance rubric in `zs.ref.standards.playbook`.
