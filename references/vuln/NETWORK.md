@@ -33,6 +33,10 @@ TLS identity verification requires a trusted chain, correct identity, valid time
 
 Regression checks can use offline policy evaluation and isolated integration fixtures to confirm intended access and denied access. Document network policy scope, effective service identity and deployment version. Do not infer a vulnerability from a banner or a missing response, and avoid active tests that disrupt services.
 
+### Advanced mechanism and trust model
+
+Separate physical and logical reachability, service identity, channel security, authentication and authorization. The intended management plane may be reachable through an approved access service while the data plane has a different policy. Record network zones and owners, ingress and egress policy, service identity, protocol version and configuration provenance. Reachability does not demonstrate permission to perform an operation.
+
 ## Classification
 
 Use `zs.ref.taxonomy.registry`: exposed service, default configuration, TLS/DNS weakness,
@@ -54,6 +58,17 @@ observation first. Active probes follow `zs.rules.active-safety`.
 
 Network segmentation, authenticated management plane, TLS with valid hostname, restricted
 relay, DNS transfer controls, and centralized logging of administrative access.
+
+### Advanced control assurance
+
+| Control area | Design invariant and rationale | Defensive verification evidence |
+|---|---|---|
+| Network segmentation | Document permitted paths by source zone, destination and purpose; network location alone does not establish identity. | Review owner-supplied effective routing and firewall policy snapshots plus local integration assertions. |
+| Management plane | Limit administrative services to approved identities and management access paths; maintain auditability. | Review management access policy, approved exposure and synthetic allow/deny policy results. |
+| Protocol authentication | Service identity, authentication and data permissions vary by protocol; public directory information may be intentional. | Review service configuration and owner-defined data classifications, not service banners alone. |
+| TLS and certificates | Check intended endpoint identity, trusted chain, validity period and protocol policy separately. | Use owner-provided certificate metadata and local certificate-validation results; absence of one optional hardening feature does not prove compromise. |
+| DNS and email | DNS publication and mail-routing authorization serve different functions. Define expected public records and relay policy. | Review approved configuration and synthetic policy evaluation; do not transmit messages or perform active discovery. |
+| Service version and lifecycle | A banner may differ from the deployed package due to vendor builds, proxies and backports. | Review package provenance, owner inventory and advisory applicability before drawing conclusions. |
 
 ## Evidence Requirements
 
@@ -81,6 +96,12 @@ data, or a trust relationship the design says should be inaccessible.
 - Open relay observed only from an owned sender: configuration risk, not yet external abuse.
 - NTLM challenge leaking an internal domain name: information disclosure with limited impact.
 
+### Worked assurance case
+
+An owner-provided network diagram shows a public management login behind a documented authentication service. The supplied policy denies anonymous administrative actions, so visibility of the login page is not itself a control violation. If no effective access-policy evidence is available, do not claim the management plane is protected or exposed beyond its known reachability.
+
+**Decision rule:** distinguish a documented control defect, expected behavior, insufficient evidence and a confirmed defect in a synthetic fixture. Never infer production impact from the fixture alone.
+
 ## Remediation
 
 Restrict binding and segmentation, require authentication on management endpoints, remove
@@ -91,7 +112,14 @@ legacy protocol defaults, and validate proxy forwarding rules.
 Re-test the exact anonymous request after the fix and confirm that public metadata no
 longer includes internal topology.
 
+### Acceptance and regression contract
+
+Preserve positive and negative local controls; record version, policy identifier, fixture provenance, expected result, actual result and remaining coverage gaps. A passing test covers only its stated invariant. P04 remains read-only; changes to real deployments require separate owner authorization and rollback.
+
 ## References
+
+[RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html) for HTTP/1.1 semantics when relevant; [NIST SSDF 1.1](https://csrc.nist.gov/pubs/sp/800/218/final) for software lifecycle practices. These do not replace protocol- and deployment-specific security requirements.
+
 
 MITRE CWE, OWASP ASVS, NIST SSDF. Advisory applicability follows `zs.ref.research.advisory`.
 

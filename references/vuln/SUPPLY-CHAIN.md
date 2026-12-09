@@ -32,6 +32,10 @@ CI/CD should use least-privilege workflow permissions, isolated runners where ap
 
 Local regression and release checks should verify expected lockfile resolution, pinned build references, artifact digests and signature/provenance policy. Record tool versions and non-sensitive metadata. Never publish a test package to a third-party registry or claim a namespace as a demonstration.
 
+### Advanced mechanism and trust model
+
+Distinguish source origin, dependency resolution, build inputs, build identity, artifact identity and deployment identity. Each has its own trust assumption and provenance. An SBOM inventories components; an integrity digest identifies bytes; a signature binds a statement to a trusted identity; provenance describes production history. None independently proves that code is safe.
+
 ## Classification
 
 CL-SUPPLY (CWE-829/CWE-494) in `zs.ref.taxonomy.registry`; attach CL-NDAY for a known advisory.
@@ -52,6 +56,18 @@ namespace claim. Active tests can affect unrelated systems and need explicit wri
 
 Scoped private registries, SHA-pinned actions, signed artifacts, lockfiles, reproducible
 builds, least-privilege CI tokens and SBOM review.
+
+### Advanced control assurance
+
+| Control area | Design invariant and rationale | Defensive verification evidence |
+|---|---|---|
+| Package identity and resolution | Use approved registries and package provenance; a package name alone is not a publisher identity. | Review owner-provided registry policy and resolved dependency graph without publishing or downloading suspicious packages. |
+| Dependency lock and updates | Lockfiles and expected integrity data should be reviewed alongside version changes and transitive dependencies. | Review synthetic lockfile diffs and approved dependency inventory, including actual deployed artifact identity. |
+| CI execution and permissions | Build jobs should have narrow permissions and isolated trust boundaries for unreviewed changes. | Review repository-owned workflow policy and local configuration checks; do not execute untrusted workflows. |
+| Immutable build references | Use reviewed immutable references and verify expected artifact digests; mutable tags can change after review. | Review approved release records and local integrity assertions. |
+| Provenance and signing | Define trusted builders, identities, verification policy and expected artifact provenance before deployment. | Use synthetic attestations or owner-generated verification records; do not collect signing keys. |
+| Advisory applicability | A dependency alert is a lead; validate component identity, supported version and actual deployment context. | Review vendor advisory, SBOM, owner build metadata and patch status. |
+| Release and rollback | Track approved build, artifact digest, deployment inventory and rollback plan across changes. | Review release documentation and local verification fixtures; no production deployment is authorized. |
 
 ## Evidence Requirements
 
@@ -79,6 +95,12 @@ reached the deployment path.
 - Action referenced by mutable tag: process weakness pending artifact proof.
 - Unsigned artifact deployed from a lab pipeline: confirmed trust-boundary failure.
 
+### Worked assurance case
+
+A reviewed CI action is referenced by a mutable tag. The review establishes the tag's prior contents, not future integrity. Record a supply-chain hardening concern and recommend an approved immutable reference. A separate synthetic release record that fails an owner-defined provenance policy supports a release-control defect; it does not prove a compromise occurred.
+
+**Decision rule:** distinguish a documented control defect, expected behavior, insufficient evidence and a confirmed defect in a synthetic fixture. Never infer production impact from the fixture alone.
+
 ## Remediation
 
 Pin and sign, scope registries, reduce CI permissions and generate an SBOM per build.
@@ -87,7 +109,14 @@ Pin and sign, scope registries, reduce CI permissions and generate an SBOM per b
 
 Rebuild with pins and verify provenance, signature and lockfile stability.
 
+### Acceptance and regression contract
+
+Preserve positive and negative local controls; record version, policy identifier, fixture provenance, expected result, actual result and remaining coverage gaps. A passing test covers only its stated invariant. P04 remains read-only; changes to real deployments require separate owner authorization and rollback.
+
 ## References
+
+[NIST SP 800-218 SSDF v1.1](https://csrc.nist.gov/pubs/sp/800/218/final) as secure development baseline; [GitHub Security Advisories](https://github.com/advisories) for advisory identity and version information.
+
 
 MITRE CWE, NIST SSDF, GitHub Security Advisories.
 

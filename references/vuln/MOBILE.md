@@ -34,6 +34,10 @@ Review entitlements, signing, App Groups, Keychain access groups, Data Protectio
 
 For both platforms, compare release versus debug build settings, target OS, backup behavior and device threat model before making claims. Regression evidence should include the build identity and a clean, controlled device. A modified or rooted device is not evidence of an ordinary unprivileged app's access without an appropriate threat model.
 
+### Advanced mechanism and trust model
+
+A mobile threat model must name the relevant principal: ordinary application, device user, remote peer, privileged device operator or backend service. Separate local storage, inter-app communication, network trust, UI lifecycle and remote authorization. A local boundary can be violated independently of server behavior. Rooted or modified device assumptions require explicit owner agreement and must not be generalized to ordinary device configurations.
+
 ## Classification
 
 Use `zs.ref.taxonomy.registry` and the platform directories. Local data exposure is a valid
@@ -55,6 +59,18 @@ Do not reuse credentials or data captured from another user.
 
 Least-privilege manifest/entitlements, sandbox-safe storage, input validation on deep links,
 WebView origin restrictions, and transport trust verified by the platform.
+
+### Advanced control assurance
+
+| Control area | Design invariant and rationale | Defensive verification evidence |
+|---|---|---|
+| Android component isolation | Review exported activities, services, receivers and provider permission policy; intentional IPC needs explicit caller and operation rules. | Use release manifest and local synthetic app tests supplied by the owner; distinguish declared components from privileged behavior. |
+| iOS app sharing | Entitlements, App Groups and Keychain access groups authorize intended sharing. Review group membership, accessibility and device-lock requirements. | Use signed-build entitlement records and synthetic storage tests; do not infer unauthorized access from group membership alone. |
+| Sensitive data lifecycle | Classify local files, backup, clipboard, logs, notifications and cached data; minimize retention and apply appropriate protection. | Review release-build data inventory and local synthetic log/storage assertions without collecting actual secrets. |
+| Deep links and navigation | Android App Links and iOS Universal Links establish intended association; protected actions still need application policy checks. | Use local navigation contract tests and approved association metadata, not external link manipulation. |
+| Transport trust | Platform certificate validation and trust configuration establish transport identity. Optional pinning depends on threat model and operational lifecycle. | Review release transport policy and local mocked trust-validation results; distinguish hardening from demonstrated confidentiality failure. |
+| Embedded web content | WebViews and native bridges require clear content trust, navigation policy and narrow capabilities. | Review application-owned configuration and local approved-content rendering assertions. |
+| Backend authorization and build integrity | Client-held role flags are not authoritative for server decisions; release signing and build provenance protect a separate boundary. | Review local policy fixtures, signed release metadata and dependency inventory. |
 
 ## Evidence Requirements
 
@@ -82,6 +98,12 @@ server-side consequence is not required.
 - Unencrypted token in app storage read by a test harness: local confidentiality failure.
 - Deep link reaching a protected screen without re-auth: client-side flow bypass.
 
+### Worked assurance case
+
+A synthetic iOS app shares preferences with a companion app through an owner-approved App Group; the fixture confirms only intended fields are present. This is expected sharing. A debug-only diagnostic log is not proof that the release build exposes data. If the production-signed configuration is absent, preserve uncertainty and request release evidence.
+
+**Decision rule:** distinguish a documented control defect, expected behavior, insufficient evidence and a confirmed defect in a synthetic fixture. Never infer production impact from the fixture alone.
+
 ## Remediation
 
 Reduce exports, use platform keystores, validate deep-link input, and enforce privilege on
@@ -91,7 +113,14 @@ the server where applicable.
 
 Rebuild with the fix and replay the same intent, deep link and local-read case on a clean device.
 
+### Acceptance and regression contract
+
+Preserve positive and negative local controls; record version, policy identifier, fixture provenance, expected result, actual result and remaining coverage gaps. A passing test covers only its stated invariant. P04 remains read-only; changes to real deployments require separate owner authorization and rollback.
+
 ## References
+
+[OWASP MASVS control groups](https://mas.owasp.org/MASVS/03-Using_the_MASVS/) for storage, crypto, authentication, network and platform control context. Use the Android/iOS vendor documentation corresponding to the supported OS versions.
+
 
 OWASP MASVS, OWASP MASTG, MITRE CWE; see `references/platforms/android/` and `ios/`.
 

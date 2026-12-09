@@ -30,6 +30,10 @@ Track the ecosystem and exact component identity, package provenance, vendor adv
 
 Distinguish known affected, known fixed, not applicable and insufficient evidence. Lack of deployment evidence cannot justify an unaffected verdict; a scanner match cannot justify a confirmed vulnerability. Record provenance for every assertion. Owners should prioritize patching with an inventory, approved change window, rollback plan, dependency and deployment verification, and responsible disclosure process. Do not use publication status as a substitute for the underlying weakness. This document is a research and advisory classification reference rather than an exploitation guide.
 
+### Advanced mechanism and trust model
+
+Separate weakness identity from disclosure status, affected component from deployed build, and applicability from impact. CVE is a vulnerability identifier, CWE a weakness classification and CVSS a severity framework under stated assumptions. Vendor and distribution package versions can differ from upstream version ranges. Establish the advisory evaluation date, component provenance, supported build and configuration evidence.
+
 ## Classification
 
 CL-NDAY has no CWE and a cross-cutting boundary; attach CL-SSRF, CL-XSS or another concrete
@@ -51,6 +55,17 @@ evaluation date.
 
 Dependency pinning, patch management, backport tracking, configuration hardening and
 verification that the fix is deployed.
+
+### Advanced control assurance
+
+| Control area | Design invariant and rationale | Defensive verification evidence |
+|---|---|---|
+| Component identity | Record package ecosystem, vendor, component name and artifact/build identity; similar names may represent different projects. | Review owner inventory, pinned manifest and vendor records. |
+| Version and backport | Upstream version comparison is insufficient when a vendor has backported a fix or changed package numbering. | Review vendor release/advisory records and owner-provided package provenance. |
+| Configuration applicability | A listed affected component may have an affected feature disabled or a different supported configuration. | Review effective configuration and release evidence; distinguish disabled feature from patched code. |
+| Evidence classification | Record affected, fixed, not applicable or insufficient evidence with explicit reasoning and provenance. | Require owner-reviewed records for each conclusion; a scanner label does not establish deployment impact. |
+| Severity and prioritization | Published severity is context, not the target's actual impact. Consider data sensitivity, affected component and owner-approved remediation priority. | Document assumptions and distinguish advisory severity from local assessment. |
+| Patch and disclosure lifecycle | Track supported fixes, rollout owner, verification and rollback; handle unknown or unpublished issues through owner-approved disclosure. | Review synthetic patch-tracking records and release verification; no exploit development or deployment probing. |
 
 ## Evidence Requirements
 
@@ -78,6 +93,12 @@ determines severity.
 - Same version with the vulnerable feature disabled: insufficient evidence for impact.
 - Backported patch with old version string: no finding after configuration check.
 
+### Worked assurance case
+
+A banner reports an upstream version within an advisory range, but the distribution package has a vendor-specific suffix. An owner-supplied security bulletin and package changelog establish a backported correction. Treat the specific build as fixed only when provenance matches. If the installed build is unknown, the verdict is insufficient evidence, not confirmed vulnerability.
+
+**Decision rule:** distinguish a documented control defect, expected behavior, insufficient evidence and a confirmed defect in a synthetic fixture. Never infer production impact from the fixture alone.
+
 ## Remediation
 
 Apply the fixed version or backport, verify load paths and disable vulnerable configuration.
@@ -86,7 +107,14 @@ Apply the fixed version or backport, verify load paths and disable vulnerable co
 
 Re-check version, path and configuration after the patch; cite the advisory evaluation date.
 
+### Acceptance and regression contract
+
+Preserve positive and negative local controls; record version, policy identifier, fixture provenance, expected result, actual result and remaining coverage gaps. A passing test covers only its stated invariant. P04 remains read-only; changes to real deployments require separate owner authorization and rollback.
+
 ## References
+
+[NVD](https://nvd.nist.gov/) and [GitHub Security Advisories](https://github.com/advisories) are indexing sources; verify applicability with the vendor's dated advisory and package/build evidence. [SSDF 1.1](https://csrc.nist.gov/pubs/sp/800/218/final) provides lifecycle context.
+
 
 MITRE CWE, NVD, GitHub Security Advisories; see `zs.ref.research.advisory`.
 

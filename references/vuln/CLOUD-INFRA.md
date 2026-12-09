@@ -41,6 +41,10 @@ A namespace is not a complete security boundary. Use least-privilege RBAC, an ap
 
 All providers: record resource identifiers and policy provenance without exposing credentials or personal data. Configuration evidence alone supports a control assessment, not automatic proof of exploitability.
 
+### Advanced mechanism and trust model
+
+The resource hierarchy determines the scope of a cloud policy, but effective access also depends on identity, inheritance, conditions, service-specific data permissions and explicit restrictions. Distinguish cloud management plane, data plane, workload identity and network isolation. A provider's shared responsibility model defines control ownership; it is not proof that a customer configuration is secure.
+
 ## Classification
 
 CL-CLOUD in `zs.ref.taxonomy.registry` (CWE-732/CWE-668); keep advisory findings under
@@ -62,6 +66,18 @@ observation. Do not use discovered credentials.
 
 Least-privilege IAM, private resources, workload identity binding, secret management, network
 isolation, audit logging and resource ownership tags.
+
+### Advanced control assurance
+
+| Control area | Design invariant and rationale | Defensive verification evidence |
+|---|---|---|
+| AWS effective access | Identity and resource policies, organizational restrictions and role boundaries can combine. Use narrowly scoped roles, approved storage visibility and auditable access. | Review owner-provided effective-policy reports, account/resource identifiers and synthetic access-policy decisions. |
+| Azure effective access | Microsoft Entra identity and Azure RBAC scopes differ from service-level data permissions; managed identities reduce exported credential risk. | Review resource hierarchy, policy assignments, data-plane access rules and owner-approved role evaluation records. |
+| Google Cloud effective access | Organization, folder, project and resource policies have inheritance; service-account administration is distinct from resource access. | Review owner-generated IAM reports, scoped workload identity and approved resource-policy outcomes. |
+| Kubernetes workload and control plane | Namespaces, RBAC, admission, pod security and network policy protect different properties; policy declaration is not enforcement evidence. | Review effective owner-supplied manifests, admission records and synthetic configuration checks; avoid accessing live workloads. |
+| Secrets and metadata | Workload credential issuance, storage and lifetime must be scoped to the workload. Metadata reachability and credential exposure are separate facts. | Review owner-provided architecture and configuration evidence; no metadata credentials or live internal resource access. |
+| Data classification and exposure | Public resources may be intentional; write privileges, sensitive content and policy drift require separate evaluation. | Review approved classification and effective resource policy, not object names or external callbacks. |
+| Audit and remediation lifecycle | Maintain control-plane logs, identity inventory and reversible policy changes. Account-specific exceptions must be owner-approved. | Review redacted audit metadata and synthetic policy regression; verify change owner and corrected deployment. |
 
 ## Evidence Requirements
 
@@ -88,6 +104,12 @@ State which account, resource and data or capability were exposed, including cro
 - Fetch feature returns metadata content from an isolated lab endpoint: internal access proven.
 - Orchestration API allows anonymous read of workload config: management boundary crossed.
 
+### Worked assurance case
+
+An owner-approved AWS bucket publishes a public brochure, while writes remain restricted to a deployment identity. The supplied evidence establishes intended public readability, not unauthorized disclosure. An Azure role assignment whose data-plane permissions have not been evaluated remains an open review question. Neither case warrants extrapolating permissions across accounts or tenants.
+
+**Decision rule:** distinguish a documented control defect, expected behavior, insufficient evidence and a confirmed defect in a synthetic fixture. Never infer production impact from the fixture alone.
+
 ## Remediation
 
 Restrict policy, isolate the network, rotate exposed workload identity and enable audit logging.
@@ -96,7 +118,14 @@ Restrict policy, isolate the network, rotate exposed workload identity and enabl
 
 Re-test the anonymous request and confirm the policy change is effective at the resource scope.
 
+### Acceptance and regression contract
+
+Preserve positive and negative local controls; record version, policy identifier, fixture provenance, expected result, actual result and remaining coverage gaps. A passing test covers only its stated invariant. P04 remains read-only; changes to real deployments require separate owner authorization and rollback.
+
 ## References
+
+[NIST SSDF 1.1](https://csrc.nist.gov/pubs/sp/800/218/final) for lifecycle context. Use the provider-specific official documentation linked in the AWS, Azure, Google Cloud and Kubernetes sections above, with the exact evaluated service and policy version.
+
 
 MITRE CWE, NIST SSDF, OWASP ASVS; `references/platforms/cloud/` and `containers/`.
 
