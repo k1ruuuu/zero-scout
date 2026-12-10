@@ -22,11 +22,19 @@ from .versions import audit_versions
 from .tool_inventory import load_catalog, validate_catalog, inventory
 from .tool_review import environment_details, review_records
 from .tool_resources import verify_resources
+from .tool_audit import append_review, verify_audit
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="zero-scout")
     commands = parser.add_subparsers(dest="command", required=True)
+    audit_save = commands.add_parser("tools-audit-save", help="append a local software review summary")
+    audit_save.add_argument("database", type=Path)
+    audit_save.add_argument("path", type=Path)
+    audit_save.add_argument("--expected-revision", type=int, required=True)
+    audit_verify = commands.add_parser("tools-audit-verify", help="verify local review history and optional external anchor")
+    audit_verify.add_argument("database", type=Path)
+    audit_verify.add_argument("--expected-head")
     commands.add_parser("tools-resources-check", help="verify local documentation and evidence digests").add_argument("path", type=Path)
     commands.add_parser("tools-environment", help="report local environment metadata only")
     commands.add_parser("tools-review", help="validate and summarize supplied software review declarations").add_argument("path", type=Path)
@@ -76,6 +84,12 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def dispatch(args: argparse.Namespace) -> int:
+    if args.command == "tools-audit-save":
+        print(json.dumps(append_review(args.database, read_local_yaml(args.path), expected_revision=args.expected_revision), sort_keys=True))
+        return 0
+    if args.command == "tools-audit-verify":
+        print(json.dumps(verify_audit(args.database, args.expected_head), sort_keys=True))
+        return 0
     if args.command == "tools-resources-check":
         print(json.dumps(verify_resources(read_local_yaml(args.path), args.path.parent), sort_keys=True))
         return 0

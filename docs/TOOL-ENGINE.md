@@ -95,5 +95,25 @@ configuration records, source review evidence and owner-maintained local regress
 
 Remaining limits: no verified cross-platform release matrix, dependency resolver, automatic
 third-party installation, live MCP integration, scanner-output parser, permission enforcement,
-append-only audit ledger, automatic rollback, native host end-to-end tests or independently
+automatic rollback, native host end-to-end tests or independently
 verified Level 4 knowledge. No such capability is inferred from the passing unit tests.
+
+## Review audit ledger
+
+The local review audit ledger records validated aggregate software review summaries, not
+raw review text, installed tools or executed commands. It appends revisions transactionally
+with optimistic revision checks and a SHA-256 chain. Use a trusted local directory; a
+fresh SQLite database is created with restrictive permissions where supported.
+
+```bash
+PYTHONPATH=scripts python3 -m zero_scout tools-audit-save review-audit.sqlite3 resources/local-fixtures/tool-review-example.yaml --expected-revision 0
+PYTHONPATH=scripts python3 -m zero_scout tools-audit-verify review-audit.sqlite3
+```
+
+Keep the returned head digest independently; pass it as `--expected-head` to detect
+replacement or truncation. Without an external anchor, a consistent local chain does not
+prove the history was not rewritten. This is not an authenticated or immutable audit log,
+and verifies neither publisher identity nor operator authority. The ledger does not
+dispatch tools, control installations or modify target state.
+
+See [component status](ZSTE-STATUS.md) for the exact implementation boundaries.
