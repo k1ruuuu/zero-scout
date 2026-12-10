@@ -9,6 +9,7 @@ FORBIDDEN = (
     "import subprocess", "from subprocess", "import socket", "import requests",
     "import httpx", "urllib.request", "http.client", "os.system", "Popen(",
 )
+EXECUTION_MODULES = {"tool_actions.py", "tool_mcp.py", "tool_hosts.py"}
 
 
 def tool_modules():
@@ -16,13 +17,18 @@ def tool_modules():
     return sorted(path.glob("tool_*.py"))
 
 
-def test_tool_modules_have_no_execution_or_network_primitives():
+def test_execution_is_confined_to_named_modules():
     modules = tool_modules()
-    assert len(modules) >= 5
+    assert len(modules) >= 9
     for module in modules:
         text = module.read_text(encoding="utf-8")
-        for token in FORBIDDEN:
-            assert token not in text, (module.name, token)
+        if module.name in EXECUTION_MODULES:
+            assert "subprocess" in text
+            assert "allows(" in text or "from .tool_permissions import allows" in text
+            assert "shell=True" not in text
+        else:
+            for token in FORBIDDEN:
+                assert token not in text, (module.name, token)
 
 
 def test_catalog_is_descriptive_only():
@@ -40,14 +46,15 @@ def test_integration_slots_remain_contract_only():
     assert all(row["status"] == "contract-only" for row in tools["tools"])
 
 
-def test_status_document_keeps_active_capability_out_of_scope():
+def test_status_document_tracks_implemented_and_unverified_parts():
     status = read_text("docs/ZSTE-STATUS.md")
-    for component in ("Installer", "Dynamic selection", "Burp MCP"):
-        assert component in status
-    assert "Not implemented" in status and "Not connected" in status
+    assert "Implemented offline dependency closure resolver" in status
+    assert "MCP client implemented; server operator-supplied" in status
+    assert "Dry-run dispatcher implemented" in status
+    assert "no model reasoning proof" in " ".join(status.split()).casefold()
 
 
-def test_cli_has_no_install_or_scan_commands():
+def test_cli_exposes_execution_only_with_explicit_flags():
     text = read_text("scripts/zero_scout/cli.py")
-    assert "add_parser(\"install" not in text
-    assert "add_parser(\"scan" not in text
+    assert "--execute" in text
+    assert "tools-apply" in text and "tools-burp" in text and "hosts-check" in text

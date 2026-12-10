@@ -28,7 +28,10 @@ from .tool_select import load as load_selection, select as select_tools
 from .tool_review import environment_details, review_records
 from .tool_resources import verify_resources
 from .tool_audit import append_review, attest_audit, verify_audit
+from .tool_actions import apply as apply_actions, load_plan
 from .tool_assurance import doctor, diff_reviews, review_sbom
+from .tool_hosts import check_hosts, load_config as load_hosts
+from .tool_mcp import guarded_call, load_config as load_mcp
 from .tool_verify import load_declarations, verify_release_declarations
 
 
@@ -59,6 +62,23 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("tools-list", help="read descriptive tool catalog offline")
     commands.add_parser("tools-inventory", help="check local PATH presence without executing tools")
     commands.add_parser("tools-verify", help="check owner-supplied release declarations offline").add_argument("path", type=Path)
+    apply_cmd = commands.add_parser("tools-apply", help="apply operator-supplied tool actions under permission control")
+    apply_cmd.add_argument("path", type=Path)
+    apply_cmd.add_argument("--execute", action="store_true")
+    apply_cmd.add_argument("--permission-db", type=Path)
+    apply_cmd.add_argument("--state", type=Path)
+    burp = commands.add_parser("tools-burp", help="call an operator-configured Burp MCP server")
+    burp.add_argument("config", type=Path)
+    burp.add_argument("--scope", required=True)
+    burp.add_argument("--permission-db", type=Path)
+    call = burp.add_mutually_exclusive_group(required=True)
+    call.add_argument("--list", action="store_true")
+    call.add_argument("--call")
+    burp.add_argument("--arguments", default="{}")
+    hosts = commands.add_parser("hosts-check", help="check configured host discovery without model reasoning")
+    hosts.add_argument("config", type=Path)
+    hosts.add_argument("--scope", required=True)
+    hosts.add_argument("--permission-db", type=Path)
     commands.add_parser("tools-deps", help="resolve owner-supplied tool dependencies offline").add_argument("path", type=Path)
     selection = commands.add_parser("tools-select", help="select catalog tools from declared categories")
     selection.add_argument("path", type=Path)
@@ -161,6 +181,27 @@ def dispatch(args: argparse.Namespace) -> int:
         return 0
     if args.command == "dispatch":
         print(json.dumps(build_plan(read_local_yaml(args.path)), sort_keys=True))
+        return 0
+    if args.command == "tools-apply":
+        result = apply_actions(load_plan(args.path), db=args.permission_db,
+                               execute=args.execute, state=args.state)
+        print(json.dumps(result, sort_keys=True))
+        return 0
+    if args.command == "tools-burp":
+        config = load_mcp(args.config)
+        if args.list:
+            from .tool_mcp import MCPClient
+
+            with MCPClient(config) as client:
+                result = {"tools": client.tools(), "host_config_changed": False}
+        else:
+            result = guarded_call(config, db=args.permission_db, scope=args.scope,
+                                  name=args.call, arguments=json.loads(args.arguments))
+        print(json.dumps(result, sort_keys=True))
+        return 0
+    if args.command == "hosts-check":
+        print(json.dumps(check_hosts(load_hosts(args.config), db=args.permission_db,
+                                     scope=args.scope), sort_keys=True))
         return 0
     if args.command == "tools-permission":
         if args.grant:

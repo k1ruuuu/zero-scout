@@ -1,0 +1,8 @@
+schema_version: 1
+hosts:
+  - id: opencode
+    command: ["python3", "-c", "print('zero-scout (primary)')"]
+    expected: "zero-scout (primary)"
+  - id: gemini_cli
+    command: ["python3", "-c", "print('zero-scout [Enabled]')"]
+    expected: "zero-scout [Enabled]"
