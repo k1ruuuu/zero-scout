@@ -30,7 +30,7 @@ def load_catalog() -> dict:
 def validate_catalog(data: object) -> list[str]:
     if not isinstance(data, dict) or type(data.get("schema_version")) is not int or data["schema_version"] != 1:
         return ["unsupported tool catalog schema"]
-    if data.get("minimum_per_category") != 5:
+    if type(data.get("minimum_per_category")) is not int or data["minimum_per_category"] != 5:
         return ["expected minimum of five tools per category"]
     categories, tools = data.get("categories"), data.get("tools")
     if not isinstance(categories, list) or not all(isinstance(x, str) for x in categories):

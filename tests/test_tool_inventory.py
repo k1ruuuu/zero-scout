@@ -3,11 +3,12 @@ from copy import deepcopy
 from zero_scout import tool_inventory as ti
 
 
-def test_catalog_has_twenty_categories_and_one_hundred_memberships():
+def test_catalog_has_twenty_categories_and_at_least_five_memberships_each():
     data = ti.load_catalog()
     assert ti.validate_catalog(data) == []
     assert len(data["categories"]) == 20
-    assert sum(len(row["categories"]) for row in data["tools"]) == 100
+    for category in data["categories"]:
+        assert sum(category in row["categories"] for row in data["tools"]) >= 5
 
 
 def test_duplicate_identity_rejected():
@@ -20,6 +21,15 @@ def test_minimum_membership_is_enforced():
     data = ti.load_catalog()
     data["tools"] = [r for r in data["tools"] if r["id"] != "nmap"]
     assert any("fewer than five" in e for e in ti.validate_catalog(data))
+
+
+def test_category_has_no_five_entry_ceiling():
+    data = ti.load_catalog()
+    assert sum("source-code-audit" in row["categories"] for row in data["tools"]) > 5
+    extra = deepcopy(data["tools"][0])
+    extra.update(id="synthetic-extra", name="Synthetic extra", executable_hint=None)
+    data["tools"].append(extra)
+    assert ti.validate_catalog(data) == []
 
 
 def test_command_and_runtime_claim_not_allowed():

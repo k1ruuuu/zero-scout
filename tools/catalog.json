@@ -1833,6 +1833,120 @@
       "source": null,
       "installation": "manual-review-only",
       "execution": "not-integrated"
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff",
+      "interface": "cli",
+      "purpose": "Python linting and static quality review",
+      "executable_hint": "ruff",
+      "categories": [
+        "source-code-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": "https://docs.astral.sh/ruff/",
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "eslint",
+      "name": "ESLint",
+      "interface": "cli",
+      "purpose": "JavaScript static quality review",
+      "executable_hint": "eslint",
+      "categories": [
+        "source-code-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": "https://eslint.org/docs/latest/",
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "shellcheck",
+      "name": "ShellCheck",
+      "interface": "cli",
+      "purpose": "Shell script static review",
+      "executable_hint": "shellcheck",
+      "categories": [
+        "source-code-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": "https://www.shellcheck.net/",
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "mypy",
+      "name": "mypy",
+      "interface": "cli",
+      "purpose": "Python static type checking",
+      "executable_hint": "mypy",
+      "categories": [
+        "source-code-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": "https://mypy.readthedocs.io/",
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "markdownlint-cli2",
+      "name": "markdownlint-cli2",
+      "interface": "cli",
+      "purpose": "Markdown report quality review",
+      "executable_hint": "markdownlint-cli2",
+      "categories": [
+        "reporting"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": "https://github.com/DavidAnson/markdownlint-cli2",
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "cyclonedx-cli",
+      "name": "CycloneDX CLI",
+      "interface": "cli",
+      "purpose": "SBOM validation and conversion",
+      "executable_hint": "cyclonedx",
+      "categories": [
+        "supply-chain"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": "https://github.com/CycloneDX/cyclonedx-cli",
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
     }
   ]
 }

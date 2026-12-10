@@ -21,11 +21,13 @@ from .validate import adapter_files, validate
 from .versions import audit_versions
 from .tool_inventory import load_catalog, validate_catalog, inventory
 from .tool_review import environment_details, review_records
+from .tool_resources import verify_resources
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="zero-scout")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("tools-resources-check", help="verify local documentation and evidence digests").add_argument("path", type=Path)
     commands.add_parser("tools-environment", help="report local environment metadata only")
     commands.add_parser("tools-review", help="validate and summarize supplied software review declarations").add_argument("path", type=Path)
     commands.add_parser("tools-list", help="read descriptive tool catalog offline")
@@ -74,6 +76,9 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def dispatch(args: argparse.Namespace) -> int:
+    if args.command == "tools-resources-check":
+        print(json.dumps(verify_resources(read_local_yaml(args.path), args.path.parent), sort_keys=True))
+        return 0
     if args.command == "tools-environment":
         print(json.dumps(environment_details(), sort_keys=True))
         return 0

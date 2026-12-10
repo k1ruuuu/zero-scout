@@ -6,6 +6,7 @@ import subprocess
 import pytest
 
 from zero_scout import tool_review as tr
+from zero_scout.tool_inventory import load_catalog
 from zero_scout.cli import main
 from zero_scout.local_input import read_local_yaml
 from zero_scout.manifest import ROOT
@@ -21,8 +22,8 @@ def test_review_counts_and_digest():
     data = fixture()
     result = tr.review_records(data)
     assert result["records_reviewed"] == 1
-    assert result["records_not_supplied"] == 94
-    assert result["catalog_size"] == 95
+    assert result["records_not_supplied"] == len(load_catalog()["tools"]) - 1
+    assert result["catalog_size"] == len(load_catalog()["tools"])
     assert result["declaration_counts"]["compatibility"]["unknown"] == 1
     assert result["input_sha256"] == tr.review_records(deepcopy(data))["input_sha256"]
     assert datetime.fromisoformat(result["recorded_at"]).utcoffset() is not None
@@ -68,7 +69,7 @@ def test_duplicate_record_rejected():
 def test_empty_review_is_not_verification():
     result = tr.review_records({"schema_version": 1, "records": []})
     assert result["records_reviewed"] == 0
-    assert result["records_not_supplied"] == 95
+    assert result["records_not_supplied"] == len(load_catalog()["tools"])
     assert not result["independent_verification"]
 
 

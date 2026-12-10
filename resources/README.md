@@ -12,3 +12,13 @@ resource bundles. Resource acquisition and execution are not implemented.
 
 The fixture is intentionally marked unknown on every decision axis. It exercises
 the distinction between record structure and technical verification.
+
+## Local resource integrity check
+
+`PYTHONPATH=scripts python3 -m zero_scout tools-resources-check path/to/manifest.yaml`
+
+The manifest has schema_version 1, reviewed_at (timezone-bearing timestamp), and a resources
+list. Each entry specifies id, kind (documentation, license, provenance, synthetic-fixture,
+review-record), path relative to the manifest directory, SHA-256, source_ref, license_ref and
+revision. Use trusted, operator-supplied local files only. Results contain digests and sizes,
+not contents; a digest match is not publisher authentication. No downloads or execution.

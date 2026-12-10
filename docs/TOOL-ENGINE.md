@@ -8,8 +8,8 @@ selection, or acquisition of offensive resource collections.
 
 ## Catalog model
 
-Twenty categories contain five entries each (100 category memberships, 95 unique
-tools). The same tool can belong to multiple categories without duplicating identity.
+Twenty categories contain at least five entries each (106 category memberships, 101 unique
+tools at this revision). Five is a floor, not a ceiling. The same tool can belong to multiple categories without duplicating identity.
 Library, subcommand, compiler feature, GUI, service and collection entries require
 manual verification rather than pretending a PATH check can discover them.
 
@@ -76,3 +76,24 @@ See [tooling assurance](../references/tooling/README.md) for decision boundaries
 The original catalog remains unverified and unchanged. The existing scope and review
 commands are separate; none of the tool commands grants authorization or triggers a
 workflow. This is not an automated pentest runner or package installer.
+
+## Local resource integrity and coverage limits
+
+`tools-resources-check <manifest.yaml>` checks local documentation, license, provenance,
+synthetic fixtures and review records against supplied SHA-256 values. Use an explicitly
+trusted local directory; the path checks are not a sandbox against concurrent filesystem
+changes. Missing files, duplicate paths, invalid metadata and digest mismatches fail closed.
+This does not authenticate publishers or download artifacts.
+
+The catalog count is a breadth metric, not a claim of validated capabilities. Added static
+quality, SBOM and report-review entries are unverified until release-specific review.
+Reconnaissance, scanning/enumeration, vulnerability assessment and exploitation are not
+universal tool requirements: e.g. reporting is a documentation concern. The catalog is
+not an executable mapping to attack stages and does not provide exploit selection,
+installation or orchestration. For defensive review, use independently provided inventories,
+configuration records, source review evidence and owner-maintained local regression reports.
+
+Remaining limits: no verified cross-platform release matrix, dependency resolver, automatic
+third-party installation, live MCP integration, scanner-output parser, permission enforcement,
+append-only audit ledger, automatic rollback, native host end-to-end tests or independently
+verified Level 4 knowledge. No such capability is inferred from the passing unit tests.
