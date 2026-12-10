@@ -55,3 +55,24 @@ No Level 4 tooling knowledge or runtime compatibility is claimed. Further indepe
 review is needed for catalog metadata, tool versions, OS support, local analyzer outputs,
 host compatibility and actual model reasoning. Unit tests cover only this read-only
 foundation.
+
+## Additional offline review commands
+
+```bash
+PYTHONPATH=scripts python3 -m zero_scout tools-environment
+PYTHONPATH=scripts python3 -m zero_scout tools-review resources/local-fixtures/tool-review-example.yaml
+```
+
+Environment output adds distro identity (Linux), logical CPU count, physical memory
+when available, and free space on the repository volume. It does not prove tool
+compatibility or effective process resource limits.
+
+The review command checks the structure of operator-supplied release, platform,
+license, provenance and review declarations. It reports aggregate counts, timestamp
+and a SHA-256 over canonical input JSON; it never dereferences evidence strings or
+trusts them as proof. No external tool is invoked. The sample is entirely fictional.
+
+See [tooling assurance](../references/tooling/README.md) for decision boundaries.
+The original catalog remains unverified and unchanged. The existing scope and review
+commands are separate; none of the tool commands grants authorization or triggers a
+workflow. This is not an automated pentest runner or package installer.

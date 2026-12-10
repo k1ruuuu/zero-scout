@@ -37,7 +37,8 @@ correlation, and resumable local checkpoints.
 ## Local tool inventory
 
 See [Tool Engine foundation](docs/TOOL-ENGINE.md) for the 20-category catalog and local,
-non-executing inventory interface. No automatic installation or target scanning is provided.
+non-executing inventory interface, environment observations and operator-supplied software
+assurance records. No automatic installation or target scanning is provided.
 
 ## Status
 

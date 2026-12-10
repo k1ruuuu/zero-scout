@@ -20,11 +20,14 @@ from .state import read_checkpoint, save_checkpoint, serialize
 from .validate import adapter_files, validate
 from .versions import audit_versions
 from .tool_inventory import load_catalog, validate_catalog, inventory
+from .tool_review import environment_details, review_records
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="zero-scout")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("tools-environment", help="report local environment metadata only")
+    commands.add_parser("tools-review", help="validate and summarize supplied software review declarations").add_argument("path", type=Path)
     commands.add_parser("tools-list", help="read descriptive tool catalog offline")
     commands.add_parser("tools-inventory", help="check local PATH presence without executing tools")
     commands.add_parser("validate", help="check registry integrity and boundaries")
@@ -71,6 +74,12 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def dispatch(args: argparse.Namespace) -> int:
+    if args.command == "tools-environment":
+        print(json.dumps(environment_details(), sort_keys=True))
+        return 0
+    if args.command == "tools-review":
+        print(json.dumps(review_records(read_local_yaml(args.path)), sort_keys=True))
+        return 0
     if args.command == "tools-list":
         catalog = load_catalog()
         errors = validate_catalog(catalog)

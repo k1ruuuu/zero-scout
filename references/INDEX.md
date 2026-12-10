@@ -113,3 +113,9 @@ None. All phase references P01-P10 are now available.
 | `zs.ref.controls.platform` | Mobile, Network and Cloud Protection Assurance |
 | `zs.ref.controls.lifecycle` | Firmware, Supply Chain, Identity and Concurrency Control Assurance |
 | `zs.ref.controls.cases` | Synthetic Control Assurance Cases |
+
+## Tooling assurance
+
+| ID | Purpose |
+|---|---|
+| `zs.ref.tooling.review` | Offline inventory, provenance, compatibility evidence and connector governance |

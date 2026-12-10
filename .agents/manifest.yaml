@@ -247,6 +247,8 @@ references:
     path: references/security-controls/LIFECYCLE-INTEGRITY.md
   - id: zs.ref.controls.cases
     path: references/security-controls/SYNTHETIC-CASES.md
+  - id: zs.ref.tooling.review
+    path: references/tooling/README.md
 
 contracts:
   - id: zs.contract.skill
