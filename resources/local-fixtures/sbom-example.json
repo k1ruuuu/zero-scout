@@ -1,0 +1,33 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "synthetic-application",
+      "version": "1.0.0",
+      "bom-ref": "synthetic-root"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "synthetic-library",
+      "version": "2.0.0",
+      "bom-ref": "synthetic-library"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "synthetic-root",
+      "dependsOn": [
+        "synthetic-library"
+      ]
+    },
+    {
+      "ref": "synthetic-library",
+      "dependsOn": []
+    }
+  ]
+}

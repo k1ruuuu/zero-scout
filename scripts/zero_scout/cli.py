@@ -23,11 +23,17 @@ from .tool_inventory import load_catalog, validate_catalog, inventory
 from .tool_review import environment_details, review_records
 from .tool_resources import verify_resources
 from .tool_audit import append_review, verify_audit
+from .tool_assurance import doctor, diff_reviews, review_sbom
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="zero-scout")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("tools-doctor", help="self-check Zero-Scout runtime offline")
+    difference = commands.add_parser("tools-review-diff", help="compare local software review declarations")
+    difference.add_argument("before", type=Path)
+    difference.add_argument("after", type=Path)
+    commands.add_parser("tools-sbom-review", help="summarize a supplied local CycloneDX JSON inventory").add_argument("path", type=Path)
     audit_save = commands.add_parser("tools-audit-save", help="append a local software review summary")
     audit_save.add_argument("database", type=Path)
     audit_save.add_argument("path", type=Path)
@@ -84,6 +90,16 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def dispatch(args: argparse.Namespace) -> int:
+    if args.command == "tools-doctor":
+        report = doctor()
+        print(json.dumps(report, sort_keys=True))
+        return 0 if report["status"] == "passed" else 1
+    if args.command == "tools-review-diff":
+        print(json.dumps(diff_reviews(read_local_yaml(args.before), read_local_yaml(args.after)), sort_keys=True))
+        return 0
+    if args.command == "tools-sbom-review":
+        print(json.dumps(review_sbom(args.path), sort_keys=True))
+        return 0
     if args.command == "tools-audit-save":
         print(json.dumps(append_review(args.database, read_local_yaml(args.path), expected_revision=args.expected_revision), sort_keys=True))
         return 0

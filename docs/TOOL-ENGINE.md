@@ -117,3 +117,32 @@ and verifies neither publisher identity nor operator authority. The ledger does 
 dispatch tools, control installations or modify target state.
 
 See [component status](ZSTE-STATUS.md) for the exact implementation boundaries.
+
+## Runtime doctor and defensive inventory review
+
+```bash
+PYTHONPATH=scripts python3 -m zero_scout tools-doctor
+PYTHONPATH=scripts python3 -m zero_scout tools-sbom-review resources/local-fixtures/sbom-example.json
+PYTHONPATH=scripts python3 -m zero_scout tools-review-diff resources/local-fixtures/tool-review-example.yaml resources/local-fixtures/tool-review-example.yaml
+```
+
+Doctor checks the running Python minimum (3.12), PyYAML minimum (6.0, ordinary
+final releases only), strict-loader duplicate/alias rejection, an in-memory SQLite
+rollback and repository integrity. A failed check returns a nonzero exit code.
+This checks Zero-Scout itself, not the health or compatibility of 101 catalog entries.
+If a core dependency cannot be imported, the existing CLI cannot start.
+
+The BOM command imports a bounded local flat CycloneDX 1.6/1.7 JSON subset and
+summarizes component and dependency references. It rejects unsupported nested
+components, services and dependency provides fields instead of silently assuming
+their semantics. It reports missing versions, missing references and unresolved
+edges separately. Missing graph records are not evidence of no dependencies.
+Only aggregate counts and the input digest are emitted. The implementation is
+not a full schema validator, vulnerability scanner or package resolver. Other
+unconsumed fields do not become trusted evidence; no URLs are fetched.
+Reference: https://cyclonedx.org/docs/1.7/json/ and
+https://cyclonedx.org/use-cases/software-dependencies/.
+
+The declaration diff reports added/removed tool records and changed field names
+without executing or modifying software. It is a review aid for owner-managed
+release changes, not a package update or rollback manager.

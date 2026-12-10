@@ -97,3 +97,20 @@ review remain necessary for any runtime compatibility claim.
 
 This reference is an author-side synthesis and has not been independently graded
 against the Advanced rubric.
+
+## Dependency inventory and software change assessment
+
+A bill of materials describes an inventory; it is not evidence of a complete
+dependency closure or of the deployed package set. CycloneDX distinguishes
+dependency graph references from component declarations. If a component has no
+graph record, its dependencies may be unknown; an explicit empty list and a
+missing record have different meanings. Version omissions cannot be resolved
+by assuming the latest release. Changes between operator review snapshots
+indicate changed declarations, not necessarily changed files or effective behavior.
+
+Local regression should compare declared identities, missing records and
+artifact provenance against the owner's release policy. Maintain separate
+baseline and post-change records; an identical summary alone does not prove
+that the actual binaries were restored. Retain independent release evidence.
+See [CycloneDX dependency documentation](https://cyclonedx.org/use-cases/software-dependencies/)
+and the [1.7 JSON reference](https://cyclonedx.org/docs/1.7/json/).

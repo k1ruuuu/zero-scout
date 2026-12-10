@@ -10,14 +10,14 @@ percentages based on subjective estimates. The catalog currently has 20 categori
 | Registry | Implemented descriptive catalog | Schema checks and minimum category count |
 | Environment | Local observations | OS, architecture, Linux distribution, CPU, memory and repository volume; not universal host compatibility |
 | Inventory | PATH lookup only | No process launch or identity verification |
-| Compatibility | Unverified | Exact release and platform records require independent vendor/host review |
-| Dependencies | Declaration review only | No automatic dependency resolution or installation |
-| Health | Declaration review only | No live health check of third-party tools |
-| Output normalization | Implemented for software review summaries | No external scanner parser or finding promotion |
+| Compatibility | Own runtime self-check; third-party unverified | Exact release and platform records require independent vendor/host review |
+| Dependencies | Declaration and local SBOM review | No automatic dependency resolution or installation |
+| Health | Own runtime doctor and declaration review | No live health check of third-party tools |
+| Output normalization | Software review summaries and flat SBOM inventory subset | No external scanner parser or finding promotion |
 | Permission | Local review only | No external action capability or runtime authorization system |
 | Audit | Local append and verification | SQLite revision checks, hash chain, optional external head anchor; not immutable |
 | Resource integrity | Local digest checks | No download or offensive resource acquisition |
-| Update / rollback | Not implemented for third-party tooling | No system changes to reverse |
+| Update / rollback | Declaration comparison only | No automatic package changes or restoration |
 | Dynamic selection | Not implemented | No automatic target-specific tool selection |
 | Installer | Not implemented | No unattended provisioning of exploitation tools |
 | Burp MCP | Not connected | No live invocation or host configuration changes |
