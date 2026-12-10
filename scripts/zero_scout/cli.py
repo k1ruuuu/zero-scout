@@ -20,7 +20,11 @@ from .scope import evaluate_scope
 from .state import read_checkpoint, save_checkpoint, serialize
 from .validate import adapter_files, validate
 from .versions import audit_versions
+from .tool_deps import load as load_deps, resolve as resolve_deps
 from .tool_inventory import load_catalog, validate_catalog, inventory
+from .tool_normalize import load_json, normalize as normalize_findings
+from .tool_permissions import grant as grant_permission, list_grants, allows
+from .tool_select import load as load_selection, select as select_tools
 from .tool_review import environment_details, review_records
 from .tool_resources import verify_resources
 from .tool_audit import append_review, attest_audit, verify_audit
@@ -55,6 +59,19 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("tools-list", help="read descriptive tool catalog offline")
     commands.add_parser("tools-inventory", help="check local PATH presence without executing tools")
     commands.add_parser("tools-verify", help="check owner-supplied release declarations offline").add_argument("path", type=Path)
+    commands.add_parser("tools-deps", help="resolve owner-supplied tool dependencies offline").add_argument("path", type=Path)
+    selection = commands.add_parser("tools-select", help="select catalog tools from declared categories")
+    selection.add_argument("path", type=Path)
+    selection.add_argument("--permission-db", type=Path)
+    normalization = commands.add_parser("tools-normalize", help="normalize scanner output to the finding schema")
+    normalization.add_argument("path", type=Path)
+    normalization.add_argument("--mapping", required=True, type=Path)
+    permission = commands.add_parser("tools-permission", help="manage local tool permissions")
+    permission.add_argument("database", type=Path)
+    action = permission.add_mutually_exclusive_group(required=True)
+    action.add_argument("--grant", type=Path)
+    action.add_argument("--check", nargs=3, metavar=("TOOL", "ACTION", "SCOPE"))
+    action.add_argument("--list", action="store_true")
     commands.add_parser("dispatch", help="resolve a phase path without executing anything").add_argument("path", type=Path)
     commands.add_parser("validate", help="check registry integrity and boundaries")
     commands.add_parser("list", help="list canonical units and phase ids")
@@ -144,6 +161,24 @@ def dispatch(args: argparse.Namespace) -> int:
         return 0
     if args.command == "dispatch":
         print(json.dumps(build_plan(read_local_yaml(args.path)), sort_keys=True))
+        return 0
+    if args.command == "tools-permission":
+        if args.grant:
+            result = grant_permission(args.database, read_local_yaml(args.grant))
+        elif args.check:
+            result = {"allowed": allows(args.database, *args.check)}
+        else:
+            result = {"grants": list_grants(args.database)}
+        print(json.dumps(result, sort_keys=True))
+        return 0
+    if args.command == "tools-deps":
+        print(json.dumps(resolve_deps(load_deps(args.path)), sort_keys=True))
+        return 0
+    if args.command == "tools-select":
+        print(json.dumps(select_tools(load_selection(args.path), db=args.permission_db), sort_keys=True))
+        return 0
+    if args.command == "tools-normalize":
+        print(json.dumps(normalize_findings(load_json(args.path), read_local_yaml(args.mapping)), sort_keys=True))
         return 0
     if args.command == "tools-verify":
         result = verify_release_declarations(load_declarations(args.path))
