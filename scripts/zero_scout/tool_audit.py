@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from contextlib import closing
 import hashlib
+import hmac
 import json
 import os
 from pathlib import Path
@@ -96,15 +97,67 @@ def append_review(path: Path, data: object, *, expected_revision: int) -> dict:
             "status": "local-review-record-appended", "authorization_granted": False}
 
 
-def verify_audit(path: Path, expected_head: str | None = None) -> dict:
+def _attestation_message(revision: int, head: str) -> str:
+    return _canonical({"revision": revision, "head_sha256": head})
+
+
+def _load_key(key: bytes | str | None) -> bytes:
+    raw = key.encode() if isinstance(key, str) else key
+    if not isinstance(raw, bytes) or len(raw.strip()) < 16:
+        raise ValueError("attestation key must contain at least 16 bytes")
+    return raw.strip()
+
+
+def attest_audit(path: Path, *, key: bytes | str, attestation_path: Path | None = None) -> dict:
+    material = _load_key(key)
+    target = attestation_path or path.with_suffix(".attestation.json")
+    if target.is_symlink() or target.exists() and not target.is_file():
+        raise ValueError("attestation path must be a regular file")
+    with closing(_open(path, readonly=True)) as db:
+        db.execute("BEGIN")
+        revision, head = _verify(db)
+    signature = hmac.new(material, _attestation_message(revision, head).encode(), hashlib.sha256).hexdigest()
+    payload = {"schema_version": 1, "revision": revision, "head_sha256": head,
+               "algorithm": "HMAC-SHA256", "signature": signature}
+    with target.open("w", encoding="utf-8") as handle:
+        handle.write(_canonical(payload))
+        handle.write("\n")
+    return {"revision": revision, "head_sha256": head, "attestation_path": str(target),
+            "status": "owner-attestation-written", "key_stored": False,
+            "immutable": False, "authorization_granted": False}
+
+
+def verify_audit(path: Path, expected_head: str | None = None, *,
+                 attestation_path: Path | None = None, key: bytes | str | None = None) -> dict:
     if expected_head is not None and (not isinstance(expected_head, str) or not DIGEST.fullmatch(expected_head)):
         raise ValueError("expected head must be a SHA-256 digest")
+    if (attestation_path is None) != (key is None):
+        raise ValueError("attestation path and key must be supplied together")
     with closing(_open(path, readonly=True)) as db:
         db.execute("BEGIN")
         revision, head = _verify(db)
     if expected_head is not None and head != expected_head:
         raise ValueError("audit head does not match external anchor")
+
+    authenticated = False
+    if attestation_path is not None:
+        try:
+            payload = json.loads(attestation_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise ValueError("unreadable attestation") from exc
+        if (not isinstance(payload, dict) or type(payload.get("schema_version")) is not int
+                or payload["schema_version"] != 1 or payload.get("algorithm") != "HMAC-SHA256"
+                or payload.get("revision") != revision or payload.get("head_sha256") != head
+                or not isinstance(payload.get("signature"), str)):
+            raise ValueError("attestation does not describe this audit head")
+        expected = hmac.new(_load_key(key), _attestation_message(revision, head).encode(),
+                            hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(expected, payload["signature"]):
+            raise ValueError("attestation signature mismatch")
+        authenticated = True
+
     return {"revision": revision, "head_sha256": head,
             "status": "local-chain-consistent",
             "external_anchor_checked": expected_head is not None,
-            "author_authenticated": False, "authorization_granted": False}
+            "attestation_verified": authenticated,
+            "author_authenticated": authenticated, "authorization_granted": False}

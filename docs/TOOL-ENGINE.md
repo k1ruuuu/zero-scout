@@ -153,3 +153,14 @@ https://cyclonedx.org/use-cases/software-dependencies/.
 The declaration diff reports added/removed tool records and changed field names
 without executing or modifying software. It is a review aid for owner-managed
 release changes, not a package update or rollback manager.
+
+Release declarations can be checked with `tools-verify <declaration.yaml>`. The command
+validates catalog membership, release, platform, architecture, a lowercase SHA-256,
+timezone-aware review time and source/license references supplied by the owner. It does
+not authenticate a publisher, fetch a source, mutate the catalog or grant authorization.
+
+The audit ledger can be owner-attested offline with `tools-audit-attest <db> --hmac-key-file
+<key>` and checked with `tools-audit-verify <db> --attestation <file> --hmac-key-file <key>`.
+The stdlib HMAC proves that the head was signed by whoever held the supplied key; it does
+not make the ledger immutable, identify the owner, or detect a writer who also holds the key.
+Never commit or print the key.

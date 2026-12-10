@@ -23,7 +23,7 @@ from .versions import audit_versions
 from .tool_inventory import load_catalog, validate_catalog, inventory
 from .tool_review import environment_details, review_records
 from .tool_resources import verify_resources
-from .tool_audit import append_review, verify_audit
+from .tool_audit import append_review, attest_audit, verify_audit
 from .tool_assurance import doctor, diff_reviews, review_sbom
 from .tool_verify import load_declarations, verify_release_declarations
 
@@ -43,6 +43,12 @@ def main(argv: list[str] | None = None) -> int:
     audit_verify = commands.add_parser("tools-audit-verify", help="verify local review history and optional external anchor")
     audit_verify.add_argument("database", type=Path)
     audit_verify.add_argument("--expected-head")
+    audit_verify.add_argument("--attestation", type=Path)
+    audit_verify.add_argument("--hmac-key-file", type=Path)
+    attest = commands.add_parser("tools-audit-attest", help="sign the current local audit head offline")
+    attest.add_argument("database", type=Path)
+    attest.add_argument("--hmac-key-file", required=True, type=Path)
+    attest.add_argument("--attestation", type=Path)
     commands.add_parser("tools-resources-check", help="verify local documentation and evidence digests").add_argument("path", type=Path)
     commands.add_parser("tools-environment", help="report local environment metadata only")
     commands.add_parser("tools-review", help="validate and summarize supplied software review declarations").add_argument("path", type=Path)
@@ -107,8 +113,15 @@ def dispatch(args: argparse.Namespace) -> int:
     if args.command == "tools-audit-save":
         print(json.dumps(append_review(args.database, read_local_yaml(args.path), expected_revision=args.expected_revision), sort_keys=True))
         return 0
+    if args.command == "tools-audit-attest":
+        result = attest_audit(args.database, key=args.hmac_key_file.read_bytes(), attestation_path=args.attestation)
+        print(json.dumps(result, sort_keys=True))
+        return 0
     if args.command == "tools-audit-verify":
-        print(json.dumps(verify_audit(args.database, args.expected_head), sort_keys=True))
+        key = args.hmac_key_file.read_bytes() if args.hmac_key_file else None
+        result = verify_audit(args.database, args.expected_head,
+                              attestation_path=args.attestation, key=key)
+        print(json.dumps(result, sort_keys=True))
         return 0
     if args.command == "tools-resources-check":
         print(json.dumps(verify_resources(read_local_yaml(args.path), args.path.parent), sort_keys=True))
