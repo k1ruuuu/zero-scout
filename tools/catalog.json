@@ -1,0 +1,1838 @@
+{
+  "schema_version": 1,
+  "minimum_per_category": 5,
+  "categories": [
+    "network-security",
+    "web-security",
+    "web-discovery",
+    "source-code-audit",
+    "sql-security",
+    "android-security",
+    "ios-security",
+    "binary-analysis",
+    "iot-firmware",
+    "cloud-security",
+    "container-security",
+    "supply-chain",
+    "secret-detection",
+    "dependency-audit",
+    "cryptography",
+    "race-condition-analysis",
+    "business-logic-analysis",
+    "api-security",
+    "digital-forensics",
+    "reporting"
+  ],
+  "tools": [
+    {
+      "id": "nmap",
+      "name": "Nmap",
+      "interface": "cli",
+      "purpose": "Network inventory",
+      "executable_hint": "nmap",
+      "categories": [
+        "network-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "wireshark",
+      "name": "Wireshark",
+      "interface": "gui",
+      "purpose": "Captured traffic review",
+      "executable_hint": "wireshark",
+      "categories": [
+        "network-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "tshark",
+      "name": "TShark",
+      "interface": "cli",
+      "purpose": "Captured protocol analysis",
+      "executable_hint": "tshark",
+      "categories": [
+        "network-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "zeek",
+      "name": "Zeek",
+      "interface": "cli",
+      "purpose": "Network telemetry",
+      "executable_hint": "zeek",
+      "categories": [
+        "network-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "suricata",
+      "name": "Suricata",
+      "interface": "cli",
+      "purpose": "Defensive traffic monitoring",
+      "executable_hint": "suricata",
+      "categories": [
+        "network-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "burp-suite",
+      "name": "Burp Suite",
+      "interface": "gui-mcp",
+      "purpose": "HTTP security review",
+      "executable_hint": null,
+      "categories": [
+        "web-security",
+        "api-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": "https://portswigger.net/bappstore/9952290f04ed4f628e624d0aa9dccebc",
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "owasp-zap",
+      "name": "OWASP ZAP",
+      "interface": "gui",
+      "purpose": "HTTP security review",
+      "executable_hint": "zap",
+      "categories": [
+        "web-security",
+        "api-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "mitmproxy",
+      "name": "mitmproxy",
+      "interface": "cli",
+      "purpose": "HTTP traffic review",
+      "executable_hint": "mitmproxy",
+      "categories": [
+        "web-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "wapiti",
+      "name": "Wapiti",
+      "interface": "cli",
+      "purpose": "Web security assessment",
+      "executable_hint": "wapiti",
+      "categories": [
+        "web-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "nikto",
+      "name": "Nikto",
+      "interface": "cli",
+      "purpose": "Web security assessment",
+      "executable_hint": "nikto",
+      "categories": [
+        "web-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "projectdiscovery-httpx",
+      "name": "ProjectDiscovery httpx",
+      "interface": "cli",
+      "purpose": "HTTP inventory",
+      "executable_hint": "httpx",
+      "categories": [
+        "web-discovery"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "katana",
+      "name": "Katana",
+      "interface": "cli",
+      "purpose": "Web inventory",
+      "executable_hint": "katana",
+      "categories": [
+        "web-discovery"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "subfinder",
+      "name": "Subfinder",
+      "interface": "cli",
+      "purpose": "Asset inventory",
+      "executable_hint": "subfinder",
+      "categories": [
+        "web-discovery"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "amass",
+      "name": "Amass",
+      "interface": "cli",
+      "purpose": "Asset inventory",
+      "executable_hint": "amass",
+      "categories": [
+        "web-discovery"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "whatweb",
+      "name": "WhatWeb",
+      "interface": "cli",
+      "purpose": "Technology inventory",
+      "executable_hint": "whatweb",
+      "categories": [
+        "web-discovery"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "interface": "cli",
+      "purpose": "Static source analysis",
+      "executable_hint": "semgrep",
+      "categories": [
+        "source-code-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": "https://semgrep.dev/docs",
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "bandit",
+      "name": "Bandit",
+      "interface": "cli",
+      "purpose": "Python source review",
+      "executable_hint": "bandit",
+      "categories": [
+        "source-code-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "gosec",
+      "name": "Gosec",
+      "interface": "cli",
+      "purpose": "Go source review",
+      "executable_hint": "gosec",
+      "categories": [
+        "source-code-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "codeql",
+      "name": "CodeQL",
+      "interface": "cli",
+      "purpose": "Semantic source analysis",
+      "executable_hint": "codeql",
+      "categories": [
+        "source-code-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "sonarqube",
+      "name": "SonarQube",
+      "interface": "service",
+      "purpose": "Code quality and security analysis",
+      "executable_hint": null,
+      "categories": [
+        "source-code-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "sqlmap",
+      "name": "SQLMap",
+      "interface": "cli",
+      "purpose": "SQL security assessment",
+      "executable_hint": "sqlmap",
+      "categories": [
+        "sql-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "sqlfluff",
+      "name": "SQLFluff",
+      "interface": "cli",
+      "purpose": "SQL linting",
+      "executable_hint": "sqlfluff",
+      "categories": [
+        "sql-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "sqlglot",
+      "name": "SQLGlot",
+      "interface": "library",
+      "purpose": "SQL parsing",
+      "executable_hint": null,
+      "categories": [
+        "sql-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "pgtap",
+      "name": "pgTAP",
+      "interface": "library",
+      "purpose": "Database assertions",
+      "executable_hint": null,
+      "categories": [
+        "sql-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "sqlancer",
+      "name": "SQLancer",
+      "interface": "library",
+      "purpose": "Database correctness research",
+      "executable_hint": null,
+      "categories": [
+        "sql-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "jadx",
+      "name": "JADX",
+      "interface": "cli",
+      "purpose": "Android artifact review",
+      "executable_hint": "jadx",
+      "categories": [
+        "android-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "apktool",
+      "name": "APKTool",
+      "interface": "cli",
+      "purpose": "Android package inspection",
+      "executable_hint": "apktool",
+      "categories": [
+        "android-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "mobsf",
+      "name": "MobSF",
+      "interface": "service",
+      "purpose": "Mobile artifact analysis",
+      "executable_hint": null,
+      "categories": [
+        "android-security",
+        "ios-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "androguard",
+      "name": "Androguard",
+      "interface": "cli",
+      "purpose": "Android metadata analysis",
+      "executable_hint": "androguard",
+      "categories": [
+        "android-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "adb",
+      "name": "ADB",
+      "interface": "cli",
+      "purpose": "Device development interface",
+      "executable_hint": "adb",
+      "categories": [
+        "android-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "otool",
+      "name": "otool",
+      "interface": "cli",
+      "purpose": "Mach-O metadata",
+      "executable_hint": "otool",
+      "categories": [
+        "ios-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "jtool2",
+      "name": "jtool2",
+      "interface": "cli",
+      "purpose": "Binary metadata",
+      "executable_hint": "jtool2",
+      "categories": [
+        "ios-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "radare2",
+      "name": "radare2",
+      "interface": "cli",
+      "purpose": "Binary analysis",
+      "executable_hint": "radare2",
+      "categories": [
+        "ios-security",
+        "binary-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "llvm",
+      "name": "LLVM",
+      "interface": "cli",
+      "purpose": "Object metadata",
+      "executable_hint": "llvm-objdump",
+      "categories": [
+        "ios-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "interface": "gui",
+      "purpose": "Binary analysis",
+      "executable_hint": null,
+      "categories": [
+        "binary-analysis",
+        "iot-firmware"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "cutter",
+      "name": "Cutter",
+      "interface": "gui",
+      "purpose": "Binary analysis",
+      "executable_hint": "cutter",
+      "categories": [
+        "binary-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "rizin",
+      "name": "Rizin",
+      "interface": "cli",
+      "purpose": "Binary analysis",
+      "executable_hint": "rizin",
+      "categories": [
+        "binary-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "gdb",
+      "name": "GDB",
+      "interface": "cli",
+      "purpose": "Debugger",
+      "executable_hint": "gdb",
+      "categories": [
+        "binary-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "binwalk",
+      "name": "Binwalk",
+      "interface": "cli",
+      "purpose": "Firmware artifact inspection",
+      "executable_hint": "binwalk",
+      "categories": [
+        "iot-firmware"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "firmware-mod-kit",
+      "name": "Firmware Mod Kit",
+      "interface": "collection",
+      "purpose": "Firmware tooling collection",
+      "executable_hint": null,
+      "categories": [
+        "iot-firmware"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "fact",
+      "name": "FACT",
+      "interface": "service",
+      "purpose": "Firmware analysis",
+      "executable_hint": null,
+      "categories": [
+        "iot-firmware"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "firmwalker",
+      "name": "Firmwalker",
+      "interface": "collection",
+      "purpose": "Firmware file review",
+      "executable_hint": null,
+      "categories": [
+        "iot-firmware"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "prowler",
+      "name": "Prowler",
+      "interface": "cli",
+      "purpose": "Cloud configuration review",
+      "executable_hint": "prowler",
+      "categories": [
+        "cloud-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "scoutsuite",
+      "name": "ScoutSuite",
+      "interface": "cli",
+      "purpose": "Cloud configuration review",
+      "executable_hint": "scout",
+      "categories": [
+        "cloud-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "checkov",
+      "name": "Checkov",
+      "interface": "cli",
+      "purpose": "IaC analysis",
+      "executable_hint": "checkov",
+      "categories": [
+        "cloud-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "cloud-custodian",
+      "name": "Cloud Custodian",
+      "interface": "cli",
+      "purpose": "Cloud policy management",
+      "executable_hint": "custodian",
+      "categories": [
+        "cloud-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "steampipe",
+      "name": "Steampipe",
+      "interface": "cli",
+      "purpose": "Inventory query",
+      "executable_hint": "steampipe",
+      "categories": [
+        "cloud-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "interface": "cli",
+      "purpose": "Image and dependency analysis",
+      "executable_hint": "trivy",
+      "categories": [
+        "container-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": "https://trivy.dev/docs/latest/getting-started/installation/",
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "grype",
+      "name": "Grype",
+      "interface": "cli",
+      "purpose": "Artifact dependency analysis",
+      "executable_hint": "grype",
+      "categories": [
+        "container-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "dockle",
+      "name": "Dockle",
+      "interface": "cli",
+      "purpose": "Image linting",
+      "executable_hint": "dockle",
+      "categories": [
+        "container-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "clair",
+      "name": "Clair",
+      "interface": "service",
+      "purpose": "Image metadata analysis",
+      "executable_hint": null,
+      "categories": [
+        "container-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "kube-bench",
+      "name": "kube-bench",
+      "interface": "cli",
+      "purpose": "Kubernetes configuration assessment",
+      "executable_hint": "kube-bench",
+      "categories": [
+        "container-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "syft",
+      "name": "Syft",
+      "interface": "cli",
+      "purpose": "SBOM generation",
+      "executable_hint": "syft",
+      "categories": [
+        "supply-chain"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "cosign",
+      "name": "Cosign",
+      "interface": "cli",
+      "purpose": "Artifact signature tooling",
+      "executable_hint": "cosign",
+      "categories": [
+        "supply-chain"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "osv-scanner",
+      "name": "OSV-Scanner",
+      "interface": "cli",
+      "purpose": "Dependency advisory review",
+      "executable_hint": "osv-scanner",
+      "categories": [
+        "supply-chain"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "guac",
+      "name": "GUAC",
+      "interface": "service",
+      "purpose": "Supply-chain metadata graph",
+      "executable_hint": null,
+      "categories": [
+        "supply-chain"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "in-toto",
+      "name": "in-toto",
+      "interface": "collection",
+      "purpose": "Supply-chain attestations",
+      "executable_hint": null,
+      "categories": [
+        "supply-chain"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "interface": "cli",
+      "purpose": "Secret pattern review",
+      "executable_hint": "gitleaks",
+      "categories": [
+        "secret-detection"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "trufflehog",
+      "name": "TruffleHog",
+      "interface": "cli",
+      "purpose": "Secret discovery and review",
+      "executable_hint": "trufflehog",
+      "categories": [
+        "secret-detection"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "detect-secrets",
+      "name": "detect-secrets",
+      "interface": "cli",
+      "purpose": "Secret pattern review",
+      "executable_hint": "detect-secrets",
+      "categories": [
+        "secret-detection"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "gitguardian-cli",
+      "name": "GitGuardian CLI",
+      "interface": "cli",
+      "purpose": "Secret pattern review",
+      "executable_hint": "ggshield",
+      "categories": [
+        "secret-detection"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "secretlint",
+      "name": "Secretlint",
+      "interface": "cli",
+      "purpose": "Secret linting",
+      "executable_hint": "secretlint",
+      "categories": [
+        "secret-detection"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "pip-audit",
+      "name": "pip-audit",
+      "interface": "cli",
+      "purpose": "Python dependency advisories",
+      "executable_hint": "pip-audit",
+      "categories": [
+        "dependency-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "npm-audit",
+      "name": "npm audit",
+      "interface": "subcommand",
+      "purpose": "Node dependency advisories",
+      "executable_hint": null,
+      "categories": [
+        "dependency-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "govulncheck",
+      "name": "govulncheck",
+      "interface": "cli",
+      "purpose": "Go dependency advisories",
+      "executable_hint": "govulncheck",
+      "categories": [
+        "dependency-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "cargo-audit",
+      "name": "cargo-audit",
+      "interface": "cli",
+      "purpose": "Rust dependency advisories",
+      "executable_hint": "cargo-audit",
+      "categories": [
+        "dependency-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "owasp-dependency-check",
+      "name": "OWASP Dependency-Check",
+      "interface": "cli",
+      "purpose": "Dependency advisories",
+      "executable_hint": "dependency-check",
+      "categories": [
+        "dependency-audit"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "openssl",
+      "name": "OpenSSL",
+      "interface": "cli",
+      "purpose": "Cryptographic artifact inspection",
+      "executable_hint": "openssl",
+      "categories": [
+        "cryptography"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "gnupg",
+      "name": "GnuPG",
+      "interface": "cli",
+      "purpose": "Signature and trust tooling",
+      "executable_hint": "gpg",
+      "categories": [
+        "cryptography"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "gnutls",
+      "name": "GnuTLS",
+      "interface": "cli",
+      "purpose": "Certificate inspection",
+      "executable_hint": "certtool",
+      "categories": [
+        "cryptography"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "cryptography",
+      "name": "Cryptography",
+      "interface": "library",
+      "purpose": "Python cryptographic primitives",
+      "executable_hint": null,
+      "categories": [
+        "cryptography"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "libsodium",
+      "name": "libsodium",
+      "interface": "library",
+      "purpose": "Cryptographic primitives",
+      "executable_hint": null,
+      "categories": [
+        "cryptography"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "threadsanitizer",
+      "name": "ThreadSanitizer",
+      "interface": "compiler-feature",
+      "purpose": "Memory race detection",
+      "executable_hint": null,
+      "categories": [
+        "race-condition-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "helgrind",
+      "name": "Helgrind",
+      "interface": "subcommand",
+      "purpose": "Thread synchronization analysis",
+      "executable_hint": null,
+      "categories": [
+        "race-condition-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "drd",
+      "name": "DRD",
+      "interface": "subcommand",
+      "purpose": "Thread synchronization analysis",
+      "executable_hint": null,
+      "categories": [
+        "race-condition-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "go-race-detector",
+      "name": "Go Race Detector",
+      "interface": "compiler-feature",
+      "purpose": "Memory race detection",
+      "executable_hint": null,
+      "categories": [
+        "race-condition-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "loom",
+      "name": "Loom",
+      "interface": "library",
+      "purpose": "Rust concurrency testing",
+      "executable_hint": null,
+      "categories": [
+        "race-condition-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "hypothesis",
+      "name": "Hypothesis",
+      "interface": "library",
+      "purpose": "Property-based testing",
+      "executable_hint": null,
+      "categories": [
+        "business-logic-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "fast-check",
+      "name": "fast-check",
+      "interface": "library",
+      "purpose": "Property-based testing",
+      "executable_hint": null,
+      "categories": [
+        "business-logic-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "jqwik",
+      "name": "jqwik",
+      "interface": "library",
+      "purpose": "Property-based testing",
+      "executable_hint": null,
+      "categories": [
+        "business-logic-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "quickcheck",
+      "name": "QuickCheck",
+      "interface": "library",
+      "purpose": "Property-based testing",
+      "executable_hint": null,
+      "categories": [
+        "business-logic-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "fscheck",
+      "name": "FsCheck",
+      "interface": "library",
+      "purpose": "Property-based testing",
+      "executable_hint": null,
+      "categories": [
+        "business-logic-analysis"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "schemathesis",
+      "name": "Schemathesis",
+      "interface": "cli",
+      "purpose": "API contract testing",
+      "executable_hint": "schemathesis",
+      "categories": [
+        "api-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "postman-cli",
+      "name": "Postman CLI",
+      "interface": "cli",
+      "purpose": "API development and testing",
+      "executable_hint": "postman",
+      "categories": [
+        "api-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "spectral",
+      "name": "Spectral",
+      "interface": "cli",
+      "purpose": "API schema linting",
+      "executable_hint": "spectral",
+      "categories": [
+        "api-security"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "autopsy",
+      "name": "Autopsy",
+      "interface": "gui",
+      "purpose": "Disk artifact review",
+      "executable_hint": null,
+      "categories": [
+        "digital-forensics"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "sleuth-kit",
+      "name": "Sleuth Kit",
+      "interface": "collection",
+      "purpose": "Filesystem analysis",
+      "executable_hint": null,
+      "categories": [
+        "digital-forensics"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "volatility-3",
+      "name": "Volatility 3",
+      "interface": "cli",
+      "purpose": "Memory artifact review",
+      "executable_hint": "vol",
+      "categories": [
+        "digital-forensics"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "yara",
+      "name": "YARA",
+      "interface": "cli",
+      "purpose": "Artifact classification",
+      "executable_hint": "yara",
+      "categories": [
+        "digital-forensics"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "exiftool",
+      "name": "ExifTool",
+      "interface": "cli",
+      "purpose": "File metadata review",
+      "executable_hint": "exiftool",
+      "categories": [
+        "digital-forensics"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "pandoc",
+      "name": "Pandoc",
+      "interface": "cli",
+      "purpose": "Document conversion",
+      "executable_hint": "pandoc",
+      "categories": [
+        "reporting"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "jinja2",
+      "name": "Jinja2",
+      "interface": "library",
+      "purpose": "Template rendering",
+      "executable_hint": null,
+      "categories": [
+        "reporting"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "weasyprint",
+      "name": "WeasyPrint",
+      "interface": "cli",
+      "purpose": "PDF rendering",
+      "executable_hint": "weasyprint",
+      "categories": [
+        "reporting"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "reportlab",
+      "name": "ReportLab",
+      "interface": "library",
+      "purpose": "PDF generation",
+      "executable_hint": null,
+      "categories": [
+        "reporting"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    },
+    {
+      "id": "asciidoctor",
+      "name": "Asciidoctor",
+      "interface": "cli",
+      "purpose": "Document rendering",
+      "executable_hint": "asciidoctor",
+      "categories": [
+        "reporting"
+      ],
+      "review_status": "unverified",
+      "version": null,
+      "license": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "source": null,
+      "installation": "manual-review-only",
+      "execution": "not-integrated"
+    }
+  ]
+}

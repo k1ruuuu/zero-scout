@@ -19,11 +19,14 @@ from .scope import evaluate_scope
 from .state import read_checkpoint, save_checkpoint, serialize
 from .validate import adapter_files, validate
 from .versions import audit_versions
+from .tool_inventory import load_catalog, validate_catalog, inventory
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="zero-scout")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("tools-list", help="read descriptive tool catalog offline")
+    commands.add_parser("tools-inventory", help="check local PATH presence without executing tools")
     commands.add_parser("validate", help="check registry integrity and boundaries")
     commands.add_parser("list", help="list canonical units and phase ids")
     info = commands.add_parser("info", help="show a canonical unit or phase")
@@ -68,6 +71,16 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def dispatch(args: argparse.Namespace) -> int:
+    if args.command == "tools-list":
+        catalog = load_catalog()
+        errors = validate_catalog(catalog)
+        if errors:
+            raise ValueError("; ".join(errors))
+        print(json.dumps(catalog, sort_keys=True))
+        return 0
+    if args.command == "tools-inventory":
+        print(json.dumps(inventory(), sort_keys=True))
+        return 0
     if args.command == "scope-check":
         print(json.dumps(evaluate_scope(read_local_yaml(args.path)), sort_keys=True))
         return 0

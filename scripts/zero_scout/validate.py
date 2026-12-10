@@ -11,6 +11,7 @@ import yaml
 from .manifest import GROUPS, ROOT, load_manifest, registry_entries
 from .local_input import read_local_yaml
 from .phase_metadata import audit_metadata
+from .tool_inventory import load_catalog, validate_catalog
 
 FRONTMATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 GENERATED_FILES = {
@@ -59,6 +60,10 @@ def adapter_files() -> list[str]:
 def validate() -> list[str]:
     errors: list[str] = []
     data = load_manifest()
+    try:
+        errors.extend(validate_catalog(load_catalog()))
+    except (OSError, ValueError, UnicodeError, RecursionError):
+        errors.append("tool catalog could not be read")
 
     seen: dict[str, str] = {}
     for group, item in registry_entries(data):

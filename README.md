@@ -14,6 +14,7 @@ validation tools. Native host compatibility is not yet verified.
 | `templates/` | Finding and report templates |
 | `.claude/`, `.opencode/`, `.codex/`, `.gemini/` | Thin host adapters |
 | `integrations/`, `scripts/` | External tool contracts and the offline review CLI |
+| `tools/` | Descriptive third-party tool catalog (no executable integration) |
 | `docs/` | Architecture, boundaries, usage, contributing |
 
 ## Quick start for an agent
@@ -32,6 +33,11 @@ python3 -m pip install pytest
 Using the skill needs no installation. Python and PyYAML support the integrity validator
 and [offline review CLI](docs/OFFLINE-REVIEW.md), including scope checks, evidence
 correlation, and resumable local checkpoints.
+
+## Local tool inventory
+
+See [Tool Engine foundation](docs/TOOL-ENGINE.md) for the 20-category catalog and local,
+non-executing inventory interface. No automatic installation or target scanning is provided.
 
 ## Status
 

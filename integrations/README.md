@@ -20,6 +20,10 @@ It may not:
 
 `tools.yaml` lists reserved tool slots with `contract-only` status. All ten slots are definitions; none represents a connected tool.
 
+The separate `tools/catalog.json` lists third-party tool descriptions. The offline inventory
+reports PATH presence only. It does not connect any of these contract slots. See
+[Tool Engine foundation](../docs/TOOL-ENGINE.md).
+
 ## Language allocation
 
 - Python: future programmatic adapters.
