@@ -9,6 +9,7 @@ import sys
 import yaml
 
 from .dedup import deduplicate, load_inventory as load_dedup
+from .dispatch import build_plan
 from .documents import VALIDATORS
 from .findings import load_findings, render_finding
 from .graph import build_graph, load_bundle
@@ -48,6 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("tools-list", help="read descriptive tool catalog offline")
     commands.add_parser("tools-inventory", help="check local PATH presence without executing tools")
     commands.add_parser("tools-verify", help="check owner-supplied release declarations offline").add_argument("path", type=Path)
+    commands.add_parser("dispatch", help="resolve a phase path without executing anything").add_argument("path", type=Path)
     commands.add_parser("validate", help="check registry integrity and boundaries")
     commands.add_parser("list", help="list canonical units and phase ids")
     info = commands.add_parser("info", help="show a canonical unit or phase")
@@ -126,6 +128,9 @@ def dispatch(args: argparse.Namespace) -> int:
         return 0
     if args.command == "tools-inventory":
         print(json.dumps(inventory(), sort_keys=True))
+        return 0
+    if args.command == "dispatch":
+        print(json.dumps(build_plan(read_local_yaml(args.path)), sort_keys=True))
         return 0
     if args.command == "tools-verify":
         result = verify_release_declarations(load_declarations(args.path))

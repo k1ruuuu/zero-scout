@@ -1,0 +1,28 @@
+id: zs.workflow.dispatch
+name: zero-scout-dry-run-dispatch
+version: 0.1.0
+canonical_source: true
+source_of_truth: zs.graph.phases
+rules:
+  - zs.rules.authorization
+schema: zs.schema.finding
+steps:
+  - id: D01
+    name: PLAN REQUEST
+    input: authorization_ref, start phase, end phase
+    output: validated planning request
+    gate: authorization reference exists; phases are registered
+    on_fail: reject plan
+
+  - id: D02
+    name: TRANSITION RESOLUTION
+    input: validated request, phase graph transitions
+    output: ordered phase path with gates and bridge workflows
+    gate: every step follows a registered transition
+    references: [zs.graph.phases]
+
+  - id: D03
+    name: OUTPUT PLAN
+    input: ordered path
+    output: dry-run plan with explicit no-execution fields
+    gate: no tool, host or target action is emitted

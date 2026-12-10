@@ -166,7 +166,8 @@ def audit_metadata(manifest: dict, graph: dict, workflows: dict[str, dict]) -> l
                 known(block['next'], graph_phases, f'{label} next', allow_single=True)
             for field, ids in kinds.items():
                 if field in block:
-                    known(block[field], ids, f'{label} {field}', allow_single=field in ('schema', 'skill'))
+                    allowed = ids | set(path_by_id) if field == 'references' else ids
+                    known(block[field], allowed, f'{label} {field}', allow_single=field in ('schema', 'skill'))
             for field in ('consumes', 'consumes_required', 'consumes_any', 'produces'):
                 if field in block:
                     known(block[field], kinds['schema'], f'{label} {field}')

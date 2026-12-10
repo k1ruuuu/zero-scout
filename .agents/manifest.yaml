@@ -105,6 +105,8 @@ workflows:
     path: workflows/bounty.yaml
   - id: zs.workflow.reporting
     path: workflows/reporting.yaml
+  - id: zs.workflow.dispatch
+    path: workflows/dispatch.yaml
   - id: zs.workflow.correlation
     path: workflows/correlation.yaml
 
