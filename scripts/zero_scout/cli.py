@@ -24,6 +24,7 @@ from .tool_review import environment_details, review_records
 from .tool_resources import verify_resources
 from .tool_audit import append_review, verify_audit
 from .tool_assurance import doctor, diff_reviews, review_sbom
+from .tool_verify import load_declarations, verify_release_declarations
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -46,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("tools-review", help="validate and summarize supplied software review declarations").add_argument("path", type=Path)
     commands.add_parser("tools-list", help="read descriptive tool catalog offline")
     commands.add_parser("tools-inventory", help="check local PATH presence without executing tools")
+    commands.add_parser("tools-verify", help="check owner-supplied release declarations offline").add_argument("path", type=Path)
     commands.add_parser("validate", help="check registry integrity and boundaries")
     commands.add_parser("list", help="list canonical units and phase ids")
     info = commands.add_parser("info", help="show a canonical unit or phase")
@@ -125,6 +127,10 @@ def dispatch(args: argparse.Namespace) -> int:
     if args.command == "tools-inventory":
         print(json.dumps(inventory(), sort_keys=True))
         return 0
+    if args.command == "tools-verify":
+        result = verify_release_declarations(load_declarations(args.path))
+        print(json.dumps(result, sort_keys=True))
+        return 0 if result["status"] == "owner-declaration-checked" else 1
     if args.command == "scope-check":
         print(json.dumps(evaluate_scope(read_local_yaml(args.path)), sort_keys=True))
         return 0

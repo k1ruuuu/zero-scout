@@ -140,6 +140,13 @@ edges separately. Missing graph records are not evidence of no dependencies.
 Only aggregate counts and the input digest are emitted. The implementation is
 not a full schema validator, vulnerability scanner or package resolver. Other
 unconsumed fields do not become trusted evidence; no URLs are fetched.
+`tools-verify <declaration.yaml>` checks owner-supplied release records against the
+descriptive catalog: known tool ID, exact release string, platform, architecture,
+lowercase SHA-256, timezone-aware review time, source/license references and reviewer.
+It reports only declaration consistency. It does not authenticate a publisher, fetch a
+source, execute a tool, change the catalog, or grant authorization. See
+`resources/local-fixtures/tool-release-example.yaml` for the synthetic shape.
+
 Reference: https://cyclonedx.org/docs/1.7/json/ and
 https://cyclonedx.org/use-cases/software-dependencies/.
 
