@@ -30,7 +30,7 @@ def _digest(payload: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def _open(path: Path, create: bool = False):
+def _open(path: Path, create: bool = False, *, readonly: bool = False):
     path = path.absolute()
     fresh = False
     if create:
@@ -41,7 +41,7 @@ def _open(path: Path, create: bool = False):
             pass
     if path.is_symlink() or not path.is_file():
         raise ValueError("audit path must be a regular file")
-    db = sqlite3.connect(path.as_uri() + ("?mode=rw" if create else "?mode=ro"), uri=True)
+    db = sqlite3.connect(path.as_uri() + ("?mode=ro" if readonly else "?mode=rw"), uri=True)
     try:
         db.execute("PRAGMA trusted_schema=OFF")
         if fresh:
@@ -99,7 +99,7 @@ def append_review(path: Path, data: object, *, expected_revision: int) -> dict:
 def verify_audit(path: Path, expected_head: str | None = None) -> dict:
     if expected_head is not None and (not isinstance(expected_head, str) or not DIGEST.fullmatch(expected_head)):
         raise ValueError("expected head must be a SHA-256 digest")
-    with closing(_open(path)) as db:
+    with closing(_open(path, readonly=True)) as db:
         db.execute("BEGIN")
         revision, head = _verify(db)
     if expected_head is not None and head != expected_head:
