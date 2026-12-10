@@ -189,6 +189,10 @@ references:
     path: references/taxonomy/CLASS-ALIASES.yaml
   - id: zs.ref.taxonomy.cwe
     path: references/taxonomy/CWE-MAPPING.yaml
+  - id: zs.ref.taxonomy.providers
+    path: references/taxonomy/PROVIDER-MAPPING.yaml
+  - id: zs.ref.taxonomy.frameworks
+    path: references/taxonomy/FRAMEWORK-VERSIONS.yaml
   - id: zs.ref.foundaries.boundaries
     path: references/foundations/SECURITY-BOUNDARIES.md
   - id: zs.ref.foundations.trust

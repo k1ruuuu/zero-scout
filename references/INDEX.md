@@ -49,6 +49,8 @@ current step needs it. A reference never decides scope or severity on its own.
 | `zs.ref.taxonomy.registry` | Canonical class registry with CWE hints | Naming a candidate class |
 | `zs.ref.taxonomy.aliases` | Alias-to-class routing | Resolving IDOR/BOLA/BAC terminology |
 | `zs.ref.taxonomy.cwe` | CWE to class mapping | Crosswalking taxonomy without assuming identity |
+| `zs.ref.taxonomy.providers` | Provider identity and hierarchy mapping | Reviewing AWS/Azure/GCP/K8s/mobile context |
+| `zs.ref.taxonomy.frameworks` | Version-sensitive framework controls | Auditing a pinned framework version |
 | `zs.ref.foundaries.boundaries` | Boundary classes and evidence standard | Naming the boundary in a candidate |
 | `zs.ref.foundations.trust` | Principals, assets, controls and assumptions | Building a trust model |
 | `zs.ref.foundations.threat-model` | Ranked hypothesis method | Choosing what to test next |
