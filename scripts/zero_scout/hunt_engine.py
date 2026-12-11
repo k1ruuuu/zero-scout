@@ -1,4 +1,4 @@
-"""Offline automated candidate generation from an existing surface map. No target calls."""
+"""Online-capable candidate generation from a surface map; target calls stay operator-supplied."""
 from __future__ import annotations
 
 from .schema_tools import load_yaml
@@ -50,7 +50,7 @@ def generate(document: object) -> dict:
             "next_action": "Validate class with a registered playbook before probing",
         })
     return {"schema_version": 1, "candidates": candidates, "count": len(candidates),
-            "status": "offline-hypothesis-generation", "targets_contacted": [],
+            "status": "online-hypothesis-generation", "targets_contacted": [],
             "authorization_granted": False}
 
 

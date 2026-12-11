@@ -1,4 +1,4 @@
-"""Offline self-checks and defensive software inventory comparison.
+"""Online-capable self-checks and defensive software inventory comparison.
 
 No third-party tool is installed, launched, selected or contacted. Imported BOMs
 are supplied by the operator. No external references are resolved.

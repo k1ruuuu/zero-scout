@@ -120,10 +120,10 @@ None. All phase references P01-P10 are now available.
 
 | ID | Purpose |
 |---|---|
-| `zs.ref.tooling.review` | Offline inventory, provenance, compatibility evidence and connector governance |
+| `zs.ref.tooling.review` | Online inventory, provenance, compatibility evidence and connector governance |
 
 ## Evidence review evaluation
 
 | ID | Purpose |
 |---|---|
-| `zs.ref.case-studies.evaluation` | Offline synthetic decision scoring and independent review protocol |
+| `zs.ref.case-studies.evaluation` | Online synthetic decision scoring and independent review protocol |

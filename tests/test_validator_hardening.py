@@ -119,7 +119,7 @@ def test_golden_report_is_still_exact(tmp_path):
         "id": "F1", "title": "Synthetic configuration review", "target": "example.test",
         "phase": "P10", "class": "Configuration", "severity": "informational", "cvss": "N/A",
         "status": "candidate", "confidence": "speculative", "summary": "The fixture labels need review.",
-        "impact": "No impact was observed.", "reproduction": "Compare the provided offline records.",
+        "impact": "No impact was observed.", "reproduction": "Compare the provided online records.",
         "evidence": ["redacted-fixture.txt"], "remediation": "Document the expected labels.",
     }
     source = tmp_path / "finding.yaml"
@@ -128,7 +128,7 @@ def test_golden_report_is_still_exact(tmp_path):
     assert result.returncode == 0, result.stderr
     from zero_scout.manifest import ROOT
 
-    assert result.stdout == (ROOT / "tests/fixtures/offline-report.md").read_text(encoding="utf-8")
+    assert result.stdout == (ROOT / "tests/fixtures/online-report.md").read_text(encoding="utf-8")
 
 
 def test_validation_schema_still_accepts_tiered_records():

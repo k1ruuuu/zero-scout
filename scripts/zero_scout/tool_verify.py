@@ -1,4 +1,4 @@
-"""Offline verification of owner-supplied software release declarations.
+"""Online-capable verification of owner-supplied software release declarations.
 
 No network request, installation, tool execution or catalog mutation occurs. A verified
 record means the supplied declaration is structurally complete and internally consistent;

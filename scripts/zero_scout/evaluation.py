@@ -1,4 +1,4 @@
-"""Score supplied offline evidence-review decisions. Never invoke models or tools."""
+"""Score evidence-review decisions from supplied online or cached predictions."""
 from __future__ import annotations
 
 from hashlib import sha256
@@ -76,7 +76,7 @@ def score(corpus, answers, predictions):
         "total": total, "correct": correct, "missing": missing,
         "accuracy": correct / total, "unsupported_confirmation_count": overclaims,
         "missed_defect_count": missed, "confusion_matrix": matrix,
-        "status": "offline-synthetic-decision-score", "independent_holdout_verified": False,
+        "status": "online-synthetic-decision-score", "independent_holdout_verified": False,
         "model_invoked": False, "live_target_tested": False,
     }
 

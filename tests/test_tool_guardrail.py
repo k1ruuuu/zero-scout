@@ -48,7 +48,7 @@ def test_integration_slots_remain_contract_only():
 
 def test_status_document_tracks_implemented_and_unverified_parts():
     status = read_text("docs/ZSTE-STATUS.md")
-    assert "Implemented offline dependency closure resolver" in status
+    assert "Implemented online dependency closure resolver" in status
     assert "Native descriptor and client implemented" in status
     assert "Dry-run planner and permission-gated runner implemented" in status
     assert "no model reasoning proof" in " ".join(status.split()).casefold()

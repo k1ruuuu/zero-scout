@@ -1,4 +1,4 @@
-# Offline review and checkpointing
+# Online review and checkpointing
 
 The CLI accepts records and redacted evidence already supplied by the operator. It does not resolve domains, follow redirects, run tests against a target, or submit reports. A review decision or a saved checkpoint grants no authority for external actions.
 

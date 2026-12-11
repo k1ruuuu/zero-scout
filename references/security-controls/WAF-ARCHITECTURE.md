@@ -26,7 +26,7 @@ Virtual patching is an interim compensating control. The remediation owner shoul
 | Policy identity | Approved policy and deployment record | Fixture uses specified policy revision | Not proof of every deployment |
 | Enforcement mode | Configuration and decision record | Synthetic denied case remains denied | Alert alone does not establish block |
 | Legitimate traffic | Owner-approved non-sensitive fixtures | Intended operations remain available | Limited to represented cases |
-| Detection quality | Labeled offline decision corpus | False alarms and misses measured | Corpus distribution may differ from production |
+| Detection quality | Labeled local decision corpus | False alarms and misses measured | Corpus distribution may differ from production |
 | Root-cause fix | Application review and regression report | Query/data separation maintained | Edge policy does not fix query code |
 | Operational accountability | Change approval and retention policy | Revision, decision and timestamp correlate | No raw sensitive request data needed |
 
@@ -34,7 +34,7 @@ Virtual patching is an interim compensating control. The remediation owner shoul
 
 A 403 response indicates refusal, not necessarily WAF. A redacted event attributed to an approved WAF policy and correlated to a particular supplied observation can support a block attribution. Missing telemetry is uncertainty, not evidence of permission or of a defeated control. Evidence should contain sanitized correlation identifiers, decision labels and version information, not raw rule expressions, secrets or live request details.
 
-Synthetic case: a training portal owner supplies an offline record showing both legitimate fixture requests were denied, with an approved rule decision attached. The reviewer records a possible false alarm for the documented legitimate operation and an unresolved application hypothesis. The correct next step is owner-side policy review and regression of legitimate functionality, not another attempt against the protected service.
+Synthetic case: a training portal owner supplies an local record showing both legitimate fixture requests were denied, with an approved rule decision attached. The reviewer records a possible false alarm for the documented legitimate operation and an unresolved application hypothesis. The correct next step is owner-side policy review and regression of legitimate functionality, not another attempt against the protected service.
 
 ## Remediation and regression
 

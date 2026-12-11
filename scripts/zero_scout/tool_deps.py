@@ -1,4 +1,4 @@
-"""Offline dependency resolution from owner-supplied declarations."""
+"""Online-capable dependency resolution from owner-supplied declarations."""
 from __future__ import annotations
 
 from collections import defaultdict

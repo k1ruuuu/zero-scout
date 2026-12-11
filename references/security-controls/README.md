@@ -11,7 +11,7 @@ canonical_source: true
 
 Security control assurance is a defensive knowledge area distinct from vulnerability classification. A control implements an owner-approved security policy; the observed outcome is evidence about a particular decision under a particular configuration. A vulnerability is a defect in a relevant security boundary. An observation may establish a control violation in a local fixture without establishing deployment impact.
 
-In this module, bypass means a failure to enforce an intended protection. It is not a procedure for evading a deployed protection. The scope is review of approved source, configurations, redacted owner-provided records and synthetic offline tests. Do not use it to defeat WAF, sandbox, identity, rate limits, monitoring, signing or other protections. If an active interaction is blocked or unwanted, stop it; do not switch identities, request representations, routes or environments to overcome the restriction.
+In this module, bypass means a failure to enforce an intended protection. It is not a procedure for evading a deployed protection. The scope is review of approved source, configurations, redacted owner-provided records and synthetic local tests. Do not use it to defeat WAF, sandbox, identity, rate limits, monitoring, signing or other protections. If an active interaction is blocked or unwanted, stop it; do not switch identities, request representations, routes or environments to overcome the restriction.
 
 ## Reading map
 

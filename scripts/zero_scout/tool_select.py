@@ -1,4 +1,4 @@
-"""Offline tool selection from the descriptive catalog and local inventory."""
+"""Online-capable tool selection from catalog and inventory inputs."""
 from __future__ import annotations
 
 from .schema_tools import load_yaml

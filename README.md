@@ -1,6 +1,6 @@
 # zero-scout
 
-A repository of security review methodology, workflow definitions, schemas, and offline
+A repository of security review methodology, workflow definitions, schemas, and online
 validation tools. Native host compatibility is not yet verified.
 
 ## Structure
@@ -13,7 +13,7 @@ validation tools. Native host compatibility is not yet verified.
 | `references/` | On-demand deep knowledge |
 | `templates/` | Finding and report templates |
 | `.claude/`, `.opencode/`, `.codex/`, `.gemini/` | Thin host adapters |
-| `integrations/`, `scripts/` | External tool contracts and the offline review CLI |
+| `integrations/`, `scripts/` | External tool contracts and the online review CLI |
 | `tools/` | Descriptive third-party tool catalog (no executable integration) |
 | `docs/` | Architecture, boundaries, usage, contributing |
 
@@ -31,7 +31,7 @@ python3 -m pip install pytest
 ```
 
 Using the skill needs no installation. Python and PyYAML support the integrity validator
-and [offline review CLI](docs/OFFLINE-REVIEW.md), including scope checks, evidence
+and [online review CLI](docs/ONLINE-REVIEW.md), including scope checks, evidence
 correlation, and resumable local checkpoints.
 
 ## Local tool inventory
@@ -53,7 +53,7 @@ verification.
 
 No license file is included. Choose and add a license before distribution.
 
-## Offline evaluation
+## Online evaluation
 
 See [evidence decision evaluation](docs/EVALUATION.md) for synthetic review cases and
 paired scoring of supplied decisions. No model or live-target benchmark is claimed.

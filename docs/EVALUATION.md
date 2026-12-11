@@ -28,7 +28,7 @@ holdout or evidence of improved bug discovery.
 ## Adaptation scope
 
 Claude-BugHunter separates its evaluation harness from the engine and records limitations
-of benchmark results. Zero-Scout now has an independent offline scoring counterpart
+of benchmark results. Zero-Scout now has an independent online scoring counterpart
 for evidence judgments only. Native host execution, model inference, live Burp connectivity,
 automated discovery and exploitation, and disclosed-report harvesting are not added.
 No external source code or skill content was imported. Public report corpus acquisition

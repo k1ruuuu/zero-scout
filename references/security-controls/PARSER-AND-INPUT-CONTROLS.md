@@ -30,7 +30,7 @@ Review the documented component boundary and owner-supplied configuration rather
 
 A generic error may indicate schema rejection, parser failure, application validation or infrastructure policy. The error alone cannot establish which control acted. In a synthetic order fixture, a rejected invalid quantity proves only that the supplied test rejected that value; the owner must verify the committed state and authoritative domain policy. A successful valid record is a positive control, not proof of all invalid record handling.
 
-Do not use this material to derive filter-evasion variants, alternate encodings or parser-confusion requests. Assessment is through documented contracts and owner-maintained offline reports.
+Do not use this material to derive filter-evasion variants, alternate encodings or parser-confusion requests. Assessment is through documented contracts and owner-maintained local reports.
 
 ## Remediation and regression
 

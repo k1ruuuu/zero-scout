@@ -19,9 +19,11 @@ from .dispatch import build_plan
 from .documents import VALIDATORS
 from .findings import load_findings, render_finding
 from .evaluation import score as score_evaluation, compare as compare_evaluation
+from .evaluation_online import load_cases as load_online_cases, run as run_online_evaluation
 from .graph import build_graph, load_bundle
 from .local_input import read_local_yaml
 from .manifest import load_manifest, registry_entries
+from .online import fetch
 from .mcp_metadata import inspect_config
 from .live_dispatch import execute as run_workflow, load_request
 from .reports import harvest as harvest_reports, ingest as ingest_reports, load as load_reports
@@ -45,6 +47,14 @@ from .tool_mcp import guarded_call, load_config as load_mcp
 from .tool_verify import load_declarations, verify_release_declarations
 
 
+def _source(path, url, loader=read_local_yaml):
+    if url:
+        return fetch(url)
+    if path is None:
+        raise ValueError("provide a path or --url")
+    return loader(path)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="zero-scout")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -55,10 +65,15 @@ def main(argv: list[str] | None = None) -> int:
     burp_native.add_argument("--permission-db", type=Path)
     burp_native.add_argument("--call")
     burp_native.add_argument("--arguments", default="{}")
-    commands.add_parser("advisory-refresh", help="normalize owner-supplied advisories offline").add_argument("path", type=Path)
-    commands.add_parser("reports-corpus", help="normalize disclosed reports into an evaluation corpus").add_argument("path", type=Path)
+    advisory = commands.add_parser("advisory-refresh", help="normalize advisories from a path or URL")
+    advisory.add_argument("path", type=Path, nargs="?")
+    advisory.add_argument("--url")
+    reports = commands.add_parser("reports-corpus", help="normalize disclosed reports from a path or URL")
+    reports.add_argument("path", type=Path, nargs="?")
+    reports.add_argument("--url")
     harvest = commands.add_parser("reports-harvest", help="run operator-supplied harvest actions")
-    harvest.add_argument("path", type=Path)
+    harvest.add_argument("path", type=Path, nargs="?")
+    harvest.add_argument("--url")
     harvest.add_argument("--execute", action="store_true")
     harvest.add_argument("--permission-db", type=Path)
     benchmark = commands.add_parser("benchmark-protocol", help="verify supplied independent benchmark artifacts")
@@ -66,12 +81,21 @@ def main(argv: list[str] | None = None) -> int:
     benchmark.add_argument("answers", type=Path)
     benchmark.add_argument("predictions", type=Path)
     benchmark.add_argument("--holdout", type=float, default=0.25)
-    evaluation = commands.add_parser("eval-score", help="score supplied synthetic evidence review decisions offline")
-    evaluation.add_argument("cases", type=Path)
-    evaluation.add_argument("answers", type=Path)
-    evaluation.add_argument("predictions", type=Path)
+    evaluation = commands.add_parser("eval-score", help="score evidence review decisions from files or URLs")
+    evaluation.add_argument("cases", type=Path, nargs="?")
+    evaluation.add_argument("answers", type=Path, nargs="?")
+    evaluation.add_argument("predictions", type=Path, nargs="?")
+    evaluation.add_argument("--cases-url")
+    evaluation.add_argument("--answers-url")
+    evaluation.add_argument("--predictions-url")
     evaluation.add_argument("--compare", type=Path, help="compare a second prediction set on identical cases")
-    commands.add_parser("tools-doctor", help="self-check Zero-Scout runtime offline")
+    online_eval = commands.add_parser("eval-online", help="generate predictions through an AI endpoint and score")
+    online_eval.add_argument("cases")
+    online_eval.add_argument("answers", type=Path)
+    online_eval.add_argument("--endpoint", required=True)
+    online_eval.add_argument("--model", required=True)
+    online_eval.add_argument("--api-key-env")
+    commands.add_parser("tools-doctor", help="self-check Zero-Scout runtime online-capable")
     difference = commands.add_parser("tools-review-diff", help="compare local software review declarations")
     difference.add_argument("before", type=Path)
     difference.add_argument("after", type=Path)
@@ -85,16 +109,19 @@ def main(argv: list[str] | None = None) -> int:
     audit_verify.add_argument("--expected-head")
     audit_verify.add_argument("--attestation", type=Path)
     audit_verify.add_argument("--hmac-key-file", type=Path)
-    attest = commands.add_parser("tools-audit-attest", help="sign the current local audit head offline")
+    attest = commands.add_parser("tools-audit-attest", help="sign the current audit head")
     attest.add_argument("database", type=Path)
     attest.add_argument("--hmac-key-file", required=True, type=Path)
     attest.add_argument("--attestation", type=Path)
     commands.add_parser("tools-resources-check", help="verify local documentation and evidence digests").add_argument("path", type=Path)
     commands.add_parser("tools-environment", help="report local environment metadata only")
     commands.add_parser("tools-review", help="validate and summarize supplied software review declarations").add_argument("path", type=Path)
-    commands.add_parser("tools-list", help="read descriptive tool catalog offline")
-    commands.add_parser("tools-inventory", help="check local PATH presence without executing tools")
-    commands.add_parser("tools-verify", help="check owner-supplied release declarations offline").add_argument("path", type=Path)
+    catalog = commands.add_parser("tools-list", help="read descriptive tool catalog from path or URL")
+    catalog.add_argument("--url")
+    commands.add_parser("tools-inventory", help="check PATH presence without executing tools")
+    verify = commands.add_parser("tools-verify", help="check release declarations from a path or URL")
+    verify.add_argument("path", type=Path, nargs="?")
+    verify.add_argument("--url")
     apply_cmd = commands.add_parser("tools-apply", help="apply operator-supplied tool actions under permission control")
     apply_cmd.add_argument("path", type=Path)
     apply_cmd.add_argument("--execute", action="store_true")
@@ -112,12 +139,15 @@ def main(argv: list[str] | None = None) -> int:
     hosts.add_argument("config", type=Path)
     hosts.add_argument("--scope", required=True)
     hosts.add_argument("--permission-db", type=Path)
-    commands.add_parser("tools-deps", help="resolve owner-supplied tool dependencies offline").add_argument("path", type=Path)
+    deps = commands.add_parser("tools-deps", help="resolve tool dependencies from a path or URL")
+    deps.add_argument("path", type=Path, nargs="?")
+    deps.add_argument("--url")
     selection = commands.add_parser("tools-select", help="select catalog tools from declared categories")
     selection.add_argument("path", type=Path)
     selection.add_argument("--permission-db", type=Path)
     normalization = commands.add_parser("tools-normalize", help="normalize scanner output to the finding schema")
-    normalization.add_argument("path", type=Path)
+    normalization.add_argument("path", type=Path, nargs="?")
+    normalization.add_argument("--url")
     normalization.add_argument("--mapping", required=True, type=Path)
     permission = commands.add_parser("tools-permission", help="manage local tool permissions")
     permission.add_argument("database", type=Path)
@@ -142,7 +172,9 @@ def main(argv: list[str] | None = None) -> int:
     installer.add_argument("path", type=Path)
     installer.add_argument("--execute", action="store_true")
     installer.add_argument("--permission-db", type=Path)
-    commands.add_parser("hunt-generate", help="generate offline hypotheses from a surface map").add_argument("path", type=Path)
+    hunt = commands.add_parser("hunt-generate", help="generate hypotheses from a surface map path or URL")
+    hunt.add_argument("path", type=Path, nargs="?")
+    hunt.add_argument("--url")
     commands.add_parser("validate", help="check registry integrity and boundaries")
     commands.add_parser("list", help="list canonical units and phase ids")
     info = commands.add_parser("info", help="show a canonical unit or phase")
@@ -157,8 +189,8 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("versions", help="check component and adapter version compatibility")
     commands.add_parser("graph", help="build an attack surface graph from a review bundle").add_argument("path", type=Path)
     for name, text in (
-        ("scope-check", "evaluate owner-supplied scope metadata offline"),
-        ("review-bundle", "check an offline evidence bundle and its references"),
+        ("scope-check", "evaluate scope metadata from a path or URL"),
+        ("review-bundle", "check an evidence bundle and its references"),
     ):
         commands.add_parser(name, help=text).add_argument("path", type=Path)
     save = commands.add_parser("state-save", help="append a local review checkpoint")
@@ -191,9 +223,18 @@ def dispatch(args: argparse.Namespace) -> int:
         print(json.dumps(inspect_config(args.path), sort_keys=True))
         return 0
     if args.command == "eval-score":
-        cases, answers, predictions = (read_local_yaml(p) for p in (args.cases, args.answers, args.predictions))
+        cases = _source(args.cases, args.cases_url)
+        answers = _source(args.answers, args.answers_url)
+        predictions = _source(args.predictions, args.predictions_url)
         result = (compare_evaluation(cases, answers, predictions, read_local_yaml(args.compare))
                   if args.compare else score_evaluation(cases, answers, predictions))
+        print(json.dumps(result, sort_keys=True))
+        return 0
+    if args.command == "eval-online":
+        cases = load_online_cases(args.cases)
+        answers = read_local_yaml(args.answers)
+        result = run_online_evaluation(cases, answers, endpoint=args.endpoint,
+                                       model=args.model, api_key_env=args.api_key_env)
         print(json.dumps(result, sort_keys=True))
         return 0
     if args.command == "tools-doctor":
@@ -229,7 +270,7 @@ def dispatch(args: argparse.Namespace) -> int:
         print(json.dumps(review_records(read_local_yaml(args.path)), sort_keys=True))
         return 0
     if args.command == "tools-list":
-        catalog = load_catalog()
+        catalog = fetch(args.url) if args.url else load_catalog()
         errors = validate_catalog(catalog)
         if errors:
             raise ValueError("; ".join(errors))
@@ -247,13 +288,14 @@ def dispatch(args: argparse.Namespace) -> int:
         print(json.dumps(result, sort_keys=True))
         return 0
     if args.command == "advisory-refresh":
-        print(json.dumps(refresh_advisory(load_advisory(args.path)), sort_keys=True))
+        print(json.dumps(refresh_advisory(_source(args.path, args.url, load_advisory)), sort_keys=True))
         return 0
     if args.command == "reports-corpus":
-        print(json.dumps(ingest_reports(load_reports(args.path)), sort_keys=True))
+        print(json.dumps(ingest_reports(_source(args.path, args.url, load_reports)), sort_keys=True))
         return 0
     if args.command == "reports-harvest":
-        print(json.dumps(harvest_reports(load_reports(args.path), db=args.permission_db,
+        payload = _source(args.path, args.url, load_reports)
+        print(json.dumps(harvest_reports(payload, db=args.permission_db,
                                          execute=args.execute), sort_keys=True))
         return 0
     if args.command == "benchmark-protocol":
@@ -272,7 +314,7 @@ def dispatch(args: argparse.Namespace) -> int:
         print(json.dumps(result, sort_keys=True))
         return 0
     if args.command == "hunt-generate":
-        print(json.dumps(generate_hunt(load_hunt(args.path)), sort_keys=True))
+        print(json.dumps(generate_hunt(_source(args.path, args.url, load_hunt)), sort_keys=True))
         return 0
     if args.command == "workflow-run":
         print(json.dumps(run_workflow(load_request(args.request), read_local_yaml(args.actions),
@@ -311,16 +353,17 @@ def dispatch(args: argparse.Namespace) -> int:
         print(json.dumps(result, sort_keys=True))
         return 0
     if args.command == "tools-deps":
-        print(json.dumps(resolve_deps(load_deps(args.path)), sort_keys=True))
+        print(json.dumps(resolve_deps(_source(args.path, args.url, load_deps)), sort_keys=True))
         return 0
     if args.command == "tools-select":
         print(json.dumps(select_tools(load_selection(args.path), db=args.permission_db), sort_keys=True))
         return 0
     if args.command == "tools-normalize":
-        print(json.dumps(normalize_findings(load_json(args.path), read_local_yaml(args.mapping)), sort_keys=True))
+        source = fetch(args.url) if args.url else load_json(args.path)
+        print(json.dumps(normalize_findings(source, read_local_yaml(args.mapping)), sort_keys=True))
         return 0
     if args.command == "tools-verify":
-        result = verify_release_declarations(load_declarations(args.path))
+        result = verify_release_declarations(_source(args.path, args.url, load_declarations))
         print(json.dumps(result, sort_keys=True))
         return 0 if result["status"] == "owner-declaration-checked" else 1
     if args.command == "scope-check":

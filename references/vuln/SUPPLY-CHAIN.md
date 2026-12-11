@@ -63,7 +63,7 @@ builds, least-privilege CI tokens and SBOM review.
 
 ### Release assurance matrix
 
-| Stage | Design requirement | Evidence | Offline regression |
+| Stage | Design requirement | Evidence | Local regression |
 |---|---|---|---|
 | Source | Approved change and review policy | Commit and approval metadata | Expected review policy checks |
 | Resolution | Approved registries and pinned artifacts | Lockfile and registry policy | Synthetic dependency resolution assertions |

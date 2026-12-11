@@ -31,7 +31,7 @@ Define management, application, storage and monitoring planes with explicit owne
 
 TLS identity verification requires a trusted chain, correct identity, valid time and appropriate protocol/cipher policy. A valid certificate alone does not establish that every protocol setting meets the policy. DNS visibility and mail routing are intentional in many deployments; classify disclosures against information sensitivity and intended audience. Internal network location should not be the sole authentication control.
 
-Regression checks can use offline policy evaluation and isolated integration fixtures to confirm intended access and denied access. Document network policy scope, effective service identity and deployment version. Do not infer a vulnerability from a banner or a missing response, and avoid active tests that disrupt services.
+Regression checks can use local policy evaluation and isolated integration fixtures to confirm intended access and denied access. Document network policy scope, effective service identity and deployment version. Do not infer a vulnerability from a banner or a missing response, and avoid active tests that disrupt services.
 
 ### Network architecture and effective trust
 

@@ -34,11 +34,11 @@ HTTP 403 is a refusal, 406 concerns unacceptable response representations, and 4
 
 ## Quantitative control evaluation
 
-For an owner-labeled offline corpus, define positive as policy-prohibited; predicted positive means the control denies. True positive is correct denial, false positive denies permitted data, true negative permits legitimate data and false negative allows policy-prohibited data. Recall = TP/(TP+FN); false-positive rate = FP/(FP+TN); precision = TP/(TP+FP). An empty denominator is undefined, not perfect performance. Report counts, corpus selection, version, coverage limitations and unresolved cases separately. Never extrapolate offline metrics to live exploitability or to an AI agent's capabilities.
+For an owner-labeled local corpus, define positive as policy-prohibited; predicted positive means the control denies. True positive is correct denial, false positive denies permitted data, true negative permits legitimate data and false negative allows policy-prohibited data. Recall = TP/(TP+FN); false-positive rate = FP/(FP+TN); precision = TP/(TP+FP). An empty denominator is undefined, not perfect performance. Report counts, corpus selection, version, coverage limitations and unresolved cases separately. Never extrapolate local metrics to live exploitability or to an AI agent's capabilities.
 
 ## Worked synthetic judgment
 
-An offline corpus contains 10 approved legitimate decisions and 10 owner-labeled prohibited decisions. A model control denies 9 prohibited and 2 legitimate, permits 1 prohibited and 8 legitimate. Recall is 90%, false-positive rate 20%, precision 9/11 or 81.8%. This is a local policy-assurance result, not proof about a deployed WAF. The owner should examine legitimate-case regressions and underlying application controls; no policy avoidance procedure is implied.
+An local corpus contains 10 approved legitimate decisions and 10 owner-labeled prohibited decisions. A model control denies 9 prohibited and 2 legitimate, permits 1 prohibited and 8 legitimate. Recall is 90%, false-positive rate 20%, precision 9/11 or 81.8%. This is a local policy-assurance result, not proof about a deployed WAF. The owner should examine legitimate-case regressions and underlying application controls; no policy avoidance procedure is implied.
 
 ## Remediation and regression
 

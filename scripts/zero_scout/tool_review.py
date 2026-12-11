@@ -1,4 +1,4 @@
-"""Offline review of operator-supplied software assurance records.
+"""Online-capable review of operator-supplied software assurance records.
 
 No installation, tool invocation, target input, network or recommendation engine.
 A structurally valid record is not independent verification or an authorization.

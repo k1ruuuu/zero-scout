@@ -1,4 +1,4 @@
-"""Offline regressions: rejected inputs must not start external processes."""
+"""Online regressions: rejected inputs must not start external processes."""
 from datetime import datetime, timezone
 import json
 

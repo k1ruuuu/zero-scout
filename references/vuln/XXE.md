@@ -46,7 +46,7 @@ Disable DTD processing and external entity resolution where not required. Use re
 
 ### Parser control matrix
 
-| Component | Expected control | Owner evidence | Offline regression |
+| Component | Expected control | Owner evidence | Local regression |
 |---|---|---|---|
 | Document parser | Unnecessary DTD and external resolution disabled | Effective parser factory configuration | Mock resolver receives no prohibited requests |
 | Schema validation | Approved local schemas and explicit resolver | Schema provenance and validation policy | Valid fixture accepted; unavailable external dependency rejected |
@@ -86,7 +86,7 @@ Centralize restrictive parser creation, disable unnecessary XML features, use su
 
 ## Regression Testing
 
-Use offline tests with a mocked resolver and synthetic documents. Assert expected valid input succeeds, denied external resolution remains denied and resource limits are enforced. No outbound traffic or real files are needed.
+Use local tests with a mocked resolver and synthetic documents. Assert expected valid input succeeds, denied external resolution remains denied and resource limits are enforced. No outbound traffic or real files are needed.
 
 ### Case interpretation
 
@@ -103,4 +103,4 @@ Rows are hypotheses, not findings.
 
 | Class | Signal | Boundary to prove | Safe observation | Kill criteria |
 |---|---|---|---|---|
-| External entity processing | Owner-supplied XML parser configuration | Resource access violates documented policy | Review effective resolver and offline regression record | Applicable resolver policy and configuration verified; otherwise insufficient evidence |
+| External entity processing | Owner-supplied XML parser configuration | Resource access violates documented policy | Review effective resolver and local regression record | Applicable resolver policy and configuration verified; otherwise insufficient evidence |

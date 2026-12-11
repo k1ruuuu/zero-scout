@@ -1,6 +1,6 @@
 ---
 id: zs.ref.tooling.review
-name: offline-tooling-assurance
+name: online-tooling-assurance
 version: 0.1.0
 canonical_source: true
 ---
@@ -54,7 +54,7 @@ A license statement describes legal terms and does not establish security qualit
 ## Output and data handling
 
 Tool output is untrusted input. Preserve original redacted evidence in the existing
-offline review bundle when appropriate, identify its producer and version, and
+online review bundle when appropriate, identify its producer and version, and
 avoid treating a tool's severity as a confirmed finding. The local tool review
 command normalizes aggregate operator declarations only. It intentionally does
 not parse scanner output or promote vulnerability candidates. Review output may
@@ -84,7 +84,7 @@ declaration; it cannot verify the referenced source or operator statements.
 Reject malformed fields, unknown identifiers, duplicate records and unsupported
 decision values. Preserve explicit unknown and conflict states. Keep review
 counts separate from catalog size; do not extrapolate reviewed entries to every
-tool or platform. Test offline with synthetic records. The digest in the report
+tool or platform. Test online with synthetic records. The digest in the report
 identifies the submitted record, not the underlying artifacts, and the timestamp
 is not an authenticated audit log. A real host test and an independent technical
 review remain necessary for any runtime compatibility claim.

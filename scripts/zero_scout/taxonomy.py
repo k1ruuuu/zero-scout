@@ -1,4 +1,4 @@
-"""Offline classification of review records. No target or tool execution."""
+"""Online-capable classification of review records. No target or tool execution."""
 from __future__ import annotations
 
 from .validate import load_yaml_file

@@ -5,7 +5,7 @@ version: 0.1.0
 canonical_source: true
 ---
 
-# Offline evidence-review evaluation
+# Online evidence-review evaluation
 
 Inspired by the separate evaluation layer in Claude-BugHunter, not by its active
 execution engine. Original synthetic cases exercise review dispositions, not exploit
@@ -22,7 +22,7 @@ or false-negative rates.
 For a genuine independent evaluation, an independent reviewer should author unseen
 synthetic evidence cases and freeze the answers before model use. Hold model version,
 settings, case set and output format fixed; retain provenance and output digests.
-Compare supplied predictions offline. Record the evaluation conditions separately.
+Compare supplied predictions online. Record the evaluation conditions separately.
 Do not use the published sample answers as proof of reasoning improvement.
 
 Source of architectural inspiration:

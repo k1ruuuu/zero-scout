@@ -22,7 +22,7 @@ No impact was observed.
 
 ## Reproduction
 
-Compare the provided offline records.
+Compare the provided online records.
 
 ## Chain
 

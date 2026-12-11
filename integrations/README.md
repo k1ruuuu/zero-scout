@@ -20,7 +20,7 @@ It may not:
 
 `tools.yaml` lists reserved tool slots with `contract-only` status. All ten slots are definitions; none represents a connected tool.
 
-The separate `tools/catalog.json` lists third-party tool descriptions. The offline inventory
+The separate `tools/catalog.json` lists third-party tool descriptions. The online inventory
 reports PATH presence only. It does not connect any of these contract slots. See
 [Tool Engine foundation](../docs/TOOL-ENGINE.md).
 

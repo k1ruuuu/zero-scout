@@ -63,7 +63,7 @@ randomness, key rotation, expiry/audience validation and a managed certificate c
 
 ### Cryptographic verification matrix
 
-| Purpose | Control | Owner evidence | Offline regression |
+| Purpose | Control | Owner evidence | Local regression |
 |---|---|---|---|
 | Password verification | Suitable password KDF with documented policy | Configuration and migration design | Synthetic valid/invalid credential behavior |
 | Data encryption | Approved authenticated encryption and nonce policy | Library profile and key lifecycle | Published library vectors and local integrity checks |

@@ -1,4 +1,4 @@
-"""Offline metadata constraints and reference integrity, not a model benchmark."""
+"""Online metadata constraints and reference integrity, not a model benchmark."""
 from copy import deepcopy
 
 import pytest

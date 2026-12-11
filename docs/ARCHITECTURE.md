@@ -51,7 +51,7 @@ input/output contract. Two known sequencing discrepancies remain: the P04/P05 ha
 point back to one another, and P06/P08 can point to P10 even though the graph declares
 P09 as a P10 dependency. P11 describes host integration. P07 records access governance
 and P08 records cleanup evidence. See [COMPATIBILITY.md](COMPATIBILITY.md) and
-[OFFLINE-REVIEW.md](OFFLINE-REVIEW.md).
+[ONLINE-REVIEW.md](ONLINE-REVIEW.md).
 
 ## Integrity model
 

@@ -28,7 +28,7 @@ def bundle(tmp_path):
     documents["surfaces"]["surfaces"][0].update(value="/health", source="documentation", auth_required=False)
     documents["candidates"]["candidates"][0].update(
         hypothesis="Scanner misclassified the health status", observed_evidence="Synthetic scanner verdict",
-        next_action="Compare with offline fixture", status="observed",
+        next_action="Compare with online fixture", status="observed",
     )
     return {
         "schema_version": 1, "documents": documents,
@@ -247,11 +247,11 @@ def test_report_render_matches_checked_in_markdown(tmp_path):
         'id': 'F1', 'title': 'Synthetic configuration review', 'target': 'example.test',
         'phase': 'P10', 'class': 'Configuration', 'severity': 'informational', 'cvss': 'N/A',
         'status': 'candidate', 'confidence': 'speculative', 'summary': 'The fixture labels need review.',
-        'impact': 'No impact was observed.', 'reproduction': 'Compare the provided offline records.',
+        'impact': 'No impact was observed.', 'reproduction': 'Compare the provided online records.',
         'evidence': ['redacted-fixture.txt'], 'remediation': 'Document the expected labels.',
     }
     source = tmp_path / 'finding.yaml'
     source.write_text(yaml.safe_dump(document), encoding='utf-8')
     result = run_cli('render', str(source))
     assert result.returncode == 0, result.stderr
-    assert result.stdout == (ROOT / 'tests/fixtures/offline-report.md').read_text(encoding='utf-8')
+    assert result.stdout == (ROOT / 'tests/fixtures/online-report.md').read_text(encoding='utf-8')

@@ -5,7 +5,7 @@ software-assurance record, not a payload, wordlist, target list, or configuratio
 for running security tools. It requires no network access.
 
 For real records retain operator-controlled provenance and revision, applicable license,
-review scope and expected digest in the existing offline evidence workflow. A matching
+review scope and expected digest in the existing online evidence workflow. A matching
 digest establishes content equality with the referenced bytes, not trust or permission.
 Do not import live credentials, personal data, raw traffic or unreviewed third-party
 resource bundles. Resource acquisition and execution are not implemented.

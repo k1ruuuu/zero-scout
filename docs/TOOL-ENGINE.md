@@ -1,4 +1,4 @@
-# Zero-Scout Tool Engine — offline foundation
+# Zero-Scout Tool Engine — online foundation
 
 This change adds a descriptive third-party tool catalog, local environment metadata and
 a non-executing inventory command. It does not build or bundle the third-party tools.
@@ -56,7 +56,7 @@ review is needed for catalog metadata, tool versions, OS support, local analyzer
 host compatibility and actual model reasoning. Unit tests cover only this read-only
 foundation.
 
-## Additional offline review commands
+## Additional online review commands
 
 ```bash
 PYTHONPATH=scripts python3 -m zero_scout tools-environment
@@ -159,7 +159,7 @@ validates catalog membership, release, platform, architecture, a lowercase SHA-2
 timezone-aware review time and source/license references supplied by the owner. It does
 not authenticate a publisher, fetch a source, mutate the catalog or grant authorization.
 
-The audit ledger can be owner-attested offline with `tools-audit-attest <db> --hmac-key-file
+The audit ledger can be owner-attested online with `tools-audit-attest <db> --hmac-key-file
 <key>` and checked with `tools-audit-verify <db> --attestation <file> --hmac-key-file <key>`.
 The stdlib HMAC proves that the head was signed by whoever held the supplied key; it does
 not make the ledger immutable, identify the owner, or detect a writer who also holds the key.
@@ -177,7 +177,7 @@ not author identity. Existing operator-configured execution and MCP facilities r
 unverified against real hosts; the current status table supersedes the historical
 foundation description above. No additional execution recipes or integrations are added.
 
-## Offline MCP declaration review
+## Online MCP declaration review
 
 `mcp-config-review <local-config>` reports whether a Burp declaration exists and
 whether command or URL metadata is declared, using common JSON, TOML and

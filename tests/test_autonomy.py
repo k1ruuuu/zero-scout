@@ -40,7 +40,7 @@ def test_multi_host_installer_requires_grant(tmp_path):
     assert build(plan, db=db)["hosts"][0]["actions"][0]["permission"] == "granted"
 
 
-def test_offline_hunt_engine_generates_hypotheses():
+def test_online_hunt_engine_generates_hypotheses():
     result = generate(VALID_SURFACE_MAP)
     assert result["count"] >= 1
     assert result["targets_contacted"] == []
