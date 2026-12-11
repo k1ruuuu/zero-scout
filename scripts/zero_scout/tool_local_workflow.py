@@ -38,8 +38,8 @@ def platform_review(data, *, os_name=None, architecture=None):
     checked = verify_release_declarations(data)
     if checked["error_count"]:
         raise ValueError("invalid release declarations")
-    host_os = (os_name or platform.system()).casefold()
-    host_arch = (architecture or platform.machine()).casefold()
+    host_os = (platform.system() if os_name is None else os_name).casefold()
+    host_arch = (platform.machine() if architecture is None else architecture).casefold()
     aliases = {"amd64": "x86_64", "arm64": "aarch64"}
     host_arch = aliases.get(host_arch, host_arch)
     rows = []
@@ -47,9 +47,10 @@ def platform_review(data, *, os_name=None, architecture=None):
         os_value = row["platform"].casefold()
         arch = row["architecture"].casefold()
         arch = aliases.get(arch, arch)
-        state = ("unknown" if not host_os or not host_arch or os_value not in
-                 {"linux", "darwin", "windows", "freebsd"} or arch not in
-                 {"x86_64", "aarch64", "i386", "i686", "armv7l", "riscv64"} else
+        known_os = {"linux", "darwin", "windows", "freebsd"}
+        known_arch = {"x86_64", "aarch64", "i386", "i686", "armv7l", "riscv64"}
+        state = ("unknown" if host_os not in known_os or os_value not in known_os
+                 or host_arch not in known_arch or arch not in known_arch else
                  "declared-host-match" if (os_value, arch) == (host_os, host_arch)
                  else "declared-host-mismatch")
         rows.append({"id": row["id"], "state": state})

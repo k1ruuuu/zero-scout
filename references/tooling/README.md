@@ -13,7 +13,8 @@ The 20-category catalog describes third-party software, not a selection or execu
 policy. A category is not a vulnerability class and catalog membership grants no
 permission. Treat every installed executable and every connector as an independent
 trust decision. Local review is separate from active assessment; the tool engine
-does not dispatch commands, install packages, or initiate network activity.
+does not dispatch catalog commands, install catalog packages, or initiate network activity.
+A separate internal-runtime provisioner manages only the repository's PyYAML dependency.
 
 ## Tool identity and environment
 
@@ -114,3 +115,20 @@ baseline and post-change records; an identical summary alone does not prove
 that the actual binaries were restored. Retain independent release evidence.
 See [CycloneDX dependency documentation](https://cyclonedx.org/use-cases/software-dependencies/)
 and the [1.7 JSON reference](https://cyclonedx.org/docs/1.7/json/).
+
+## Managed runtime versus target evidence
+
+For internal software lifecycle review, distinguish the approved wheel digest,
+the staged environment, the health observation and the active pointer. A successful
+import and dependency check can support a narrow statement about the managed
+runtime at review time; it cannot verify package provenance, future integrity,
+or third-party application compatibility. A failed stage should leave the previous
+pointer unchanged. Reactivating a prior environment is not equivalent to restoring
+changed files. Compare exact Python and platform context before reactivation.
+
+An approved offline review manifest binds the declared artifact types and content
+digests. It does not authenticate the operator or provide target authorization.
+The reader must treat unsupported formats as errors rather than guessing the
+meaning of untrusted fields. Review results preserve unknowns and do not promote
+candidate findings. Connector review declarations remain distinct from live
+connection and permission tests. See [local lifecycle and review](../../docs/ZSTE-LOCAL-LIFECYCLE.md).

@@ -14,6 +14,7 @@ from contextlib import contextmanager
 from hashlib import sha256
 import json
 import os
+import platform
 from pathlib import Path
 import re
 import shutil
@@ -58,10 +59,24 @@ def _write(path, data):
 def _root(path):
     if path.is_symlink():
         raise ValueError("symlink workspace refused")
-    path.mkdir(mode=0o700, parents=True, exist_ok=True)
-    root = path.resolve(strict=True)
+    root = path.resolve()
     if root == ROOT or root in ROOT.parents or root.is_relative_to(ROOT):
         raise ValueError("runtime workspace must be outside repository")
+    root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if os.name != "nt" and root.stat().st_mode & 0o022:
+        raise ValueError("runtime workspace must not be group/world writable")
+    marker = root / ".zero-scout-runtime"
+    if not marker.exists() and not marker.is_symlink():
+        if any(root.iterdir()):
+            raise ValueError("use a dedicated empty runtime workspace")
+        # Do not silently adopt an unrelated directory or pointer.
+        with marker.open("x", encoding="ascii") as handle:
+            handle.write("zero-scout-runtime-v1\n")
+    if marker.is_symlink() or not marker.is_file():
+        raise ValueError("invalid runtime workspace marker")
+    with marker.open("rb") as handle:
+        if handle.read(128) != b"zero-scout-runtime-v1\n":
+            raise ValueError("unsupported runtime workspace marker")
     return root
 
 
@@ -123,11 +138,12 @@ def _health(runtime, version):
 
 def _metadata(runtime, identifier):
     record = _json(runtime / "release.json")
-    if (not isinstance(record, dict) or set(record) != {"runtime_id", "version", "wheel_sha256", "python"}
+    if (not isinstance(record, dict) or set(record) != {"runtime_id", "version", "wheel_sha256", "python", "platform", "architecture"}
             or record["runtime_id"] != identifier or not isinstance(record["version"], str)
             or not re.fullmatch(r"6\.[0-9]+(?:\.[0-9]+)?", record["version"])
             or not isinstance(record["wheel_sha256"], str) or not DIGEST.fullmatch(record["wheel_sha256"])
-            or record["python"] != ".".join(map(str, sys.version_info[:3]))):
+            or record["python"] != ".".join(map(str, sys.version_info[:3]))
+            or record["platform"] != platform.system() or record["architecture"] != platform.machine()):
         raise ValueError("invalid or incompatible managed runtime metadata")
     return record
 
@@ -173,7 +189,8 @@ def provision(workspace, wheel, expected_digest, expected_active):
                             "--disable-pip-version-check", "-r", str(requirements)])
             _health(runtime, version)
             record = {"runtime_id": identifier, "version": version,
-                      "wheel_sha256": expected_digest, "python": ".".join(map(str, sys.version_info[:3]))}
+                      "wheel_sha256": expected_digest, "python": ".".join(map(str, sys.version_info[:3])),
+                      "platform": platform.system(), "architecture": platform.machine()}
             _write(runtime / "release.json", record)
             copy.unlink()
             requirements.unlink()

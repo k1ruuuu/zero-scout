@@ -51,3 +51,20 @@ def test_invalid_runtime_path_rejected(tmp_path):
 def test_workspace_in_repository_rejected():
     with pytest.raises(ValueError, match="outside repository"):
         rt._root(ROOT)
+
+def test_existing_unrelated_directory_is_not_adopted(tmp_path):
+    root = tmp_path / "unrelated"
+    root.mkdir()
+    existing = root / "active.json"
+    existing.write_text('{"unrelated":true}')
+    with pytest.raises(ValueError, match="dedicated empty"):
+        rt._root(root)
+    assert existing.read_text() == '{"unrelated":true}'
+
+
+def test_nested_repository_workspace_rejected_before_creation():
+    path = ROOT / "not-created-by-test"
+    assert not path.exists()
+    with pytest.raises(ValueError, match="outside repository"):
+        rt._root(path)
+    assert not path.exists()

@@ -40,6 +40,9 @@ See [Tool Engine foundation](docs/TOOL-ENGINE.md) for the 20-category catalog an
 non-executing inventory interface, environment observations and operator-supplied software
 assurance records. No automatic installation or target scanning is provided.
 
+For the internal PyYAML runtime and local review workflow, see
+[ZSTE local lifecycle and review](docs/ZSTE-LOCAL-LIFECYCLE.md).
+
 ## Status
 
 All 11 phase definitions (P01–P11) are registered. The canonical skill, rules, workflow

@@ -117,3 +117,26 @@ def test_symlink_refused(tmp_path):
     path.symlink_to(actual)
     with pytest.raises(ValueError, match="symlink"):
         run_local_review(data, tmp_path, approved_digest=manifest_digest(data))
+
+def test_unknown_host_platform_is_not_mismatch():
+    data = read_local_yaml(FIX / "tool-release-example.yaml")
+    assert platform_review(data, os_name="Unknown", architecture="x86_64")["records"][0]["state"] == "unknown"
+
+
+def test_resource_manifest_input(tmp_path):
+    data = manifest(tmp_path)
+    raw = b"synthetic note"
+    (tmp_path / "note.txt").write_bytes(raw)
+    resources = {"schema_version": 1, "reviewed_at": "2026-12-10T00:00:00Z",
+                 "resources": [{"id": "note", "kind": "documentation", "path": "note.txt",
+                                "sha256": sha256(raw).hexdigest(), "source_ref": "synthetic",
+                                "license_ref": "synthetic", "revision": "1"}]}
+    encoded = json.dumps(resources).encode()
+    (tmp_path / "resources.json").write_bytes(encoded)
+    data["inputs"].append({"id": "resources", "kind": "resource-manifest",
+                           "path": "resources.json", "sha256": sha256(encoded).hexdigest()})
+    result = run_local_review(data, tmp_path, approved_digest=manifest_digest(data))
+    assert result["results"][-1]["summary"]["count"] == 1
+    (tmp_path / "note.txt").write_text("changed")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        run_local_review(data, tmp_path, approved_digest=manifest_digest(data))

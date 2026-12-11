@@ -3,7 +3,7 @@
 This change adds a descriptive third-party tool catalog, local environment metadata and
 a non-executing inventory command. It does not build or bundle the third-party tools.
 The existing ten integration contracts remain reserved and contract-only. There is no
-automatic installation, active testing, MCP invocation, scanner orchestration, exploit
+automatic installation of catalog tools, active testing, MCP invocation, scanner orchestration, exploit
 selection, or acquisition of offensive resource collections.
 
 ## Catalog model
@@ -73,9 +73,9 @@ and a SHA-256 over canonical input JSON; it never dereferences evidence strings 
 trusts them as proof. No external tool is invoked. The sample is entirely fictional.
 
 See [tooling assurance](../references/tooling/README.md) for decision boundaries.
-The original catalog remains unverified and unchanged. The existing scope and review
-commands are separate; none of the tool commands grants authorization or triggers a
-workflow. This is not an automated pentest runner or package installer.
+The original catalog remains unverified and unchanged. The scope and review
+commands do not grant target authorization. The new offline review workflow calls
+fixed local readers only. This is not an automated pentest runner or catalog installer.
 
 ## Local resource integrity and coverage limits
 
@@ -93,10 +93,9 @@ not an executable mapping to attack stages and does not provide exploit selectio
 installation or orchestration. For defensive review, use independently provided inventories,
 configuration records, source review evidence and owner-maintained local regression reports.
 
-Remaining limits: no verified cross-platform release matrix, dependency resolver, automatic
-third-party installation, live MCP integration, scanner-output parser, permission enforcement,
-automatic rollback, native host end-to-end tests or independently
-verified Level 4 knowledge. No such capability is inferred from the passing unit tests.
+Remaining limits: no verified cross-platform release matrix, general third-party dependency resolver,
+automatic third-party installation, live MCP integration, scanner-output parser, target permission enforcement,
+third-party rollback, native host end-to-end tests or independently verified Level 4 knowledge. No such capability is inferred from the passing unit tests.
 
 ## Review audit ledger
 
@@ -164,3 +163,10 @@ The audit ledger can be owner-attested offline with `tools-audit-attest <db> --h
 The stdlib HMAC proves that the head was signed by whoever held the supplied key; it does
 not make the ledger immutable, identify the owner, or detect a writer who also holds the key.
 Never commit or print the key.
+
+## Managed internal runtime and offline review workflow
+
+See [local lifecycle and review](ZSTE-LOCAL-LIFECYCLE.md) for provisioning the single
+internal PyYAML dependency from a reviewed local wheel, staging a new environment,
+reactivating an older environment, and invoking the digest-bound local review workflow.
+These features do not change catalog entries or external tool integrations.
