@@ -8,7 +8,13 @@ import sys
 
 import yaml
 
+from .advisory import load as load_advisory, refresh as refresh_advisory
+from .benchmark import load as load_benchmark, protocol as benchmark_protocol
+from .burp_native import connect as connect_burp
 from .dedup import deduplicate, load_inventory as load_dedup
+from .engagement import record as record_memory, resume as resume_memory
+from .hunt_engine import generate as generate_hunt, load as load_hunt
+from .installer import build as build_installer, load_plan as load_installer
 from .dispatch import build_plan
 from .documents import VALIDATORS
 from .findings import load_findings, render_finding
@@ -17,6 +23,8 @@ from .graph import build_graph, load_bundle
 from .local_input import read_local_yaml
 from .manifest import load_manifest, registry_entries
 from .mcp_metadata import inspect_config
+from .live_dispatch import execute as run_workflow, load_request
+from .reports import harvest as harvest_reports, ingest as ingest_reports, load as load_reports
 from .review import review_bundle
 from .scope import evaluate_scope
 from .state import read_checkpoint, save_checkpoint, serialize
@@ -41,6 +49,23 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="zero-scout")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("mcp-config-review", help="inspect local MCP declaration metadata without connecting").add_argument("path", type=Path)
+    burp_native = commands.add_parser("burp-native", help="inspect and call a locally declared Burp MCP server")
+    burp_native.add_argument("config", type=Path)
+    burp_native.add_argument("--scope", required=True)
+    burp_native.add_argument("--permission-db", type=Path)
+    burp_native.add_argument("--call")
+    burp_native.add_argument("--arguments", default="{}")
+    commands.add_parser("advisory-refresh", help="normalize owner-supplied advisories offline").add_argument("path", type=Path)
+    commands.add_parser("reports-corpus", help="normalize disclosed reports into an evaluation corpus").add_argument("path", type=Path)
+    harvest = commands.add_parser("reports-harvest", help="run operator-supplied harvest actions")
+    harvest.add_argument("path", type=Path)
+    harvest.add_argument("--execute", action="store_true")
+    harvest.add_argument("--permission-db", type=Path)
+    benchmark = commands.add_parser("benchmark-protocol", help="verify supplied independent benchmark artifacts")
+    benchmark.add_argument("cases", type=Path)
+    benchmark.add_argument("answers", type=Path)
+    benchmark.add_argument("predictions", type=Path)
+    benchmark.add_argument("--holdout", type=float, default=0.25)
     evaluation = commands.add_parser("eval-score", help="score supplied synthetic evidence review decisions offline")
     evaluation.add_argument("cases", type=Path)
     evaluation.add_argument("answers", type=Path)
@@ -101,6 +126,23 @@ def main(argv: list[str] | None = None) -> int:
     action.add_argument("--check", nargs=3, metavar=("TOOL", "ACTION", "SCOPE"))
     action.add_argument("--list", action="store_true")
     commands.add_parser("dispatch", help="resolve a phase path without executing anything").add_argument("path", type=Path)
+    workflow = commands.add_parser("workflow-run", help="run a dispatch plan from operator recipes")
+    workflow.add_argument("request", type=Path)
+    workflow.add_argument("actions", type=Path)
+    workflow.add_argument("--execute", action="store_true")
+    workflow.add_argument("--permission-db", type=Path)
+    memory = commands.add_parser("engagement", help="append or resume local engagement memory")
+    memory.add_argument("database", type=Path)
+    mode = memory.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--record", type=Path)
+    mode.add_argument("--resume", action="store_true")
+    memory.add_argument("--after", type=int, default=0)
+    memory.add_argument("--event")
+    installer = commands.add_parser("hosts-install", help="apply multi-host installer plans")
+    installer.add_argument("path", type=Path)
+    installer.add_argument("--execute", action="store_true")
+    installer.add_argument("--permission-db", type=Path)
+    commands.add_parser("hunt-generate", help="generate offline hypotheses from a surface map").add_argument("path", type=Path)
     commands.add_parser("validate", help="check registry integrity and boundaries")
     commands.add_parser("list", help="list canonical units and phase ids")
     info = commands.add_parser("info", help="show a canonical unit or phase")
@@ -198,6 +240,43 @@ def dispatch(args: argparse.Namespace) -> int:
         return 0
     if args.command == "dispatch":
         print(json.dumps(build_plan(read_local_yaml(args.path)), sort_keys=True))
+        return 0
+    if args.command == "burp-native":
+        result = connect_burp(args.config, scope=args.scope, permission_db=args.permission_db,
+                              call=args.call, arguments=json.loads(args.arguments))
+        print(json.dumps(result, sort_keys=True))
+        return 0
+    if args.command == "advisory-refresh":
+        print(json.dumps(refresh_advisory(load_advisory(args.path)), sort_keys=True))
+        return 0
+    if args.command == "reports-corpus":
+        print(json.dumps(ingest_reports(load_reports(args.path)), sort_keys=True))
+        return 0
+    if args.command == "reports-harvest":
+        print(json.dumps(harvest_reports(load_reports(args.path), db=args.permission_db,
+                                         execute=args.execute), sort_keys=True))
+        return 0
+    if args.command == "benchmark-protocol":
+        print(json.dumps(benchmark_protocol(load_benchmark(args.cases), load_benchmark(args.answers),
+                                           load_benchmark(args.predictions), holdout=args.holdout), sort_keys=True))
+        return 0
+    if args.command == "engagement":
+        if args.record:
+            result = record_memory(args.database, read_local_yaml(args.record))
+        else:
+            result = resume_memory(args.database, after=args.after, event=args.event)
+        print(json.dumps(result, sort_keys=True))
+        return 0
+    if args.command == "hosts-install":
+        result = build_installer(load_installer(args.path), db=args.permission_db, execute=args.execute)
+        print(json.dumps(result, sort_keys=True))
+        return 0
+    if args.command == "hunt-generate":
+        print(json.dumps(generate_hunt(load_hunt(args.path)), sort_keys=True))
+        return 0
+    if args.command == "workflow-run":
+        print(json.dumps(run_workflow(load_request(args.request), read_local_yaml(args.actions),
+                                      db=args.permission_db, run=args.execute), sort_keys=True))
         return 0
     if args.command == "tools-apply":
         result = apply_actions(load_plan(args.path), db=args.permission_db,

@@ -10,7 +10,7 @@ import subprocess
 from .schema_tools import load_yaml
 from .tool_permissions import allows
 
-ACTIONS = ("install", "update", "rollback")
+ACTIONS = ("install", "update", "rollback", "harvest", "refresh", "benchmark")
 
 
 def load_plan(path: str | Path) -> dict:

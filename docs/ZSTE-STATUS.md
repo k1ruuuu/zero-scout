@@ -20,18 +20,24 @@ percentages based on subjective estimates. The catalog currently has 20 categori
 | Update / rollback | Implemented operator-supplied action executor with state | Commands come from the owner; `--execute` and a grant are required |
 | Dynamic selection | Implemented category-based selection | Catalog and local PATH only; permission-gated, no target-specific inference |
 | Installer | Implemented permission-gated action executor | No built-in install recipes; owner supplies exact commands |
-| Burp MCP | MCP client implemented; server operator-supplied | JSON-RPC over configured stdio server; no host config changes or Burp install |
+| Burp MCP | Native descriptor and client implemented; Burp server operator-supplied | Local config inspection plus JSON-RPC stdio client; no host config changes or Burp install |
 | Tooling knowledge | Author synthesis | Independent Level 4 review and model evaluation outstanding |
-| Workflow integration | Dry-run dispatcher implemented | `zero_scout dispatch` resolves registered transitions and emits no execution |
+| Workflow integration | Dry-run planner and permission-gated runner implemented | `dispatch` is inert; `workflow-run --execute` requires operator recipes and grants |
+| Multi-host installer | Implemented | `hosts-install` applies per-host operator recipes through the permission ledger |
+| Engagement memory | Implemented | SQLite event append and resume with bounded event types |
+| Automated hunting | Offline hypothesis engine implemented | `hunt-generate` consumes a surface map; no target calls or exploit selection |
+| Advisory refresh | Offline normalization implemented | Owner-supplied advisories only; no network feed access |
+| Disclosed report corpus / harvest | Corpus ingestion and gated harvest implemented | Operator-supplied reports and commands; no automatic source acquisition |
+| Independent AI benchmark | Protocol and artifact verification implemented | `benchmark-protocol` checks supplied files; no model run or holdout disclosure proof |
 
 No live tool or native host compatibility claim is made. No component is counted as
 complete merely because a schema or a placeholder exists. Existing contract-only
 integration entries remain unchanged. Offline tests are not AI reasoning benchmarks.
 
-Review assurance changes restrict existing execution entry points; they add no tool
-execution capability. Operator-supplied execution plans and MCP configurations are
-not authenticated or sandboxed. Dependency ordering and rollback semantics require
-further review; no new execution integration is claimed.
+Execution entry points are permission-gated and default to plan-only. Operator-supplied
+plans and MCP configurations are not authenticated or sandboxed. Dependency ordering and
+rollback semantics require further review; no publisher identity or model reasoning is
+claimed from these checks.
 
 Offline MCP declaration review is available for common JSON/TOML/YAML shapes.
 It performs no native configuration mutation, connection or runtime verification.

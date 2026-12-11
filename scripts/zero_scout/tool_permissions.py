@@ -8,7 +8,8 @@ from pathlib import Path
 import sqlite3
 
 APP_ID = 1515409991
-ACTIONS = ("select", "install", "update", "rollback", "mcp-call", "host-check")
+ACTIONS = ("select", "install", "update", "rollback", "mcp-call", "host-check",
+           "harvest", "refresh", "benchmark")
 
 
 def _open(path: Path, *, create: bool = False, readonly: bool = False):
