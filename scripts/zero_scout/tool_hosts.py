@@ -27,7 +27,7 @@ def check_hosts(config: object, *, db=None, scope: str) -> dict:
                 or any(not isinstance(part, str) or not part for part in command)
                 or not isinstance(expected, str) or not expected):
             raise ValueError(f"hosts[{index}] requires command and expected strings")
-        permitted = db is None or allows(db, row["id"], "host-check", scope)
+        permitted = db is not None and allows(db, row["id"], "host-check", scope)
         if not permitted:
             results.append({"host": row["id"], "status": "permission-denied", "discovered": False})
             continue

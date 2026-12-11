@@ -13,9 +13,9 @@ percentages based on subjective estimates. The catalog currently has 20 categori
 | Compatibility | Own runtime self-check; configured host discovery checks | Operator-supplied commands and expected strings only; no model reasoning proof |
 | Dependencies | Implemented offline dependency closure resolver | Owner-supplied graph; unknown refs and cycles fail closed; no resolver downloads |
 | Health | Own runtime doctor and declaration review | No live health check of third-party tools |
-| Output normalization | Implemented scanner-to-finding normalization | Owner-supplied field mapping; no vendor parser or automatic finding promotion |
-| Permission | Implemented local default-deny permission ledger | SQLite grants with expiry; no external identity or policy system |
-| Audit | Local append, verification and owner HMAC attestation | SQLite revision checks, hash chain, optional anchor; not immutable or publisher-authenticated |
+| Output normalization | Implemented scanner-to-finding normalization | Owner-supplied mapping; unconfirmed candidates only; no vendor parser or automatic finding promotion |
+| Permission | Implemented local default-deny permission ledger | SQLite grants with start and expiry; missing grant database denies CLI MCP and host checks; no external identity or policy system |
+| Audit | Local append, verification and owner HMAC attestation | SQLite revision checks, hash chain, optional anchor; shared-key verification does not authenticate an author |
 | Resource integrity | Local digest checks | No download or offensive resource acquisition |
 | Update / rollback | Implemented operator-supplied action executor with state | Commands come from the owner; `--execute` and a grant are required |
 | Dynamic selection | Implemented category-based selection | Catalog and local PATH only; permission-gated, no target-specific inference |
@@ -27,3 +27,11 @@ percentages based on subjective estimates. The catalog currently has 20 categori
 No live tool or native host compatibility claim is made. No component is counted as
 complete merely because a schema or a placeholder exists. Existing contract-only
 integration entries remain unchanged. Offline tests are not AI reasoning benchmarks.
+
+Review assurance changes restrict existing execution entry points; they add no tool
+execution capability. Operator-supplied execution plans and MCP configurations are
+not authenticated or sandboxed. Dependency ordering and rollback semantics require
+further review; no new execution integration is claimed.
+
+Offline MCP declaration review is available for common JSON/TOML/YAML shapes.
+It performs no native configuration mutation, connection or runtime verification.

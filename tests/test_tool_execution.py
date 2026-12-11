@@ -89,5 +89,5 @@ def test_cli_apply_and_burp(tmp_path):
     assert '"execution": false' in result.stdout
 
     result = run_cli("tools-burp", str(BURP), "--scope", "engagement:one", "--list")
-    assert result.returncode == 0, result.stderr
-    assert "proxy.http_history" in result.stdout
+    assert result.returncode != 0
+    assert "permission denied" in result.stderr

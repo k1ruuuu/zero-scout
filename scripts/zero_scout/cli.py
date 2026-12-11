@@ -15,6 +15,7 @@ from .findings import load_findings, render_finding
 from .graph import build_graph, load_bundle
 from .local_input import read_local_yaml
 from .manifest import load_manifest, registry_entries
+from .mcp_metadata import inspect_config
 from .review import review_bundle
 from .scope import evaluate_scope
 from .state import read_checkpoint, save_checkpoint, serialize
@@ -38,6 +39,7 @@ from .tool_verify import load_declarations, verify_release_declarations
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="zero-scout")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("mcp-config-review", help="inspect local MCP declaration metadata without connecting").add_argument("path", type=Path)
     commands.add_parser("tools-doctor", help="self-check Zero-Scout runtime offline")
     difference = commands.add_parser("tools-review-diff", help="compare local software review declarations")
     difference.add_argument("before", type=Path)
@@ -137,6 +139,9 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def dispatch(args: argparse.Namespace) -> int:
+    if args.command == "mcp-config-review":
+        print(json.dumps(inspect_config(args.path), sort_keys=True))
+        return 0
     if args.command == "tools-doctor":
         report = doctor()
         print(json.dumps(report, sort_keys=True))
@@ -190,6 +195,8 @@ def dispatch(args: argparse.Namespace) -> int:
     if args.command == "tools-burp":
         config = load_mcp(args.config)
         if args.list:
+            if args.permission_db is None or not allows(args.permission_db, "burpsuite", "mcp-call", args.scope):
+                raise ValueError("permission denied for burpsuite/mcp-call")
             from .tool_mcp import MCPClient
 
             with MCPClient(config) as client:

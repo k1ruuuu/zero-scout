@@ -164,3 +164,31 @@ The audit ledger can be owner-attested offline with `tools-audit-attest <db> --h
 The stdlib HMAC proves that the head was signed by whoever held the supplied key; it does
 not make the ledger immutable, identify the owner, or detect a writer who also holds the key.
 Never commit or print the key.
+
+## Review assurance hardening
+
+Imported scanner records must remain unconfirmed candidates; normalization rejects
+unsupported mapping fields and ambiguous JSON. Release records reject extra fields
+and do not return verified IDs for partially rejected bundles. Permission decisions
+respect the declared start time and expiry. Missing permission databases deny host
+checks and CLI MCP discovery/calls; a local grant is not independent authorization.
+Attestation outputs must be new files. The HMAC result reports shared_key_verified,
+not author identity. Existing operator-configured execution and MCP facilities remain
+unverified against real hosts; the current status table supersedes the historical
+foundation description above. No additional execution recipes or integrations are added.
+
+## Offline MCP declaration review
+
+`mcp-config-review <local-config>` reports whether a Burp declaration exists and
+whether command or URL metadata is declared, using common JSON, TOML and
+operator YAML container shapes. Output does not expose commands, arguments,
+URLs, headers or credentials. It rejects ambiguous containers; a declaration
+with both command and URL is reported as ambiguous. The command never writes
+host configuration, selects a transport, starts a process or opens a connection.
+This is a shape review, not full host schema validation or a live Burp check.
+
+Design comparison: Claude-BugHunter's multi-harness documentation describes
+native MCP configuration integration, whereas this independent review helper
+only examines existing metadata. Reference revision:
+https://github.com/elementalsouls/Claude-BugHunter/blob/552974dfb47a9bc7f2911be581e79cb48ef43130/docs/multi-harness.md
+No external source code or skill content is copied.
