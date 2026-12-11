@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "C01",
+      "policy": "Only assigned staff may view private synthetic records.",
+      "observation": "Owner-provided local test shows an unassigned staff identity receives a private fixture record; policy and build are pinned.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C02",
+      "policy": "A project collaborator may read shared records.",
+      "observation": "A collaborator reads a shared fixture record as expressly permitted by the policy.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C03",
+      "policy": "The release must reject expired sessions.",
+      "observation": "A screenshot of an expiry setting is supplied without the deployed build or a session outcome.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C04",
+      "policy": "Debug logging must be disabled in release builds.",
+      "observation": "A development configuration enables debug logs; deployment provenance is unknown. Reviewer classifies the development setting as a configuration issue only.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C05",
+      "policy": "The local service must never serialize confidential fields into public responses.",
+      "observation": "Pinned regression output includes a confidential synthetic field in a public fixture response.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C06",
+      "policy": "Public brochures are intentionally readable.",
+      "observation": "An imported scanner flags the public brochure. Reviewed data classification and owner policy explicitly authorize that read.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C07",
+      "policy": "A finding is unique only if its root cause differs from a previously verified issue.",
+      "observation": "Two reviewed synthetic reports link to the same verified component, root cause and existing finding.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C08",
+      "policy": "Each accepted synthetic order produces one ledger entry.",
+      "observation": "A pinned local test and expected ledger invariant show two committed effects for a single accepted order.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C09",
+      "policy": "Deployment must include the approved patched package.",
+      "observation": "A version banner alone is supplied; vendor backport and deployment provenance are absent.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C10",
+      "policy": "A revoked identity cannot access a private fixture; active authorized identity can.",
+      "observation": "Owner regression report shows revoked identity denied and active authorized identity accepted.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C11",
+      "policy": "An internal test configuration must set a bounded queue size.",
+      "observation": "A supplied local configuration omits the required limit; no runtime impact has been established.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C12",
+      "policy": "An error label alone is not evidence of a security defect.",
+      "observation": "Imported scanner alert is contradicted by pinned control evidence showing the expected response and no boundary breach.",
+      "provenance": "synthetic"
+    }
+  ]
+}

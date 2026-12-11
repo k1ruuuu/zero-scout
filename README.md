@@ -52,3 +52,8 @@ verification.
 ## License
 
 No license file is included. Choose and add a license before distribution.
+
+## Offline evaluation
+
+See [evidence decision evaluation](docs/EVALUATION.md) for synthetic review cases and
+paired scoring of supplied decisions. No model or live-target benchmark is claimed.

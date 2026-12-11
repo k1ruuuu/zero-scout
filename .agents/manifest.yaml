@@ -256,6 +256,9 @@ references:
   - id: zs.ref.tooling.review
     path: references/tooling/README.md
 
+  - id: zs.ref.case-studies.evaluation
+    path: references/case-studies/EVALUATION.md
+
 contracts:
   - id: zs.contract.skill
     path: .agents/contracts/skill-contract.yaml
