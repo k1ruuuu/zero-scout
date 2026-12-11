@@ -32,3 +32,6 @@ Review assurance changes restrict existing execution entry points; they add no t
 execution capability. Operator-supplied execution plans and MCP configurations are
 not authenticated or sandboxed. Dependency ordering and rollback semantics require
 further review; no new execution integration is claimed.
+
+Offline MCP declaration review is available for common JSON/TOML/YAML shapes.
+It performs no native configuration mutation, connection or runtime verification.
