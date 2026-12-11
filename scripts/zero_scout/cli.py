@@ -190,6 +190,8 @@ def dispatch(args: argparse.Namespace) -> int:
     if args.command == "tools-burp":
         config = load_mcp(args.config)
         if args.list:
+            if args.permission_db is None or not allows(args.permission_db, "burpsuite", "mcp-call", args.scope):
+                raise ValueError("permission denied for burpsuite/mcp-call")
             from .tool_mcp import MCPClient
 
             with MCPClient(config) as client:

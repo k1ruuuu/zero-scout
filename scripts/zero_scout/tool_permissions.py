@@ -1,6 +1,7 @@
 """Local permission ledger. Default deny for every action not explicitly granted."""
 from __future__ import annotations
 
+from contextlib import closing
 from datetime import datetime, timezone
 import os
 from pathlib import Path
@@ -37,6 +38,7 @@ def _open(path: Path, *, create: bool = False, readonly: bool = False):
         if (db.execute("PRAGMA application_id").fetchone()[0] != APP_ID
                 or db.execute("PRAGMA user_version").fetchone()[0] != 1):
             raise ValueError("unsupported permission database")
+        db.execute("PRAGMA trusted_schema=OFF")
         db.execute("PRAGMA foreign_keys=ON")
     except BaseException:
         db.close()
@@ -45,6 +47,8 @@ def _open(path: Path, *, create: bool = False, readonly: bool = False):
 
 
 def _timestamp(value: str) -> str:
+    if not isinstance(value, str):
+        raise ValueError("timestamps must be strings")
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.utcoffset() is None:
         raise ValueError("timestamps require a timezone")
@@ -61,11 +65,14 @@ def grant(path: Path, record: dict) -> dict:
         if not isinstance(record[key], str) or not record[key].strip():
             raise ValueError(f"{key} must be a nonempty string")
     expiry = _timestamp(record["expires_at"]) if "expires_at" in record else None
-    with _open(path, create=not path.exists()) as db, db:
+    issued = _timestamp(record["granted_at"])
+    if expiry is not None and datetime.fromisoformat(expiry.replace("Z", "+00:00")) < datetime.fromisoformat(issued.replace("Z", "+00:00")):
+        raise ValueError("expiry precedes grant start")
+    with closing(_open(path, create=not path.exists())) as db, db:
         db.execute(
             "INSERT OR REPLACE INTO grants VALUES (?,?,?,?,?,?)",
             (record["tool_id"], record["action"], record["scope_ref"],
-             record["granted_by"], _timestamp(record["granted_at"]), expiry),
+             record["granted_by"], issued, expiry),
         )
     return {"status": "grant-recorded", "tool_id": record["tool_id"], "action": record["action"]}
 
@@ -73,22 +80,25 @@ def grant(path: Path, record: dict) -> dict:
 def allows(path: Path, tool_id: str, action: str, scope_ref: str, *, at: datetime | None = None) -> bool:
     if not path.is_file() or action not in ACTIONS:
         return False
-    now = (at or datetime.now(timezone.utc)).astimezone(timezone.utc)
-    with _open(path, readonly=True) as db:
+    now = at or datetime.now(timezone.utc)
+    if now.utcoffset() is None:
+        raise ValueError("evaluation time requires a timezone")
+    now = now.astimezone(timezone.utc)
+    with closing(_open(path, readonly=True)) as db:
         row = db.execute(
-            "SELECT expires_at FROM grants WHERE tool_id=? AND action=? AND scope_ref=?",
+            "SELECT granted_at, expires_at FROM grants WHERE tool_id=? AND action=? AND scope_ref=?",
             (tool_id, action, scope_ref),
         ).fetchone()
     if row is None:
         return False
-    if row[0] is None:
-        return True
-    return now <= datetime.fromisoformat(row[0].replace("Z", "+00:00"))
+    if now < datetime.fromisoformat(row[0].replace("Z", "+00:00")):
+        return False
+    return row[1] is None or now <= datetime.fromisoformat(row[1].replace("Z", "+00:00"))
 
 
 def list_grants(path: Path) -> list[dict]:
     if not path.is_file():
         return []
-    with _open(path, readonly=True) as db:
+    with closing(_open(path, readonly=True)) as db:
         return [dict(zip(("tool_id", "action", "scope_ref", "granted_by", "granted_at", "expires_at"), row))
                 for row in db.execute("SELECT * FROM grants ORDER BY tool_id, action")]

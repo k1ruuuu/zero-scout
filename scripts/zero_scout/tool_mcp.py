@@ -71,9 +71,9 @@ class MCPClient:
 def guarded_call(config: dict, *, db=None, scope: str, name: str, arguments: dict) -> dict:
     if not isinstance(scope, str) or not scope.strip():
         raise ValueError("scope is required")
-    if db is not None and not allows(db, "burpsuite", "mcp-call", scope):
+    if db is None or not allows(db, "burpsuite", "mcp-call", scope):
         raise ValueError("permission denied for burpsuite/mcp-call")
     with MCPClient(config) as client:
         result = client.call(name, arguments)
-    return {"tool": name, "result": result, "permission": "granted" if db else "not-checked",
+    return {"tool": name, "result": result, "permission": "granted",
             "host_config_changed": False, "authorization_granted": False}

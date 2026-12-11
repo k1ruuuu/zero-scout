@@ -164,3 +164,15 @@ The audit ledger can be owner-attested offline with `tools-audit-attest <db> --h
 The stdlib HMAC proves that the head was signed by whoever held the supplied key; it does
 not make the ledger immutable, identify the owner, or detect a writer who also holds the key.
 Never commit or print the key.
+
+## Review assurance hardening
+
+Imported scanner records must remain unconfirmed candidates; normalization rejects
+unsupported mapping fields and ambiguous JSON. Release records reject extra fields
+and do not return verified IDs for partially rejected bundles. Permission decisions
+respect the declared start time and expiry. Missing permission databases deny host
+checks and CLI MCP discovery/calls; a local grant is not independent authorization.
+Attestation outputs must be new files. The HMAC result reports shared_key_verified,
+not author identity. Existing operator-configured execution and MCP facilities remain
+unverified against real hosts; the current status table supersedes the historical
+foundation description above. No additional execution recipes or integrations are added.

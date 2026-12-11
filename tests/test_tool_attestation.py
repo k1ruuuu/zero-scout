@@ -30,7 +30,8 @@ def test_owner_attestation_verifies_head(tmp_path):
 
     verified = verify_audit(db, attestation_path=tmp_path / "review.attestation.json",
                             key="owner-secret-key-1234567890")
-    assert verified["author_authenticated"] is True
+    assert verified["author_authenticated"] is False
+    assert verified["shared_key_verified"] is True
     assert verified["attestation_verified"] is True
     assert verify_audit(db)["author_authenticated"] is False
 
@@ -68,4 +69,5 @@ def test_cli_attestation_round_trip(tmp_path):
     check = run_cli("tools-audit-verify", str(db), "--attestation", str(attestation),
                     "--hmac-key-file", str(key))
     assert check.returncode == 0, check.stderr
-    assert '"author_authenticated": true' in check.stdout
+    assert '"shared_key_verified": true' in check.stdout
+    assert '"author_authenticated": false' in check.stdout
