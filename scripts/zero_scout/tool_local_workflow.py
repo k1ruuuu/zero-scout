@@ -123,6 +123,7 @@ def run_local_review(data, root: Path, *, approved_digest: str):
     seen, paths = set(), set()
     root = root.resolve(strict=True)
     staged = []
+    total = 0
     for row in items:
         if not isinstance(row, dict) or set(row) != {"id", "kind", "path", "sha256"}:
             raise ValueError("unexpected local input fields")
@@ -142,6 +143,9 @@ def run_local_review(data, root: Path, *, approved_digest: str):
         raw = artifact_bytes(root, row["path"])
         if sha256(raw).hexdigest() != row["sha256"]:
             raise ValueError("input digest mismatch")
+        total += len(raw)
+        if total > 32 * 1024 * 1024:
+            raise ValueError("local input total exceeds 32 MiB")
         staged.append((row, path, raw))
     results = []
     for row, path, raw in staged:
@@ -168,5 +172,8 @@ def run_local_review(data, root: Path, *, approved_digest: str):
 
 
 def manifest_digest(data):
-    return sha256(json.dumps(data, sort_keys=True, separators=(",", ":"),
-                             ensure_ascii=True, allow_nan=False).encode("ascii")).hexdigest()
+    try:
+        encoded = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode("ascii")
+    except (TypeError, ValueError) as exc:
+        raise ValueError("manifest is not canonical JSON data") from exc
+    return sha256(encoded).hexdigest()

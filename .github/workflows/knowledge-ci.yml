@@ -33,3 +33,9 @@ jobs:
         run: python -m pip install -r scripts/requirements.txt pytest
       - name: Run repository checks
         run: bash scripts/checks.sh
+      - name: Test isolated internal runtime lifecycle
+        run: |
+          set -euo pipefail
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/zs-wheel-a" PyYAML==6.0.2
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/zs-wheel-b" PyYAML==6.0.3
+          python scripts/check-review-runtime.py "$RUNNER_TEMP"/zs-wheel-a/*.whl "$RUNNER_TEMP"/zs-wheel-b/*.whl
