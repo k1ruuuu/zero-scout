@@ -7,6 +7,7 @@ on:
       - fix/zero-scout-knowledge-advanced
       - fix/zero-scout-control-assurance
       - fix/zero-scout-flowlogic
+      - fix/zste-offline-lifecycle
   workflow_dispatch:
 
 permissions:

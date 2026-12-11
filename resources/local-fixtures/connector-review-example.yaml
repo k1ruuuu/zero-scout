@@ -1,0 +1,12 @@
+# Invented declaration only. Does not describe a connected Burp instance.
+schema_version: 1
+product: burp-suite
+edition: unknown
+release: synthetic-release
+extension_release: synthetic-extension
+reviewed_at: "2026-12-10T00:00:00Z"
+transport: unknown
+local_binding_reviewed: false
+permission_reviewed: false
+data_handling_reviewed: false
+evidence_ref: synthetic-record

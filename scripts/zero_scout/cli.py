@@ -26,11 +26,18 @@ from .tool_resources import verify_resources
 from .tool_audit import append_review, attest_audit, verify_audit
 from .tool_assurance import doctor, diff_reviews, review_sbom
 from .tool_verify import load_declarations, verify_release_declarations
+from .tool_local_workflow import platform_review, connector_review, run_local_review, manifest_digest
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="zero-scout")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("tools-platform-review", help="compare supplied platform declarations to local host").add_argument("path", type=Path)
+    commands.add_parser("tools-connector-review", help="review sanitized connector declarations offline").add_argument("path", type=Path)
+    commands.add_parser("tools-local-digest", help="compute canonical digest of local review manifest").add_argument("path", type=Path)
+    local = commands.add_parser("tools-local-review", help="run approved offline review of local records")
+    local.add_argument("path", type=Path)
+    local.add_argument("--approved-digest", required=True)
     commands.add_parser("tools-doctor", help="self-check Zero-Scout runtime offline")
     difference = commands.add_parser("tools-review-diff", help="compare local software review declarations")
     difference.add_argument("before", type=Path)
@@ -100,6 +107,18 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def dispatch(args: argparse.Namespace) -> int:
+    if args.command == "tools-platform-review":
+        print(json.dumps(platform_review(read_local_yaml(args.path)), sort_keys=True))
+        return 0
+    if args.command == "tools-connector-review":
+        print(json.dumps(connector_review(read_local_yaml(args.path)), sort_keys=True))
+        return 0
+    if args.command == "tools-local-digest":
+        print(manifest_digest(read_local_yaml(args.path)))
+        return 0
+    if args.command == "tools-local-review":
+        print(json.dumps(run_local_review(read_local_yaml(args.path), args.path.parent, approved_digest=args.approved_digest), sort_keys=True))
+        return 0
     if args.command == "tools-doctor":
         report = doctor()
         print(json.dumps(report, sort_keys=True))
