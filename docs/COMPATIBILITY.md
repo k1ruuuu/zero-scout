@@ -1,10 +1,8 @@
 # Host Compatibility
 
-Open the Zero-Scout checkout in your harness and explicitly load
-[`skills/zero-scout/SKILL.md`](../skills/zero-scout/SKILL.md). Use the checkout root
-when resolving `manifest.yaml` and companion files. If you maintain a separate
-installation, keep the skill and its companion files together and use your harness's
-discovery mechanism.
+Use the [installation guide](INSTALL.md) to register the portable local-review skill in your host. It lists the discovery paths and invocation syntax for Claude Code, Codex CLI, OpenCode, Hermes Agent, Google Antigravity, Gemini CLI, and GitHub Copilot CLI. Follow the [first-run example](USAGE.md#use-the-installed-skill) to confirm discovery in the workspace.
+
+The [canonical skill](../skills/zero-scout/SKILL.md) and [manifest](../manifest.yaml) document Zero-Scout's broader project methodology. Resolve its companion paths from the checkout root.
 
 The repository checks verify the canonical skill and registry. The optional host
 smoke tests require an externally configured installation and operator-supplied
