@@ -20,7 +20,7 @@
 
 {impact}
 
-## Reproduction
+## Steps to Reproduce
 
 {reproduction}
 
@@ -32,10 +32,10 @@
 
 {evidence}
 
-## References
-
-{references}
-
 ## Remediation
 
 {remediation}
+
+## References
+
+{references}

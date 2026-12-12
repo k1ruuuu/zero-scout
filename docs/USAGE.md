@@ -28,8 +28,7 @@
 15. Load `zs.phase.bug-bounty` and `workflows/bounty.yaml` for P09; apply
     `zs.rules.submission-gate` before preparing a submission.
 16. Load `zs.phase.reporting` and `workflows/reporting.yaml` for P10; apply
-    `zs.rules.report-quality` and emit findings using `templates/finding.md` or
-    `templates/report.md.j2`.
+    `zs.rules.report-quality` and use the requested report style. Default to HackerOne.
 
 No installation is required to use the skill. Markdown and a file reader are enough.
 
@@ -55,12 +54,68 @@ PYTHONPATH=scripts python3 -m pytest -q
 `zs.schema.access-session`; `python3 -m zero_scout cleanups cleanups.yaml` validates against
 `zs.schema.cleanup-record`; `python3 -m zero_scout submissions submissions.yaml` validates
 against `zs.schema.submission`; `python3 -m zero_scout findings finding.yaml` validates against
-`zs.schema.finding` and `render finding.yaml` renders `templates/finding.md`.
+`zs.schema.finding` and `render finding.yaml` produces a HackerOne-style Markdown draft.
 `python3 -m zero_scout adapters` lists and verifies host adapters,
 `python3 -m zero_scout versions` checks component version compatibility,
 `python3 -m zero_scout dedup records.yaml` fingerprints duplicate candidates,
 and `python3 -m zero_scout graph bundle.yaml` builds an attack surface graph.
 None of these commands contacts a target or submits reports.
+
+## Compare registered routes with review records
+
+Use records from the same release and environment. Include application routers,
+API specifications, gateway mounts and feature-gated routes in the owner-provided
+inventory. Record separate entries for distinct methods, services and review contexts,
+such as application roles.
+
+```yaml
+schema_version: 1
+deployment_ref: app-staging-release-42
+registered:
+  - {service: app.example.test, method: GET, path: "/api/items/{id}", context: member}
+  - {service: app.example.test, method: PATCH, path: "/api/items/{id}", context: owner}
+reviewed:
+  - {service: app.example.test, method: GET, path: "/api/items/{id}", context: member}
+```
+
+Use the registered route template on both sides. Matching is exact, including
+path case and trailing slashes. Omitted `context` is `default`. Each list can
+combine entries from multiple local sources. Duplicate entries count once.
+
+```bash
+PYTHONPATH=scripts python3 -m zero_scout route-coverage routes.yaml
+```
+
+Add declared operations from local OpenAPI 3.0 or 3.1 documents with
+`--openapi SERVICE FILE`. Repeat the option for multiple documents. Imported
+operations have the default context and use paths relative to the API mount.
+Use the same service and path convention in the review records. Include roles,
+gateway routes and other registrations in the YAML when they are outside the
+OpenAPI documents. Bundle path item references before import.
+
+```bash
+PYTHONPATH=scripts python3 -m zero_scout route-coverage routes.yaml --openapi app.example.test openapi.yaml
+```
+
+The JSON result shows registered routes without a review (`missing`) and review
+records absent from the registered inventory (`reviewed_only`). The command exits
+with status 1 for mismatches and 0 when the sets agree. Completeness applies to
+the supplied inventory for the specified deployment.
+
+## Choose a report layout
+
+In a prompt, request HackerOne, Bugcrowd, or YesWeHack when asking for the report.
+In the CLI, select a style explicitly or ask for it interactively:
+
+```bash
+PYTHONPATH=scripts python3 -m zero_scout render finding.yaml
+PYTHONPATH=scripts python3 -m zero_scout render finding.yaml --style bugcrowd
+PYTHONPATH=scripts python3 -m zero_scout render finding.yaml --style yeswehack
+PYTHONPATH=scripts python3 -m zero_scout render finding.yaml --ask-style
+```
+
+The CLI renders a local draft from the supplied finding. Press Enter at the
+prompt to choose HackerOne. Follow any extra field requirements in the program brief.
 
 ## Host adapters
 
