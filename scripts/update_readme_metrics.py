@@ -8,8 +8,6 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-START = "<!-- project-metrics:start -->"
-END = "<!-- project-metrics:end -->"
 
 
 def read_yaml(path):
@@ -20,7 +18,7 @@ def read_json(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
-def metrics_table():
+def metrics_sections():
     taxonomy = "references/taxonomy/CLASS-REGISTRY.yaml"
     coverage = "references/standards/COVERAGE-MATRIX.yaml"
     provenance = "references/standards/CASE-PROVENANCE.json"
@@ -34,21 +32,31 @@ def metrics_table():
     playbooks = {row["playbook"] for row in rows}
     if missing := playbooks - reference_ids:
         raise ValueError(f"Unregistered playbooks: {', '.join(sorted(missing))}")
-    level_four = {row["playbook"] for row in rows if row["depth_target"] == 4}
+    advance_playbooks = {row["playbook"] for row in rows if row["depth_target"] == 4}
     cases = {row["record"] for row in read_json(provenance)["cases"]}
     phases = {row["id"] for row in read_yaml(phase_graph)["phases"]}
     tool_ids = {row["id"] for row in read_json(tools)["tools"]}
 
-    return "\n".join((
+    summary = (
+        "> An agent-agnostic toolkit for authorized security reviews"
+        f" · **{len(playbooks)} knowledge-base playbooks**"
+        f" · **{len(core_classes)} core vulnerability classes**"
+        f" · **{len(cases)} distinct public records cited**"
+        f" · **{len(phases)} review phases**"
+        f" · **{len(tool_ids)} cataloged tools**"
+        " · local code review, evidence triage, and Markdown report drafting."
+    )
+    table = "\n".join((
         "| Metric | Count | Source |",
         "| --- | ---: | --- |",
         f"| Core vulnerability classes | **{len(core_classes)}** | [Class registry]({taxonomy}) |",
         f"| Registered knowledge-base playbooks | **{len(playbooks)}** | [Coverage matrix]({coverage}) · [Reference registry](manifest.yaml) |",
-        f"| Playbooks with a Level 4 depth target | **{len(level_four)}** | [Playbook standard](references/standards/PLAYBOOK-STANDARD.md) |",
+        f"| Playbooks with an Advance depth target | **{len(advance_playbooks)}** | [Playbook standard](references/standards/PLAYBOOK-STANDARD.md) |",
         f"| Distinct public records cited in the case index | **{len(cases)}** | [Case provenance]({provenance}) |",
         f"| Review phases | **{len(phases)}** | [Phase graph]({phase_graph}) |",
         f"| Tool catalog entries | **{len(tool_ids)}** | [Tool catalog]({tools}) |",
     ))
+    return {"project-summary": summary, "project-metrics": table}
 
 
 def main():
@@ -57,15 +65,19 @@ def main():
     args = parser.parse_args()
     readme = ROOT / "README.md"
     existing = readme.read_text(encoding="utf-8")
-    marker = re.compile(rf"^{re.escape(START)}\n.*?^{re.escape(END)}$", re.MULTILINE | re.DOTALL)
-    if len(marker.findall(existing)) != 1:
-        parser.error("Expected exactly one project-metrics block in README.md")
-
     try:
-        section = metrics_table()
+        sections = metrics_sections()
     except ValueError as exc:
         parser.error(str(exc))
-    updated = marker.sub(lambda _: f"{START}\n\n{section}\n\n{END}", existing)
+
+    updated = existing
+    for name, section in sections.items():
+        start = f"<!-- {name}:start -->"
+        end = f"<!-- {name}:end -->"
+        marker = re.compile(rf"^{start}\n.*?^{end}$", re.MULTILINE | re.DOTALL)
+        if len(marker.findall(updated)) != 1:
+            parser.error(f"Expected exactly one {name} block in README.md")
+        updated = marker.sub(lambda _: f"{start}\n\n{section}\n\n{end}", updated)
     if updated == existing:
         return 0
     if args.check:

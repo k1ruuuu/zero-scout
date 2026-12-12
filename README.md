@@ -4,8 +4,6 @@
 
 # Zero-Scout
 
-**Security review skills and tooling for AI agents**
-
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-2563eb)](LICENSE)
 [![Content license: CC BY-NC 4.0](https://img.shields.io/badge/content-CC%20BY--NC%204.0-7c3aed)](LICENSE-CONTENT)
 
@@ -13,7 +11,11 @@
 
 </div>
 
-Zero-Scout gives an existing AI agent a shared methodology for authorized security reviews. It brings together a canonical skill, a registry of rules and references, structured evidence records, and report templates. The Python CLI supports local tasks such as comparing route coverage, checking finding records, and rendering reports for review.
+<!-- project-summary:start -->
+
+> An agent-agnostic toolkit for authorized security reviews · **145 knowledge-base playbooks** · **30 core vulnerability classes** · **118 distinct public records cited** · **11 review phases** · **101 cataloged tools** · local code review, evidence triage, and Markdown report drafting.
+
+<!-- project-summary:end -->
 
 ## Zero-Scout by the numbers
 
@@ -23,14 +25,14 @@ Zero-Scout gives an existing AI agent a shared methodology for authorized securi
 | --- | ---: | --- |
 | Core vulnerability classes | **30** | [Class registry](references/taxonomy/CLASS-REGISTRY.yaml) |
 | Registered knowledge-base playbooks | **145** | [Coverage matrix](references/standards/COVERAGE-MATRIX.yaml) · [Reference registry](manifest.yaml) |
-| Playbooks with a Level 4 depth target | **145** | [Playbook standard](references/standards/PLAYBOOK-STANDARD.md) |
+| Playbooks with an Advance depth target | **145** | [Playbook standard](references/standards/PLAYBOOK-STANDARD.md) |
 | Distinct public records cited in the case index | **118** | [Case provenance](references/standards/CASE-PROVENANCE.json) |
 | Review phases | **11** | [Phase graph](workflows/phase-graph.yaml) |
 | Tool catalog entries | **101** | [Tool catalog](tools/catalog.json) |
 
 <!-- project-metrics:end -->
 
-The class count excludes aliases, the N-day publication-status label, and the unclassified placeholder. Level 4 represents a depth target. Public record counts include direct cases and related references listed in the case index.
+The class count excludes aliases, the N-day publication-status label, and the unclassified placeholder. **Advance** describes the target depth under the [playbook standard](references/standards/PLAYBOOK-STANDARD.md). Public record counts include direct cases and related references listed in the case index.
 
 ## Install on your agent
 
