@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from urllib.parse import urlparse
 from urllib.request import Request, HTTPRedirectHandler, ProxyHandler, build_opener
 
@@ -32,6 +33,10 @@ def _validate_url(url: str, *, credentialed: bool = False) -> str:
         raise ValueError("URL must not contain user information")
     if parsed.scheme == "http" and (credentialed or parsed.hostname not in ("127.0.0.1", "::1")):
         raise ValueError("HTTPS required except for uncredentialed numeric loopback")
+    if parsed.hostname not in ("127.0.0.1", "::1"):
+        approved = {host.strip().casefold() for host in os.environ.get("ZS_APPROVED_ONLINE_HOSTS", "").split(",") if host.strip()}
+        if parsed.hostname.casefold() not in approved:
+            raise ValueError("online host is not explicitly approved")
     return url
 
 

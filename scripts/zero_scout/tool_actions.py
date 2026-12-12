@@ -4,6 +4,9 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import os
+import shutil
+import tempfile
 from pathlib import Path
 import subprocess
 
@@ -29,13 +32,57 @@ def _commands(value: object) -> list[list[str]]:
     return result
 
 
+def _identity(commands):
+    result = []
+    for command in _commands(commands):
+        executable = shutil.which(command[0])
+        if executable is None:
+            raise ValueError("approved executable is unavailable")
+        path = Path(executable).resolve(strict=True)
+        if not path.is_file():
+            raise ValueError("approved executable must be a regular file")
+        with path.open("rb") as handle:
+            digest = sha256()
+            for block in iter(lambda: handle.read(65536), b""):
+                digest.update(block)
+        result.append({"argv": [str(path), *command[1:]], "sha256": digest.hexdigest()})
+    return result
+
+
+def recipe_digest(row: dict, scope: str) -> str:
+    """Fingerprint a reviewed local recipe and resolved executable bytes, not its dependencies."""
+    payload = {"scope": scope, "recipe": row, "executables": _identity(row["commands"])}
+    if row.get("rollback_commands") is not None:
+        payload["rollback_executables"] = _identity(row["rollback_commands"])
+    return sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def _write_state(path: Path, document: dict) -> None:
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError("state must be a regular local file")
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=".zs-state-", delete=False) as handle:
+            temporary = Path(handle.name)
+            json.dump(document, handle, sort_keys=True)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def _state(path: Path | None, tool_id: str, payload: dict | None = None) -> dict | None:
     if path is None:
         return None
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError("state must be a regular local file")
     if payload is not None:
         document = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"schema_version": 1, "tools": {}}
         document["tools"][tool_id] = payload
-        path.write_text(json.dumps(document, sort_keys=True), encoding="utf-8")
+        _write_state(path, document)
         return payload
     if not path.is_file():
         return None
@@ -61,8 +108,12 @@ def apply(plan: object, *, db: Path | None = None, execute: bool = False, state:
         _commands(row.get("commands"))
         if row.get("rollback_commands") is not None:
             _commands(row["rollback_commands"])
-        if execute and (db is None or not allows(db, row["tool_id"], row["action"], scope)):
-            raise ValueError(f"actions[{index}]: permission denied for {row['tool_id']}/{row['action']}")
+        if execute:
+            if db is None or not allows(db, row["tool_id"], row["action"], scope):
+                raise ValueError(f"actions[{index}]: permission denied")
+            digest = recipe_digest(row, scope)
+            if not allows(db, row["tool_id"], row["action"], scope, recipe_digest=digest):
+                raise ValueError(f"actions[{index}]: permission denied; reviewed recipe digest required")
     for index, row in enumerate(actions):
         label = f"actions[{index}]"
         if not isinstance(row, dict):
@@ -78,12 +129,18 @@ def apply(plan: object, *, db: Path | None = None, execute: bool = False, state:
         if execute and not permitted:
             raise ValueError(f"{label}: permission denied for {tool_id}/{action}")
         if execute:
+            digest = recipe_digest(row, scope)
+            if not allows(db, tool_id, action, scope, recipe_digest=digest):
+                raise ValueError(f"{label}: permission denied; recipe changed")
             prior = _state(state, tool_id) if action == "rollback" else None
             fallback = prior.get("rollback_commands") if prior else row.get("rollback_commands")
+            if prior and (prior.get("scope_ref") != scope or fallback != row.get("rollback_commands")):
+                raise ValueError("rollback state must match approved scope and recipe")
             if action == "rollback" and not fallback:
                 raise ValueError("rollback requires explicit rollback_commands")
             run_list = commands if action != "rollback" else (fallback or commands)
-            for command in _commands(run_list):
+            for identity in _identity(run_list):
+                command = identity["argv"]
                 try:
                     completed = subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120, check=False)
                 except subprocess.TimeoutExpired as exc:
@@ -94,7 +151,7 @@ def apply(plan: object, *, db: Path | None = None, execute: bool = False, state:
             entry["executed"] = True
             if action == "update":
                 _state(state, tool_id, {
-                    "schema": 1, "tool_id": tool_id, "from_version": row.get("from_version"),
+                    "schema": 1, "tool_id": tool_id, "scope_ref": scope, "from_version": row.get("from_version"),
                     "to_version": row.get("to_version"), "commands": commands,
                     "rollback_commands": row.get("rollback_commands"),
                     "recorded_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -102,7 +159,7 @@ def apply(plan: object, *, db: Path | None = None, execute: bool = False, state:
             if prior and state is not None:
                 document = json.loads(state.read_text(encoding="utf-8"))
                 document["tools"].pop(tool_id, None)
-                state.write_text(json.dumps(document, sort_keys=True), encoding="utf-8")
+                _write_state(state, document)
         results.append(entry)
 
     return {"schema_version": 1, "authorization_ref": scope, "results": results,

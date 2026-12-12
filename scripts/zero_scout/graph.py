@@ -102,11 +102,25 @@ def validate_graph(documents: Any) -> list[str]:
         if len(kinds) > 1:
             errors.append(f"graph node id '{identifier}' is ambiguous across types {sorted(kinds)}")
 
+    if errors:
+        return errors
+    edge_types = {
+        "exposes": ({"asset"}, {"surface", "identity"}),
+        "hypothesis_for": ({"surface", "identity"}, {"candidate"}),
+        "correlated_with": ({"candidate", "source-lead"}, {"correlation"}),
+        "tested_by": ({"candidate"}, {"validation"}),
+        "produced": ({"validation"}, {"finding"}),
+    }
     for source, target, kind in sorted(_edges(documents)):
         if source not in node_ids:
             errors.append(f"edge {kind}: unknown source '{source}'")
         if target not in node_ids:
             errors.append(f"edge {kind}: unknown destination '{target}'")
+        source_types, target_types = edge_types[kind]
+        if source in node_ids and not node_types[source] <= source_types:
+            errors.append(f"edge {kind}: invalid source type for '{source}'")
+        if target in node_ids and not node_types[target] <= target_types:
+            errors.append(f"edge {kind}: invalid destination type for '{target}'")
     return errors
 
 

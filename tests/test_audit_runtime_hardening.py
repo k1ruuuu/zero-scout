@@ -7,7 +7,8 @@ import pytest
 from zero_scout import burp_native, evaluation_online
 from zero_scout.live_dispatch import execute
 from zero_scout.online import _validate_url
-from zero_scout.tool_actions import apply
+from zero_scout.tool_actions import apply, recipe_digest
+from zero_scout.tool_mcp import MCPClient
 from zero_scout.tool_permissions import grant
 
 
@@ -46,10 +47,11 @@ def test_burp_no_grant_does_not_launch(monkeypatch, tmp_path):
 
 def test_failed_command_does_not_record_update(tmp_path):
     db, state = tmp_path / "p.sqlite3", tmp_path / "state.json"
-    grant(db, {"tool_id": "fixture", "action": "update", "scope_ref": "s",
-               "granted_by": "owner", "granted_at": "2020-01-01T00:00:00Z"})
     plan = {"schema_version": 1, "authorization_ref": "s", "actions": [
         {"tool_id": "fixture", "action": "update", "commands": [[sys.executable, "-c", "raise SystemExit(3)"]]}]}
+    grant(db, {"tool_id": "fixture", "action": "update", "scope_ref": "s",
+               "granted_by": "owner", "granted_at": "2020-01-01T00:00:00Z",
+               "recipe_digest": recipe_digest(plan["actions"][0], "s")})
     with pytest.raises(ValueError, match="command failed"):
         apply(plan, db=db, execute=True, state=state)
     assert not state.exists()
@@ -59,3 +61,33 @@ def test_live_missing_recipe_fails_closed():
     request = {"schema_version": 1, "authorization_ref": "s", "start": "P01", "end": "P02"}
     with pytest.raises(ValueError, match="missing recipe"):
         execute(request, {}, run=True)
+
+
+def test_unbound_or_modified_recipe_is_denied(tmp_path):
+    db = tmp_path / "p.sqlite3"
+    row = {"tool_id": "fixture", "action": "install", "commands": [[sys.executable, "-c", "pass"]]}
+    plan = {"schema_version": 1, "authorization_ref": "s", "actions": [row]}
+    record = {"tool_id": "fixture", "action": "install", "scope_ref": "s",
+              "granted_by": "owner", "granted_at": "2020-01-01T00:00:00Z"}
+    grant(db, record)
+    with pytest.raises(ValueError, match="recipe digest"):
+        apply(plan, db=db, execute=True)
+    grant(db, {**record, "recipe_digest": recipe_digest(row, "s")})
+    row["commands"][0][-1] = "print('changed')"
+    with pytest.raises(ValueError, match="recipe digest"):
+        apply(plan, db=db, execute=True)
+
+
+def test_mcp_silent_fixture_times_out():
+    config = {"schema_version": 1, "server_command": [sys.executable, "-c", "import time; time.sleep(10)"]}
+    with MCPClient(config, timeout=0.1) as client:
+        with pytest.raises(ValueError, match="timed out"):
+            client.tools()
+
+
+def test_remote_host_requires_explicit_approval(monkeypatch):
+    monkeypatch.delenv("ZS_APPROVED_ONLINE_HOSTS", raising=False)
+    with pytest.raises(ValueError, match="not explicitly approved"):
+        _validate_url("https://example.test/")
+    monkeypatch.setenv("ZS_APPROVED_ONLINE_HOSTS", "example.test")
+    assert _validate_url("https://example.test/") == "https://example.test/"

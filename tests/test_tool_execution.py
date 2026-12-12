@@ -3,7 +3,7 @@ import sys
 
 from helpers import run_cli
 from zero_scout.manifest import ROOT
-from zero_scout.tool_actions import apply
+from zero_scout.tool_actions import apply, recipe_digest
 from zero_scout.tool_hosts import check_hosts
 from zero_scout.tool_mcp import MCPClient, guarded_call, load_config
 from zero_scout.tool_permissions import grant
@@ -12,9 +12,12 @@ BURP = ROOT / "resources/local-fixtures/burp-mcp-example.yaml"
 HOSTS = ROOT / "resources/local-fixtures/host-discovery-example.yaml"
 
 
-def grant_action(db, tool_id, action, scope="engagement:one"):
-    grant(db, {"tool_id": tool_id, "action": action, "scope_ref": scope,
-               "granted_by": "owner", "granted_at": "2026-12-10T00:00:00Z"})
+def grant_action(db, tool_id, action, scope="engagement:one", row=None):
+    record = {"tool_id": tool_id, "action": action, "scope_ref": scope,
+              "granted_by": "owner", "granted_at": "2026-12-10T00:00:00Z"}
+    if row is not None:
+        record["recipe_digest"] = recipe_digest(row, scope)
+    grant(db, record)
 
 
 def plan(action="install", tool_id="nmap", extra=None):
@@ -40,15 +43,17 @@ def test_apply_requires_permission_and_records_update_state(tmp_path):
     except ValueError as exc:
         assert "permission denied" in str(exc)
 
-    grant_action(db, "nmap", "update")
-    result = apply(plan("update", extra={"from_version": "1", "to_version": "2"}),
+    update = plan("update", extra={"from_version": "1", "to_version": "2"})
+    grant_action(db, "nmap", "update", row=update["actions"][0])
+    result = apply(update,
                    db=db, execute=True, state=state)
     assert result["results"][0]["executed"] is True
     assert json.loads(state.read_text())["tools"]["nmap"]["from_version"] == "1"
 
-    grant_action(db, "nmap", "rollback")
+    grant_action(db, "nmap", "rollback", row=plan("rollback")["actions"][0])
     rolled = apply(plan("rollback"), db=db, execute=True, state=state)
     assert rolled["results"][0]["executed"] is True
+    assert "nmap" not in json.loads(state.read_text())["tools"]
 
 
 def test_burp_mcp_lists_and_calls_under_permission(tmp_path):

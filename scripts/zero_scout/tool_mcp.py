@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import subprocess
+from queue import Queue, Empty
+from threading import Thread
 
 from .schema_tools import load_yaml
 from .tool_permissions import allows
@@ -21,13 +23,15 @@ class MCPClient:
         if any(not isinstance(part, str) or not part for part in config["server_command"]):
             raise ValueError("server_command must be a list of strings")
         self.command = config["server_command"]
+        if not isinstance(timeout, (int, float)) or not 0 < timeout <= 300:
+            raise ValueError("timeout must be between 0 and 300 seconds")
         self.timeout = timeout
         self.process = None
 
     def __enter__(self):
         self.process = subprocess.Popen(
             self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE, text=True, bufsize=1,
+            stderr=subprocess.DEVNULL, text=True, bufsize=1,
         )
         return self
 
@@ -38,6 +42,9 @@ class MCPClient:
                 self.process.wait(timeout=5)
             except subprocess.TimeoutExpired:
                 self.process.kill()
+                self.process.wait(timeout=5)
+            for stream in (self.process.stdin, self.process.stdout):
+                stream.close()
             self.process = None
 
     def request(self, method: str, params: dict | None = None) -> dict:
@@ -46,16 +53,42 @@ class MCPClient:
         message = {"jsonrpc": "2.0", "id": 1, "method": method}
         if params is not None:
             message["params"] = params
-        self.process.stdin.write(json.dumps(message) + "\n")
-        self.process.stdin.flush()
-        line = self.process.stdout.readline()
-        if not line:
-            stderr = self.process.stderr.read()
-            raise ValueError(f"MCP server closed the stream: {stderr[:200]}")
+        wire = json.dumps(message) + "\n"
+        if len(wire.encode("utf-8")) > 2 * 1024 * 1024:
+            raise ValueError("MCP request exceeds size limit")
+        process = self.process
+        output = Queue(maxsize=1)
+
+        def exchange():
+            try:
+                process.stdin.write(wire)
+                process.stdin.flush()
+                output.put(process.stdout.readline(2 * 1024 * 1024 + 1))
+            except (OSError, ValueError) as exc:
+                output.put(exc)
+
+        worker = Thread(target=exchange, daemon=True)
+        worker.start()
+        try:
+            line = output.get(timeout=self.timeout)
+        except Empty as exc:
+            process.kill()
+            process.wait(timeout=5)
+            worker.join(timeout=1)
+            raise ValueError("MCP response timed out") from exc
+        if isinstance(line, Exception) or not line:
+            raise ValueError("MCP server closed the stream")
+        if len(line.encode("utf-8")) > 2 * 1024 * 1024 or not line.endswith("\n"):
+            raise ValueError("MCP response exceeds limit or is incomplete")
         response = json.loads(line)
+        if not isinstance(response, dict):
+            raise ValueError("invalid MCP response")
         if response.get("error"):
-            raise ValueError(f"MCP error: {response['error']}")
-        return response.get("result", {})
+            raise ValueError("MCP server returned an error")
+        result = response.get("result", {})
+        if not isinstance(result, dict):
+            raise ValueError("invalid MCP result")
+        return result
 
     def tools(self) -> list[dict]:
         result = self.request("tools/list")

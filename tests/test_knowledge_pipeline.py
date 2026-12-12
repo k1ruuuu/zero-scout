@@ -9,6 +9,7 @@ from zero_scout.burp_native import connect
 from zero_scout.manifest import ROOT
 from zero_scout.reports import harvest, ingest
 from zero_scout.tool_permissions import grant
+from zero_scout.tool_actions import recipe_digest
 
 CASES = ROOT / "resources/local-fixtures/evaluation-cases.json"
 ANSWERS = ROOT / "resources/local-fixtures/evaluation-answers.json"
@@ -57,7 +58,8 @@ def test_harvest_plan_is_permission_gated(tmp_path):
         harvest(plan, db=tmp_path / "p.sqlite3", execute=True)
     grant(tmp_path / "p.sqlite3", {"tool_id": "harvester", "action": "harvest",
                                    "scope_ref": "engagement:one", "granted_by": "owner",
-                                   "granted_at": "2026-12-10T00:00:00Z"})
+                                   "granted_at": "2026-12-10T00:00:00Z",
+                                   "recipe_digest": recipe_digest(plan["actions"][0], "engagement:one")})
     assert harvest(plan, db=tmp_path / "p.sqlite3", execute=True)["execution"] is True
 
 
