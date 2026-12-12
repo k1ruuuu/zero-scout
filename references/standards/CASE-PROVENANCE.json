@@ -1,0 +1,1178 @@
+{
+  "schema_version": 1,
+  "scope": "130 new CWE and domain playbooks",
+  "source_basis": "MITRE CWE 5.0 Selected Observed Examples and public NVD/CNA, government or operator records. CWE data retrieved from hahwul/cwe.cr catalog export and spot-checked against primary CWE pages. Not every individual CVE record independently read. Related lessons explicitly marked.",
+  "retrieved": "2026-12-12",
+  "cases": [
+    {
+      "playbook": "zs.ref.vuln.cwe.1463",
+      "record": "CVE-2025-46344",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-46344",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1463.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1464",
+      "record": "CVE-2019-5638",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2019-5638",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1464.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.294",
+      "record": "CVE-2005-3435",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2005-3435",
+      "classification_source": "https://cwe.mitre.org/data/definitions/294.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.307",
+      "record": "CVE-2019-0039",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2019-0039",
+      "classification_source": "https://cwe.mitre.org/data/definitions/307.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.384",
+      "record": "CVE-2022-2820",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-2820",
+      "classification_source": "https://cwe.mitre.org/data/definitions/384.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.521",
+      "record": "CVE-2020-4574",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2020-4574",
+      "classification_source": "https://cwe.mitre.org/data/definitions/521.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.522",
+      "record": "CVE-2022-29959",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-29959",
+      "classification_source": "https://cwe.mitre.org/data/definitions/522.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.620",
+      "record": "CVE-2025-4903",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-4903",
+      "classification_source": "https://cwe.mitre.org/data/definitions/620.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.640",
+      "record": "CVE-2024-9302",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-9302",
+      "classification_source": "https://cwe.mitre.org/data/definitions/640.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.798",
+      "record": "CVE-2022-29953",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-29953",
+      "classification_source": "https://cwe.mitre.org/data/definitions/798.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.250",
+      "record": "CVE-2007-4217",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2007-4217",
+      "classification_source": "https://cwe.mitre.org/data/definitions/250.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.266",
+      "record": "CVE-1999-1193",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-1999-1193",
+      "classification_source": "https://cwe.mitre.org/data/definitions/266.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.267",
+      "record": "CVE-2002-1981",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2002-1981",
+      "classification_source": "https://cwe.mitre.org/data/definitions/267.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.269",
+      "record": "CVE-2001-1555",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2001-1555",
+      "classification_source": "https://cwe.mitre.org/data/definitions/269.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.270",
+      "record": "CVE-2003-1026",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2003-1026",
+      "classification_source": "https://cwe.mitre.org/data/definitions/270.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.276",
+      "record": "CVE-2005-1941",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2005-1941",
+      "classification_source": "https://cwe.mitre.org/data/definitions/276.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.281",
+      "record": "CVE-2002-2323",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2002-2323",
+      "classification_source": "https://cwe.mitre.org/data/definitions/281.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.282",
+      "record": "CVE-1999-1125",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-1999-1125",
+      "classification_source": "https://cwe.mitre.org/data/definitions/282.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.283",
+      "record": "CVE-2001-0178",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2001-0178",
+      "classification_source": "https://cwe.mitre.org/data/definitions/283.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.732",
+      "record": "CVE-2022-29527",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-29527",
+      "classification_source": "https://cwe.mitre.org/data/definitions/732.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.367",
+      "record": "CVE-2015-1743",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2015-1743",
+      "classification_source": "https://cwe.mitre.org/data/definitions/367.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.390",
+      "record": "CVE-2022-21820",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-21820",
+      "classification_source": "https://cwe.mitre.org/data/definitions/390.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.459",
+      "record": "CVE-2005-2293",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2005-2293",
+      "classification_source": "https://cwe.mitre.org/data/definitions/459.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.460",
+      "record": "CVE-2025-59399",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-59399",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2025-59399",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.667",
+      "record": "CVE-2021-1782",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2021-1782",
+      "classification_source": "https://cwe.mitre.org/data/definitions/667.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.754",
+      "record": "CVE-2023-49286",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-49286",
+      "classification_source": "https://cwe.mitre.org/data/definitions/754.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.755",
+      "record": "CVE-2023-41151",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-41151",
+      "classification_source": "https://cwe.mitre.org/data/definitions/755.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.820",
+      "record": "CVE-2025-47999",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-47999",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2025-47999",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.821",
+      "record": "CVE-2024-58133",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-58133",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2024-58133",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.833",
+      "record": "CVE-2009-2857",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2009-2857",
+      "classification_source": "https://cwe.mitre.org/data/definitions/833.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.321",
+      "record": "CVE-2022-30271",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-30271",
+      "classification_source": "https://cwe.mitre.org/data/definitions/321.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.323",
+      "record": "CVE-2024-36289",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-36289",
+      "classification_source": "https://cwe.mitre.org/data/definitions/323.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.324",
+      "record": "CVE-2021-33020",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2021-33020",
+      "classification_source": "https://cwe.mitre.org/data/definitions/324.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.326",
+      "record": "CVE-2001-1546",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2001-1546",
+      "classification_source": "https://cwe.mitre.org/data/definitions/326.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.327",
+      "record": "CVE-2022-30273",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-30273",
+      "classification_source": "https://cwe.mitre.org/data/definitions/327.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.329",
+      "record": "CVE-2017-17704",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2017-17704",
+      "classification_source": "https://cwe.mitre.org/data/definitions/329.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.338",
+      "record": "CVE-2021-3692",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2021-3692",
+      "classification_source": "https://cwe.mitre.org/data/definitions/338.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.347",
+      "record": "CVE-2005-2181",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2005-2181",
+      "classification_source": "https://cwe.mitre.org/data/definitions/347.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.354",
+      "record": "CVE-2024-47573",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-47573",
+      "classification_source": "https://cwe.mitre.org/data/definitions/354.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.916",
+      "record": "CVE-2008-1526",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2008-1526",
+      "classification_source": "https://cwe.mitre.org/data/definitions/916.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1230",
+      "record": "CVE-2024-47517",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-47517",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2024-47517",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.212",
+      "record": "CVE-2023-1974",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-1974",
+      "classification_source": "https://cwe.mitre.org/data/definitions/212.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.214",
+      "record": "CVE-2023-38994",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-38994",
+      "classification_source": "https://cwe.mitre.org/data/definitions/214.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.226",
+      "record": "CVE-2019-3733",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2019-3733",
+      "classification_source": "https://cwe.mitre.org/data/definitions/226.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.312",
+      "record": "CVE-2022-26390",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-26390",
+      "classification_source": "https://cwe.mitre.org/data/definitions/312.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.319",
+      "record": "CVE-2022-29519",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-29519",
+      "classification_source": "https://cwe.mitre.org/data/definitions/319.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.359",
+      "record": "CVE-2023-29850",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-29850",
+      "classification_source": "https://cwe.mitre.org/data/definitions/359.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.497",
+      "record": "CVE-2021-32638",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2021-32638",
+      "classification_source": "https://cwe.mitre.org/data/definitions/497.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.528",
+      "record": "CVE-2024-10403",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-10403",
+      "classification_source": "https://cwe.mitre.org/data/definitions/528.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.530",
+      "record": "CVE-2024-7315",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-7315",
+      "classification_source": "https://cwe.mitre.org/data/definitions/530.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1284",
+      "record": "CVE-2019-19911",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2019-19911",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1284.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1285",
+      "record": "CVE-2005-0369",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2005-0369",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1285.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1286",
+      "record": "CVE-2007-5893",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2007-5893",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1286.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1287",
+      "record": "CVE-2024-37032",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-37032",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1287.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1288",
+      "record": "CVE-2018-16733",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2018-16733",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1288.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.129",
+      "record": "CVE-2005-2456",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2005-2456",
+      "classification_source": "https://cwe.mitre.org/data/definitions/129.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.190",
+      "record": "CVE-2025-55067",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-55067",
+      "classification_source": "https://cwe.mitre.org/data/definitions/190.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.191",
+      "record": "CVE-2005-1891",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2005-1891",
+      "classification_source": "https://cwe.mitre.org/data/definitions/191.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.681",
+      "record": "CVE-2021-43537",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2021-43537",
+      "classification_source": "https://cwe.mitre.org/data/definitions/681.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.704",
+      "record": "CVE-2022-3979",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-3979",
+      "classification_source": "https://cwe.mitre.org/data/definitions/704.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.125",
+      "record": "CVE-2023-1018",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-1018",
+      "classification_source": "https://cwe.mitre.org/data/definitions/125.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.131",
+      "record": "CVE-2025-27363",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-27363",
+      "classification_source": "https://cwe.mitre.org/data/definitions/131.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.401",
+      "record": "CVE-2005-3119",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2005-3119",
+      "classification_source": "https://cwe.mitre.org/data/definitions/401.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.404",
+      "record": "CVE-1999-1127",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-1999-1127",
+      "classification_source": "https://cwe.mitre.org/data/definitions/404.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.415",
+      "record": "CVE-2004-0642",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2004-0642",
+      "classification_source": "https://cwe.mitre.org/data/definitions/415.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.416",
+      "record": "CVE-2023-38160",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-38160",
+      "classification_source": "https://cwe.mitre.org/data/definitions/416.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.476",
+      "record": "CVE-2024-41130",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-41130",
+      "classification_source": "https://cwe.mitre.org/data/definitions/476.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.772",
+      "record": "CVE-2007-0897",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2007-0897",
+      "classification_source": "https://cwe.mitre.org/data/definitions/772.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.787",
+      "record": "CVE-2025-27363",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-27363",
+      "classification_source": "https://cwe.mitre.org/data/definitions/787.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.789",
+      "record": "CVE-2023-2253",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-2253",
+      "classification_source": "https://cwe.mitre.org/data/definitions/789.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1104",
+      "record": "CVE-2025-40906",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-40906",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1104.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1188",
+      "record": "CVE-2022-36349",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-36349",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1188.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1329",
+      "record": "CVE-2020-9054",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2020-9054",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1329.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1357",
+      "record": "CVE-2020-9054",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2020-9054",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1357.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.1395",
+      "record": "CVE-2025-45612",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-45612",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1395.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.15",
+      "record": "CVE-2025-26358",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-26358",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2025-26358",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.489",
+      "record": "CVE-2024-44092",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-44092",
+      "classification_source": "https://cwe.mitre.org/data/definitions/489.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.494",
+      "record": "CVE-2019-9534",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2019-9534",
+      "classification_source": "https://cwe.mitre.org/data/definitions/494.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.547",
+      "record": "CVE-2025-2079",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-2079",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2025-2079",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.cwe.829",
+      "record": "CVE-2004-0285",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2004-0285",
+      "classification_source": "https://cwe.mitre.org/data/definitions/829.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.api.authentication",
+      "record": "CVE-2025-4427",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-4427",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2025-4427",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.api.business-flow",
+      "record": "CVE-2024-50653",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-50653",
+      "classification_source": "https://cwe.mitre.org/data/definitions/799.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.api.configuration",
+      "record": "CVE-2022-42467",
+      "kind": "published-vulnerability",
+      "relation": "related",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-42467",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1188.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.api.function-authorization",
+      "record": "CVE-2024-6845",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-6845",
+      "classification_source": "https://cwe.mitre.org/data/definitions/862.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.api.inventory",
+      "record": "CVE-2023-35082",
+      "kind": "published-vulnerability",
+      "relation": "related",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-35082",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2023-35082",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.api.object-authorization",
+      "record": "CVE-2021-36539",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2021-36539",
+      "classification_source": "https://cwe.mitre.org/data/definitions/639.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.api.outbound-request-policy",
+      "record": "CVE-2024-3095",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-3095",
+      "classification_source": "https://cwe.mitre.org/data/definitions/918.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.api.property-authorization",
+      "record": "CVE-2024-3283",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-3283",
+      "classification_source": "https://cwe.mitre.org/data/definitions/915.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.api.resource-budget",
+      "record": "CVE-2023-2253",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-2253",
+      "classification_source": "https://cwe.mitre.org/data/definitions/789.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.api.upstream-trust",
+      "record": "CVE-2024-37032",
+      "kind": "published-vulnerability",
+      "relation": "related",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-37032",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1287.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.iot.communications",
+      "record": "CVE-2022-30312",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-30312",
+      "classification_source": "https://cwe.mitre.org/data/definitions/319.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.iot.config-authorization",
+      "record": "CVE-2025-26358",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-26358",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2025-26358",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.iot.credential-provisioning",
+      "record": "CVE-2022-29953",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-29953",
+      "classification_source": "https://cwe.mitre.org/data/definitions/798.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.iot.device-identity",
+      "record": "CVE-2025-29628",
+      "kind": "published-vulnerability",
+      "relation": "related",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-29628",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2025-29628",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.iot.interface-access",
+      "record": "CVE-2022-29951",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-29951",
+      "classification_source": "https://cwe.mitre.org/data/definitions/306.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.iot.secure-recovery",
+      "record": "CVE-2021-20990",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2021-20990",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2021-20990",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.iot.state-awareness",
+      "record": "CVE-2007-3730",
+      "kind": "published-vulnerability",
+      "relation": "related",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2007-3730",
+      "classification_source": "https://cwe.mitre.org/data/definitions/778.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.iot.stored-data",
+      "record": "CVE-2022-26390",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-26390",
+      "classification_source": "https://cwe.mitre.org/data/definitions/312.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.iot.update-integrity",
+      "record": "CVE-2019-9534",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2019-9534",
+      "classification_source": "https://cwe.mitre.org/data/definitions/494.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.iot.update-lifecycle",
+      "record": "CVE-2020-9054",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2020-9054",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1329.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.mobile.data-minimization",
+      "record": "FTC-InMarket-2024",
+      "kind": "regulatory-case",
+      "relation": "direct",
+      "source": "https://www.ftc.gov/news-events/news/press-releases/2024/05/ftc-finalizes-order-inmarket-prohibiting-it-selling-or-sharing-precise-location-data",
+      "classification_source": "https://www.ftc.gov/news-events/news/press-releases/2024/05/ftc-finalizes-order-inmarket-prohibiting-it-selling-or-sharing-precise-location-data",
+      "source_basis": "Public authority or operator report"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.mobile.identity-pinning",
+      "record": "CVE-2023-38009",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-38009",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2023-38009",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.mobile.ipc",
+      "record": "CVE-2026-47363",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2026-47363",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-47363",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.mobile.local-auth",
+      "record": "CVE-2022-23849",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-23849",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2022-23849",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.mobile.private-storage",
+      "record": "CVE-2019-5633",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2019-5633",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2019-5633",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.mobile.remote-auth",
+      "record": "CVE-2023-2734",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-2734",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2023-2734",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.mobile.transport",
+      "record": "CVE-2014-1266",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2014-1266",
+      "classification_source": "https://cwe.mitre.org/data/definitions/295.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.mobile.ui-privacy",
+      "record": "CVE-2016-7759",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2016-7759",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2016-7759",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.mobile.unintended-leakage",
+      "record": "CVE-2016-6538",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2016-6538",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2016-6538",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.mobile.webview",
+      "record": "CVE-2019-0219",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2019-0219",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2019-0219",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.network.admin-identity",
+      "record": "CVE-1999-1193",
+      "kind": "published-vulnerability",
+      "relation": "related",
+      "source": "https://www.cve.org/CVERecord?id=CVE-1999-1193",
+      "classification_source": "https://cwe.mitre.org/data/definitions/266.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.network.dnssec",
+      "record": "CVE-2023-2829",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-2829",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2023-2829",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.network.management-plane",
+      "record": "CVE-2021-20990",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2021-20990",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2021-20990",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.network.network-audit",
+      "record": "CVE-2008-1203",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2008-1203",
+      "classification_source": "https://cwe.mitre.org/data/definitions/778.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.network.route-policy",
+      "record": "Cloudflare-BGP-2019-06-24",
+      "kind": "documented-incident",
+      "relation": "direct",
+      "source": "https://blog.cloudflare.com/how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-today/",
+      "classification_source": "https://blog.cloudflare.com/how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-today/",
+      "source_basis": "Public authority or operator report"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.network.segmentation",
+      "record": "CISA-AA24-193A",
+      "kind": "documented-assessment",
+      "relation": "direct",
+      "source": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-193a",
+      "classification_source": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-193a",
+      "source_basis": "Public authority or operator report"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.network.source-validation",
+      "record": "Spamhaus-DDoS-2013",
+      "kind": "documented-incident",
+      "relation": "direct",
+      "source": "https://blog.cloudflare.com/the-ddos-that-knocked-spamhaus-offline-and-ho/",
+      "classification_source": "https://blog.cloudflare.com/the-ddos-that-knocked-spamhaus-offline-and-ho/",
+      "source_basis": "Public authority or operator report"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.network.time-integrity",
+      "record": "NTP-BUG-2941",
+      "kind": "published-advisory",
+      "relation": "direct",
+      "source": "https://www.ntp.org/support/securitynotice/ntpbug2941/",
+      "classification_source": "https://www.ntp.org/support/securitynotice/ntpbug2941/",
+      "source_basis": "Public authority or operator report"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.network.tls-policy",
+      "record": "CVE-2014-1266",
+      "kind": "published-vulnerability",
+      "relation": "related",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2014-1266",
+      "classification_source": "https://cwe.mitre.org/data/definitions/295.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.network.unused-services",
+      "record": "CVE-2022-3203",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2022-3203",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1059.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.web.browser-cache",
+      "record": "CVE-2024-45314",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2024-45314",
+      "classification_source": "https://cwe.mitre.org/data/definitions/525.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.web.cors",
+      "record": "CVE-2023-2360",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-2360",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2023-2360",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.web.csp",
+      "record": "CVE-2025-5806",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-5806",
+      "classification_source": "https://nvd.nist.gov/vuln/detail/CVE-2025-5806",
+      "source_basis": "NVD/CNA record"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.web.csrf",
+      "record": "CVE-2004-1703",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2004-1703",
+      "classification_source": "https://cwe.mitre.org/data/definitions/352.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.web.error-disclosure",
+      "record": "CVE-2007-5172",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2007-5172",
+      "classification_source": "https://cwe.mitre.org/data/definitions/209.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.web.file-upload",
+      "record": "CVE-2023-5227",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-5227",
+      "classification_source": "https://cwe.mitre.org/data/definitions/434.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.web.frame-policy",
+      "record": "CVE-2017-5697",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2017-5697",
+      "classification_source": "https://cwe.mitre.org/data/definitions/1021.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.web.logging-redaction",
+      "record": "CVE-2017-9615",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2017-9615",
+      "classification_source": "https://cwe.mitre.org/data/definitions/532.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.web.output-encoding",
+      "record": "CVE-2021-25926",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2021-25926",
+      "classification_source": "https://cwe.mitre.org/data/definitions/79.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    },
+    {
+      "playbook": "zs.ref.vuln.deep.web.query-parameterization",
+      "record": "CVE-2023-32530",
+      "kind": "published-vulnerability",
+      "relation": "direct",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2023-32530",
+      "classification_source": "https://cwe.mitre.org/data/definitions/89.html",
+      "source_basis": "MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference)"
+    }
+  ]
+}

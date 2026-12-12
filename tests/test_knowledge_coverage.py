@@ -7,7 +7,7 @@ def test_coverage_matrix_references_registered_playbooks_and_sources():
     playbooks = {row["id"] for row in manifest["references"]}
     sources = {row["id"] for row in load_yaml_file("references/standards/SOURCES.yaml")["sources"]}
     matrix = load_yaml_file("references/standards/COVERAGE-MATRIX.yaml")["coverage"]
-    assert len(matrix) == 15
+    assert len(matrix) == 145
     assert len({row['playbook'] for row in matrix}) == len(matrix)
     for row in matrix:
         assert row["playbook"] in playbooks

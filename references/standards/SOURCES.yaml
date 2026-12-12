@@ -50,6 +50,16 @@ sources:
     name: GitHub Security Advisories
     use: dependency advisories and patched versions
     version_note: cite the advisory identifier and package version
+  - id: IETF-RFC
+    url: https://datatracker.ietf.org/
+    name: IETF RFC series
+    use: protocol and infrastructure security requirements
+    version_note: cite exact RFC and section; check updates and obsolescence
+  - id: NIST-IOT
+    url: https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/technical/
+    name: NIST IoT device technical cybersecurity capability catalog
+    use: device capability and control assurance
+    version_note: cite capability and applicable product profile; living catalog
 rules:
   - "Use only authoritative source URLs; record exact document versions and identifiers for individual control claims."
   - "A standard name is not evidence that the target complies with it."
