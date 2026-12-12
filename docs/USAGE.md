@@ -104,7 +104,8 @@ the supplied inventory for the specified deployment.
 
 ## Choose a report layout
 
-In a prompt, request HackerOne, Bugcrowd, or YesWeHack when asking for the report.
+In a prompt, request a layout (for example, “Use the YesWeHack report style”).
+To have the agent offer the choices, ask it to ask which report style to use.
 In the CLI, select a style explicitly or ask for it interactively:
 
 ```bash
