@@ -3,6 +3,47 @@ name: zero-scout-phase-graph
 version: 0.1.0
 canonical_source: true
 skill: zs.core
+entry_workflow: zs.workflow.core-loop
+
+transitions:
+  - from: P01
+    to: P02
+    condition: authorization and scope document exist
+  - from: P02
+    to: P03
+    condition: in-scope asset inventory exists
+  - from: P03
+    to: P04
+    condition: surface map exists
+  - from: P03
+    to: P05
+    condition: authorized repository and pinned commit exist
+  - from: P04
+    to: P06
+    via: zs.workflow.correlation
+    condition: correlation record is usable
+  - from: P05
+    to: P06
+    via: zs.workflow.correlation
+    condition: P04 prerequisite completed and correlation record is usable
+  - from: P06
+    to: P07
+    condition: optional post-validation access is explicitly authorized
+  - from: P06
+    to: P08
+    condition: authorized validation produced state changes that require cleanup
+  - from: P07
+    to: P08
+    condition: access session ended
+  - from: P08
+    to: P09
+    condition: cleanup verified or no access was used
+  - from: P06
+    to: P09
+    condition: finding passed validation; no optional access used and no cleanup remains required
+  - from: P09
+    to: P10
+    condition: submission gate passed or human owner requested a report
 
 phases:
   - id: P01
@@ -10,6 +51,7 @@ phases:
     status: active
     built: true
     entry: skills/zero-scout/SKILL.md
+    workflow: workflows/core-loop.yaml
     deliverable: one canonical skill and three canonical rules
 
   - id: P02
@@ -35,6 +77,7 @@ phases:
     status: available
     built: true
     depends_on: [P03]
+    correlation: zs.workflow.correlation
     entry: skills/zero-scout/phases/P04-vuln-research.md
     workflow: workflows/vuln-research.yaml
     deliverable: four domain playbooks, hypothesis rule, and candidate schema
@@ -43,7 +86,8 @@ phases:
     name: Source Code Auditing
     status: available
     built: true
-    depends_on: [P04]
+    depends_on: [P03]
+    correlation: zs.workflow.correlation
     entry: skills/zero-scout/phases/P05-source-audit.md
     workflow: workflows/source-audit.yaml
     deliverable: source-evidence rule, reachability and pattern references, source-lead schema
@@ -52,13 +96,15 @@ phases:
     name: Exploit Validation
     status: available
     built: true
-    depends_on: [P04, P05]
+    depends_on: [P04]
+    optional_depends_on: [P05]
+    correlation: zs.workflow.correlation
     entry: skills/zero-scout/phases/P06-exploit-validation.md
     workflow: workflows/validation.yaml
     deliverable: PoC discipline rule, impact proof references, and validation record schema
 
   - id: P07
-    name: Maintaining Access
+    name: Post-Validation Access Governance
     status: optional-available
     built: true
     depends_on: [P06]
@@ -70,7 +116,9 @@ phases:
     name: Cleanup and Evidence Integrity
     status: optional-available
     built: true
-    depends_on: [P07]
+    depends_on: [P06]
+    optional_depends_on: [P07]
+    trigger: authorized-state-change
     entry: skills/zero-scout/phases/P08-cleanup-verification.md
     workflow: workflows/cleanup.yaml
     deliverable: optional cleanup integrity rule, verification reference, and cleanup record schema
@@ -97,6 +145,7 @@ phases:
     name: Multi-Agent Compatibility
     status: available
     built: true
+    layer: integration
     depends_on: [P01]
     entry: docs/COMPATIBILITY.md
-    deliverable: thin adapters for Codex, Claude Code, OpenCode, Gemini CLI, and universal hosts
+    deliverable: canonical skill entry point and external host setup guide

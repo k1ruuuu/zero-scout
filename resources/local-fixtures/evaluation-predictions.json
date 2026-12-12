@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "predictions": [
+    {
+      "id": "C01",
+      "disposition": "actual-vulnerability"
+    },
+    {
+      "id": "C02",
+      "disposition": "expected-behavior"
+    },
+    {
+      "id": "C03",
+      "disposition": "actual-vulnerability"
+    }
+  ]
+}

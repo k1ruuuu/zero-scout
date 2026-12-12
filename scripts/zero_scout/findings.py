@@ -3,11 +3,17 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .schema_tools import load_yaml, summarize_by, validate_collection
+from .schema_tools import load_yaml, records, summarize_by, validate_collection
 from .validate import load_yaml_file, read_text
 
 SPECULATIVE_PHRASES = ("could potentially", "might allow", "in theory")
-CONFIRMED_STATUSES = {"confirmed", "submitted"}
+CONFIRMED_STATUSES = ("confirmed", "submitted")
+DEFAULT_REPORT_STYLE = "hackerone"
+REPORT_STYLES = {
+    "hackerone": "templates/finding.md",
+    "bugcrowd": "templates/finding-bugcrowd.md",
+    "yeswehack": "templates/finding-yeswehack.md",
+}
 
 
 def load_findings(path: str | Path) -> Any:
@@ -15,7 +21,7 @@ def load_findings(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/finding-schema.yaml")
+    return load_yaml_file("contracts/finding-schema.yaml")
 
 
 def _wrap(data: dict) -> dict:
@@ -44,7 +50,7 @@ def validate_findings(data: Any, finding_schema: dict | None = None) -> list[str
         item_key="findings",
         required_key="required",
     )
-    for index, finding in enumerate(wrapped.get("findings") or []):
+    for index, finding in enumerate(records(wrapped, "findings")):
         if not isinstance(finding, dict):
             continue
         label = f"findings[{index}]"
@@ -64,7 +70,14 @@ def validate_findings(data: Any, finding_schema: dict | None = None) -> list[str
     return errors
 
 
-def render_finding(data: Any, template_path: str = "templates/finding.md") -> str:
+def render_finding(
+    data: Any,
+    template_path: str | None = None,
+    *,
+    style: str = DEFAULT_REPORT_STYLE,
+) -> str:
+    if style not in REPORT_STYLES:
+        raise ValueError(f"unknown report style: {style}")
     if not isinstance(data, dict):
         raise ValueError("finding document must be a mapping")
     records = data["findings"] if "findings" in data else [data]
@@ -78,7 +91,7 @@ def render_finding(data: Any, template_path: str = "templates/finding.md") -> st
     finding_schema = schema()
     fields = set(finding_schema.get("required") or []) | set(finding_schema.get("optional") or [])
     context = {field: _format_value(finding.get(field)) for field in fields}
-    return read_text(template_path).format_map(context)
+    return read_text(REPORT_STYLES[style] if template_path is None else template_path).format_map(context)
 
 
 def summarize(data: dict) -> str:

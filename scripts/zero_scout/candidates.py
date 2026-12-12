@@ -5,6 +5,7 @@ from typing import Any
 
 from .schema_tools import load_yaml, summarize_by, validate_collection, validate_status_requirements
 from .validate import load_yaml_file
+from .taxonomy import validate_candidate_classes
 
 
 def load_candidates(path: str | Path) -> Any:
@@ -12,7 +13,7 @@ def load_candidates(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/candidate-schema.yaml")
+    return load_yaml_file("contracts/candidate-schema.yaml")
 
 
 def validate_candidates(data: Any, candidate_schema: dict | None = None) -> list[str]:
@@ -29,6 +30,24 @@ def validate_candidates(data: Any, candidate_schema: dict | None = None) -> list
     errors.extend(
         validate_status_requirements(data, item_key="candidates", noun="candidate")
     )
+    errors.extend(validate_candidate_classes(data))
+    items = data.get("candidates")
+    if isinstance(items, list):
+        for index, item in enumerate(items):
+            if not isinstance(item, dict):
+                continue
+            label = f"candidates[{index}]"
+            if "control_observation" not in item:
+                if "control_evidence_ref" in item:
+                    errors.append(f"{label}: control_evidence_ref requires control_observation")
+                continue
+            outcome = item.get("control_observation")
+            evidence = item.get("control_evidence_ref")
+            if not isinstance(evidence, str) or not evidence.strip():
+                errors.append(f"{label}: control_observation requires control_evidence_ref")
+            allowed = ("hypothesis", "killed") if outcome in ("expected-behavior", "false-positive") else ("hypothesis",)
+            if item.get("status") not in allowed:
+                errors.append(f"{label}: control_observation cannot support lifecycle status {item.get('status')}")
     return errors
 
 

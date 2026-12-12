@@ -30,11 +30,12 @@ list with an explicit hypothesis and observed evidence — not a reportable find
 - **One variable at a time.** Change one input between observations so the cause is known.
 - **Differential observation.** Compare two authorized contexts (user A vs user B,
   authenticated vs anonymous) before claiming a boundary.
-- **No exploitation.** Do not create, mutate, upload, execute, or persist anything on the
-  target. Do not guess credentials or reuse found secrets.
+- **P04 is read-only.** Source review and differential observation must not create, mutate,
+  upload, execute, or persist anything on the target. State-changing proof belongs to P06
+  tier 2 (`controlled-state`) or tier 3 (`high-impact`) with explicit authorization and an
+  `isolation_ref` per `zs.rules.poc-discipline`. Do not guess credentials or reuse secrets.
 - **Confabulation is not evidence.** A plausible model explanation stays a hypothesis.
-- **Kill early.** Apply the kill criteria in `zs.rules.hypothesis-discipline` without
-  attachment to a favorite hypothesis.
+- **Do not overclaim.** Apply `zs.rules.hypothesis-discipline`; identical or blocked observations alone do not disprove a hypothesis. Stop on a control block or missing authorization. Load `zs.ref.controls.index` and the relevant control-assurance reference to interpret owner-supplied records; do not seek a way around the protection.
 
 ## 4. Domain playbooks
 

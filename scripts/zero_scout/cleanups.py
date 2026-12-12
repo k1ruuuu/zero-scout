@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .schema_tools import FORBIDDEN_KEYS, load_yaml, summarize_by, validate_collection
+from .schema_tools import FORBIDDEN_KEYS, load_yaml, records, summarize_by, validate_collection
 from .validate import load_yaml_file
 
 VERIFIED = "verified"
@@ -23,7 +23,7 @@ def load_cleanups(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/cleanup-schema.yaml")
+    return load_yaml_file("contracts/cleanup-schema.yaml")
 
 
 def validate_cleanups(data: Any, cleanup_schema: dict | None = None) -> list[str]:
@@ -38,7 +38,7 @@ def validate_cleanups(data: Any, cleanup_schema: dict | None = None) -> list[str
         required_key="cleanup_required",
         forbidden_keys=CLEANUP_FORBIDDEN_KEYS,
     )
-    for index, record in enumerate(data.get("cleanups") or []):
+    for index, record in enumerate(records(data, "cleanups")):
         if not isinstance(record, dict):
             continue
         label = f"cleanups[{index}]"

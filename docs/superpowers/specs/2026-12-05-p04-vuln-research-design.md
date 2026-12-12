@@ -34,7 +34,7 @@ validation.
 | `zs.ref.vuln.mobile` | `references/vuln/MOBILE.md` | Android/iOS class playbook |
 | `zs.ref.vuln.iot` | `references/vuln/IOT.md` | IoT class playbook |
 | `zs.workflow.vuln-research` | `workflows/vuln-research.yaml` | V01-V06 orchestration and gates |
-| `zs.schema.candidate` | `.agents/contracts/candidate-schema.yaml` | Candidate contract |
+| `zs.schema.candidate` | `contracts/candidate-schema.yaml` | Candidate contract |
 | — | `templates/candidate.md` | Candidate presentation shape |
 | — | `integrations/contracts/vuln-probe.yaml` | Future probe tool contract |
 | — | `scripts/zero_scout/candidates.py` | Candidate validator |

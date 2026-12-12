@@ -1,0 +1,32 @@
+schema_version: 1
+frameworks:
+  - id: python
+    version_sensitive: [serializer-defaults, template-autoescape, middleware-order, debug-mode]
+    assurance: [zs.ref.framework.python, zs.ref.vuln.deserialization]
+  - id: django
+    version_sensitive: [csrf-middleware, orm-queryset, template-escaping, settings-debug]
+    assurance: [zs.ref.framework.python, zs.ref.vuln.web]
+  - id: flask
+    version_sensitive: [session-signing, jinja-autoescape, debug-mode, blueprint-routing]
+    assurance: [zs.ref.framework.python, zs.ref.vuln.web]
+  - id: node-express
+    version_sensitive: [body-parser-limits, cors-options, middleware-order, cookie-flags]
+    assurance: [zs.ref.framework.javascript, zs.ref.vuln.api]
+  - id: nextjs
+    version_sensitive: [server-actions, middleware-matcher, image-optimizer, rsc-payload]
+    assurance: [zs.ref.framework.javascript, zs.ref.vuln.web]
+  - id: php-laravel
+    version_sensitive: [query-builder, blade-escaping, middleware-groups, env-exposure]
+    assurance: [zs.ref.framework.php, zs.ref.vuln.web]
+  - id: golang
+    version_sensitive: [template-escaping, command-construction, path-confinement, http-timeouts]
+    assurance: [zs.ref.framework.golang, zs.ref.audit.patterns]
+  - id: java-spring
+    version_sensitive: [serialization-filters, security-filter-chain, binding, actuator-exposure]
+    assurance: [zs.ref.framework.java, zs.ref.vuln.deserialization]
+  - id: dotnet
+    version_sensitive: [binder-serialization, identity-middleware, razor-encoding, framework-version]
+    assurance: [zs.ref.framework.dotnet, zs.ref.vuln.deserialization]
+rules:
+  - "A framework name without a pinned version does not establish which default applies."
+  - "Framework defaults are review leads; the effective configuration is the evidence."

@@ -8,8 +8,11 @@ Authorization: {authorization_ref}
 | Field | Value |
 |---|---|
 | Candidate | {candidate_ref} |
+| Correlation | {correlation_ref} |
 | PoC | {poc_ref} |
 | Status | {status} |
+| PoC tier | {poc_tier} |
+| Isolation | {isolation_ref} |
 | Reproductions | {reproduction_count} |
 | Boundary | {boundary} |
 | Finding | {finding_ref} |

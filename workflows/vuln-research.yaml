@@ -8,8 +8,13 @@ rules:
   - zs.rules.authorization
   - zs.rules.active-safety
   - zs.rules.hypothesis-discipline
+  - zs.rules.adaptive-strategy
 schema: zs.schema.candidate
-optional_input: P05 source-audit leads
+consumes: [zs.schema.surface]
+consumes_required: [zs.schema.surface]
+consumes_any: []
+produces: [zs.schema.candidate]
+correlation: zs.workflow.correlation
 next: P06
 
 steps:
@@ -23,16 +28,18 @@ steps:
 
   - id: V02
     name: CLASS HYPOTHESIS
-    input: eligible surfaces, optional P05 leads
+    input: eligible surfaces
     output: one or more hypotheses with a named boundary per surface
     gate: class is routed from an observed surface; source-only leads stay weak
-    references: [zs.ref.vuln.index, zs.ref.vuln.web, zs.ref.vuln.network, zs.ref.vuln.mobile, zs.ref.vuln.iot]
+    on_fail: reclassify using zs.ref.vuln.index
+    strategy: zs.rules.adaptive-strategy
+    references: [zs.ref.vuln.index, zs.ref.vuln.web, zs.ref.vuln.network, zs.ref.vuln.mobile, zs.ref.vuln.iot, zs.ref.vuln.api, zs.ref.vuln.auth-session, zs.ref.vuln.authz-idor, zs.ref.vuln.business-logic, zs.ref.vuln.cloud, zs.ref.vuln.crypto, zs.ref.vuln.deserialization, zs.ref.vuln.xxe, zs.ref.vuln.nday, zs.ref.vuln.race, zs.ref.vuln.supply-chain, zs.ref.taxonomy.registry, zs.ref.taxonomy.aliases]
 
   - id: V03
     name: PROBE DESIGN
     input: hypotheses
     output: minimal one-variable differential observation plan
-    gate: no state change, no credential guessing, within request budget
+    gate: read-only observation only; controlled-state proof belongs to P06 tier 2; within request budget
     rules: [zs.rules.active-safety]
 
   - id: V04
@@ -40,19 +47,22 @@ steps:
     input: approved observation plan
     output: observed responses from both comparison contexts
     gate: both sides recorded; only one relevant property differs
+    on_fail: classify failure from supplied records; stop on blocks or unwanted interaction; never replay an unchanged attempt
+    strategy: zs.rules.adaptive-strategy
+    references: [zs.ref.controls.index, zs.ref.controls.evidence]
 
   - id: V05
     name: CANDIDATE CLASSIFICATION
     input: observations
     output: candidates labeled hypothesis, observed, or killed
-    gate: kill criteria applied; observed_evidence records facts only
+    gate: independent contradiction required to kill; blocked or unresolved control observations stay hypotheses; observed_evidence records facts only
     rules: [zs.rules.hypothesis-discipline]
     schema: zs.schema.candidate
 
   - id: V06
     name: VALIDATION HANDOFF
     input: observed candidates with a concrete boundary
-    output: candidate list with validation_ref for P06
-    gate: no candidate is presented as a final finding
+    output: candidate list for correlation with P05
+    gate: no candidate is presented as a final finding; no P05 input is consumed here
     schema: zs.schema.candidate
     next: P06

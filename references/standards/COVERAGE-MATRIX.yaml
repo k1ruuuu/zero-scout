@@ -1,0 +1,440 @@
+schema_version: 1
+coverage:
+  - playbook: zs.ref.vuln.web
+    standards: [MITRE-CWE, OWASP-WSTG, OWASP-ASVS, OWASP-CHEATSHEET]
+    depth_target: 4
+  - playbook: zs.ref.vuln.network
+    standards: [MITRE-CWE, OWASP-ASVS, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.mobile
+    standards: [MITRE-CWE, OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.iot
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.api
+    standards: [MITRE-CWE, OWASP-API, OWASP-WSTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.auth-session
+    standards: [MITRE-CWE, OWASP-ASVS, OWASP-CHEATSHEET]
+    depth_target: 4
+  - playbook: zs.ref.vuln.authz-idor
+    standards: [MITRE-CWE, OWASP-ASVS, OWASP-API]
+    depth_target: 4
+  - playbook: zs.ref.vuln.business-logic
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cloud
+    standards: [MITRE-CWE, OWASP-ASVS, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.crypto
+    standards: [MITRE-CWE, OWASP-ASVS, OWASP-CHEATSHEET]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deserialization
+    standards: [MITRE-CWE, OWASP-WSTG, OWASP-CHEATSHEET]
+    depth_target: 4
+  - playbook: zs.ref.vuln.race
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.supply-chain
+    standards: [MITRE-CWE, NIST-SSDF, GHSA]
+    depth_target: 4
+  - playbook: zs.ref.vuln.nday
+    standards: [MITRE-CWE, NVD, GHSA]
+    depth_target: 4
+  - playbook: zs.ref.vuln.xxe
+    standards: [MITRE-CWE, OWASP-WSTG, OWASP-CHEATSHEET]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.web.output-encoding
+    standards: [OWASP-CHEATSHEET, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.web.query-parameterization
+    standards: [OWASP-CHEATSHEET, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.web.csrf
+    standards: [OWASP-CHEATSHEET, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.web.frame-policy
+    standards: [OWASP-CHEATSHEET, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.web.cors
+    standards: [OWASP-CHEATSHEET, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.web.file-upload
+    standards: [OWASP-CHEATSHEET, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.web.csp
+    standards: [OWASP-CHEATSHEET, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.web.browser-cache
+    standards: [OWASP-CHEATSHEET, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.web.error-disclosure
+    standards: [OWASP-CHEATSHEET, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.web.logging-redaction
+    standards: [OWASP-CHEATSHEET, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.api.object-authorization
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.api.authentication
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.api.property-authorization
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.api.resource-budget
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.api.function-authorization
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.api.business-flow
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.api.outbound-request-policy
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.api.configuration
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.api.inventory
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.api.upstream-trust
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.network.segmentation
+    standards: [IETF-RFC, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.network.management-plane
+    standards: [IETF-RFC, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.network.unused-services
+    standards: [IETF-RFC, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.network.tls-policy
+    standards: [IETF-RFC, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.network.dnssec
+    standards: [IETF-RFC, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.network.time-integrity
+    standards: [IETF-RFC, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.network.source-validation
+    standards: [IETF-RFC, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.network.route-policy
+    standards: [IETF-RFC, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.network.network-audit
+    standards: [IETF-RFC, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.network.admin-identity
+    standards: [IETF-RFC, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.iot.device-identity
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.iot.config-authorization
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.iot.interface-access
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.iot.credential-provisioning
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.iot.stored-data
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.iot.communications
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.iot.update-integrity
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.iot.update-lifecycle
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.iot.state-awareness
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.iot.secure-recovery
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.mobile.private-storage
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.mobile.unintended-leakage
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.mobile.local-auth
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.mobile.remote-auth
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.mobile.transport
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.mobile.identity-pinning
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.mobile.ipc
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.mobile.webview
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.mobile.ui-privacy
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.deep.mobile.data-minimization
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1284
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1285
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1286
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1287
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1288
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.129
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.190
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.191
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.681
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.704
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.125
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.787
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.416
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.415
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.476
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.401
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.404
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.772
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.789
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.131
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.307
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.521
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.522
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.640
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.798
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.384
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1463
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1464
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.620
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.294
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.732
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.276
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.250
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.266
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.267
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.270
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.281
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.282
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.283
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.269
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.359
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.312
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.319
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.226
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.212
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.214
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.497
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.528
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.530
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1230
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.327
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.326
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.338
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.329
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.323
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.321
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.324
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.347
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.354
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.916
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.367
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.667
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.833
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.820
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.821
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.460
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.459
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.754
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.755
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.390
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.494
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.829
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1104
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1329
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1357
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1395
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1188
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.489
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.15
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.547
+    standards: [MITRE-CWE]
+    depth_target: 4
+notes:
+  - "All entries target Level 4 under the local playbook standard. Achievement requires independent technical review; it is not derived from file size or unit test counts."
+  - "depth_target is a planning target, not a claim that the playbook has reached that depth."

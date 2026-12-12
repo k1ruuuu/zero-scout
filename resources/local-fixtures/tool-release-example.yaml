@@ -1,0 +1,11 @@
+schema_version: 1
+records:
+  - id: nmap
+    release: "7.95"
+    platform: "linux"
+    architecture: "x86_64"
+    digest: "0000000000000000000000000000000000000000000000000000000000000000"
+    source_ref: "synthetic-owner-record-001"
+    license_ref: "synthetic-license-record-001"
+    reviewed_at: "2026-12-10T00:00:00Z"
+    reviewer: "owner-reviewer"

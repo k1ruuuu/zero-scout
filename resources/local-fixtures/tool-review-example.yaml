@@ -1,0 +1,15 @@
+# Invented example; not a verified release, compatibility record or installation plan.
+schema_version: 1
+records:
+  - id: pandoc
+    release: synthetic-release
+    platform: synthetic-os
+    architecture: synthetic-architecture
+    reviewed_at: "2026-12-10T00:00:00+00:00"
+    source_ref: synthetic-source-record
+    license_ref: synthetic-license-record
+    provenance_ref: synthetic-provenance-record
+    compatibility: unknown
+    dependencies: unknown
+    health: unknown
+    change_review: unknown

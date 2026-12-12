@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .schema_tools import FORBIDDEN_KEYS, load_yaml, summarize_by, validate_collection
+from .schema_tools import FORBIDDEN_KEYS, load_yaml, parse_timestamp, records, summarize_by, validate_collection
 from .validate import load_yaml_file
 
 CLEANED = "cleaned"
@@ -24,14 +23,7 @@ def load_sessions(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/access-session-schema.yaml")
-
-
-def parse_timestamp(value: Any) -> datetime | None:
-    try:
-        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
-    except (ValueError, TypeError):
-        return None
+    return load_yaml_file("contracts/access-session-schema.yaml")
 
 
 def validate_sessions(data: Any, session_schema: dict | None = None) -> list[str]:
@@ -46,7 +38,7 @@ def validate_sessions(data: Any, session_schema: dict | None = None) -> list[str
         required_key="session_required",
         forbidden_keys=SESSION_FORBIDDEN_KEYS,
     )
-    for index, session in enumerate(data.get("sessions") or []):
+    for index, session in enumerate(records(data, "sessions")):
         if not isinstance(session, dict):
             continue
         label = f"sessions[{index}]"

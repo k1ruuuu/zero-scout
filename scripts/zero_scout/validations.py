@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .schema_tools import load_yaml, summarize_by, validate_collection
+from .schema_tools import load_yaml, records, summarize_by, validate_collection
 from .validate import load_yaml_file
 
 GATE_FIELDS = (
@@ -22,7 +22,7 @@ def load_validations(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/validation-schema.yaml")
+    return load_yaml_file("contracts/validation-schema.yaml")
 
 
 def validate_validations(data: Any, validation_schema: dict | None = None) -> list[str]:
@@ -36,13 +36,19 @@ def validate_validations(data: Any, validation_schema: dict | None = None) -> li
         item_key="validations",
         required_key="validation_required",
     )
-    for index, record in enumerate(data.get("validations") or []):
+    for index, record in enumerate(records(data, "validations")):
         if not isinstance(record, dict):
             continue
         label = f"validations[{index}]"
         for gate in GATE_FIELDS:
             if gate in record and not isinstance(record[gate], bool):
                 errors.append(f"{label}: {gate} must be a boolean")
+
+        tier = record.get("poc_tier")
+        if tier == "prohibited":
+            errors.append(f"{label}: poc tier 'prohibited' is never valid")
+        if tier in ("controlled-state", "high-impact") and not record.get("isolation_ref"):
+            errors.append(f"{label}: {tier} PoC requires an isolation_ref")
 
         status = record.get("status")
         if status == "passed":

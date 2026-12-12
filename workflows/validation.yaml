@@ -10,23 +10,28 @@ rules:
   - zs.rules.evidence
   - zs.rules.poc-discipline
 schema: zs.schema.validation
-input: [P04 candidate, P05 source lead]
-next: [P09, P10]
+consumes: [zs.schema.correlation]
+consumes_required: [zs.schema.correlation]
+consumes_any: []
+produces: [zs.schema.finding]
+input: [P04 candidate, P05 source lead, P06 correlation record]
+correlation: zs.workflow.correlation
+next: [P07, P08, P09]
 
 steps:
   - id: X01
     name: CANDIDATE INTAKE
-    input: observed candidate or verified source lead, authorization_ref
+    input: merged or independent correlation record, authorization_ref
     output: eligible validation targets
-    gate: authorization covers the exact PoC technique
+    gate: authorization covers the exact PoC technique; correlation disposition is usable
     on_fail: stop and ask for scope
     rules: [zs.rules.authorization]
 
   - id: X02
     name: MINIMAL POC DESIGN
     input: eligible targets
-    output: one-variable PoC plan with clean preconditions
-    gate: no real user data, no unauthorized state change, no reused secret
+    output: one-variable PoC plan with clean preconditions and a declared tier
+    gate: tier declared; controlled-state and high-impact carry isolation_ref; no real user data or reused secret
     rules: [zs.rules.poc-discipline]
     references: [zs.ref.validation.poc]
 
@@ -34,7 +39,7 @@ steps:
     name: REPRODUCTION
     input: approved PoC plan
     output: two clean-state results with timestamps
-    gate: same preconditions and same result on both runs
+    gate: same preconditions and same result on both runs; tier constraints respected
 
   - id: X04
     name: IMPACT PROOF

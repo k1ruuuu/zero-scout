@@ -6,11 +6,16 @@ phase: P08
 optional: true
 skill: zs.phase.cleanup-verification
 rules:
+  - zs.rules.authorization
   - zs.rules.cleanup-integrity
   - zs.rules.evidence
 schema: zs.schema.cleanup-record
+consumes: [zs.schema.access-session, zs.schema.finding]
+consumes_required: []
+consumes_any: [zs.schema.access-session, zs.schema.finding]
+produces: [zs.schema.cleanup-record]
 input: P07 access session or no continued access
-next: [P09, P10]
+next: P09
 
 steps:
   - id: C01

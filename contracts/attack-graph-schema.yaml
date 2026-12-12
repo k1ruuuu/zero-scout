@@ -1,0 +1,14 @@
+id: zs.schema.attack-graph
+name: attack-graph-schema
+version: 0.1.0
+node_required:
+  - id
+  - type
+  - source_collection
+edge_required:
+  - from
+  - to
+  - kind
+rules:
+  - "Nodes and edges are derived from registered records only."
+  - "A graph does not imply reachability or authorization."

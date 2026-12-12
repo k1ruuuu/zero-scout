@@ -1,0 +1,198 @@
+schema_version: 1
+registry:
+  - id: CL-AUTHZ-OBJECT
+    label: Object-level authorization failure
+    aliases: [IDOR, BOLA, insecure-direct-object-reference, broken-object-level-authorization]
+    cwe: [CWE-639, CWE-862]
+    playbook: zs.ref.vuln.authz-idor
+    boundary: authorization
+  - id: CL-AUTHZ-FUNCTION
+    label: Function-level authorization failure
+    aliases: [broken-access-control, missing-authorization, privileged-action-exposure]
+    cwe: [CWE-862, CWE-863]
+    playbook: zs.ref.vuln.authz-idor
+    boundary: authorization
+  - id: CL-AUTH-SESSION
+    label: Authentication or session lifecycle failure
+    aliases: [session-fixation, missing-invalidation, mfa-bypass]
+    cwe: [CWE-384, CWE-613, CWE-287]
+    playbook: zs.ref.vuln.auth-session
+    boundary: authentication
+  - id: CL-SSRF
+    label: Server-side request forgery
+    aliases: [ssrf, server-side-url-fetch]
+    cwe: [CWE-918]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-XSS
+    label: Cross-site scripting
+    aliases: [xss, reflected-xss, stored-xss, dom-xss]
+    cwe: [CWE-79]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-CSRF
+    label: Cross-site request forgery
+    aliases: [csrf, xsrf]
+    cwe: [CWE-352]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-DESERIALIZATION
+    label: Unsafe deserialization
+    aliases: [unsafe-deserialization, object-injection]
+    cwe: [CWE-502]
+    playbook: zs.ref.vuln.deserialization
+    boundary: integrity
+  - id: CL-XXE
+    label: XML external entity processing
+    aliases: [xxe, xml-external-entity]
+    cwe: [CWE-611]
+    playbook: zs.ref.vuln.xxe
+    boundary: tenant
+  - id: CL-RACE
+    label: Race condition or TOCTOU
+    aliases: [race-condition, toctou, double-spend]
+    cwe: [CWE-362, CWE-367]
+    playbook: zs.ref.vuln.race
+    boundary: integrity
+  - id: CL-BUSINESS
+    label: Business logic abuse
+    aliases: [business-logic, price-tampering, workflow-bypass]
+    cwe: [CWE-840]
+    playbook: zs.ref.vuln.business-logic
+    boundary: money
+  - id: CL-API
+    label: API security failure
+    aliases: [api-authorization, schema-validation-bypass, websocket-authz]
+    cwe: [CWE-862, CWE-20]
+    playbook: zs.ref.vuln.api
+    boundary: authorization
+  - id: CL-CLOUD
+    label: Cloud or infrastructure misconfiguration
+    aliases: [public-bucket, imds-exposure, orchestration-exposure]
+    cwe: [CWE-732, CWE-668]
+    playbook: zs.ref.vuln.cloud
+    boundary: tenant
+  - id: CL-CRYPTO
+    label: Cryptographic implementation failure
+    aliases: [weak-signature, nonce-reuse, key-management]
+    cwe: [CWE-327, CWE-330, CWE-347]
+    playbook: zs.ref.vuln.crypto
+    boundary: authentication
+  - id: CL-SUPPLY
+    label: Supply chain integrity failure
+    aliases: [dependency-confusion, typosquat, unpinned-build]
+    cwe: [CWE-829, CWE-494]
+    playbook: zs.ref.vuln.supply-chain
+    boundary: integrity
+  - id: CL-NDAY
+    label: Known or unpublished vulnerability status
+    aliases: [n-day, zero-day, cve, advisory]
+    cwe: []
+    playbook: zs.ref.vuln.nday
+    boundary: cross-cutting
+  - id: CL-SQL
+    label: SQL query construction failure
+    aliases: [sql-injection, sqli]
+    cwe: [CWE-89]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-NOSQL
+    label: NoSQL query construction failure
+    aliases: [nosql-injection]
+    cwe: [CWE-943]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-CMD
+    label: OS command interpretation failure
+    aliases: [command-injection, os-command-injection]
+    cwe: [CWE-78]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-SSTI
+    label: Server-side template interpretation failure
+    aliases: [ssti, server-side-template-injection]
+    cwe: [CWE-1336]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-HTTP-PARSING
+    label: HTTP request interpretation inconsistency
+    aliases: [http-request-parsing, http-request-smuggling]
+    cwe: [CWE-444]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-PROTOTYPE
+    label: Prototype pollution
+    aliases: [prototype-pollution]
+    cwe: [CWE-1321]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-PATH
+    label: Path confinement failure
+    aliases: [path-traversal, directory-traversal]
+    cwe: [CWE-22]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-UPLOAD
+    label: Unrestricted file upload
+    aliases: [file-upload, unrestricted-file-upload]
+    cwe: [CWE-434]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-CORS
+    label: Cross-origin policy failure
+    aliases: [cors, cors-misconfiguration]
+    cwe: [CWE-942]
+    playbook: zs.ref.vuln.web
+    boundary: confidentiality
+  - id: CL-HOST
+    label: Host trust policy failure
+    aliases: [host-header-handling, host-header]
+    cwe: []
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-CACHE
+    label: Cache isolation failure
+    aliases: [cache-isolation]
+    cwe: [CWE-524]
+    playbook: zs.ref.vuln.web
+    boundary: confidentiality
+  - id: CL-REDIRECT
+    label: Untrusted redirect destination
+    aliases: [open-redirect]
+    cwe: [CWE-601]
+    playbook: zs.ref.vuln.web
+    boundary: integrity
+  - id: CL-CONFIG
+    label: Security configuration failure
+    aliases: [configuration, framework-configuration]
+    cwe: []
+    playbook: zs.ref.vuln.web
+    boundary: cross-cutting
+  - id: CL-MOBILE
+    label: Mobile platform control failure
+    aliases: [mobile-platform, insecure-local-storage, exported-component]
+    cwe: []
+    playbook: zs.ref.vuln.mobile
+    boundary: cross-cutting
+  - id: CL-IOT
+    label: Device control failure
+    aliases: [iot-control, firmware-integrity]
+    cwe: []
+    playbook: zs.ref.vuln.iot
+    boundary: cross-cutting
+  - id: CL-NETWORK
+    label: Network service control failure
+    aliases: [network-configuration, exposed-service]
+    cwe: []
+    playbook: zs.ref.vuln.network
+    boundary: cross-cutting
+  - id: CL-UNCLASSIFIED
+    label: Unclassified review observation
+    aliases: []
+    cwe: []
+    playbook: zs.ref.vuln.index
+    boundary: cross-cutting
+notes:
+  - "Aliases are routing hints, not identities: CWE-862 and CWE-863 can share a label while differing in root cause."
+  - "CL-NDAY is a publication status, not a vulnerability class; use it with a concrete class from this registry."
+  - "Broad classes are review categories, not automatic CWE assignments. CL-UNCLASSIFIED is a placeholder for hypothesis or killed records only."

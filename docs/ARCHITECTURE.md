@@ -5,9 +5,9 @@ method for authorized security research. The agent keeps its own model, tools, a
 
 ## Layers
 
-1. **Universal entry** — `AGENTS.md` and `.agents/AGENTS.md` define discovery and activation.
-2. **Registry** — `.agents/manifest.yaml` holds every canonical ID, path, adapter, contract,
-   and the 11-phase graph.
+1. **Universal entry** — `skills/zero-scout/SKILL.md` is the entry point.
+2. **Registry** — `manifest.yaml` maps canonical IDs to paths and registers the 11 phases.
+   The phase graph is stored in `workflows/phase-graph.yaml`.
 3. **Canonical capability** — `skills/zero-scout/SKILL.md`, its rule files, and available
    phase skills are the only source of methodology.
 4. **Orchestration** — `workflows/` describes step order, inputs, outputs, and gates.
@@ -18,35 +18,40 @@ method for authorized security research. The agent keeps its own model, tools, a
 ## Data flow
 
 ```
-Agent -> universal entry -> manifest -> zs.core -> rules/references -> finding -> report
+Agent -> zs.core -> manifest -> rules/references -> finding -> report
                                   |
                                   +-> P02 recon -> asset inventory
                                   +-> P03 enumeration -> surface map
-                                  +-> P04 research -> candidates -> P06 validation
-                                  +-> P05 source audit -> source leads -> P04/P06
-                                  +-> P06 validation -> finding -> P09/P10
+                                  +-> P04 research -> candidates ------+
+                                  +-> P05 source audit -> source leads -+-> correlation -> P06
+                                  +-> P06 validation -> finding -> P09 -> P10
                                   +-> P07 optional access governance -> P08 cleanup -> P09
                                   +-> P09 bug bounty triage -> P10 report generation
 ```
 
-At no point does an adapter rewrite methodology. See [BOUNDARIES.md](BOUNDARIES.md).
+See [BOUNDARIES.md](BOUNDARIES.md) for ownership of each layer.
 
 ## Language allocation
 
 | Language | Role | Where |
 |---|---|---|
-| Markdown / YAML | Intelligence (methodology, rules, workflows) | `skills/`, `.agents/`, `workflows/`, `references/`, `templates/`, `docs/` |
+| Markdown / YAML | Methodology, registry, contracts and workflows | `skills/`, `manifest.yaml`, `contracts/`, `workflows/`, `references/`, `templates/`, `docs/` |
 | Python | Shared schema validator, phase-specific checks | `scripts/` |
 | Bash | Convenience automation | `scripts/checks.sh` |
-| TypeScript | Agent integration placeholders | `.opencode/` |
-| Go | Future high-performance scanners | reserved |
-| TOML / JSON | Native agent config | `.codex/`, `.opencode/` |
+| TypeScript | Tool integration contracts | `integrations/` |
+| JSON | Tool catalog | `tools/` |
 
 ## Phase graph
 
-All 11 phases are implemented: P01-P06 and P09-P11 are available, and P07-P08 are
-implemented as optional governance layers. See `workflows/phase-graph.yaml` and
-`docs/COMPATIBILITY.md`.
+The manifest and phase graph declare 11 phases. `built` and `available` refer to
+repository definitions; they do not establish runtime support. `core-loop.yaml` is a
+separate description and does not execute the graph. Workflow declarations include
+required/alternative input and output schema IDs. P04 remains a required prerequisite
+for P06; P05 is optional and its transition explicitly retains the P04 prerequisite.
+P06 and P08 route through P09 before P10. The dispatcher is planning-only; the workflow runner also performs read-only local
+evidence review. Textual conditions are not runtime-verified and no external graph recipe is executed. P11 describes host integration. P07 records access governance
+and P08 records cleanup evidence. See [COMPATIBILITY.md](COMPATIBILITY.md) and
+[ONLINE-REVIEW.md](ONLINE-REVIEW.md).
 
 ## Integrity model
 
@@ -56,12 +61,12 @@ rather than copied. `python3 -m zero_scout validate` checks:
 - every registered path exists and IDs are unique,
 - canonical frontmatter IDs match the registry,
 - the core skill satisfies its contract,
-- adapters contain no duplicated canonical text and stay under their line limit,
 - registered schema templates cover their declared fields,
-- all 11 phases are declared once.
+- graph and manifest declare the same phases, dependencies are acyclic, and declared
+  phase destinations, rule and schema IDs resolve. Authorization rule presence is a
+  static check, not proof of enforcement by a host.
 
 ## Design decision
 
 Security knowledge changes often; agent hosting mechanisms change separately. Keeping them
-in separate layers means a methodology fix is a one-file change and an adapter update never
-alters research behavior.
+in separate layers means a methodology fix can be made in one canonical file.

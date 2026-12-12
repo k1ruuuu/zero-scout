@@ -1,0 +1,35 @@
+schema_version: 1
+providers:
+  - id: aws
+    identity_model: IAM users, roles, policies and resource-based policies
+    hierarchy: organization, account, resource
+    assurance: [zs.ref.vuln.cloud, zs.ref.controls.platform]
+    version_note: service defaults and policy evaluation differ by service and API version
+  - id: azure
+    identity_model: Entra ID principals, role assignments and managed identities
+    hierarchy: tenant, subscription, resource group, resource
+    assurance: [zs.ref.vuln.cloud, zs.ref.controls.platform]
+    version_note: role assignment scope and conditional access require tenant-specific review
+  - id: gcp
+    identity_model: IAM principals, service accounts and organization policies
+    hierarchy: organization, folder, project, resource
+    assurance: [zs.ref.vuln.cloud, zs.ref.controls.platform]
+    version_note: inherited bindings and service account impersonation need explicit mapping
+  - id: kubernetes
+    identity_model: service accounts, RBAC roles and admission control
+    hierarchy: cluster, namespace, resource
+    assurance: [zs.ref.platform.containers, zs.ref.controls.platform]
+    version_note: API server version and admission plugins change effective enforcement
+  - id: android
+    identity_model: app sandbox, UID permissions and exported components
+    hierarchy: device, user, app
+    assurance: [zs.ref.vuln.mobile, zs.ref.platform.android]
+    version_note: platform SDK level changes default restrictions
+  - id: ios
+    identity_model: app sandbox, entitlements and Keychain access groups
+    hierarchy: device, app, keychain group
+    assurance: [zs.ref.vuln.mobile, zs.ref.platform.ios]
+    version_note: iOS version and entitlement combination changes allowed access
+rules:
+  - "Provider identity names are review hints, not verified target configuration."
+  - "Record the exact provider version and policy source in evidence before drawing impact conclusions."

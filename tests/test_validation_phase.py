@@ -159,7 +159,7 @@ def test_poc_rule_is_registered():
     assert "zs.rules.poc-discipline" in registered_ids(data)
     text = read_text("skills/zero-scout/rules/POC-DISCIPLINE.md")
     assert "Reproduce twice" in text or "two successful reproductions" in text
-    assert "Not allowed" in text
+    assert "Tier 4 — never permitted" in text
 
 
 @pytest.mark.parametrize(

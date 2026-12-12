@@ -30,7 +30,7 @@ testing whether a vulnerability exists.
 | `zs.ref.enum.surface-map` | `references/enumeration/SURFACE-MAP.md` | Surface classes and required fields |
 | `zs.ref.enum.rate-limits` | `references/enumeration/RATE-LIMITS.md` | Request budget and stop thresholds |
 | `zs.workflow.enumeration` | `workflows/enumeration.yaml` | E01-E06 orchestration and gates |
-| `zs.schema.surface` | `.agents/contracts/surface-schema.yaml` | Surface map contract |
+| `zs.schema.surface` | `contracts/surface-schema.yaml` | Surface map contract |
 | — | `templates/surface-map.md` | Surface map presentation shape |
 | — | `integrations/contracts/enumeration-tool.yaml` | Future tool adapter contract |
 | — | `scripts/zero_scout/schema_tools.py` | Shared collection validator |

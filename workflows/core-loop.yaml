@@ -2,15 +2,23 @@ id: zs.workflow.core-loop
 name: zero-scout-core-loop
 version: 0.1.0
 canonical_source: true
+phase: P01
+role: entrypoint
+source_of_truth: zs.graph.phases
 rules:
   - zs.rules.authorization
   - zs.rules.validation
   - zs.rules.evidence
 schema: zs.schema.finding
+consumes: []
+consumes_required: []
+consumes_any: []
+produces: []
 
 steps:
   - id: S01
     name: INTAKE
+    phase: P01
     input: target, program page or rules of engagement
     output: scope-document-reference
     gate: written authorization exists
@@ -18,6 +26,7 @@ steps:
 
   - id: S02
     name: SCOPE
+    phase: P02
     input: scope document
     output: in-scope asset list with owner confidence
     gate: every tested asset maps to the scope
@@ -25,6 +34,7 @@ steps:
 
   - id: S03
     name: RECON
+    phase: P02
     input: in-scope asset list
     output: prioritized asset inventory
     gate: only passive/public sources while authorization is partial
@@ -32,33 +42,55 @@ steps:
 
   - id: S04
     name: ENUMERATE
+    phase: P03
     input: asset inventory
     output: testable surface map
     gate: rate limits respected; no destructive probes
 
   - id: S05
     name: RESEARCH
+    phase: P04
     input: surface map
-    output: candidate hypotheses with observed behavior
+    output: behavioral candidates with observed boundary
     gate: hypotheses are labeled, never reported as facts
 
   - id: S06
     name: AUDIT
-    input: candidate hypotheses, source or config when available
-    output: confirmed or killed hypotheses
+    phase: P05
+    input: authorized repository at a pinned commit
+    output: source leads with reachability
     gate: source-based claims tied to a concrete file location
 
   - id: S07
     name: VALIDATE
-    input: confirmed hypothesis
+    phase: P06
+    input: merged or independent correlation record
     output: finding with confidence label
     gate: seven of seven validation questions answered yes
     on_fail: kill or park as speculative
     rules: [zs.rules.validation, zs.rules.evidence]
 
   - id: S08
+    name: POST-VALIDATION ROUTE
+    phase: P07
+    optional_phase: P08
+    input: validated finding, optional post-validation authorization
+    output: optional access session or direct reporting route
+    gate: P07 requires separate authorization; P08 is required when an authorized state change needs cleanup, including changes during P06; proceed to P09 only after required cleanup is verified
+    next: [P07, P08, P09]
+
+  - id: S09
+    name: SUBMISSION READINESS
+    phase: P09
+    input: validated finding, program scope snapshot
+    output: ready submission record
+    gate: submission gate passed; no auto-submit
+    next: P10
+
+  - id: S10
     name: REPORT
-    input: confirmed finding
+    phase: P10
+    input: validated finding and redacted evidence bundle, submission decision when applicable
     output: report and redacted evidence bundle
     gate: schema and template fields complete
     schema: zs.schema.finding

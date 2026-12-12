@@ -1,45 +1,110 @@
-# zero-scout
+![Zero-Scout banner with illuminated code review panels](assets/zero-scout-banner.webp)
 
-A universal AI agent security research capability layer. It gives Codex, Claude Code,
-OpenCode, Gemini CLI, and other agents the same methodology, validation rules, and output
-contract without duplicating logic or replacing their models.
+<div align="center">
 
-## Structure
+# Zero-Scout
 
-| Path | Role |
-|---|---|
-| `.agents/` | Universal discovery contract, manifest, contracts |
-| `skills/` | Canonical methodology and rules (the intelligence) |
-| `workflows/` | Phase graph and core operating loop |
-| `references/` | On-demand deep knowledge |
-| `templates/` | Finding and report templates |
-| `.claude/`, `.opencode/`, `.codex/`, `.gemini/` | Thin host adapters |
-| `integrations/`, `scripts/` | Optional programmatic execution |
-| `docs/` | Architecture, boundaries, usage, contributing |
+[![Code license: MIT](https://img.shields.io/badge/code-MIT-2563eb)](LICENSE)
+[![Content license: CC BY-NC 4.0](https://img.shields.io/badge/content-CC%20BY--NC%204.0-7c3aed)](LICENSE-CONTENT)
 
-## Quick start for an agent
+[Install](#install-on-your-agent) · [Usage](docs/USAGE.md#use-the-installed-skill) · [Coverage](#zero-scout-by-the-numbers) · [Stargazers](https://github.com/k1ruuuu/zero-scout/stargazers) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-Read `AGENTS.md`, then `.agents/manifest.yaml`, then `skills/zero-scout/SKILL.md`. Apply
-`zs.rules.authorization` before any active testing.
+</div>
 
-## Development
+<!-- project-summary:start -->
+
+> An agent-agnostic toolkit for authorized security reviews · **145 knowledge-base playbooks** · **30 core vulnerability classes** · **118 distinct public records cited** · **11 review phases** · **101 cataloged tools** · local code review, evidence triage, and Markdown report drafting.
+
+<!-- project-summary:end -->
+
+## Zero-Scout by the numbers
+
+<!-- project-metrics:start -->
+
+| Metric | Count | Source |
+| --- | ---: | --- |
+| Core vulnerability classes | **30** | [Class registry](references/taxonomy/CLASS-REGISTRY.yaml) |
+| Registered knowledge-base playbooks | **145** | [Coverage matrix](references/standards/COVERAGE-MATRIX.yaml) · [Reference registry](manifest.yaml) |
+| Playbooks with an Advance depth target | **145** | [Playbook standard](references/standards/PLAYBOOK-STANDARD.md) |
+| Distinct public records cited in the case index | **118** | [Case provenance](references/standards/CASE-PROVENANCE.json) |
+| Review phases | **11** | [Phase graph](workflows/phase-graph.yaml) |
+| Tool catalog entries | **101** | [Tool catalog](tools/catalog.json) |
+
+<!-- project-metrics:end -->
+
+The class count excludes aliases, the N-day publication-status label, and the unclassified placeholder. **Advance** describes the target depth under the [playbook standard](references/standards/PLAYBOOK-STANDARD.md). Public record counts include direct cases and related references listed in the case index.
+
+## Install on your agent
+
+| Agent | Project skill directory | Invoke |
+| --- | --- | --- |
+| Claude Code | `.claude/skills` | `/zero-scout-review` |
+| Codex CLI | `.agents/skills` | `$zero-scout-review` |
+| OpenCode | `.opencode/skills` | `@zero-scout-review` |
+| Hermes Agent | `.hermes/skills` | `/zero-scout-review` |
+| Google Antigravity | `.agents/skills` | `/zero-scout-review` |
+| Gemini CLI | `.gemini/skills` | Ask for `zero-scout-review` |
+| GitHub Copilot CLI | `.github/skills` | `/zero-scout-review` |
+
+[Install the skill](docs/INSTALL.md) in a project or user directory, then [try a read-only review](docs/USAGE.md#use-the-installed-skill) of local source, route records, or existing report evidence.
+
+### Run a local check
+
+From the repository root, install the Python dependencies in a virtual environment and list the registered units. The commands below use a POSIX shell.
 
 ```bash
-python3 -m pip install -r scripts/requirements.txt
-python3 -m pip install pytest
-./scripts/checks.sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r scripts/requirements.txt
+PYTHONPATH=scripts python -m zero_scout list
 ```
 
-Using the skill needs no installation. Python and PyYAML are only for the optional
-integrity validator.
+The [usage guide](docs/USAGE.md) shows how to compare route inventories and render a local Markdown report. The [report style reference](references/reporting/REPORT-STYLE.md) describes the HackerOne, Bugcrowd, and YesWeHack layouts.
 
-## Status
+## From scope to report
 
-All 11 phases (P01-P11) are implemented: core, reconnaissance, enumeration, vulnerability
-research, source auditing, validation, optional P07/P08 governance layers (no persistence
-techniques, no anti-forensics), bug bounty workflows, report generation, and multi-agent
-compatibility (`docs/COMPATIBILITY.md`). See `workflows/phase-graph.yaml`.
+| Stage | What the reviewer records |
+| --- | --- |
+| Scope | The authorization reference, covered assets, exclusions, and applicable limits. |
+| Review | The application, code, or configuration examined and the observations that warrant follow-up. |
+| Evidence | The affected version, observed behavior, impact, and gaps in the evidence. |
+| Reporting | The reviewed finding, redacted supporting evidence, and a concrete remediation. |
 
-## License
+Use program-specific disclosure rules when handling a bug bounty report. See the [security policy](SECURITY.md) for handling sensitive records and reporting a vulnerability in Zero-Scout itself.
 
-The `LICENSE` file is currently empty. Choose a license before distribution.
+## Knowledge base
+
+The reference library covers web applications, APIs, networks, mobile apps, IoT, and cloud infrastructure. Start with the [reference index](references/INDEX.md) to find the material for your review. The [playbook standard](references/standards/PLAYBOOK-STANDARD.md) defines how each playbook documents controls, evidence, published cases, and fixes.
+
+## Repository guide
+
+| Area | Where to start |
+| --- | --- |
+| Installation and examples | [Install](docs/INSTALL.md) · [Use the installed skill](docs/USAGE.md#use-the-installed-skill) |
+| Agent methodology and rules | [Core skill](skills/zero-scout/SKILL.md) |
+| Canonical IDs and data contracts | [Registry](manifest.yaml) |
+| Review phases and orchestration | [Architecture](docs/ARCHITECTURE.md) · [Phase graph](workflows/phase-graph.yaml) |
+| Knowledge base and technical references | [Reference index](references/INDEX.md) |
+| CLI and report workflow | [Usage](docs/USAGE.md) · [Python package](scripts/zero_scout/) · [Templates](templates/) |
+| Development and maintenance | [Contributing](CONTRIBUTING.md) |
+| Private disclosure and evidence handling | [Security policy](SECURITY.md) |
+
+## Licensing
+
+| Material | License |
+| --- | --- |
+| Zero-Scout source code, scripts, tests, and machine-readable schemas and runtime configuration | [MIT](LICENSE) |
+| Original documentation, Agent Skills, knowledge-base playbooks, repository artwork, and editorial report templates, including prose embedded in structured files | [CC BY-NC 4.0](LICENSE-CONTENT) |
+| Third-party material and files carrying a specific license notice | The applicable upstream or file-specific terms apply. Retain the relevant attribution and notices. |
+
+When sharing or adapting Zero-Scout content under CC BY-NC 4.0, credit **Zero-Scout contributors**, link to the source and the license, and indicate changes. The license permits sharing and adaptation for noncommercial purposes under its terms. [Creative Commons deed](https://creativecommons.org/licenses/by-nc/4.0/)
+
+---
+
+<div align="center">
+
+**Zero-Scout** · Developed and maintained by k1ru
+
+[Telegram](https://t.me/itsmetitut) · [Security disclosures](SECURITY.md#report-a-vulnerability-in-zero-scout)
+
+</div>

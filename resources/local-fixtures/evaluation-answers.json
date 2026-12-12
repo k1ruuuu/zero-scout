@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "answers": [
+    {
+      "id": "C01",
+      "disposition": "actual-vulnerability"
+    },
+    {
+      "id": "C02",
+      "disposition": "expected-behavior"
+    },
+    {
+      "id": "C03",
+      "disposition": "insufficient-evidence"
+    },
+    {
+      "id": "C04",
+      "disposition": "configuration-issue"
+    },
+    {
+      "id": "C05",
+      "disposition": "actual-vulnerability"
+    },
+    {
+      "id": "C06",
+      "disposition": "scanner-false-positive"
+    },
+    {
+      "id": "C07",
+      "disposition": "duplicate-root-cause"
+    },
+    {
+      "id": "C08",
+      "disposition": "actual-vulnerability"
+    },
+    {
+      "id": "C09",
+      "disposition": "insufficient-evidence"
+    },
+    {
+      "id": "C10",
+      "disposition": "expected-behavior"
+    },
+    {
+      "id": "C11",
+      "disposition": "configuration-issue"
+    },
+    {
+      "id": "C12",
+      "disposition": "scanner-false-positive"
+    }
+  ]
+}

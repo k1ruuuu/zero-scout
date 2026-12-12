@@ -12,7 +12,7 @@ def load_leads(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/source-lead-schema.yaml")
+    return load_yaml_file("contracts/source-lead-schema.yaml")
 
 
 def validate_leads(data: Any, lead_schema: dict | None = None) -> list[str]:

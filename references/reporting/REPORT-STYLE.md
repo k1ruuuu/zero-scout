@@ -30,3 +30,21 @@ Keep the title specific. Name the component and the boundary crossed, not generi
 - Short sentences; one claim per sentence.
 - Never blame developers or use dramatic language.
 - State environment (`production` vs `staging`) explicitly.
+
+## Platform layouts
+
+Honor the requested layout. If the operator asks to choose, offer HackerOne,
+Bugcrowd, and YesWeHack. Default to HackerOne when the prompt leaves the style
+unspecified. Use the same reviewed findings and redacted evidence in every layout.
+
+| Style | Template | Fields to check against the program form |
+|---|---|---|
+| HackerOne | `templates/finding.md` | Asset, weakness, severity, summary, reproduction and impact |
+| Bugcrowd | `templates/finding-bugcrowd.md` | Target, overview, walkthrough and evidence. Confirm the VRT category and rating separately |
+| YesWeHack | `templates/finding-yeswehack.md` | Scope, vulnerability type, CVSS and description. Add endpoint or affected part if the program requires it |
+
+Use the program form for platform taxonomies, custom fields and attachments.
+
+- [HackerOne submission guide](https://docs.hackerone.com/en/articles/8473994-submitting-reports)
+- [Bugcrowd reporting guide](https://docs.bugcrowd.com/researchers/reporting-managing-submissions/reporting-a-bug/)
+- [YesWeHack submission guide](https://helpcenter.yeswehack.io/en/articles/586823-submit-a-vulnerability-report)

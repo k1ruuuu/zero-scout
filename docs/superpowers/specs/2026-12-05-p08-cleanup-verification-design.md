@@ -36,7 +36,7 @@ Any contribution adding concealment techniques violates this spec and must be re
 | `zs.rules.cleanup-integrity` | `skills/zero-scout/rules/CLEANUP-INTEGRITY.md` | Allowed vs prohibited actions |
 | `zs.ref.cleanup.verification` | `references/cleanup/CLEANUP-VERIFICATION.md` | Verification and sign-off |
 | `zs.workflow.cleanup` | `workflows/cleanup.yaml` | C01-C05 orchestration |
-| `zs.schema.cleanup-record` | `.agents/contracts/cleanup-schema.yaml` | Record contract |
+| `zs.schema.cleanup-record` | `contracts/cleanup-schema.yaml` | Record contract |
 | — | `templates/cleanup-record.md` | Record presentation shape |
 | — | `integrations/contracts/cleanup-tool.yaml` | Future tool adapter contract |
 | — | `scripts/zero_scout/cleanups.py` | Record validator |

@@ -18,12 +18,15 @@ It may not:
 
 ## Registry
 
-`tools.yaml` lists reserved tool slots with `planned` status. Do not describe a planned
-slot as available.
+`tools.yaml` lists reserved tool slots with `contract-only` status. All ten slots are definitions; none represents a connected tool.
+
+The separate `tools/catalog.json` lists third-party tool descriptions. The online inventory
+reports PATH presence only. It does not connect any of these contract slots. See
+[Tool Engine foundation](../docs/TOOL-ENGINE.md).
 
 ## Language allocation
 
 - Python: future programmatic adapters.
-- TypeScript: host-side glue (see `.opencode/zero-scout.ts`).
+- TypeScript: shared tool integration contracts.
 - Go: reserved for future high-performance, concurrent scanners and standalone binaries.
   No Go source exists in this iteration.

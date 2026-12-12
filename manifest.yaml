@@ -1,0 +1,649 @@
+schema_version: 1
+id: zero-scout
+name: Zero-Scout
+version: 0.1.0
+description: Universal AI agent security research capability layer.
+language: en
+
+canonical:
+  - id: zs.core
+    kind: skill
+    path: skills/zero-scout/SKILL.md
+  - id: zs.rules.authorization
+    kind: rule
+    path: skills/zero-scout/rules/AUTHORIZATION.md
+  - id: zs.rules.validation
+    kind: rule
+    path: skills/zero-scout/rules/VALIDATION.md
+  - id: zs.rules.evidence
+    kind: rule
+    path: skills/zero-scout/rules/EVIDENCE.md
+  - id: zs.rules.scope-triage
+    kind: rule
+    path: skills/zero-scout/rules/SCOPE-TRIAGE.md
+  - id: zs.phase.recon
+    kind: phase
+    path: skills/zero-scout/phases/P02-reconnaissance.md
+  - id: zs.rules.active-safety
+    kind: rule
+    path: skills/zero-scout/rules/ACTIVE-SAFETY.md
+  - id: zs.phase.enumeration
+    kind: phase
+    path: skills/zero-scout/phases/P03-enumeration.md
+  - id: zs.rules.hypothesis-discipline
+    kind: rule
+    path: skills/zero-scout/rules/HYPOTHESIS-DISCIPLINE.md
+  - id: zs.phase.vuln-research
+    kind: phase
+    path: skills/zero-scout/phases/P04-vuln-research.md
+  - id: zs.rules.source-evidence
+    kind: rule
+    path: skills/zero-scout/rules/SOURCE-EVIDENCE.md
+  - id: zs.phase.source-audit
+    kind: phase
+    path: skills/zero-scout/phases/P05-source-audit.md
+  - id: zs.rules.poc-discipline
+    kind: rule
+    path: skills/zero-scout/rules/POC-DISCIPLINE.md
+  - id: zs.phase.exploit-validation
+    kind: phase
+    path: skills/zero-scout/phases/P06-exploit-validation.md
+  - id: zs.rules.candidate-correlation
+    kind: rule
+    path: skills/zero-scout/rules/CANDIDATE-CORRELATION.md
+  - id: zs.rules.finding-dedup
+    kind: rule
+    path: skills/zero-scout/rules/FINDING-DEDUP.md
+  - id: zs.rules.adaptive-strategy
+    kind: rule
+    path: skills/zero-scout/rules/ADAPTIVE-STRATEGY.md
+  - id: zs.rules.post-exploitation-scope
+    kind: rule
+    path: skills/zero-scout/rules/POST-EXPLOITATION-SCOPE.md
+  - id: zs.phase.maintaining-access
+    kind: phase
+    path: skills/zero-scout/phases/P07-maintaining-access.md
+  - id: zs.rules.cleanup-integrity
+    kind: rule
+    path: skills/zero-scout/rules/CLEANUP-INTEGRITY.md
+  - id: zs.phase.cleanup-verification
+    kind: phase
+    path: skills/zero-scout/phases/P08-cleanup-verification.md
+  - id: zs.rules.submission-gate
+    kind: rule
+    path: skills/zero-scout/rules/SUBMISSION-GATE.md
+  - id: zs.phase.bug-bounty
+    kind: phase
+    path: skills/zero-scout/phases/P09-bug-bounty.md
+  - id: zs.rules.report-quality
+    kind: rule
+    path: skills/zero-scout/rules/REPORT-QUALITY.md
+  - id: zs.phase.reporting
+    kind: phase
+    path: skills/zero-scout/phases/P10-report-generation.md
+
+workflows:
+  - id: zs.workflow.core-loop
+    path: workflows/core-loop.yaml
+  - id: zs.graph.phases
+    path: workflows/phase-graph.yaml
+  - id: zs.workflow.recon
+    path: workflows/recon.yaml
+  - id: zs.workflow.enumeration
+    path: workflows/enumeration.yaml
+  - id: zs.workflow.vuln-research
+    path: workflows/vuln-research.yaml
+  - id: zs.workflow.source-audit
+    path: workflows/source-audit.yaml
+  - id: zs.workflow.validation
+    path: workflows/validation.yaml
+  - id: zs.workflow.maintaining-access
+    path: workflows/maintaining-access.yaml
+  - id: zs.workflow.cleanup
+    path: workflows/cleanup.yaml
+  - id: zs.workflow.bounty
+    path: workflows/bounty.yaml
+  - id: zs.workflow.reporting
+    path: workflows/reporting.yaml
+  - id: zs.workflow.dispatch
+    path: workflows/dispatch.yaml
+  - id: zs.workflow.correlation
+    path: workflows/correlation.yaml
+
+references:
+  - id: zs.ref.index
+    path: references/INDEX.md
+  - id: zs.ref.glossary
+    path: references/GLOSSARY.md
+  - id: zs.ref.recon.taxonomy
+    path: references/recon/ASSET-TAXONOMY.md
+  - id: zs.ref.recon.sources
+    path: references/recon/PASSIVE-SOURCES.md
+  - id: zs.ref.enum.surface-map
+    path: references/enumeration/SURFACE-MAP.md
+  - id: zs.ref.enum.rate-limits
+    path: references/enumeration/RATE-LIMITS.md
+  - id: zs.ref.vuln.index
+    path: references/vuln/CLASS-INDEX.md
+  - id: zs.ref.vuln.web
+    path: references/vuln/WEB.md
+  - id: zs.ref.vuln.network
+    path: references/vuln/NETWORK.md
+  - id: zs.ref.vuln.mobile
+    path: references/vuln/MOBILE.md
+  - id: zs.ref.vuln.iot
+    path: references/vuln/IOT.md
+  - id: zs.ref.vuln.nday
+    path: references/research/NDAY-ZERODAY.md
+  - id: zs.ref.vuln.auth-session
+    path: references/vuln/AUTH-SESSION.md
+  - id: zs.ref.vuln.authz-idor
+    path: references/vuln/AUTHZ-IDOR.md
+  - id: zs.ref.vuln.business-logic
+    path: references/vuln/BUSINESS-LOGIC.md
+  - id: zs.ref.vuln.api
+    path: references/vuln/API-SECURITY.md
+  - id: zs.ref.vuln.cloud
+    path: references/vuln/CLOUD-INFRA.md
+  - id: zs.ref.vuln.race
+    path: references/vuln/RACE-CONDITIONS.md
+  - id: zs.ref.vuln.crypto
+    path: references/vuln/CRYPTOGRAPHY.md
+  - id: zs.ref.vuln.deserialization
+    path: references/vuln/DESERIALIZATION.md
+  - id: zs.ref.vuln.xxe
+    path: references/vuln/XXE.md
+  - id: zs.ref.vuln.supply-chain
+    path: references/vuln/SUPPLY-CHAIN.md
+  - id: zs.ref.vuln.deep.web.output-encoding
+    path: references/vuln/deep/web/OUTPUT-ENCODING.md
+  - id: zs.ref.vuln.deep.web.query-parameterization
+    path: references/vuln/deep/web/QUERY-PARAMETERIZATION.md
+  - id: zs.ref.vuln.deep.web.csrf
+    path: references/vuln/deep/web/CSRF.md
+  - id: zs.ref.vuln.deep.web.frame-policy
+    path: references/vuln/deep/web/FRAME-POLICY.md
+  - id: zs.ref.vuln.deep.web.cors
+    path: references/vuln/deep/web/CORS.md
+  - id: zs.ref.vuln.deep.web.file-upload
+    path: references/vuln/deep/web/FILE-UPLOAD.md
+  - id: zs.ref.vuln.deep.web.csp
+    path: references/vuln/deep/web/CSP.md
+  - id: zs.ref.vuln.deep.web.browser-cache
+    path: references/vuln/deep/web/BROWSER-CACHE.md
+  - id: zs.ref.vuln.deep.web.error-disclosure
+    path: references/vuln/deep/web/ERROR-DISCLOSURE.md
+  - id: zs.ref.vuln.deep.web.logging-redaction
+    path: references/vuln/deep/web/LOGGING-REDACTION.md
+  - id: zs.ref.vuln.deep.api.object-authorization
+    path: references/vuln/deep/api/OBJECT-AUTHORIZATION.md
+  - id: zs.ref.vuln.deep.api.authentication
+    path: references/vuln/deep/api/AUTHENTICATION.md
+  - id: zs.ref.vuln.deep.api.property-authorization
+    path: references/vuln/deep/api/PROPERTY-AUTHORIZATION.md
+  - id: zs.ref.vuln.deep.api.resource-budget
+    path: references/vuln/deep/api/RESOURCE-BUDGET.md
+  - id: zs.ref.vuln.deep.api.function-authorization
+    path: references/vuln/deep/api/FUNCTION-AUTHORIZATION.md
+  - id: zs.ref.vuln.deep.api.business-flow
+    path: references/vuln/deep/api/BUSINESS-FLOW.md
+  - id: zs.ref.vuln.deep.api.outbound-request-policy
+    path: references/vuln/deep/api/OUTBOUND-REQUEST-POLICY.md
+  - id: zs.ref.vuln.deep.api.configuration
+    path: references/vuln/deep/api/CONFIGURATION.md
+  - id: zs.ref.vuln.deep.api.inventory
+    path: references/vuln/deep/api/INVENTORY.md
+  - id: zs.ref.vuln.deep.api.upstream-trust
+    path: references/vuln/deep/api/UPSTREAM-TRUST.md
+  - id: zs.ref.vuln.deep.network.segmentation
+    path: references/vuln/deep/network/SEGMENTATION.md
+  - id: zs.ref.vuln.deep.network.management-plane
+    path: references/vuln/deep/network/MANAGEMENT-PLANE.md
+  - id: zs.ref.vuln.deep.network.unused-services
+    path: references/vuln/deep/network/UNUSED-SERVICES.md
+  - id: zs.ref.vuln.deep.network.tls-policy
+    path: references/vuln/deep/network/TLS-POLICY.md
+  - id: zs.ref.vuln.deep.network.dnssec
+    path: references/vuln/deep/network/DNSSEC.md
+  - id: zs.ref.vuln.deep.network.time-integrity
+    path: references/vuln/deep/network/TIME-INTEGRITY.md
+  - id: zs.ref.vuln.deep.network.source-validation
+    path: references/vuln/deep/network/SOURCE-VALIDATION.md
+  - id: zs.ref.vuln.deep.network.route-policy
+    path: references/vuln/deep/network/ROUTE-POLICY.md
+  - id: zs.ref.vuln.deep.network.network-audit
+    path: references/vuln/deep/network/NETWORK-AUDIT.md
+  - id: zs.ref.vuln.deep.network.admin-identity
+    path: references/vuln/deep/network/ADMIN-IDENTITY.md
+  - id: zs.ref.vuln.deep.iot.device-identity
+    path: references/vuln/deep/iot/DEVICE-IDENTITY.md
+  - id: zs.ref.vuln.deep.iot.config-authorization
+    path: references/vuln/deep/iot/CONFIG-AUTHORIZATION.md
+  - id: zs.ref.vuln.deep.iot.interface-access
+    path: references/vuln/deep/iot/INTERFACE-ACCESS.md
+  - id: zs.ref.vuln.deep.iot.credential-provisioning
+    path: references/vuln/deep/iot/CREDENTIAL-PROVISIONING.md
+  - id: zs.ref.vuln.deep.iot.stored-data
+    path: references/vuln/deep/iot/STORED-DATA.md
+  - id: zs.ref.vuln.deep.iot.communications
+    path: references/vuln/deep/iot/COMMUNICATIONS.md
+  - id: zs.ref.vuln.deep.iot.update-integrity
+    path: references/vuln/deep/iot/UPDATE-INTEGRITY.md
+  - id: zs.ref.vuln.deep.iot.update-lifecycle
+    path: references/vuln/deep/iot/UPDATE-LIFECYCLE.md
+  - id: zs.ref.vuln.deep.iot.state-awareness
+    path: references/vuln/deep/iot/STATE-AWARENESS.md
+  - id: zs.ref.vuln.deep.iot.secure-recovery
+    path: references/vuln/deep/iot/SECURE-RECOVERY.md
+  - id: zs.ref.vuln.deep.mobile.private-storage
+    path: references/vuln/deep/mobile/PRIVATE-STORAGE.md
+  - id: zs.ref.vuln.deep.mobile.unintended-leakage
+    path: references/vuln/deep/mobile/UNINTENDED-LEAKAGE.md
+  - id: zs.ref.vuln.deep.mobile.local-auth
+    path: references/vuln/deep/mobile/LOCAL-AUTH.md
+  - id: zs.ref.vuln.deep.mobile.remote-auth
+    path: references/vuln/deep/mobile/REMOTE-AUTH.md
+  - id: zs.ref.vuln.deep.mobile.transport
+    path: references/vuln/deep/mobile/TRANSPORT.md
+  - id: zs.ref.vuln.deep.mobile.identity-pinning
+    path: references/vuln/deep/mobile/IDENTITY-PINNING.md
+  - id: zs.ref.vuln.deep.mobile.ipc
+    path: references/vuln/deep/mobile/IPC.md
+  - id: zs.ref.vuln.deep.mobile.webview
+    path: references/vuln/deep/mobile/WEBVIEW.md
+  - id: zs.ref.vuln.deep.mobile.ui-privacy
+    path: references/vuln/deep/mobile/UI-PRIVACY.md
+  - id: zs.ref.vuln.deep.mobile.data-minimization
+    path: references/vuln/deep/mobile/DATA-MINIMIZATION.md
+  - id: zs.ref.vuln.cwe.1284
+    path: references/vuln/cwe/input-numeric/CWE-1284.md
+  - id: zs.ref.vuln.cwe.1285
+    path: references/vuln/cwe/input-numeric/CWE-1285.md
+  - id: zs.ref.vuln.cwe.1286
+    path: references/vuln/cwe/input-numeric/CWE-1286.md
+  - id: zs.ref.vuln.cwe.1287
+    path: references/vuln/cwe/input-numeric/CWE-1287.md
+  - id: zs.ref.vuln.cwe.1288
+    path: references/vuln/cwe/input-numeric/CWE-1288.md
+  - id: zs.ref.vuln.cwe.129
+    path: references/vuln/cwe/input-numeric/CWE-129.md
+  - id: zs.ref.vuln.cwe.190
+    path: references/vuln/cwe/input-numeric/CWE-190.md
+  - id: zs.ref.vuln.cwe.191
+    path: references/vuln/cwe/input-numeric/CWE-191.md
+  - id: zs.ref.vuln.cwe.681
+    path: references/vuln/cwe/input-numeric/CWE-681.md
+  - id: zs.ref.vuln.cwe.704
+    path: references/vuln/cwe/input-numeric/CWE-704.md
+  - id: zs.ref.vuln.cwe.125
+    path: references/vuln/cwe/memory-resource/CWE-125.md
+  - id: zs.ref.vuln.cwe.787
+    path: references/vuln/cwe/memory-resource/CWE-787.md
+  - id: zs.ref.vuln.cwe.416
+    path: references/vuln/cwe/memory-resource/CWE-416.md
+  - id: zs.ref.vuln.cwe.415
+    path: references/vuln/cwe/memory-resource/CWE-415.md
+  - id: zs.ref.vuln.cwe.476
+    path: references/vuln/cwe/memory-resource/CWE-476.md
+  - id: zs.ref.vuln.cwe.401
+    path: references/vuln/cwe/memory-resource/CWE-401.md
+  - id: zs.ref.vuln.cwe.404
+    path: references/vuln/cwe/memory-resource/CWE-404.md
+  - id: zs.ref.vuln.cwe.772
+    path: references/vuln/cwe/memory-resource/CWE-772.md
+  - id: zs.ref.vuln.cwe.789
+    path: references/vuln/cwe/memory-resource/CWE-789.md
+  - id: zs.ref.vuln.cwe.131
+    path: references/vuln/cwe/memory-resource/CWE-131.md
+  - id: zs.ref.vuln.cwe.307
+    path: references/vuln/cwe/authentication-session/CWE-307.md
+  - id: zs.ref.vuln.cwe.521
+    path: references/vuln/cwe/authentication-session/CWE-521.md
+  - id: zs.ref.vuln.cwe.522
+    path: references/vuln/cwe/authentication-session/CWE-522.md
+  - id: zs.ref.vuln.cwe.640
+    path: references/vuln/cwe/authentication-session/CWE-640.md
+  - id: zs.ref.vuln.cwe.798
+    path: references/vuln/cwe/authentication-session/CWE-798.md
+  - id: zs.ref.vuln.cwe.384
+    path: references/vuln/cwe/authentication-session/CWE-384.md
+  - id: zs.ref.vuln.cwe.1463
+    path: references/vuln/cwe/authentication-session/CWE-1463.md
+  - id: zs.ref.vuln.cwe.1464
+    path: references/vuln/cwe/authentication-session/CWE-1464.md
+  - id: zs.ref.vuln.cwe.620
+    path: references/vuln/cwe/authentication-session/CWE-620.md
+  - id: zs.ref.vuln.cwe.294
+    path: references/vuln/cwe/authentication-session/CWE-294.md
+  - id: zs.ref.vuln.cwe.732
+    path: references/vuln/cwe/authorization-access/CWE-732.md
+  - id: zs.ref.vuln.cwe.276
+    path: references/vuln/cwe/authorization-access/CWE-276.md
+  - id: zs.ref.vuln.cwe.250
+    path: references/vuln/cwe/authorization-access/CWE-250.md
+  - id: zs.ref.vuln.cwe.266
+    path: references/vuln/cwe/authorization-access/CWE-266.md
+  - id: zs.ref.vuln.cwe.267
+    path: references/vuln/cwe/authorization-access/CWE-267.md
+  - id: zs.ref.vuln.cwe.270
+    path: references/vuln/cwe/authorization-access/CWE-270.md
+  - id: zs.ref.vuln.cwe.281
+    path: references/vuln/cwe/authorization-access/CWE-281.md
+  - id: zs.ref.vuln.cwe.282
+    path: references/vuln/cwe/authorization-access/CWE-282.md
+  - id: zs.ref.vuln.cwe.283
+    path: references/vuln/cwe/authorization-access/CWE-283.md
+  - id: zs.ref.vuln.cwe.269
+    path: references/vuln/cwe/authorization-access/CWE-269.md
+  - id: zs.ref.vuln.cwe.359
+    path: references/vuln/cwe/data-privacy/CWE-359.md
+  - id: zs.ref.vuln.cwe.312
+    path: references/vuln/cwe/data-privacy/CWE-312.md
+  - id: zs.ref.vuln.cwe.319
+    path: references/vuln/cwe/data-privacy/CWE-319.md
+  - id: zs.ref.vuln.cwe.226
+    path: references/vuln/cwe/data-privacy/CWE-226.md
+  - id: zs.ref.vuln.cwe.212
+    path: references/vuln/cwe/data-privacy/CWE-212.md
+  - id: zs.ref.vuln.cwe.214
+    path: references/vuln/cwe/data-privacy/CWE-214.md
+  - id: zs.ref.vuln.cwe.497
+    path: references/vuln/cwe/data-privacy/CWE-497.md
+  - id: zs.ref.vuln.cwe.528
+    path: references/vuln/cwe/data-privacy/CWE-528.md
+  - id: zs.ref.vuln.cwe.530
+    path: references/vuln/cwe/data-privacy/CWE-530.md
+  - id: zs.ref.vuln.cwe.1230
+    path: references/vuln/cwe/data-privacy/CWE-1230.md
+  - id: zs.ref.vuln.cwe.327
+    path: references/vuln/cwe/crypto-trust/CWE-327.md
+  - id: zs.ref.vuln.cwe.326
+    path: references/vuln/cwe/crypto-trust/CWE-326.md
+  - id: zs.ref.vuln.cwe.338
+    path: references/vuln/cwe/crypto-trust/CWE-338.md
+  - id: zs.ref.vuln.cwe.329
+    path: references/vuln/cwe/crypto-trust/CWE-329.md
+  - id: zs.ref.vuln.cwe.323
+    path: references/vuln/cwe/crypto-trust/CWE-323.md
+  - id: zs.ref.vuln.cwe.321
+    path: references/vuln/cwe/crypto-trust/CWE-321.md
+  - id: zs.ref.vuln.cwe.324
+    path: references/vuln/cwe/crypto-trust/CWE-324.md
+  - id: zs.ref.vuln.cwe.347
+    path: references/vuln/cwe/crypto-trust/CWE-347.md
+  - id: zs.ref.vuln.cwe.354
+    path: references/vuln/cwe/crypto-trust/CWE-354.md
+  - id: zs.ref.vuln.cwe.916
+    path: references/vuln/cwe/crypto-trust/CWE-916.md
+  - id: zs.ref.vuln.cwe.367
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-367.md
+  - id: zs.ref.vuln.cwe.667
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-667.md
+  - id: zs.ref.vuln.cwe.833
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-833.md
+  - id: zs.ref.vuln.cwe.820
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-820.md
+  - id: zs.ref.vuln.cwe.821
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-821.md
+  - id: zs.ref.vuln.cwe.460
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-460.md
+  - id: zs.ref.vuln.cwe.459
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-459.md
+  - id: zs.ref.vuln.cwe.754
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-754.md
+  - id: zs.ref.vuln.cwe.755
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-755.md
+  - id: zs.ref.vuln.cwe.390
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-390.md
+  - id: zs.ref.vuln.cwe.494
+    path: references/vuln/cwe/supply-config/CWE-494.md
+  - id: zs.ref.vuln.cwe.829
+    path: references/vuln/cwe/supply-config/CWE-829.md
+  - id: zs.ref.vuln.cwe.1104
+    path: references/vuln/cwe/supply-config/CWE-1104.md
+  - id: zs.ref.vuln.cwe.1329
+    path: references/vuln/cwe/supply-config/CWE-1329.md
+  - id: zs.ref.vuln.cwe.1357
+    path: references/vuln/cwe/supply-config/CWE-1357.md
+  - id: zs.ref.vuln.cwe.1395
+    path: references/vuln/cwe/supply-config/CWE-1395.md
+  - id: zs.ref.vuln.cwe.1188
+    path: references/vuln/cwe/supply-config/CWE-1188.md
+  - id: zs.ref.vuln.cwe.489
+    path: references/vuln/cwe/supply-config/CWE-489.md
+  - id: zs.ref.vuln.cwe.15
+    path: references/vuln/cwe/supply-config/CWE-15.md
+  - id: zs.ref.vuln.cwe.547
+    path: references/vuln/cwe/supply-config/CWE-547.md
+  - id: zs.ref.audit.reachability
+    path: references/audit/REACHABILITY.md
+  - id: zs.ref.audit.patterns
+    path: references/audit/PATTERNS.md
+  - id: zs.ref.validation.poc
+    path: references/validation/POC-DESIGN.md
+  - id: zs.ref.validation.impact
+    path: references/validation/IMPACT-PROOF.md
+  - id: zs.ref.postex.governance
+    path: references/postex/ACCESS-GOVERNANCE.md
+  - id: zs.ref.cleanup.verification
+    path: references/cleanup/CLEANUP-VERIFICATION.md
+  - id: zs.ref.bounty.triage
+    path: references/bounty/PROGRAM-TRIAGE.md
+  - id: zs.ref.bounty.duplicate
+    path: references/bounty/DUPLICATE-CHECK.md
+  - id: zs.ref.bounty.checklist
+    path: references/bounty/SUBMISSION-CHECKLIST.md
+  - id: zs.ref.reporting.style
+    path: references/reporting/REPORT-STYLE.md
+  - id: zs.ref.reporting.severity
+    path: references/reporting/SEVERITY-ARGUMENTS.md
+  - id: zs.ref.correlation.method
+    path: references/correlation/CORRELATION.md
+  - id: zs.ref.graph.attack-surface
+    path: references/graph/ATTACK-SURFACE-GRAPH.md
+  - id: zs.ref.research.adaptive
+    path: references/research/ADAPTIVE-STRATEGY.md
+  - id: zs.ref.taxonomy.registry
+    path: references/taxonomy/CLASS-REGISTRY.yaml
+  - id: zs.ref.taxonomy.aliases
+    path: references/taxonomy/CLASS-ALIASES.yaml
+  - id: zs.ref.taxonomy.cwe
+    path: references/taxonomy/CWE-MAPPING.yaml
+  - id: zs.ref.taxonomy.providers
+    path: references/taxonomy/PROVIDER-MAPPING.yaml
+  - id: zs.ref.taxonomy.frameworks
+    path: references/taxonomy/FRAMEWORK-VERSIONS.yaml
+  - id: zs.ref.foundaries.boundaries
+    path: references/foundations/SECURITY-BOUNDARIES.md
+  - id: zs.ref.foundations.trust
+    path: references/foundations/TRUST-MODEL.md
+  - id: zs.ref.foundations.threat-model
+    path: references/foundations/THREAT-MODELING.md
+  - id: zs.ref.foundations.invariants
+    path: references/foundations/SECURITY-INVARIANTS.md
+  - id: zs.ref.foundations.evidence
+    path: references/foundations/EVIDENCE-QUALITY.md
+  - id: zs.ref.standards.sources
+    path: references/standards/SOURCES.yaml
+  - id: zs.ref.standards.coverage
+    path: references/standards/COVERAGE-MATRIX.yaml
+  - id: zs.ref.standards.playbook
+    path: references/standards/PLAYBOOK-STANDARD.md
+  - id: zs.ref.research.advisory
+    path: references/research/ADVISORY-ANALYSIS.md
+  - id: zs.ref.platforms.root
+    path: references/platforms/README.md
+  - id: zs.ref.platform.android
+    path: references/platforms/android/README.md
+  - id: zs.ref.platform.ios
+    path: references/platforms/ios/README.md
+  - id: zs.ref.platform.containers
+    path: references/platforms/containers/README.md
+  - id: zs.ref.platform.cloud
+    path: references/platforms/cloud/README.md
+  - id: zs.ref.frameworks.root
+    path: references/frameworks/README.md
+  - id: zs.ref.framework.python
+    path: references/frameworks/python/README.md
+  - id: zs.ref.framework.javascript
+    path: references/frameworks/javascript/README.md
+  - id: zs.ref.framework.php
+    path: references/frameworks/php/README.md
+  - id: zs.ref.framework.golang
+    path: references/frameworks/golang/README.md
+  - id: zs.ref.framework.java
+    path: references/frameworks/java/README.md
+  - id: zs.ref.framework.dotnet
+    path: references/frameworks/dotnet/README.md
+  - id: zs.ref.remediation.root
+    path: references/remediation/README.md
+  - id: zs.ref.case-studies.root
+    path: references/case-studies/README.md
+  - id: zs.ref.controls.index
+    path: references/security-controls/README.md
+  - id: zs.ref.controls.waf
+    path: references/security-controls/WAF-ARCHITECTURE.md
+  - id: zs.ref.controls.interpretation
+    path: references/security-controls/PARSER-AND-INPUT-CONTROLS.md
+  - id: zs.ref.controls.evidence
+    path: references/security-controls/CONTROL-EVIDENCE.md
+  - id: zs.ref.controls.platform
+    path: references/security-controls/PLATFORM-PROTECTIONS.md
+  - id: zs.ref.controls.lifecycle
+    path: references/security-controls/LIFECYCLE-INTEGRITY.md
+  - id: zs.ref.controls.cases
+    path: references/security-controls/SYNTHETIC-CASES.md
+  - id: zs.ref.tooling.review
+    path: references/tooling/README.md
+
+  - id: zs.ref.case-studies.evaluation
+    path: references/case-studies/EVALUATION.md
+
+contracts:
+  - id: zs.contract.skill
+    path: contracts/skill-contract.yaml
+  - id: zs.contract.version
+    path: contracts/version-contract.yaml
+  - id: zs.schema.finding
+    path: contracts/finding-schema.yaml
+    template: templates/finding.md
+  - id: zs.schema.asset
+    path: contracts/asset-schema.yaml
+    template: templates/asset-inventory.md
+    template_fields: [generated_at, scope_reference, id, type, value, source, scope_status, owner_confidence, discovered_at, notes, parent, tags]
+  - id: zs.schema.surface
+    path: contracts/surface-schema.yaml
+    template: templates/surface-map.md
+    template_fields: [generated_at, inventory_ref, authorization_ref, id, asset_id, type, value, source, auth_required, discovered_at, method, notes, tags, parent_id]
+  - id: zs.schema.candidate
+    path: contracts/candidate-schema.yaml
+    template: templates/candidate.md
+    template_fields: [generated_at, surface_ref, authorization_ref, id, surface_id, class, domain, hypothesis, boundary, status, confidence, observed_evidence, next_action, notes, validation_ref, control_observation, control_evidence_ref]
+  - id: zs.schema.source-lead
+    path: contracts/source-lead-schema.yaml
+    template: templates/source-lead.md
+    template_fields: [generated_at, repo_ref, commit, authorization_ref, id, path, line, language, pattern_class, entry_point, call_path, reachability, status, evidence_ref, next_action, notes, symbol, validation_ref]
+  - id: zs.schema.validation
+    path: contracts/validation-schema.yaml
+    template: templates/validation-record.md
+    template_fields: [generated_at, authorization_ref, id, candidate_ref, correlation_ref, poc_ref, status, poc_tier, isolation_ref, gate_scope, gate_reproducibility, gate_boundary, gate_impact, gate_attacker_position, gate_assumptions, gate_evidence, reproduction_count, impact_statement, boundary, finding_ref, notes, next_action]
+  - id: zs.schema.access-session
+    path: contracts/access-session-schema.yaml
+    template: templates/access-session.md
+    template_fields: [generated_at, authorization_ref, id, target_ref, objective, started_at, expires_at, status, cleanup_owner, cleanup_ref, approver_ref, notes]
+  - id: zs.schema.cleanup-record
+    path: contracts/cleanup-schema.yaml
+    template: templates/cleanup-record.md
+    template_fields: [generated_at, authorization_ref, id, session_ref, cleanup_owner, verification_method, status, completed_at, verification_ref, artifacts_removed, notes, next_action]
+  - id: zs.schema.attack-graph
+    path: contracts/attack-graph-schema.yaml
+  - id: zs.schema.dedup
+    path: contracts/dedup-schema.yaml
+    template: templates/dedup-inventory.md
+    template_fields: [generated_at, authorization_ref, id, component, endpoint, root_cause, class, evidence_digests, notes]
+  - id: zs.schema.correlation
+    path: contracts/correlation-schema.yaml
+    template: templates/correlation-record.md
+    template_fields: [generated_at, authorization_ref, id, candidate_ref, lead_ref, root_cause, disposition, status, next_action, notes, merged_candidate_ref, validation_ref]
+  - id: zs.schema.submission
+    path: contracts/submission-schema.yaml
+    template: templates/submission.md
+    template_fields: [generated_at, authorization_ref, id, finding_ref, program, scope_ref, duplicate_check_ref, status, severity_claim, severity_argument_ref, evidence_ref, submitted_ref, notes, next_action]
+
+phases:
+  - id: P01
+    name: Core Skill Architecture
+    status: active
+    skill: zs.core
+    workflow: zs.workflow.core-loop
+  - id: P02
+    name: Reconnaissance Engine
+    status: available
+    skill: zs.phase.recon
+    workflow: zs.workflow.recon
+  - id: P03
+    name: Scanning and Enumeration Engine
+    status: available
+    skill: zs.phase.enumeration
+    workflow: zs.workflow.enumeration
+  - id: P04
+    name: Vulnerability Research
+    status: available
+    skill: zs.phase.vuln-research
+    workflow: zs.workflow.vuln-research
+    correlation: zs.workflow.correlation
+  - id: P05
+    name: Source Code Auditing
+    status: available
+    skill: zs.phase.source-audit
+    workflow: zs.workflow.source-audit
+    correlation: zs.workflow.correlation
+  - id: P06
+    name: Exploit Validation
+    status: available
+    skill: zs.phase.exploit-validation
+    workflow: zs.workflow.validation
+    correlation: zs.workflow.correlation
+    depends_on: [P04]
+    optional_depends_on: [P05]
+  - id: P07
+    name: Post-Validation Access Governance
+    status: optional-available
+    skill: zs.phase.maintaining-access
+    workflow: zs.workflow.maintaining-access
+  - id: P08
+    name: Cleanup and Evidence Integrity
+    status: optional-available
+    skill: zs.phase.cleanup-verification
+    workflow: zs.workflow.cleanup
+    depends_on: [P06]
+    optional_depends_on: [P07]
+    trigger: authorized-state-change
+  - id: P09
+    name: Bug Bounty Workflows
+    status: available
+    skill: zs.phase.bug-bounty
+    workflow: zs.workflow.bounty
+  - id: P10
+    name: Report Generation
+    status: available
+    skill: zs.phase.reporting
+    workflow: zs.workflow.reporting
+  - id: P11
+    name: Multi-Agent Compatibility
+    status: available
+    layer: integration
+    entry: docs/COMPATIBILITY.md
+
+compatibility:
+  required: none
+  optional_tooling:
+    python: "3.12+"
+    pytest: "for tests only"
+    pyyaml: "for validator only"
+  runtime_languages:
+    primary: python
+    automation: bash
+    integrations: typescript
+    performance: go
+    data: [yaml, toml, json, markdown]

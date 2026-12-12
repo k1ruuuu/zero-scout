@@ -1,22 +1,11 @@
-# Multi-Agent Compatibility
+# Host Compatibility
 
-Zero-Scout keeps all security methodology in `skills/zero-scout/` and exposes it through
-thin host adapters. Every supported agent runs the same rules, workflows, and schemas.
+Use the [installation guide](INSTALL.md) to register the portable local-review skill in your host. It lists the discovery paths and invocation syntax for Claude Code, Codex CLI, OpenCode, Hermes Agent, Google Antigravity, Gemini CLI, and GitHub Copilot CLI. Follow the [first-run example](USAGE.md#use-the-installed-skill) to confirm discovery in the workspace.
 
-## Compatibility matrix
+The [canonical skill](../skills/zero-scout/SKILL.md) and [manifest](../manifest.yaml) document Zero-Scout's broader project methodology. Resolve its companion paths from the checkout root.
 
-| Host | Adapter entry | Mechanism |
-|---|---|---|
-| Universal (`AGENTS.md` hosts) | `AGENTS.md`, `.agents/AGENTS.md` | `agents-md` |
-| Claude Code | `.claude/CLAUDE.md`, `.claude/skills/zero-scout/SKILL.md` | `native-skill` |
-| OpenCode | `.opencode/ADAPTER.md`, `.opencode/adapter.json`, `.opencode/zero-scout.ts` | `config-and-tool` |
-| Codex | `.codex/ADAPTER.md`, `.codex/zero-scout.toml` | `config-toml` |
-| Gemini CLI | `.gemini/GEMINI.md` | `gemini-md` |
-
-## Adding a new adapter
-
-1. Create a thin pointer under `<host>/` referencing `skills/zero-scout/SKILL.md`,
-   `zs.core`, and `zs.rules.authorization`.
-2. Keep Markdown adapters under 80 lines and copy zero canonical rule text.
-3. Register the adapter in `.agents/manifest.yaml` under `adapters:`.
-4. Run `python3 -m zero_scout validate`, `python3 -m zero_scout adapters`, and `pytest`.
+The repository checks verify the canonical skill and registry. The optional host
+smoke tests require an externally configured installation and operator-supplied
+commands. Set `ZS_HOST_LIVE_TESTS=1` and `ZS_HOST_<HOST>_CMD` to check discovery,
+or `ZS_HOST_<HOST>_AUTH_CMD` to check whether the host reports the authorization rule.
+These probes do not establish end-to-end workflow compliance.

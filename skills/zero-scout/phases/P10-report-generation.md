@@ -55,8 +55,10 @@ Do not skip G04. An unredacted token or leftover placeholder fails the phase.
 
 ## 6. Output contract
 
-- Data follows `zs.schema.finding` (`.agents/contracts/finding-schema.yaml`).
-- Markdown output uses `templates/finding.md` or `templates/report.md.j2`.
+- Data follows `zs.schema.finding` (`contracts/finding-schema.yaml`).
+- Use the HackerOne, Bugcrowd, or YesWeHack layout defined in
+  `zs.ref.reporting.style`. Honor the prompt's choice or ask when requested.
+  Default to HackerOne. Use `templates/report.md.j2` for an internal report.
 - Evidence artifacts stay bundled with the finding ID using stable filenames.
 
 ## 7. Stop conditions

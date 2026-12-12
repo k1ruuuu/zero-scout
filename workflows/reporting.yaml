@@ -8,6 +8,10 @@ rules:
   - zs.rules.report-quality
   - zs.rules.evidence
 schema: zs.schema.finding
+consumes: [zs.schema.submission, zs.schema.finding]
+consumes_required: []
+consumes_any: [zs.schema.submission, zs.schema.finding]
+produces: [zs.schema.finding]
 input: [P06 passed validation, optional P09 ready submission]
 
 steps:
@@ -20,8 +24,8 @@ steps:
 
   - id: G02
     name: TEMPLATE DRAFT
-    input: verified input package
-    output: drafted report matching zs.schema.finding and templates/finding.md
+    input: verified input package and optional operator-selected report style
+    output: drafted report matching zs.schema.finding and the selected layout (HackerOne by default)
     gate: all required schema fields populated
     references: [zs.ref.reporting.style]
     schema: zs.schema.finding
