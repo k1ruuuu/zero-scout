@@ -288,12 +288,18 @@ def dispatch(args: argparse.Namespace) -> int:
         print(json.dumps(result, sort_keys=True))
         return 0
     if args.command == "advisory-refresh":
-        print(json.dumps(refresh_advisory(_source(args.path, args.url, load_advisory)), sort_keys=True))
+        result = refresh_advisory(_source(args.path, args.url, load_advisory))
+        result["network_access"] = bool(args.url)
+        print(json.dumps(result, sort_keys=True))
         return 0
     if args.command == "reports-corpus":
-        print(json.dumps(ingest_reports(_source(args.path, args.url, load_reports)), sort_keys=True))
+        result = ingest_reports(_source(args.path, args.url, load_reports))
+        result["network_access"] = bool(args.url)
+        print(json.dumps(result, sort_keys=True))
         return 0
     if args.command == "reports-harvest":
+        if args.execute and args.url:
+            raise ValueError("remote action recipes cannot execute; use a reviewed local plan")
         payload = _source(args.path, args.url, load_reports)
         print(json.dumps(harvest_reports(payload, db=args.permission_db,
                                          execute=args.execute), sort_keys=True))

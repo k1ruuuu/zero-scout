@@ -1,4 +1,4 @@
-name: Offline knowledge integrity
+name: Repository integrity
 
 on:
   push:
@@ -7,7 +7,11 @@ on:
       - fix/zero-scout-knowledge-advanced
       - fix/zero-scout-control-assurance
       - fix/zero-scout-flowlogic
+      - fix/audit-runtime-hardening
       - fix/zste-review-assurance
+  pull_request:
+    branches:
+      - fix/zero-scout-flowlogic
   workflow_dispatch:
 
 permissions:
@@ -29,7 +33,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install offline review dependencies
+      - name: Install review dependencies
         run: python -m pip install -r scripts/requirements.txt pytest
       - name: Run repository checks
         run: bash scripts/checks.sh

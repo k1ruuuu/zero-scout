@@ -14,14 +14,21 @@ def connect(config_path, *, scope: str, permission_db=None, call: str | None = N
     if not metadata["burp_declared"] or metadata["transport_shape"] != "command":
         return result
 
+    # Inspect-only is the default. A grant is required even to start a process.
+    if permission_db is None or not allows(permission_db, "burpsuite", "mcp-call", scope):
+        if call is not None:
+            raise ValueError("permission denied for burpsuite/mcp-call")
+        return result
+
     # The command comes from the local declaration; rebuild the minimal server shape.
     from .local_input import read_local_yaml
 
     raw = read_local_yaml(config_path)
     command = raw.get("server_command")
     if not isinstance(command, list) or not command:
-        for value in (raw.get("mcpServers") or {}).values():
-            if isinstance(value, dict) and isinstance(value.get("command"), list):
+        for name, value in (raw.get("mcpServers") or {}).items():
+            if (name.casefold() in ("burp", "burpsuite", "burp-suite")
+                    and isinstance(value, dict) and isinstance(value.get("command"), list)):
                 command = value["command"]
                 break
     if not isinstance(command, list) or not command:

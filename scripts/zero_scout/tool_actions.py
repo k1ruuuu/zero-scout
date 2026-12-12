@@ -54,6 +54,15 @@ def apply(plan: object, *, db: Path | None = None, execute: bool = False, state:
         raise ValueError("actions must be a bounded nonempty list")
 
     results = []
+    # Reject malformed or unauthorized batches before any subprocess starts.
+    for index, row in enumerate(actions):
+        if not isinstance(row, dict) or not isinstance(row.get("tool_id"), str) or not row["tool_id"].strip() or row.get("action") not in ACTIONS:
+            raise ValueError(f"actions[{index}]: invalid tool_id or action")
+        _commands(row.get("commands"))
+        if row.get("rollback_commands") is not None:
+            _commands(row["rollback_commands"])
+        if execute and (db is None or not allows(db, row["tool_id"], row["action"], scope)):
+            raise ValueError(f"actions[{index}]: permission denied for {row['tool_id']}/{row['action']}")
     for index, row in enumerate(actions):
         label = f"actions[{index}]"
         if not isinstance(row, dict):
@@ -70,21 +79,30 @@ def apply(plan: object, *, db: Path | None = None, execute: bool = False, state:
             raise ValueError(f"{label}: permission denied for {tool_id}/{action}")
         if execute:
             prior = _state(state, tool_id) if action == "rollback" else None
-            fallback = prior.get("commands") if prior else row.get("rollback_commands")
+            fallback = prior.get("rollback_commands") if prior else row.get("rollback_commands")
+            if action == "rollback" and not fallback:
+                raise ValueError("rollback requires explicit rollback_commands")
             run_list = commands if action != "rollback" else (fallback or commands)
             for command in _commands(run_list):
-                completed = subprocess.run(command, capture_output=True, text=True, check=False)
+                try:
+                    completed = subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120, check=False)
+                except subprocess.TimeoutExpired as exc:
+                    raise ValueError(f"{label}: command timed out") from exc
                 entry["exit_codes"].append(completed.returncode)
+                if completed.returncode != 0:
+                    raise ValueError(f"{label}: command failed (exit {completed.returncode}); inspect local state")
             entry["executed"] = True
             if action == "update":
                 _state(state, tool_id, {
                     "schema": 1, "tool_id": tool_id, "from_version": row.get("from_version"),
                     "to_version": row.get("to_version"), "commands": commands,
-                    "rollback_commands": _commands(row.get("rollback_commands", [])) or None,
+                    "rollback_commands": row.get("rollback_commands"),
                     "recorded_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
                 })
-            if prior:
-                _state(state, tool_id, None)
+            if prior and state is not None:
+                document = json.loads(state.read_text(encoding="utf-8"))
+                document["tools"].pop(tool_id, None)
+                state.write_text(json.dumps(document, sort_keys=True), encoding="utf-8")
         results.append(entry)
 
     return {"schema_version": 1, "authorization_ref": scope, "results": results,

@@ -41,3 +41,7 @@ claimed from these checks.
 
 Online MCP declaration review is available for common JSON/TOML/YAML shapes.
 It performs no native configuration mutation, connection or runtime verification.
+
+## Runtime safety notes
+
+Online inputs reject redirects and plaintext HTTP except uncredentialed numeric loopback. Environment proxies are not used. Endpoints remain operator-selected; this is not a network sandbox. Only synthetic, validated evaluation cases may be sent to the configured provider; operators must still remove confidential data. Remote harvest recipes cannot execute. Native Burp metadata inspection does not launch a process without a grant. Action recipes remain trusted local inputs: the permission ledger does not authenticate executable identity or recipe contents. Failed commands stop the batch; rollback requires explicit rollback commands. Workflow execution is not proof of phase-gate satisfaction. Full host/runtime and independent model verification remain outstanding.

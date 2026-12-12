@@ -13,6 +13,14 @@ def load_request(path):
 def execute(request: object, actions: dict, *, db=None, run: bool = False) -> dict:
     plan = build_plan(request)
     steps = []
+    if run:
+        for edge in plan["path"]:
+            key = edge["via"] or edge["to"]
+            recipe = actions.get(key)
+            if not isinstance(recipe, dict):
+                raise ValueError(f"missing recipe for {key}")
+            if recipe.get("authorization_ref") != plan["authorization_ref"]:
+                raise ValueError(f"recipe scope mismatch for {key}")
     for edge in plan["path"]:
         key = edge["via"] or edge["to"]
         recipe = actions.get(key)
