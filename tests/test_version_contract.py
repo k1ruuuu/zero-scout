@@ -10,7 +10,7 @@ def test_all_registered_components_have_supported_versions():
     errors, rows = audit_versions()
     assert errors == []
     assert any(row[0] == "zs.core" for row in rows)
-    assert any(row[0] == "gemini_cli" for row in rows)
+    assert any(row[0] == "zs.schema.finding" for row in rows)
 
 
 def test_unsupported_component_version_is_rejected(monkeypatch):
@@ -32,9 +32,9 @@ def test_unsupported_component_version_is_rejected(monkeypatch):
 
 
 def test_contract_declares_explicit_version_sets():
-    contract = load_yaml_file(".agents/contracts/version-contract.yaml")
+    contract = load_yaml_file("contracts/version-contract.yaml")
     assert contract["schema_version"] == 1
-    for key in ("canonical_versions", "adapter_versions", "workflow_versions", "reference_versions", "contract_versions"):
+    for key in ("canonical_versions", "workflow_versions", "reference_versions", "contract_versions"):
         assert contract["policy"][key]
     assert "zs.contract.version" in {row["id"] for row in load_manifest()["contracts"]}
 

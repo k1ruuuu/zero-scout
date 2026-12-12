@@ -1,5 +1,8 @@
 # Zero-Scout Foundation — Design Spec
 
+Historical design record. For the current layout, see
+[Zero-Scout Architecture](../../ARCHITECTURE.md).
+
 - **Status:** approved (2026-12-05)
 - **Scope:** Iteration 1 — foundation + core skill
 - **Owner:** zero-scout maintainers
@@ -33,8 +36,8 @@ model remains the customer's own model; Zero-Scout supplies capability, not infe
 
 ```
 AI Agent (Codex / Claude Code / OpenCode / Gemini CLI / other)
-    -> .agents/AGENTS.md           universal discovery + activation contract
-    -> .agents/manifest.yaml       canonical registry & phase graph
+    -> manifest.yaml           universal discovery + activation contract
+    -> manifest.yaml       canonical registry & phase graph
     -> skills/zero-scout/SKILL.md  canonical capability layer (the "brain")
     -> skills/zero-scout/rules/*   canonical rules, lazy-loaded
     -> workflows/*.yaml            orchestration (inputs, outputs, gates)
@@ -61,7 +64,7 @@ other place must reference it by ID.
 
 ### 4.2 Canonical IDs
 
-Every reusable unit has a stable ID in `.agents/manifest.yaml`:
+Every reusable unit has a stable ID in `manifest.yaml`:
 
 - `zs.core` — the core skill
 - `zs.rules.authorization`, `zs.rules.validation`, `zs.rules.evidence`

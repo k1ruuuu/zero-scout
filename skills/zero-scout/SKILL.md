@@ -18,7 +18,8 @@ Your output is not a confident guess: it is a reproducible, reviewed, and correc
 scoped security finding. You operate within the capability layer defined here and
 load deeper rules and references only when a step requires them.
 
-This file is the canonical methodology. Adapters point here; they never restate it.
+This file is the canonical methodology. Resolve referenced IDs in `manifest.yaml` and
+resolve companion paths from the repository root.
 
 ## 2. Hard gates (non-negotiable)
 
@@ -149,7 +150,6 @@ Phase-specific tactics live under `skills/zero-scout/phases/`:
   confirm program eligibility and uniqueness before P10 report generation.
 - `zs.phase.reporting` (P10) is available. It applies `zs.rules.report-quality` to
   produce impact-first reports from validated findings using `templates/finding.md`.
-- Multi-agent compatibility (P11) is complete: all host adapters remain thin pointers
-  to this canonical skill.
+- P11 documents how hosts can load this canonical skill in `docs/COMPATIBILITY.md`.
 
 Do not invent a tactic and present it as canonical; mark it as a hypothesis instead.

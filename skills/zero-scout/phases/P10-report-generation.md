@@ -55,7 +55,7 @@ Do not skip G04. An unredacted token or leftover placeholder fails the phase.
 
 ## 6. Output contract
 
-- Data follows `zs.schema.finding` (`.agents/contracts/finding-schema.yaml`).
+- Data follows `zs.schema.finding` (`contracts/finding-schema.yaml`).
 - Use the HackerOne, Bugcrowd, or YesWeHack layout defined in
   `zs.ref.reporting.style`. Honor the prompt's choice or ask when requested.
   Default to HackerOne. Use `templates/report.md.j2` for an internal report.

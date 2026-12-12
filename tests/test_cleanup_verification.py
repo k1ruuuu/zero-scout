@@ -164,7 +164,7 @@ def test_p08_canonical_files_contain_no_anti_forensics(path, marker):
 
 
 def test_cleanup_ref_links_back_to_p07_sessions():
-    session_schema = yaml.safe_load(read_text(".agents/contracts/access-session-schema.yaml"))
+    session_schema = yaml.safe_load(read_text("contracts/access-session-schema.yaml"))
     assert "cleanup_ref" in session_schema["session_optional"]
     phase = read_text("skills/zero-scout/phases/P07-maintaining-access.md")
     assert "cleanup_ref" in phase

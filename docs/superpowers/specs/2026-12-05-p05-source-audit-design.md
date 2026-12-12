@@ -31,7 +31,7 @@ entry point in the pinned revision. P05 answers "what does the code do"; P04/P06
 | `zs.ref.audit.reachability` | `references/audit/REACHABILITY.md` | Entry points, call paths, gating |
 | `zs.ref.audit.patterns` | `references/audit/PATTERNS.md` | Multi-language audit patterns |
 | `zs.workflow.source-audit` | `workflows/source-audit.yaml` | A01-A06 orchestration |
-| `zs.schema.source-lead` | `.agents/contracts/source-lead-schema.yaml` | Lead contract |
+| `zs.schema.source-lead` | `contracts/source-lead-schema.yaml` | Lead contract |
 | — | `templates/source-lead.md` | Lead presentation shape |
 | — | `integrations/contracts/audit-tool.yaml` | Future tool adapter contract |
 | — | `scripts/zero_scout/leads.py` | Lead validator |

@@ -14,7 +14,7 @@ def load_correlations(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/correlation-schema.yaml")
+    return load_yaml_file("contracts/correlation-schema.yaml")
 
 
 def validate_correlations(data: Any, correlation_schema: dict | None = None) -> list[str]:

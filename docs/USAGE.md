@@ -2,9 +2,8 @@
 
 ## For an AI agent
 
-1. Read `AGENTS.md` (or `.agents/AGENTS.md`).
-2. Read `.agents/manifest.yaml`.
-3. Load `zs.core` from `skills/zero-scout/SKILL.md`.
+1. Load `zs.core` from `skills/zero-scout/SKILL.md`.
+2. Use `manifest.yaml` to resolve referenced IDs from the repository root.
 4. Apply `zs.rules.authorization` before active testing.
 5. Follow `workflows/core-loop.yaml`.
 6. Load `zs.phase.recon` and `workflows/recon.yaml` for P02; apply `zs.rules.scope-triage`
@@ -55,7 +54,6 @@ PYTHONPATH=scripts python3 -m pytest -q
 `zs.schema.cleanup-record`; `python3 -m zero_scout submissions submissions.yaml` validates
 against `zs.schema.submission`; `python3 -m zero_scout findings finding.yaml` validates against
 `zs.schema.finding` and `render finding.yaml` produces a HackerOne-style Markdown draft.
-`python3 -m zero_scout adapters` lists and verifies host adapters,
 `python3 -m zero_scout versions` checks component version compatibility,
 `python3 -m zero_scout dedup records.yaml` fingerprints duplicate candidates,
 and `python3 -m zero_scout graph bundle.yaml` builds an attack surface graph.
@@ -99,12 +97,12 @@ registrations and feature-gated endpoints explicitly in the inventory.
 PYTHONPATH=scripts python3 -m zero_scout route-coverage routes.yaml \
   --inventory gateway-routes.yaml \
   --openapi-mount app.example.test /api/v2 openapi.yaml
+```
+
 Repeat `--inventory FILE` for other router exports or review records. Each file
 uses the same envelope as `routes.yaml` and must declare the same `deployment_ref`.
 For OpenAPI files, use the spec for that deployment; the format has no
 Zero-Scout deployment identifier to cross-check.
-
-```
 
 The JSON result shows registered routes without a review (`missing`) and review
 records absent from the registered inventory (`reviewed_only`). The command exits
@@ -140,17 +138,9 @@ PYTHONPATH=scripts python3 -m zero_scout render finding.yaml --ask-style
 The CLI renders a local draft from the supplied finding. Press Enter at the
 prompt to choose HackerOne. Follow any extra field requirements in the program brief.
 
-## Host adapters
+## Host discovery
 
-- Universal: `AGENTS.md` / `.agents/AGENTS.md`.
-- Claude Code: `.claude/CLAUDE.md` + `.claude/skills/zero-scout/SKILL.md`.
-- OpenCode: `.opencode/ADAPTER.md`, `adapter.json`, `zero-scout.ts`.
-- Codex: `.codex/ADAPTER.md` + `zero-scout.toml`.
-- Gemini CLI: `.gemini/GEMINI.md`.
-
-See `docs/COMPATIBILITY.md` for adding new host adapters.
-
-Adapters are pointers. Do not add methodology to them.
+See [host compatibility](COMPATIBILITY.md) for using the canonical skill from a checkout.
 
 ## Safety note
 

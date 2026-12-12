@@ -148,7 +148,7 @@ def test_enumeration_workflow_references_resolve():
 
 
 def test_enumeration_skill_is_canonical_and_agent_neutral():
-    contract = yaml.safe_load(read_text(".agents/contracts/skill-contract.yaml"))
+    contract = yaml.safe_load(read_text("contracts/skill-contract.yaml"))
     text = read_text("skills/zero-scout/phases/P03-enumeration.md")
     assert "id: zs.phase.enumeration" in text
     for name in ("Codex", "Claude", "OpenCode", "Gemini"):

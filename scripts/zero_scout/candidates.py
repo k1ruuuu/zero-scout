@@ -13,7 +13,7 @@ def load_candidates(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/candidate-schema.yaml")
+    return load_yaml_file("contracts/candidate-schema.yaml")
 
 
 def validate_candidates(data: Any, candidate_schema: dict | None = None) -> list[str]:

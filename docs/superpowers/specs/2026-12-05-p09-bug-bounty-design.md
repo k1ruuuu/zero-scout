@@ -30,7 +30,7 @@ preparation; P10 owns report writing.
 | `zs.ref.bounty.duplicate` | `references/bounty/DUPLICATE-CHECK.md` | Duplicate review discipline |
 | `zs.ref.bounty.checklist` | `references/bounty/SUBMISSION-CHECKLIST.md` | Pre-submission verification |
 | `zs.workflow.bounty` | `workflows/bounty.yaml` | B01-B05 orchestration |
-| `zs.schema.submission` | `.agents/contracts/submission-schema.yaml` | Submission contract |
+| `zs.schema.submission` | `contracts/submission-schema.yaml` | Submission contract |
 | — | `templates/submission.md` | Presentation shape |
 | — | `integrations/contracts/submission-tool.yaml` | Future tool adapter contract |
 | — | `scripts/zero_scout/submissions.py` | Submission validator |

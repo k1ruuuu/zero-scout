@@ -23,7 +23,7 @@ def load_cleanups(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/cleanup-schema.yaml")
+    return load_yaml_file("contracts/cleanup-schema.yaml")
 
 
 def validate_cleanups(data: Any, cleanup_schema: dict | None = None) -> list[str]:

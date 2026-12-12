@@ -1,10 +1,6 @@
 from __future__ import annotations
 
-import json
-import os
 import re
-import tomllib
-from pathlib import Path
 
 import yaml
 
@@ -14,14 +10,6 @@ from .phase_metadata import audit_metadata
 from .tool_inventory import load_catalog, validate_catalog
 
 FRONTMATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
-GENERATED_FILES = {
-    "package.json",
-    "package-lock.json",
-    "bun.lock",
-    "pnpm-lock.yaml",
-    "yarn.lock",
-    ".gitignore",
-}
 
 
 def read_text(relative_path: str) -> str:
@@ -37,24 +25,6 @@ def frontmatter(relative_path: str) -> dict | None:
     if not match:
         return None
     return yaml.safe_load(match.group(1)) or {}
-
-
-def adapter_files() -> list[str]:
-    data = load_manifest()
-    files = {item["path"] for _, item in registry_entries(data, ("adapters",)) if item.get("path")}
-    for directory in (".claude", ".opencode", ".codex", ".gemini"):
-        base = ROOT / directory
-        if not base.exists():
-            continue
-        for dirpath, dirnames, filenames in os.walk(base):
-            dirnames[:] = [name for name in dirnames if name != "node_modules"]
-            for filename in filenames:
-                if filename in GENERATED_FILES:
-                    continue
-                path = Path(dirpath) / filename
-                files.add(str(path.relative_to(ROOT)))
-    files.add("AGENTS.md")
-    return sorted(files)
 
 
 def validate() -> list[str]:
@@ -102,43 +72,6 @@ def validate() -> list[str]:
     minimum = contract.get("minimum_level2_headings", 0)
     if headings < minimum:
         errors.append(f"{skill_path}: needs at least {minimum} level-2 headings, found {headings}")
-
-    adapter_contract = load_yaml_file(
-        next(item["path"] for item in data["contracts"] if item["id"] == "zs.contract.adapter")
-    )
-    fragments = adapter_contract.get("forbidden_canonical_fragments") or []
-    max_lines = adapter_contract.get("max_lines")
-    required_pointer = adapter_contract.get("required_pointer")
-    for relative_path in adapter_files():
-        text = read_text(relative_path)
-        for fragment in fragments:
-            if fragment in text:
-                errors.append(f"{relative_path}: duplicates canonical text '{fragment}'")
-        if relative_path.endswith(".md") and max_lines and len(text.splitlines()) > max_lines:
-            errors.append(f"{relative_path}: exceeds adapter limit of {max_lines} lines")
-        if required_pointer and relative_path.endswith((".md", ".json", ".toml", ".ts")):
-            if required_pointer not in text:
-                errors.append(f"{relative_path}: missing pointer '{required_pointer}'")
-        if relative_path.endswith(".json"):
-            try:
-                json.loads(text)
-            except json.JSONDecodeError as exc:
-                errors.append(f"{relative_path}: invalid JSON ({exc})")
-        if relative_path.endswith(".toml"):
-            try:
-                tomllib.loads(text)
-            except tomllib.TOMLDecodeError as exc:
-                errors.append(f"{relative_path}: invalid TOML ({exc})")
-
-    for adapter in data.get("adapters") or []:
-        path = adapter.get("path")
-        if not path or not (ROOT / path).is_file():
-            continue
-        text = read_text(path)
-        if "zs.core" not in text:
-            errors.append(f"{path}: adapter must reference 'zs.core'")
-        if adapter.get("id") != "repository" and "zs.rules.authorization" not in text:
-            errors.append(f"{path}: adapter must reference 'zs.rules.authorization'")
 
     for item in data.get("contracts") or []:
         template_path = item.get("template")

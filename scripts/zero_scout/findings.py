@@ -21,7 +21,7 @@ def load_findings(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/finding-schema.yaml")
+    return load_yaml_file("contracts/finding-schema.yaml")
 
 
 def _wrap(data: dict) -> dict:

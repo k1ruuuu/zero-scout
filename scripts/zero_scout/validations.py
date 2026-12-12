@@ -22,7 +22,7 @@ def load_validations(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/validation-schema.yaml")
+    return load_yaml_file("contracts/validation-schema.yaml")
 
 
 def validate_validations(data: Any, validation_schema: dict | None = None) -> list[str]:

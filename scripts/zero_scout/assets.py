@@ -16,7 +16,7 @@ def load_inventory(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/asset-schema.yaml")
+    return load_yaml_file("contracts/asset-schema.yaml")
 
 
 def validate_inventory(data: Any, asset_schema: dict | None = None) -> list[str]:

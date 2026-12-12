@@ -17,7 +17,7 @@ def load_inventory(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/dedup-schema.yaml")
+    return load_yaml_file("contracts/dedup-schema.yaml")
 
 
 def normalize(value: Any) -> str:

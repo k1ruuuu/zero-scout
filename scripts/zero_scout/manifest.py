@@ -5,9 +5,9 @@ from pathlib import Path
 from .local_input import read_local_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-MANIFEST_PATH = ROOT / ".agents" / "manifest.yaml"
+MANIFEST_PATH = ROOT / "manifest.yaml"
 
-GROUPS = ("canonical", "workflows", "references", "contracts", "adapters")
+GROUPS = ("canonical", "workflows", "references", "contracts")
 
 
 def load_manifest(path: Path = MANIFEST_PATH) -> dict:
