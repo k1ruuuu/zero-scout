@@ -9,11 +9,28 @@
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-2563eb)](LICENSE)
 [![Content license: CC BY-NC 4.0](https://img.shields.io/badge/content-CC%20BY--NC%204.0-7c3aed)](LICENSE-CONTENT)
 
-[Install](#install-on-your-agent) · [Usage](docs/USAGE.md#use-the-installed-skill) · [Repository guide](#repository-guide) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Install](#install-on-your-agent) · [Usage](docs/USAGE.md#use-the-installed-skill) · [Coverage](#zero-scout-by-the-numbers) · [Star History](#star-history) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 </div>
 
 Zero-Scout gives an existing AI agent a shared methodology for authorized security reviews. It brings together a canonical skill, a registry of rules and references, structured evidence records, and report templates. The Python CLI supports local tasks such as comparing route coverage, checking finding records, and rendering reports for review.
+
+## Zero-Scout by the numbers
+
+<!-- project-metrics:start -->
+
+| Metric | Count | Source |
+| --- | ---: | --- |
+| Core vulnerability classes | **30** | [Class registry](references/taxonomy/CLASS-REGISTRY.yaml) |
+| Registered knowledge-base playbooks | **145** | [Coverage matrix](references/standards/COVERAGE-MATRIX.yaml) · [Reference registry](manifest.yaml) |
+| Playbooks with a Level 4 depth target | **145** | [Playbook standard](references/standards/PLAYBOOK-STANDARD.md) |
+| Distinct public records cited in the case index | **118** | [Case provenance](references/standards/CASE-PROVENANCE.json) |
+| Review phases | **11** | [Phase graph](workflows/phase-graph.yaml) |
+| Tool catalog entries | **101** | [Tool catalog](tools/catalog.json) |
+
+<!-- project-metrics:end -->
+
+The class count excludes aliases, the N-day publication-status label, and the unclassified placeholder. Level 4 represents a depth target. Public record counts include direct cases and related references listed in the case index.
 
 ## Install on your agent
 
@@ -69,6 +86,12 @@ The reference library covers web applications, APIs, networks, mobile apps, IoT,
 | CLI and report workflow | [Usage](docs/USAGE.md) · [Python package](scripts/zero_scout/) · [Templates](templates/) |
 | Development and maintenance | [Contributing](CONTRIBUTING.md) |
 | Private disclosure and evidence handling | [Security policy](SECURITY.md) |
+
+## Star History
+
+![Zero-Scout GitHub star history](assets/star-history.svg)
+
+The chart records changes in the total returned by GitHub, starting with the first observation. The [refresh workflow](.github/workflows/star-history.yml) runs when GitHub reports a new star and checks hourly for changes. These triggers run from the repository’s default branch. The source data contains only observation times and totals. [Star history data](assets/star-history.json)
 
 ## Licensing
 
