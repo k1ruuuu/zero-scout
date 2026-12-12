@@ -7,7 +7,7 @@
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-2563eb)](LICENSE)
 [![Content license: CC BY-NC 4.0](https://img.shields.io/badge/content-CC%20BY--NC%204.0-7c3aed)](LICENSE-CONTENT)
 
-[Install](#install-on-your-agent) · [Usage](docs/USAGE.md#use-the-installed-skill) · [Coverage](#zero-scout-by-the-numbers) · [Star History](#star-history) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Install](#install-on-your-agent) · [Usage](docs/USAGE.md#use-the-installed-skill) · [Coverage](#zero-scout-by-the-numbers) · [Stargazers](https://github.com/k1ruuuu/zero-scout/stargazers) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 </div>
 
@@ -89,12 +89,6 @@ The reference library covers web applications, APIs, networks, mobile apps, IoT,
 | Development and maintenance | [Contributing](CONTRIBUTING.md) |
 | Private disclosure and evidence handling | [Security policy](SECURITY.md) |
 
-## Star History
-
-![Zero-Scout GitHub star history](assets/star-history.svg)
-
-The chart records changes in the total returned by GitHub, starting with the first observation. The [refresh workflow](.github/workflows/star-history.yml) runs when GitHub reports a new star and checks hourly for changes. These triggers run from the repository’s default branch. The source data contains only observation times and totals. [Star history data](assets/star-history.json)
-
 ## Licensing
 
 | Material | License |
@@ -109,8 +103,8 @@ When sharing or adapting Zero-Scout content under CC BY-NC 4.0, credit **Zero-Sc
 
 <div align="center">
 
-**Zero-Scout** · Developed and maintained by [@k1ruuuu](https://github.com/k1ruuuu)
+**Zero-Scout** · Developed and maintained by k1ru
 
-[Project questions and feedback](https://github.com/k1ruuuu/zero-scout/issues) · [Security disclosures](SECURITY.md#report-a-vulnerability-in-zero-scout)
+[Telegram](https://t.me/itsmetitut) · [Security disclosures](SECURITY.md#report-a-vulnerability-in-zero-scout)
 
 </div>
