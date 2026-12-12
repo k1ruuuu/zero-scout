@@ -195,6 +195,246 @@ coverage:
   - playbook: zs.ref.vuln.deep.mobile.data-minimization
     standards: [OWASP-MASVS, OWASP-MASTG]
     depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1284
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1285
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1286
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1287
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1288
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.129
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.190
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.191
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.681
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.704
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.125
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.787
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.416
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.415
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.476
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.401
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.404
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.772
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.789
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.131
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.307
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.521
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.522
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.640
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.798
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.384
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1463
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1464
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.620
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.294
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.732
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.276
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.250
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.266
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.267
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.270
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.281
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.282
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.283
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.269
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.359
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.312
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.319
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.226
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.212
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.214
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.497
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.528
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.530
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1230
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.327
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.326
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.338
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.329
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.323
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.321
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.324
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.347
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.354
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.916
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.367
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.667
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.833
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.820
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.821
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.460
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.459
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.754
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.755
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.390
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.494
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.829
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1104
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1329
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1357
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1395
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.1188
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.489
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.15
+    standards: [MITRE-CWE]
+    depth_target: 4
+  - playbook: zs.ref.vuln.cwe.547
+    standards: [MITRE-CWE]
+    depth_target: 4
 notes:
   - "All entries target Level 4 under the local playbook standard. Achievement requires independent technical review; it is not derived from file size or unit test counts."
   - "depth_target is a planning target, not a claim that the playbook has reached that depth."

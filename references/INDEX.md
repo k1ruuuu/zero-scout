@@ -184,3 +184,90 @@ These independently unreviewed drafts supplement the fifteen parent playbooks. S
 | `zs.ref.vuln.deep.mobile.webview` | Mobile WebView trust and content policy |
 | `zs.ref.vuln.deep.mobile.ui-privacy` | Mobile user-interface privacy exposure |
 | `zs.ref.vuln.deep.mobile.data-minimization` | Mobile excessive data collection and permissions |
+
+## CWE-focused defensive studies (80, Level 4 target)
+
+Source-informed drafts based on MITRE CWE 5.0, awaiting independent technical review. This catalog is separate from the 50 domain studies; some control and root-cause concepts are related rather than independent vulnerability classes.
+
+| ID | Topic |
+|---|---|
+| `zs.ref.vuln.cwe.1284` | CWE-1284: Quantity validation |
+| `zs.ref.vuln.cwe.1285` | CWE-1285: Index, position and offset validation |
+| `zs.ref.vuln.cwe.1286` | CWE-1286: Syntactic input validation |
+| `zs.ref.vuln.cwe.1287` | CWE-1287: Input type validation |
+| `zs.ref.vuln.cwe.1288` | CWE-1288: Cross-field input consistency |
+| `zs.ref.vuln.cwe.129` | CWE-129: Array index validation |
+| `zs.ref.vuln.cwe.190` | CWE-190: Integer overflow and wraparound |
+| `zs.ref.vuln.cwe.191` | CWE-191: Integer underflow |
+| `zs.ref.vuln.cwe.681` | CWE-681: Incorrect numeric conversion |
+| `zs.ref.vuln.cwe.704` | CWE-704: Incorrect type conversion or cast |
+| `zs.ref.vuln.cwe.125` | CWE-125: Out-of-bounds read |
+| `zs.ref.vuln.cwe.787` | CWE-787: Out-of-bounds write |
+| `zs.ref.vuln.cwe.416` | CWE-416: Use after free |
+| `zs.ref.vuln.cwe.415` | CWE-415: Double free |
+| `zs.ref.vuln.cwe.476` | CWE-476: Null pointer dereference |
+| `zs.ref.vuln.cwe.401` | CWE-401: Memory not released after effective lifetime |
+| `zs.ref.vuln.cwe.404` | CWE-404: Improper resource shutdown or release |
+| `zs.ref.vuln.cwe.772` | CWE-772: Missing resource release |
+| `zs.ref.vuln.cwe.789` | CWE-789: Excessive memory allocation size |
+| `zs.ref.vuln.cwe.131` | CWE-131: Incorrect buffer size calculation |
+| `zs.ref.vuln.cwe.307` | CWE-307: Excessive authentication attempts |
+| `zs.ref.vuln.cwe.521` | CWE-521: Weak password requirements |
+| `zs.ref.vuln.cwe.522` | CWE-522: Insufficient credential protection |
+| `zs.ref.vuln.cwe.640` | CWE-640: Weak password recovery |
+| `zs.ref.vuln.cwe.798` | CWE-798: Hard-coded credentials |
+| `zs.ref.vuln.cwe.384` | CWE-384: Session fixation |
+| `zs.ref.vuln.cwe.1463` | CWE-1463: Insufficient session timeout value |
+| `zs.ref.vuln.cwe.1464` | CWE-1464: Improper session invalidation |
+| `zs.ref.vuln.cwe.620` | CWE-620: Unverified password change |
+| `zs.ref.vuln.cwe.294` | CWE-294: Authentication replay resistance |
+| `zs.ref.vuln.cwe.732` | CWE-732: Incorrect critical resource permissions |
+| `zs.ref.vuln.cwe.276` | CWE-276: Incorrect default installed file permissions |
+| `zs.ref.vuln.cwe.250` | CWE-250: Unnecessary execution privileges |
+| `zs.ref.vuln.cwe.266` | CWE-266: Incorrect privilege assignment |
+| `zs.ref.vuln.cwe.267` | CWE-267: Unsafe privilege definition |
+| `zs.ref.vuln.cwe.270` | CWE-270: Privilege context switching error |
+| `zs.ref.vuln.cwe.281` | CWE-281: Improper preservation of permissions |
+| `zs.ref.vuln.cwe.282` | CWE-282: Improper ownership management |
+| `zs.ref.vuln.cwe.283` | CWE-283: Unverified ownership |
+| `zs.ref.vuln.cwe.269` | CWE-269: Improper privilege management |
+| `zs.ref.vuln.cwe.359` | CWE-359: Unauthorized private personal information exposure |
+| `zs.ref.vuln.cwe.312` | CWE-312: Cleartext sensitive data storage |
+| `zs.ref.vuln.cwe.319` | CWE-319: Cleartext sensitive data transmission |
+| `zs.ref.vuln.cwe.226` | CWE-226: Sensitive information retained before resource reuse |
+| `zs.ref.vuln.cwe.212` | CWE-212: Inadequate removal of sensitive information |
+| `zs.ref.vuln.cwe.214` | CWE-214: Visible sensitive process invocation metadata |
+| `zs.ref.vuln.cwe.497` | CWE-497: Sensitive system information exposure |
+| `zs.ref.vuln.cwe.528` | CWE-528: Unauthorized core dump exposure |
+| `zs.ref.vuln.cwe.530` | CWE-530: Unauthorized backup exposure |
+| `zs.ref.vuln.cwe.1230` | CWE-1230: Sensitive metadata exposure |
+| `zs.ref.vuln.cwe.327` | CWE-327: Broken or risky cryptographic algorithm |
+| `zs.ref.vuln.cwe.326` | CWE-326: Inadequate encryption strength |
+| `zs.ref.vuln.cwe.338` | CWE-338: Cryptographically weak PRNG |
+| `zs.ref.vuln.cwe.329` | CWE-329: Predictable IV with CBC mode |
+| `zs.ref.vuln.cwe.323` | CWE-323: Nonce and key pair reuse |
+| `zs.ref.vuln.cwe.321` | CWE-321: Hard-coded cryptographic key |
+| `zs.ref.vuln.cwe.324` | CWE-324: Key use beyond expiration |
+| `zs.ref.vuln.cwe.347` | CWE-347: Improper cryptographic signature verification |
+| `zs.ref.vuln.cwe.354` | CWE-354: Incorrect integrity-check validation |
+| `zs.ref.vuln.cwe.916` | CWE-916: Insufficient password-hashing work factor |
+| `zs.ref.vuln.cwe.367` | CWE-367: Time-of-check time-of-use race |
+| `zs.ref.vuln.cwe.667` | CWE-667: Improper locking |
+| `zs.ref.vuln.cwe.833` | CWE-833: Deadlock |
+| `zs.ref.vuln.cwe.820` | CWE-820: Missing synchronization |
+| `zs.ref.vuln.cwe.821` | CWE-821: Incorrect synchronization |
+| `zs.ref.vuln.cwe.460` | CWE-460: Improper cleanup on exception |
+| `zs.ref.vuln.cwe.459` | CWE-459: Incomplete cleanup |
+| `zs.ref.vuln.cwe.754` | CWE-754: Improper exceptional-condition check |
+| `zs.ref.vuln.cwe.755` | CWE-755: Improper exceptional-condition handling |
+| `zs.ref.vuln.cwe.390` | CWE-390: Detected error without action |
+| `zs.ref.vuln.cwe.494` | CWE-494: Downloaded code integrity and origin |
+| `zs.ref.vuln.cwe.829` | CWE-829: Functionality from an untrusted control sphere |
+| `zs.ref.vuln.cwe.1104` | CWE-1104: Unmaintained third-party component |
+| `zs.ref.vuln.cwe.1329` | CWE-1329: Component without update capability |
+| `zs.ref.vuln.cwe.1357` | CWE-1357: Insufficiently trustworthy component |
+| `zs.ref.vuln.cwe.1395` | CWE-1395: Dependency with known vulnerability |
+| `zs.ref.vuln.cwe.1188` | CWE-1188: Insecure resource default initialization |
+| `zs.ref.vuln.cwe.489` | CWE-489: Active debug code in release |
+| `zs.ref.vuln.cwe.15` | CWE-15: External control of configuration settings |
+| `zs.ref.vuln.cwe.547` | CWE-547: Hard-coded security-relevant constants |

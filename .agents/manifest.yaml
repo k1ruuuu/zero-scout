@@ -255,6 +255,166 @@ references:
     path: references/vuln/deep/mobile/UI-PRIVACY.md
   - id: zs.ref.vuln.deep.mobile.data-minimization
     path: references/vuln/deep/mobile/DATA-MINIMIZATION.md
+  - id: zs.ref.vuln.cwe.1284
+    path: references/vuln/cwe/input-numeric/CWE-1284.md
+  - id: zs.ref.vuln.cwe.1285
+    path: references/vuln/cwe/input-numeric/CWE-1285.md
+  - id: zs.ref.vuln.cwe.1286
+    path: references/vuln/cwe/input-numeric/CWE-1286.md
+  - id: zs.ref.vuln.cwe.1287
+    path: references/vuln/cwe/input-numeric/CWE-1287.md
+  - id: zs.ref.vuln.cwe.1288
+    path: references/vuln/cwe/input-numeric/CWE-1288.md
+  - id: zs.ref.vuln.cwe.129
+    path: references/vuln/cwe/input-numeric/CWE-129.md
+  - id: zs.ref.vuln.cwe.190
+    path: references/vuln/cwe/input-numeric/CWE-190.md
+  - id: zs.ref.vuln.cwe.191
+    path: references/vuln/cwe/input-numeric/CWE-191.md
+  - id: zs.ref.vuln.cwe.681
+    path: references/vuln/cwe/input-numeric/CWE-681.md
+  - id: zs.ref.vuln.cwe.704
+    path: references/vuln/cwe/input-numeric/CWE-704.md
+  - id: zs.ref.vuln.cwe.125
+    path: references/vuln/cwe/memory-resource/CWE-125.md
+  - id: zs.ref.vuln.cwe.787
+    path: references/vuln/cwe/memory-resource/CWE-787.md
+  - id: zs.ref.vuln.cwe.416
+    path: references/vuln/cwe/memory-resource/CWE-416.md
+  - id: zs.ref.vuln.cwe.415
+    path: references/vuln/cwe/memory-resource/CWE-415.md
+  - id: zs.ref.vuln.cwe.476
+    path: references/vuln/cwe/memory-resource/CWE-476.md
+  - id: zs.ref.vuln.cwe.401
+    path: references/vuln/cwe/memory-resource/CWE-401.md
+  - id: zs.ref.vuln.cwe.404
+    path: references/vuln/cwe/memory-resource/CWE-404.md
+  - id: zs.ref.vuln.cwe.772
+    path: references/vuln/cwe/memory-resource/CWE-772.md
+  - id: zs.ref.vuln.cwe.789
+    path: references/vuln/cwe/memory-resource/CWE-789.md
+  - id: zs.ref.vuln.cwe.131
+    path: references/vuln/cwe/memory-resource/CWE-131.md
+  - id: zs.ref.vuln.cwe.307
+    path: references/vuln/cwe/authentication-session/CWE-307.md
+  - id: zs.ref.vuln.cwe.521
+    path: references/vuln/cwe/authentication-session/CWE-521.md
+  - id: zs.ref.vuln.cwe.522
+    path: references/vuln/cwe/authentication-session/CWE-522.md
+  - id: zs.ref.vuln.cwe.640
+    path: references/vuln/cwe/authentication-session/CWE-640.md
+  - id: zs.ref.vuln.cwe.798
+    path: references/vuln/cwe/authentication-session/CWE-798.md
+  - id: zs.ref.vuln.cwe.384
+    path: references/vuln/cwe/authentication-session/CWE-384.md
+  - id: zs.ref.vuln.cwe.1463
+    path: references/vuln/cwe/authentication-session/CWE-1463.md
+  - id: zs.ref.vuln.cwe.1464
+    path: references/vuln/cwe/authentication-session/CWE-1464.md
+  - id: zs.ref.vuln.cwe.620
+    path: references/vuln/cwe/authentication-session/CWE-620.md
+  - id: zs.ref.vuln.cwe.294
+    path: references/vuln/cwe/authentication-session/CWE-294.md
+  - id: zs.ref.vuln.cwe.732
+    path: references/vuln/cwe/authorization-access/CWE-732.md
+  - id: zs.ref.vuln.cwe.276
+    path: references/vuln/cwe/authorization-access/CWE-276.md
+  - id: zs.ref.vuln.cwe.250
+    path: references/vuln/cwe/authorization-access/CWE-250.md
+  - id: zs.ref.vuln.cwe.266
+    path: references/vuln/cwe/authorization-access/CWE-266.md
+  - id: zs.ref.vuln.cwe.267
+    path: references/vuln/cwe/authorization-access/CWE-267.md
+  - id: zs.ref.vuln.cwe.270
+    path: references/vuln/cwe/authorization-access/CWE-270.md
+  - id: zs.ref.vuln.cwe.281
+    path: references/vuln/cwe/authorization-access/CWE-281.md
+  - id: zs.ref.vuln.cwe.282
+    path: references/vuln/cwe/authorization-access/CWE-282.md
+  - id: zs.ref.vuln.cwe.283
+    path: references/vuln/cwe/authorization-access/CWE-283.md
+  - id: zs.ref.vuln.cwe.269
+    path: references/vuln/cwe/authorization-access/CWE-269.md
+  - id: zs.ref.vuln.cwe.359
+    path: references/vuln/cwe/data-privacy/CWE-359.md
+  - id: zs.ref.vuln.cwe.312
+    path: references/vuln/cwe/data-privacy/CWE-312.md
+  - id: zs.ref.vuln.cwe.319
+    path: references/vuln/cwe/data-privacy/CWE-319.md
+  - id: zs.ref.vuln.cwe.226
+    path: references/vuln/cwe/data-privacy/CWE-226.md
+  - id: zs.ref.vuln.cwe.212
+    path: references/vuln/cwe/data-privacy/CWE-212.md
+  - id: zs.ref.vuln.cwe.214
+    path: references/vuln/cwe/data-privacy/CWE-214.md
+  - id: zs.ref.vuln.cwe.497
+    path: references/vuln/cwe/data-privacy/CWE-497.md
+  - id: zs.ref.vuln.cwe.528
+    path: references/vuln/cwe/data-privacy/CWE-528.md
+  - id: zs.ref.vuln.cwe.530
+    path: references/vuln/cwe/data-privacy/CWE-530.md
+  - id: zs.ref.vuln.cwe.1230
+    path: references/vuln/cwe/data-privacy/CWE-1230.md
+  - id: zs.ref.vuln.cwe.327
+    path: references/vuln/cwe/crypto-trust/CWE-327.md
+  - id: zs.ref.vuln.cwe.326
+    path: references/vuln/cwe/crypto-trust/CWE-326.md
+  - id: zs.ref.vuln.cwe.338
+    path: references/vuln/cwe/crypto-trust/CWE-338.md
+  - id: zs.ref.vuln.cwe.329
+    path: references/vuln/cwe/crypto-trust/CWE-329.md
+  - id: zs.ref.vuln.cwe.323
+    path: references/vuln/cwe/crypto-trust/CWE-323.md
+  - id: zs.ref.vuln.cwe.321
+    path: references/vuln/cwe/crypto-trust/CWE-321.md
+  - id: zs.ref.vuln.cwe.324
+    path: references/vuln/cwe/crypto-trust/CWE-324.md
+  - id: zs.ref.vuln.cwe.347
+    path: references/vuln/cwe/crypto-trust/CWE-347.md
+  - id: zs.ref.vuln.cwe.354
+    path: references/vuln/cwe/crypto-trust/CWE-354.md
+  - id: zs.ref.vuln.cwe.916
+    path: references/vuln/cwe/crypto-trust/CWE-916.md
+  - id: zs.ref.vuln.cwe.367
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-367.md
+  - id: zs.ref.vuln.cwe.667
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-667.md
+  - id: zs.ref.vuln.cwe.833
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-833.md
+  - id: zs.ref.vuln.cwe.820
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-820.md
+  - id: zs.ref.vuln.cwe.821
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-821.md
+  - id: zs.ref.vuln.cwe.460
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-460.md
+  - id: zs.ref.vuln.cwe.459
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-459.md
+  - id: zs.ref.vuln.cwe.754
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-754.md
+  - id: zs.ref.vuln.cwe.755
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-755.md
+  - id: zs.ref.vuln.cwe.390
+    path: references/vuln/cwe/concurrency-lifecycle/CWE-390.md
+  - id: zs.ref.vuln.cwe.494
+    path: references/vuln/cwe/supply-config/CWE-494.md
+  - id: zs.ref.vuln.cwe.829
+    path: references/vuln/cwe/supply-config/CWE-829.md
+  - id: zs.ref.vuln.cwe.1104
+    path: references/vuln/cwe/supply-config/CWE-1104.md
+  - id: zs.ref.vuln.cwe.1329
+    path: references/vuln/cwe/supply-config/CWE-1329.md
+  - id: zs.ref.vuln.cwe.1357
+    path: references/vuln/cwe/supply-config/CWE-1357.md
+  - id: zs.ref.vuln.cwe.1395
+    path: references/vuln/cwe/supply-config/CWE-1395.md
+  - id: zs.ref.vuln.cwe.1188
+    path: references/vuln/cwe/supply-config/CWE-1188.md
+  - id: zs.ref.vuln.cwe.489
+    path: references/vuln/cwe/supply-config/CWE-489.md
+  - id: zs.ref.vuln.cwe.15
+    path: references/vuln/cwe/supply-config/CWE-15.md
+  - id: zs.ref.vuln.cwe.547
+    path: references/vuln/cwe/supply-config/CWE-547.md
   - id: zs.ref.audit.reachability
     path: references/audit/REACHABILITY.md
   - id: zs.ref.audit.patterns
