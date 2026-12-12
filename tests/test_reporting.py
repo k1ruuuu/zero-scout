@@ -91,7 +91,7 @@ def test_render_finding_produces_clean_markdown():
     assert "CWE-639" in rendered
     assert "- F001-req-01.txt (Cookie redacted)" in rendered
     assert "{" not in rendered
-    assert "## Steps to Reproduce" in rendered
+    assert rendered == render_finding(VALID_FINDING, style="hackerone")
 
 
 @pytest.mark.parametrize(("style", "headings"), [
