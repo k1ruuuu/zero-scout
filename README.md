@@ -1,3 +1,5 @@
+![Zero-Scout banner with illuminated code review panels](assets/zero-scout-banner.webp)
+
 <div align="center">
 
 # Zero-Scout
@@ -7,17 +9,25 @@
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-2563eb)](LICENSE)
 [![Content license: CC BY-NC 4.0](https://img.shields.io/badge/content-CC%20BY--NC%204.0-7c3aed)](LICENSE-CONTENT)
 
-[Quick start](#quick-start) · [Repository guide](#repository-guide) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Install](#install-on-your-agent) · [Usage](docs/USAGE.md#use-the-installed-skill) · [Repository guide](#repository-guide) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 </div>
 
 Zero-Scout gives an existing AI agent a shared methodology for authorized security reviews. It brings together a canonical skill, a registry of rules and references, structured evidence records, and report templates. The Python CLI supports local tasks such as comparing route coverage, checking finding records, and rendering reports for review.
 
-## Quick start
+## Install on your agent
 
-### Load the skill
+| Agent | Project skill directory | Invoke |
+| --- | --- | --- |
+| Claude Code | `.claude/skills` | `/zero-scout-review` |
+| Codex CLI | `.agents/skills` | `$zero-scout-review` |
+| OpenCode | `.opencode/skills` | `@zero-scout-review` |
+| Hermes Agent | `.hermes/skills` | `/zero-scout-review` |
+| Google Antigravity | `.agents/skills` | `/zero-scout-review` |
+| Gemini CLI | `.gemini/skills` | Ask for `zero-scout-review` |
+| GitHub Copilot CLI | `.github/skills` | `/zero-scout-review` |
 
-Open the repository in your agent and start with the [Zero-Scout core skill](skills/zero-scout/SKILL.md). Use [the registry](manifest.yaml) to resolve referenced IDs and read the [authorization rule](skills/zero-scout/rules/AUTHORIZATION.md) before planning active work. Reading the skill requires only access to the checkout. See the [host compatibility guide](docs/COMPATIBILITY.md) for setup and verification.
+[Install the skill](docs/INSTALL.md) in a project or user directory, then [try a read-only review](docs/USAGE.md#use-the-installed-skill) of local source, route records, or existing report evidence.
 
 ### Run a local check
 
@@ -51,6 +61,7 @@ The reference library covers web applications, APIs, networks, mobile apps, IoT,
 
 | Area | Where to start |
 | --- | --- |
+| Installation and examples | [Install](docs/INSTALL.md) · [Use the installed skill](docs/USAGE.md#use-the-installed-skill) |
 | Agent methodology and rules | [Core skill](skills/zero-scout/SKILL.md) |
 | Canonical IDs and data contracts | [Registry](manifest.yaml) |
 | Review phases and orchestration | [Architecture](docs/ARCHITECTURE.md) · [Phase graph](workflows/phase-graph.yaml) |
@@ -64,7 +75,7 @@ The reference library covers web applications, APIs, networks, mobile apps, IoT,
 | Material | License |
 | --- | --- |
 | Zero-Scout source code, scripts, tests, and machine-readable schemas and runtime configuration | [MIT](LICENSE) |
-| Original documentation, Agent Skills, knowledge-base playbooks, and editorial report templates, including prose embedded in structured files | [CC BY-NC 4.0](LICENSE-CONTENT) |
+| Original documentation, Agent Skills, knowledge-base playbooks, repository artwork, and editorial report templates, including prose embedded in structured files | [CC BY-NC 4.0](LICENSE-CONTENT) |
 | Third-party material and files carrying a specific license notice | The applicable upstream or file-specific terms apply. Retain the relevant attribution and notices. |
 
 When sharing or adapting Zero-Scout content under CC BY-NC 4.0, credit **Zero-Scout contributors**, link to the source and the license, and indicate changes. The license permits sharing and adaptation for noncommercial purposes under its terms. [Creative Commons deed](https://creativecommons.org/licenses/by-nc/4.0/)

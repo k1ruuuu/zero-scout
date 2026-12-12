@@ -1,6 +1,33 @@
 # Using Zero-Scout
 
-## For an AI agent
+## Use the installed skill
+
+Open a session in the workspace you want to review. Invoke `zero-scout-review` with your host's shortcut or name it in the prompt as shown in the [installation guide](INSTALL.md#choose-the-installation-path). If the skill is missing, check the workspace root, destination path, and host trust settings, then start a new session.
+
+### First run
+
+Paste this after selecting the skill:
+
+```text
+Use zero-scout-review. Read only package.json and the local configuration files I
+provide. Identify settings that need a maintainer's review, cite each file and
+line, and propose a fix or follow-up for each observation. Keep the review offline
+and leave the files unchanged.
+```
+
+Replace `package.json` with a file that exists in your project. The response should include the files reviewed, evidence for each observation, any missing context, and a remediation or follow-up.
+
+### Review notes and route inventories
+
+| Task | What to send |
+| --- | --- |
+| Review a code change | "Use zero-scout-review to read the local diff for the files I list. Check whether it changes an access policy, cite what you found, and propose a regression assertion." |
+| Compare route coverage | "Compare the registered and reviewed entries in my local `routes.yaml` for the same deployment. List missing entries by service, HTTP method, route template, and role." |
+| Improve a report | "Review my already-redacted notes for unsupported claims. Preserve the evidence IDs and draft a remediation section for maintainer review." |
+
+The [local route coverage example](#compare-registered-routes-with-review-records) includes a runnable input for the optional Python CLI. See the [report layout reference](../references/reporting/REPORT-STYLE.md) for report fields.
+
+## Core methodology reference
 
 1. Load `zs.core` from `skills/zero-scout/SKILL.md`.
 2. Use `manifest.yaml` to resolve referenced IDs from the repository root.
@@ -140,7 +167,7 @@ prompt to choose HackerOne. Follow any extra field requirements in the program b
 
 ## Host discovery
 
-See [host compatibility](COMPATIBILITY.md) for using the canonical skill from a checkout.
+See [host compatibility](COMPATIBILITY.md) for skill discovery and repository smoke tests.
 
 ## Safety note
 
