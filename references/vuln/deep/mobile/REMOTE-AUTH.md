@@ -50,6 +50,8 @@ A control may be compensating rather than primary. Explain its coverage, its ope
 ## Evidence Requirements
 
 Identity provider configuration, supported protocol, token lifecycle policy and synthetic verifier results. Record the intended decision, observed result, version, configuration context, and limitations. Keep policy records separate from observations and do not promote a missing artifact into positive evidence of a flaw.
+Apply the canonical evidence-interpretation rules in `zs.ref.controls.evidence`. A blocked, identical or inconclusive observation alone does not prove a hypothesis false or a system secure.
+
 ## False Positive
 
 A development-only or inapplicable configuration may be mistaken for the effective release policy. An owner-approved exception, if applicable and properly documented, may explain a difference. Confirm the actual component and the scope of the policy before classifying the discrepancy.
