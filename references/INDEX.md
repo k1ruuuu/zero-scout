@@ -127,3 +127,60 @@ None. All phase references P01-P10 are now available.
 | ID | Purpose |
 |---|---|
 | `zs.ref.case-studies.evaluation` | Online synthetic decision scoring and independent review protocol |
+
+## Domain-specific assurance studies (50, Level 4 target)
+
+These independently unreviewed drafts supplement the fifteen parent playbooks. Select one relevant control study rather than loading the whole library.
+
+| ID | Topic |
+|---|---|
+| `zs.ref.vuln.deep.web.output-encoding` | Cross-site scripting and context-aware output encoding |
+| `zs.ref.vuln.deep.web.query-parameterization` | SQL injection and query parameterization |
+| `zs.ref.vuln.deep.web.csrf` | Cross-site request forgery and transaction intent |
+| `zs.ref.vuln.deep.web.frame-policy` | Clickjacking and framing policy |
+| `zs.ref.vuln.deep.web.cors` | Cross-origin resource sharing misconfiguration |
+| `zs.ref.vuln.deep.web.file-upload` | Unsafe file handling and upload governance |
+| `zs.ref.vuln.deep.web.csp` | Content Security Policy configuration gaps |
+| `zs.ref.vuln.deep.web.browser-cache` | Sensitive browser and service-worker cache retention |
+| `zs.ref.vuln.deep.web.error-disclosure` | Verbose errors and diagnostic data disclosure |
+| `zs.ref.vuln.deep.web.logging-redaction` | Sensitive data exposure through application logs |
+| `zs.ref.vuln.deep.api.object-authorization` | Broken object-level authorization |
+| `zs.ref.vuln.deep.api.authentication` | Broken API authentication |
+| `zs.ref.vuln.deep.api.property-authorization` | Broken object property-level authorization |
+| `zs.ref.vuln.deep.api.resource-budget` | Unrestricted API resource consumption |
+| `zs.ref.vuln.deep.api.function-authorization` | Broken function-level authorization |
+| `zs.ref.vuln.deep.api.business-flow` | Sensitive business flow governance |
+| `zs.ref.vuln.deep.api.outbound-request-policy` | Server-side outbound request trust boundary |
+| `zs.ref.vuln.deep.api.configuration` | API security misconfiguration |
+| `zs.ref.vuln.deep.api.inventory` | API inventory and version lifecycle |
+| `zs.ref.vuln.deep.api.upstream-trust` | Unsafe consumption of external APIs |
+| `zs.ref.vuln.deep.network.segmentation` | Network segmentation policy gaps |
+| `zs.ref.vuln.deep.network.management-plane` | Exposed management plane |
+| `zs.ref.vuln.deep.network.unused-services` | Unnecessary network services and bindings |
+| `zs.ref.vuln.deep.network.tls-policy` | Weak TLS and DTLS policy |
+| `zs.ref.vuln.deep.network.dnssec` | DNSSEC validation assurance |
+| `zs.ref.vuln.deep.network.time-integrity` | Network time authentication |
+| `zs.ref.vuln.deep.network.source-validation` | IP source validation policy |
+| `zs.ref.vuln.deep.network.route-policy` | Routing announcement policy integrity |
+| `zs.ref.vuln.deep.network.network-audit` | Network audit log and time integrity |
+| `zs.ref.vuln.deep.network.admin-identity` | Network administrator identity and privilege separation |
+| `zs.ref.vuln.deep.iot.device-identity` | Device identity lifecycle and uniqueness |
+| `zs.ref.vuln.deep.iot.config-authorization` | Unauthorized IoT configuration change |
+| `zs.ref.vuln.deep.iot.interface-access` | Unrestricted device interface access |
+| `zs.ref.vuln.deep.iot.credential-provisioning` | IoT credential provisioning and revocation |
+| `zs.ref.vuln.deep.iot.stored-data` | IoT stored-data protection gaps |
+| `zs.ref.vuln.deep.iot.communications` | IoT communications confidentiality and integrity |
+| `zs.ref.vuln.deep.iot.update-integrity` | Firmware update authenticity and integrity |
+| `zs.ref.vuln.deep.iot.update-lifecycle` | Unsupported firmware and update lifecycle |
+| `zs.ref.vuln.deep.iot.state-awareness` | IoT security state and audit visibility |
+| `zs.ref.vuln.deep.iot.secure-recovery` | IoT secure failure and recovery state |
+| `zs.ref.vuln.deep.mobile.private-storage` | Sensitive mobile data storage |
+| `zs.ref.vuln.deep.mobile.unintended-leakage` | Unintended mobile data leakage |
+| `zs.ref.vuln.deep.mobile.local-auth` | Weak mobile local authentication design |
+| `zs.ref.vuln.deep.mobile.remote-auth` | Mobile remote identity and authorization |
+| `zs.ref.vuln.deep.mobile.transport` | Mobile transport security |
+| `zs.ref.vuln.deep.mobile.identity-pinning` | Mobile endpoint identity pinning lifecycle |
+| `zs.ref.vuln.deep.mobile.ipc` | Mobile inter-process communication authorization |
+| `zs.ref.vuln.deep.mobile.webview` | Mobile WebView trust and content policy |
+| `zs.ref.vuln.deep.mobile.ui-privacy` | Mobile user-interface privacy exposure |
+| `zs.ref.vuln.deep.mobile.data-minimization` | Mobile excessive data collection and permissions |

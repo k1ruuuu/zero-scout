@@ -84,18 +84,18 @@ def test_burp_native_inspects_and_lists_with_permission(tmp_path):
     assert result["response"]["call"]["content"][0]["text"] == "mcp-ok"
 
 
-def test_cli_pipeline_commands():
+def test_cli_pipeline_commands(tmp_path):
     for command, path in (("advisory-refresh", None), ("reports-corpus", None),
                           ("benchmark-protocol", None)):
         if command == "advisory-refresh":
-            source = "/tmp/opencode/zs-adv.json"
+            source = str(tmp_path / "zs-adv.json")
             with open(source, "w", encoding="utf-8") as handle:
                 json.dump({"schema_version": 1, "advisories": [
                     {"id": "CVE-X", "cwe": "CWE-79", "component": "web",
                      "affected": "1", "fixed": "2", "source_ref": "owner"}]}, handle)
             result = run_cli(command, source)
         elif command == "reports-corpus":
-            source = "/tmp/opencode/zs-reports.json"
+            source = str(tmp_path / "zs-reports.json")
             with open(source, "w", encoding="utf-8") as handle:
                 json.dump({"schema_version": 1, "reports": [
                     {"id": "R1", "policy": "p", "observation": "o",

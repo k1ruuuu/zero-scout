@@ -25,7 +25,8 @@ def test_standards_catalog_has_authoritative_https_sources():
     from urllib.parse import urlparse
     sources = load_yaml_file("references/standards/SOURCES.yaml")["sources"]
     domains = {"cwe.mitre.org", "asvs.owasp.org", "owasp.org", "mas.owasp.org",
-               "cheatsheetseries.owasp.org", "csrc.nist.gov", "nvd.nist.gov", "github.com"}
+               "cheatsheetseries.owasp.org", "csrc.nist.gov", "nvd.nist.gov", "github.com",
+               "datatracker.ietf.org", "pages.nist.gov"}
     for row in sources:
         url = urlparse(row["url"])
         assert url.scheme == "https" and url.hostname in domains

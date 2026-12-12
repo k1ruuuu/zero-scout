@@ -155,6 +155,106 @@ references:
     path: references/vuln/XXE.md
   - id: zs.ref.vuln.supply-chain
     path: references/vuln/SUPPLY-CHAIN.md
+  - id: zs.ref.vuln.deep.web.output-encoding
+    path: references/vuln/deep/web/OUTPUT-ENCODING.md
+  - id: zs.ref.vuln.deep.web.query-parameterization
+    path: references/vuln/deep/web/QUERY-PARAMETERIZATION.md
+  - id: zs.ref.vuln.deep.web.csrf
+    path: references/vuln/deep/web/CSRF.md
+  - id: zs.ref.vuln.deep.web.frame-policy
+    path: references/vuln/deep/web/FRAME-POLICY.md
+  - id: zs.ref.vuln.deep.web.cors
+    path: references/vuln/deep/web/CORS.md
+  - id: zs.ref.vuln.deep.web.file-upload
+    path: references/vuln/deep/web/FILE-UPLOAD.md
+  - id: zs.ref.vuln.deep.web.csp
+    path: references/vuln/deep/web/CSP.md
+  - id: zs.ref.vuln.deep.web.browser-cache
+    path: references/vuln/deep/web/BROWSER-CACHE.md
+  - id: zs.ref.vuln.deep.web.error-disclosure
+    path: references/vuln/deep/web/ERROR-DISCLOSURE.md
+  - id: zs.ref.vuln.deep.web.logging-redaction
+    path: references/vuln/deep/web/LOGGING-REDACTION.md
+  - id: zs.ref.vuln.deep.api.object-authorization
+    path: references/vuln/deep/api/OBJECT-AUTHORIZATION.md
+  - id: zs.ref.vuln.deep.api.authentication
+    path: references/vuln/deep/api/AUTHENTICATION.md
+  - id: zs.ref.vuln.deep.api.property-authorization
+    path: references/vuln/deep/api/PROPERTY-AUTHORIZATION.md
+  - id: zs.ref.vuln.deep.api.resource-budget
+    path: references/vuln/deep/api/RESOURCE-BUDGET.md
+  - id: zs.ref.vuln.deep.api.function-authorization
+    path: references/vuln/deep/api/FUNCTION-AUTHORIZATION.md
+  - id: zs.ref.vuln.deep.api.business-flow
+    path: references/vuln/deep/api/BUSINESS-FLOW.md
+  - id: zs.ref.vuln.deep.api.outbound-request-policy
+    path: references/vuln/deep/api/OUTBOUND-REQUEST-POLICY.md
+  - id: zs.ref.vuln.deep.api.configuration
+    path: references/vuln/deep/api/CONFIGURATION.md
+  - id: zs.ref.vuln.deep.api.inventory
+    path: references/vuln/deep/api/INVENTORY.md
+  - id: zs.ref.vuln.deep.api.upstream-trust
+    path: references/vuln/deep/api/UPSTREAM-TRUST.md
+  - id: zs.ref.vuln.deep.network.segmentation
+    path: references/vuln/deep/network/SEGMENTATION.md
+  - id: zs.ref.vuln.deep.network.management-plane
+    path: references/vuln/deep/network/MANAGEMENT-PLANE.md
+  - id: zs.ref.vuln.deep.network.unused-services
+    path: references/vuln/deep/network/UNUSED-SERVICES.md
+  - id: zs.ref.vuln.deep.network.tls-policy
+    path: references/vuln/deep/network/TLS-POLICY.md
+  - id: zs.ref.vuln.deep.network.dnssec
+    path: references/vuln/deep/network/DNSSEC.md
+  - id: zs.ref.vuln.deep.network.time-integrity
+    path: references/vuln/deep/network/TIME-INTEGRITY.md
+  - id: zs.ref.vuln.deep.network.source-validation
+    path: references/vuln/deep/network/SOURCE-VALIDATION.md
+  - id: zs.ref.vuln.deep.network.route-policy
+    path: references/vuln/deep/network/ROUTE-POLICY.md
+  - id: zs.ref.vuln.deep.network.network-audit
+    path: references/vuln/deep/network/NETWORK-AUDIT.md
+  - id: zs.ref.vuln.deep.network.admin-identity
+    path: references/vuln/deep/network/ADMIN-IDENTITY.md
+  - id: zs.ref.vuln.deep.iot.device-identity
+    path: references/vuln/deep/iot/DEVICE-IDENTITY.md
+  - id: zs.ref.vuln.deep.iot.config-authorization
+    path: references/vuln/deep/iot/CONFIG-AUTHORIZATION.md
+  - id: zs.ref.vuln.deep.iot.interface-access
+    path: references/vuln/deep/iot/INTERFACE-ACCESS.md
+  - id: zs.ref.vuln.deep.iot.credential-provisioning
+    path: references/vuln/deep/iot/CREDENTIAL-PROVISIONING.md
+  - id: zs.ref.vuln.deep.iot.stored-data
+    path: references/vuln/deep/iot/STORED-DATA.md
+  - id: zs.ref.vuln.deep.iot.communications
+    path: references/vuln/deep/iot/COMMUNICATIONS.md
+  - id: zs.ref.vuln.deep.iot.update-integrity
+    path: references/vuln/deep/iot/UPDATE-INTEGRITY.md
+  - id: zs.ref.vuln.deep.iot.update-lifecycle
+    path: references/vuln/deep/iot/UPDATE-LIFECYCLE.md
+  - id: zs.ref.vuln.deep.iot.state-awareness
+    path: references/vuln/deep/iot/STATE-AWARENESS.md
+  - id: zs.ref.vuln.deep.iot.secure-recovery
+    path: references/vuln/deep/iot/SECURE-RECOVERY.md
+  - id: zs.ref.vuln.deep.mobile.private-storage
+    path: references/vuln/deep/mobile/PRIVATE-STORAGE.md
+  - id: zs.ref.vuln.deep.mobile.unintended-leakage
+    path: references/vuln/deep/mobile/UNINTENDED-LEAKAGE.md
+  - id: zs.ref.vuln.deep.mobile.local-auth
+    path: references/vuln/deep/mobile/LOCAL-AUTH.md
+  - id: zs.ref.vuln.deep.mobile.remote-auth
+    path: references/vuln/deep/mobile/REMOTE-AUTH.md
+  - id: zs.ref.vuln.deep.mobile.transport
+    path: references/vuln/deep/mobile/TRANSPORT.md
+  - id: zs.ref.vuln.deep.mobile.identity-pinning
+    path: references/vuln/deep/mobile/IDENTITY-PINNING.md
+  - id: zs.ref.vuln.deep.mobile.ipc
+    path: references/vuln/deep/mobile/IPC.md
+  - id: zs.ref.vuln.deep.mobile.webview
+    path: references/vuln/deep/mobile/WEBVIEW.md
+  - id: zs.ref.vuln.deep.mobile.ui-privacy
+    path: references/vuln/deep/mobile/UI-PRIVACY.md
+  - id: zs.ref.vuln.deep.mobile.data-minimization
+    path: references/vuln/deep/mobile/DATA-MINIMIZATION.md
   - id: zs.ref.audit.reachability
     path: references/audit/REACHABILITY.md
   - id: zs.ref.audit.patterns
