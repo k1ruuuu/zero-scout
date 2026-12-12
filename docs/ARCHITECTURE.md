@@ -49,8 +49,8 @@ repository definitions; they do not establish runtime support. `core-loop.yaml` 
 separate description and does not execute the graph. Workflow declarations include
 required/alternative input and output schema IDs. P04 remains a required prerequisite
 for P06; P05 is optional and its transition explicitly retains the P04 prerequisite.
-P06 and P08 route through P09 before P10. The dispatcher is planning-only: textual
-conditions are not runtime-verified and no graph recipe is executed. P11 describes host integration. P07 records access governance
+P06 and P08 route through P09 before P10. The dispatcher is planning-only; the workflow runner also performs read-only local
+evidence review. Textual conditions are not runtime-verified and no external graph recipe is executed. P11 describes host integration. P07 records access governance
 and P08 records cleanup evidence. See [COMPATIBILITY.md](COMPATIBILITY.md) and
 [ONLINE-REVIEW.md](ONLINE-REVIEW.md).
 

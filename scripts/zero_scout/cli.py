@@ -156,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
     action.add_argument("--check", nargs=3, metavar=("TOOL", "ACTION", "SCOPE"))
     action.add_argument("--list", action="store_true")
     commands.add_parser("dispatch", help="resolve a phase path without executing anything").add_argument("path", type=Path)
-    workflow = commands.add_parser("workflow-run", help="review a dispatch plan and local recipes without execution")
+    workflow = commands.add_parser("workflow-run", help="plan phases or execute a read-only local evidence review")
     workflow.add_argument("request", type=Path)
     workflow.add_argument("actions", type=Path)
     workflow.add_argument("--execute", action="store_true")
@@ -324,7 +324,7 @@ def dispatch(args: argparse.Namespace) -> int:
         return 0
     if args.command == "workflow-run":
         print(json.dumps(run_workflow(load_request(args.request), read_local_yaml(args.actions),
-                                      db=args.permission_db, run=args.execute), sort_keys=True))
+                                      db=args.permission_db, run=args.execute, root=args.actions.parent), sort_keys=True))
         return 0
     if args.command == "tools-apply":
         result = apply_actions(load_plan(args.path), db=args.permission_db,
