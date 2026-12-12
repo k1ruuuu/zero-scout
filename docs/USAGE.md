@@ -89,18 +89,40 @@ PYTHONPATH=scripts python3 -m zero_scout route-coverage routes.yaml
 Add declared operations from local OpenAPI 3.0 or 3.1 documents with
 `--openapi SERVICE FILE`. Repeat the option for multiple documents. Imported
 operations have the default context and use paths relative to the API mount.
-Use the same service and path convention in the review records. Include roles,
-gateway routes and other registrations in the YAML when they are outside the
-OpenAPI documents. Bundle path item references before import.
+Use `--openapi-mount SERVICE PREFIX FILE` to prefix operations with the mount
+declared by the application owner. This does not infer a prefix from OpenAPI
+`servers`. Bundle path item references before import. Use the same service and
+path convention in the review records. Include role-specific routes, gateway-only
+registrations and feature-gated endpoints explicitly in the inventory.
 
 ```bash
-PYTHONPATH=scripts python3 -m zero_scout route-coverage routes.yaml --openapi app.example.test openapi.yaml
+PYTHONPATH=scripts python3 -m zero_scout route-coverage routes.yaml \
+  --inventory gateway-routes.yaml \
+  --openapi-mount app.example.test /api/v2 openapi.yaml
+Repeat `--inventory FILE` for other router exports or review records. Each file
+uses the same envelope as `routes.yaml` and must declare the same `deployment_ref`.
+For OpenAPI files, use the spec for that deployment; the format has no
+Zero-Scout deployment identifier to cross-check.
+
 ```
 
 The JSON result shows registered routes without a review (`missing`) and review
 records absent from the registered inventory (`reviewed_only`). The command exits
 with status 1 for mismatches and 0 when the sets agree. Completeness applies to
-the supplied inventory for the specified deployment.
+the supplied inventory for the specified deployment. It cannot establish coverage
+for routes omitted from all sources.
+
+### Choose evidence sources for defensive review
+
+Choose tools by the artifact and control you need to review. Multiple playbooks can
+use the same tool or evidence:
+
+| Review area | Tool or evidence | What to record |
+|---|---|---|
+| Route inventory | Framework route exports, gateway configuration and OpenAPI checked with `route-coverage` | Release, service, method, route template and review context |
+| Application controls | Static analysis of owned source with Semgrep or CodeQL | Tool version, source commit and reviewer-checked result |
+| Dependencies | CI-generated CycloneDX files with `tools-sbom-review` | Component identity and version; any dependency graph gaps |
+| Fix verification | Application-owned regression test results from CI | Control expectation, inputs' fixture IDs and expected/actual results |
 
 ## Choose a report layout
 

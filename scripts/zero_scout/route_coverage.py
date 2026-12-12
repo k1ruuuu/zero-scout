@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 
 MAX_ROUTES = 10_000
+MAX_IMPORTS = 32
 METHOD = re.compile(r"[A-Z][A-Z0-9-]{0,31}")
 ROUTE_FIELDS = ("service", "method", "path", "context")
 OPENAPI_OPERATIONS = frozenset(("get", "put", "post", "delete", "options", "head", "patch", "trace"))
@@ -14,6 +15,14 @@ def _label(value: object, name: str) -> str:
     if (not isinstance(value, str) or not 1 <= len(value) <= 256
             or not value.isprintable() or value != value.strip()):
         raise ValueError(f"{name} must be a nonempty printable string of at most 256 characters")
+    return value
+
+
+def _route_path(value: object, name: str) -> str:
+    if (not isinstance(value, str) or not 1 <= len(value) <= 2048
+            or not value.startswith("/") or not value.isprintable()
+            or any(char.isspace() or char in "?#" for char in value)):
+        raise ValueError(f"{name} must be a route template without a query string or fragment")
     return value
 
 
@@ -33,18 +42,19 @@ def _routes(rows: object, name: str) -> set[tuple[str, str, str, str]]:
         method = row["method"]
         if not isinstance(method, str) or not METHOD.fullmatch(method):
             raise ValueError(f"{label}.method must be an uppercase HTTP method")
-        path = row["path"]
-        if (not isinstance(path, str) or not 1 <= len(path) <= 2048
-                or not path.startswith("/") or not path.isprintable()
-                or any(char.isspace() or char in "?#" for char in path)):
-            raise ValueError(f"{label}.path must be a route template without a query string or fragment")
+        path = _route_path(row["path"], f"{label}.path")
         result.add((service, method, path, context))
     return result
 
 
-def openapi_routes(document: object, service: str) -> list[dict[str, str]]:
+def openapi_routes(document: object, service: str, *, prefix: str = "/") -> list[dict[str, str]]:
     """Read inbound HTTP operations from a self-contained OpenAPI 3.0 or 3.1 document."""
     service = _label(service, "OpenAPI service")
+    prefix = _route_path(prefix, "OpenAPI mount prefix")
+    if prefix != "/" and (prefix.endswith("/") or "//" in prefix
+                          or any(part in (".", "..") for part in prefix.split("/"))
+                          or any(char in prefix for char in "{}\\")):
+        raise ValueError("OpenAPI mount prefix must be a literal absolute path without a trailing slash")
     version = document.get("openapi") if isinstance(document, dict) else None
     if not isinstance(version, str) or not re.fullmatch(r"3\.[01]\.\d+", version):
         raise ValueError("route import requires an OpenAPI 3.0 or 3.1 document")
@@ -54,8 +64,10 @@ def openapi_routes(document: object, service: str) -> list[dict[str, str]]:
 
     routes = []
     for path, item in paths.items():
-        if path.startswith("x-"):
+        if isinstance(path, str) and path.startswith("x-"):
             continue
+        path = _route_path(path, "OpenAPI path")
+        mounted = _route_path(prefix.rstrip("/") + path, "mounted OpenAPI path")
         if not isinstance(item, dict):
             raise ValueError(f"OpenAPI path item must be a mapping: {path}")
         if "$ref" in item:
@@ -69,23 +81,46 @@ def openapi_routes(document: object, service: str) -> list[dict[str, str]]:
         for method in sorted(operations):
             if not isinstance(item[method], dict):
                 raise ValueError(f"OpenAPI operation must be a mapping: {method.upper()} {path}")
-            routes.append({"service": service, "method": method.upper(), "path": path})
+            routes.append({"service": service, "method": method.upper(), "path": mounted})
+            if len(routes) > MAX_ROUTES:
+                raise ValueError(f"OpenAPI file must contain at most {MAX_ROUTES} operations")
     if not routes:
         raise ValueError("OpenAPI paths must contain at least one documented operation")
     return routes
 
 
-def compare_routes(data: object, *, imported: list[dict[str, str]] | None = None) -> dict:
-    """Report gaps against the specified deployment's declared inventory."""
+def _snapshot(data: object, label: str) -> tuple[str, set, set]:
     if (not isinstance(data, dict)
             or set(data) != {"schema_version", "deployment_ref", "registered", "reviewed"}
             or type(data["schema_version"]) is not int or data["schema_version"] != 1):
-        raise ValueError("route coverage requires schema_version 1, deployment_ref, registered and reviewed")
-    deployment = _label(data["deployment_ref"], "deployment_ref")
-    registered = _routes(data["registered"], "registered")
-    if imported:
+        raise ValueError(f"{label} requires schema_version 1, deployment_ref, registered and reviewed")
+    field_prefix = "" if label == "route coverage" else f"{label}."
+    return (
+        _label(data["deployment_ref"], f"{field_prefix}deployment_ref"),
+        _routes(data["registered"], f"{field_prefix}registered"),
+        _routes(data["reviewed"], f"{field_prefix}reviewed"),
+    )
+
+
+def compare_routes(
+    data: object,
+    *,
+    imported: list[dict[str, str]] | None = None,
+    inventories: tuple[object, ...] = (),
+) -> dict:
+    """Report gaps against the specified deployment's declared inventory."""
+    deployment, registered, reviewed = _snapshot(data, "route coverage")
+    if imported is not None:
         registered |= _routes(imported, "OpenAPI")
-    reviewed = _routes(data["reviewed"], "reviewed")
+    for index, inventory in enumerate(inventories):
+        label = f"inventory[{index}]"
+        other_deployment, other_registered, other_reviewed = _snapshot(inventory, label)
+        if other_deployment != deployment:
+            raise ValueError(f"{label}.deployment_ref must match the primary inventory")
+        registered |= other_registered
+        reviewed |= other_reviewed
+    if max(len(registered), len(reviewed)) > MAX_ROUTES:
+        raise ValueError(f"combined inventory must contain at most {MAX_ROUTES} distinct routes per list")
     if not registered:
         raise ValueError("registered must contain at least one route")
 
