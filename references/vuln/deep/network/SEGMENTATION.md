@@ -6,11 +6,15 @@ canonical_source: true
 domain: network
 depth_target: 4
 review_status: pending-independent-review
+case_evidence_status: documented-public-record
+case_record: "CISA-AA24-193A"
+case_relation: direct
+case_source: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-193a"
 ---
 
 # Network segmentation policy gaps
 
-Source-informed defensive study draft. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. The case is fictional, not a reported incident. Parent reference: `zs.ref.vuln.network`.
+Source-informed defensive study with a documented public case. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. Parent reference: `zs.ref.vuln.network`.
 
 ## Overview
 
@@ -44,7 +48,7 @@ P04 is read-only: review authorized owner-provided material, a pinned version an
 | Implementation owner | Enforce the mechanism-specific requirement | Use explicit inter-zone rules, least privilege and managed change review. |
 | Release owner | Verify the actual configuration and version | Pinned release and effective settings |
 | Evidence owner | Preserve a redacted and attributable record | Approved zone matrix, effective rules and local simulation output. |
-| Regression owner | Retain expected normal functionality and denial behavior | An offline rule evaluator permits the documented flow and rejects a prohibited fixture flow. |
+| Regression owner | Retain expected normal functionality and denial behavior | Publisher advisory, documented correction and approved regression results if available |
 
 A control may be compensating rather than primary. Explain its coverage, its operational limits, and any approved exception before judging effectiveness.
 ## Evidence Requirements
@@ -61,17 +65,30 @@ One synthetic success cannot cover all implementation variants. Physical routers
 ## Impact Analysis
 
 Assess consequences only against the relevant protected resource and the owner-defined policy. A supplied offline policy simulation indicates an unexpected permitted transition. If the supporting evidence establishes only a control gap, report that gap with its uncertainty rather than claiming unauthorized access, compromise or operational harm.
-## Lab Case Studies
+## Real-world Case Studies
 
-A fictional office separates a public service zone and an internal administration zone. This fictional case illustrates the control contract and is not a reproduction of a real incident. An offline rule evaluator permits the documented flow and rejects a prohibited fixture flow. Record the intended policy and observed fixture result separately; classify any unresolved deployment applicability as insufficient evidence.
+### CISA-AA24-193A
+
+**Record type:** documented-assessment. **Relation:** directly relevant documented weakness or control finding.
+
+**Documented facts:** CISA's assessment of a real federal organization identified insufficient network segmentation; this was an authorized assessment, not proof of a criminal breach.
+
+**Evidence and limitations:** The cited record establishes the reported issue or event, not necessarily actual exploitation. Unless the source explicitly records an incident or assessment, none is asserted. No production logs, target validation or unpublished details were reviewed. Confirm affected and corrected releases from the publisher before drawing deployment conclusions.
+
+**Root-cause and mitigation interpretation:** Use explicit inter-zone rules, least privilege and managed change review. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy. This is general control guidance, not a claim that the publisher implemented every measure.
+
+**Case provenance:** Public authority or operator report; https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-193a. Reference catalog checked 2026-12-12.
+
 ## Remediation
 
 Use explicit inter-zone rules, least privilege and managed change review. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy.
 ## Regression Testing
 
-An offline rule evaluator permits the documented flow and rejects a prohibited fixture flow. Preserve the expected allowed case as well as the denied case. Verify the corrected local control using artificial records only; do not perform network probes, run unknown artifacts or change a production device.
+Review the publisher's affected and fixed release information and any documented correction or regression result. Where results are not published, mark them unavailable; do not invent observations. An authorized maintainer may verify the corrected control locally while preserving legitimate behavior. No live-target activity is authorized or execution results claimed here.
+
 ## References
 
+- Documented case: CISA-AA24-193A — https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-193a
 - Primary expert-maintained reference: RFC 3871 sections 2.7–2.8 — https://datatracker.ietf.org/doc/html/rfc3871 (accessed 2026-12-12; verify applicable edition/revision at review).
 - Parent domain: `zs.ref.vuln.network`.
-- Review record: independent reviewer not assigned; claim-to-provision review and real incident study pending. No source's authors have reviewed this new synthesis.
+- Review record: independent reviewer not assigned; public case provenance is recorded. Independent technical evaluation of the full playbook remains outstanding.

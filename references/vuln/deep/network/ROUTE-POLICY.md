@@ -6,11 +6,15 @@ canonical_source: true
 domain: network
 depth_target: 4
 review_status: pending-independent-review
+case_evidence_status: documented-public-record
+case_record: "Cloudflare-BGP-2019-06-24"
+case_relation: direct
+case_source: "https://blog.cloudflare.com/how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-today/"
 ---
 
 # Routing announcement policy integrity
 
-Source-informed defensive study draft. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. The case is fictional, not a reported incident. Parent reference: `zs.ref.vuln.network`.
+Source-informed defensive study with a documented public case. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. Parent reference: `zs.ref.vuln.network`.
 
 ## Overview
 
@@ -43,13 +47,13 @@ P04 is read-only: review authorized owner-provided material, a pinned version an
 | Product or system owner | Define the approved policy and exceptions | Versioned policy and designated owner |
 | Implementation owner | Enforce the mechanism-specific requirement | Maintain explicit routing policies, appropriate validation mechanisms and approved changes. |
 | Release owner | Verify the actual configuration and version | Pinned release and effective settings |
-| Evidence owner | Preserve a redacted and attributable record | Authorized topology, peering contract and offline policy assertions with fictitious prefixes. |
-| Regression owner | Retain expected normal functionality and denial behavior | A simulation accepts the expected announcement and rejects a non-permitted fixture. |
+| Evidence owner | Preserve a redacted and attributable record | Authorized topology, peering contract and offline policy assertions with redacted approved prefixes. |
+| Regression owner | Retain expected normal functionality and denial behavior | Publisher advisory, documented correction and approved regression results if available |
 
 A control may be compensating rather than primary. Explain its coverage, its operational limits, and any approved exception before judging effectiveness.
 ## Evidence Requirements
 
-Authorized topology, peering contract and offline policy assertions with fictitious prefixes. Record the intended decision, observed result, version, configuration context, and limitations. Keep policy records separate from observations and do not promote a missing artifact into positive evidence of a flaw.
+Authorized topology, peering contract and offline policy assertions with redacted approved prefixes. Record the intended decision, observed result, version, configuration context, and limitations. Keep policy records separate from observations and do not promote a missing artifact into positive evidence of a flaw.
 Apply the canonical evidence-interpretation rules in `zs.ref.controls.evidence`. A blocked, identical or inconclusive observation alone does not prove a hypothesis false or a system secure.
 
 ## False Positive
@@ -61,17 +65,30 @@ One synthetic success cannot cover all implementation variants. Internal routing
 ## Impact Analysis
 
 Assess consequences only against the relevant protected resource and the owner-defined policy. A supplied offline routing-policy review finds an unmatched permitted announcement. If the supporting evidence establishes only a control gap, report that gap with its uncertainty rather than claiming unauthorized access, compromise or operational harm.
-## Lab Case Studies
+## Real-world Case Studies
 
-A fictional lab has two peer routers and a declared permitted prefix set. This fictional case illustrates the control contract and is not a reproduction of a real incident. A simulation accepts the expected announcement and rejects a non-permitted fixture. Record the intended policy and observed fixture result separately; classify any unresolved deployment applicability as insufficient evidence.
+### Cloudflare-BGP-2019-06-24
+
+**Record type:** documented-incident. **Relation:** directly relevant documented weakness or control finding.
+
+**Documented facts:** Cloudflare documented erroneous route propagation in June 2019 that disrupted Internet reachability.
+
+**Evidence and limitations:** The cited record establishes the reported issue or event, not necessarily actual exploitation. Unless the source explicitly records an incident or assessment, none is asserted. No production logs, target validation or unpublished details were reviewed. Confirm affected and corrected releases from the publisher before drawing deployment conclusions.
+
+**Root-cause and mitigation interpretation:** Maintain explicit routing policies, appropriate validation mechanisms and approved changes. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy. This is general control guidance, not a claim that the publisher implemented every measure.
+
+**Case provenance:** Public authority or operator report; https://blog.cloudflare.com/how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-today/. Reference catalog checked 2026-12-12.
+
 ## Remediation
 
 Maintain explicit routing policies, appropriate validation mechanisms and approved changes. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy.
 ## Regression Testing
 
-A simulation accepts the expected announcement and rejects a non-permitted fixture. Preserve the expected allowed case as well as the denied case. Verify the corrected local control using artificial records only; do not perform network probes, run unknown artifacts or change a production device.
+Review the publisher's affected and fixed release information and any documented correction or regression result. Where results are not published, mark them unavailable; do not invent observations. An authorized maintainer may verify the corrected control locally while preserving legitimate behavior. No live-target activity is authorized or execution results claimed here.
+
 ## References
 
+- Documented case: Cloudflare-BGP-2019-06-24 — https://blog.cloudflare.com/how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-today/
 - Primary expert-maintained reference: RFC 3871 section 2.7.5 — https://datatracker.ietf.org/doc/html/rfc3871 (accessed 2026-12-12; verify applicable edition/revision at review).
 - Parent domain: `zs.ref.vuln.network`.
-- Review record: independent reviewer not assigned; claim-to-provision review and real incident study pending. No source's authors have reviewed this new synthesis.
+- Review record: independent reviewer not assigned; public case provenance is recorded. Independent technical evaluation of the full playbook remains outstanding.

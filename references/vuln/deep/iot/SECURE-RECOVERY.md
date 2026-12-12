@@ -6,11 +6,15 @@ canonical_source: true
 domain: iot
 depth_target: 4
 review_status: pending-independent-review
+case_evidence_status: documented-public-record
+case_record: "CVE-2021-20990"
+case_relation: direct
+case_source: "https://www.cve.org/CVERecord?id=CVE-2021-20990"
 ---
 
 # IoT secure failure and recovery state
 
-Source-informed defensive study draft. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. The case is fictional, not a reported incident. Parent reference: `zs.ref.vuln.iot`.
+Source-informed defensive study with a documented public case. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. Parent reference: `zs.ref.vuln.iot`.
 
 ## Overview
 
@@ -44,7 +48,7 @@ P04 is read-only: review authorized owner-provided material, a pinned version an
 | Implementation owner | Enforce the mechanism-specific requirement | Define product-appropriate failure and recovery states, use controlled fault-handling design and involve safety specialists. |
 | Release owner | Verify the actual configuration and version | Pinned release and effective settings |
 | Evidence owner | Preserve a redacted and attributable record | Approved safety analysis, state model, failure policy and simulated transition records. |
-| Regression owner | Retain expected normal functionality and denial behavior | A state-machine unit test checks the expected transition and preserves approved recovery behavior. |
+| Regression owner | Retain expected normal functionality and denial behavior | Publisher advisory, documented correction and approved regression results if available |
 
 A control may be compensating rather than primary. Explain its coverage, its operational limits, and any approved exception before judging effectiveness.
 ## Evidence Requirements
@@ -61,17 +65,31 @@ One synthetic success cannot cover all implementation variants. A monitoring sen
 ## Impact Analysis
 
 Assess consequences only against the relevant protected resource and the owner-defined policy. An owner-supplied simulation shows an unexpected recovery state. If the supporting evidence establishes only a control gap, report that gap with its uncertainty rather than claiming unauthorized access, compromise or operational harm.
-## Lab Case Studies
+## Real-world Case Studies
 
-A fictitious non-operational controller simulator records a transition to its declared recovery state. This fictional case illustrates the control contract and is not a reproduction of a real incident. A state-machine unit test checks the expected transition and preserves approved recovery behavior. Record the intended policy and observed fixture result separately; classify any unresolved deployment applicability as insufficient evidence.
+### CVE-2021-20990
+
+**Record type:** published-vulnerability. **Relation:** directly relevant documented weakness or control finding.
+
+**Documented facts:** Fibaro Home Center devices lacked adequate authorization for recovery-related operations. The record does not establish a physical safety incident.
+
+**Evidence and limitations:** The cited record establishes the reported issue or event, not necessarily actual exploitation. Unless the source explicitly records an incident or assessment, none is asserted. No production logs, target validation or unpublished details were reviewed. Confirm affected and corrected releases from the publisher before drawing deployment conclusions.
+
+**Root-cause and mitigation interpretation:** Define product-appropriate failure and recovery states, use controlled fault-handling design and involve safety specialists. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy. This is general control guidance, not a claim that the publisher implemented every measure.
+
+**Case provenance:** NVD/CNA record; https://www.cve.org/CVERecord?id=CVE-2021-20990; https://nvd.nist.gov/vuln/detail/CVE-2021-20990. Reference catalog checked 2026-12-12.
+
 ## Remediation
 
 Define product-appropriate failure and recovery states, use controlled fault-handling design and involve safety specialists. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy.
 ## Regression Testing
 
-A state-machine unit test checks the expected transition and preserves approved recovery behavior. Preserve the expected allowed case as well as the denied case. Verify the corrected local control using artificial records only; do not perform network probes, run unknown artifacts or change a production device.
+Review the publisher's affected and fixed release information and any documented correction or regression result. Where results are not published, mark them unavailable; do not invent observations. An authorized maintainer may verify the corrected control locally while preserving legitimate behavior. No live-target activity is authorized or execution results claimed here.
+
 ## References
 
+- Documented case: CVE-2021-20990 — https://www.cve.org/CVERecord?id=CVE-2021-20990
+- Case classification or supporting source: https://nvd.nist.gov/vuln/detail/CVE-2021-20990
 - Primary expert-maintained reference: NIST technical catalog: Device Security — https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/technical/security/ (accessed 2026-12-12; verify applicable edition/revision at review).
 - Parent domain: `zs.ref.vuln.iot`.
-- Review record: independent reviewer not assigned; claim-to-provision review and real incident study pending. No source's authors have reviewed this new synthesis.
+- Review record: independent reviewer not assigned; public case provenance is recorded. Independent technical evaluation of the full playbook remains outstanding.

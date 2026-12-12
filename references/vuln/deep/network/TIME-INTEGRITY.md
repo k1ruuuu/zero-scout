@@ -6,11 +6,15 @@ canonical_source: true
 domain: network
 depth_target: 4
 review_status: pending-independent-review
+case_evidence_status: documented-public-record
+case_record: "NTP-BUG-2941"
+case_relation: direct
+case_source: "https://www.ntp.org/support/securitynotice/ntpbug2941/"
 ---
 
 # Network time authentication
 
-Source-informed defensive study draft. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. The case is fictional, not a reported incident. Parent reference: `zs.ref.vuln.network`.
+Source-informed defensive study with a documented public case. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. Parent reference: `zs.ref.vuln.network`.
 
 ## Overview
 
@@ -44,7 +48,7 @@ P04 is read-only: review authorized owner-provided material, a pinned version an
 | Implementation owner | Enforce the mechanism-specific requirement | Use authenticated time where supported, approved sources and monitored time health. |
 | Release owner | Verify the actual configuration and version | Pinned release and effective settings |
 | Evidence owner | Preserve a redacted and attributable record | Approved time sources, client capability, time policy and synthetic synchronization diagnostics. |
-| Regression owner | Retain expected normal functionality and denial behavior | An isolated model rejects an unapproved time-source identity and records degraded status. |
+| Regression owner | Retain expected normal functionality and denial behavior | Publisher advisory, documented correction and approved regression results if available |
 
 A control may be compensating rather than primary. Explain its coverage, its operational limits, and any approved exception before judging effectiveness.
 ## Evidence Requirements
@@ -61,17 +65,30 @@ One synthetic success cannot cover all implementation variants. Dedicated time a
 ## Impact Analysis
 
 Assess consequences only against the relevant protected resource and the owner-defined policy. An owner-provided time client configuration lacks the required authenticated mode. If the supporting evidence establishes only a control gap, report that gap with its uncertainty rather than claiming unauthorized access, compromise or operational harm.
-## Lab Case Studies
+## Real-world Case Studies
 
-A fictional lab time client has two approved simulated sources. This fictional case illustrates the control contract and is not a reproduction of a real incident. An isolated model rejects an unapproved time-source identity and records degraded status. Record the intended policy and observed fixture result separately; classify any unresolved deployment applicability as insufficient evidence.
+### NTP-BUG-2941
+
+**Record type:** published-advisory. **Relation:** directly relevant documented weakness or control finding.
+
+**Documented facts:** The NTP project documented an authentication issue affecting peer association and time-source trust.
+
+**Evidence and limitations:** The cited record establishes the reported issue or event, not necessarily actual exploitation. Unless the source explicitly records an incident or assessment, none is asserted. No production logs, target validation or unpublished details were reviewed. Confirm affected and corrected releases from the publisher before drawing deployment conclusions.
+
+**Root-cause and mitigation interpretation:** Use authenticated time where supported, approved sources and monitored time health. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy. This is general control guidance, not a claim that the publisher implemented every measure.
+
+**Case provenance:** Public authority or operator report; https://www.ntp.org/support/securitynotice/ntpbug2941/. Reference catalog checked 2026-12-12.
+
 ## Remediation
 
 Use authenticated time where supported, approved sources and monitored time health. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy.
 ## Regression Testing
 
-An isolated model rejects an unapproved time-source identity and records degraded status. Preserve the expected allowed case as well as the denied case. Verify the corrected local control using artificial records only; do not perform network probes, run unknown artifacts or change a production device.
+Review the publisher's affected and fixed release information and any documented correction or regression result. Where results are not published, mark them unavailable; do not invent observations. An authorized maintainer may verify the corrected control locally while preserving legitimate behavior. No live-target activity is authorized or execution results claimed here.
+
 ## References
 
+- Documented case: NTP-BUG-2941 — https://www.ntp.org/support/securitynotice/ntpbug2941/
 - Primary expert-maintained reference: RFC 8915 (2020), Network Time Security — https://datatracker.ietf.org/doc/html/rfc8915 (accessed 2026-12-12; verify applicable edition/revision at review).
 - Parent domain: `zs.ref.vuln.network`.
-- Review record: independent reviewer not assigned; claim-to-provision review and real incident study pending. No source's authors have reviewed this new synthesis.
+- Review record: independent reviewer not assigned; public case provenance is recorded. Independent technical evaluation of the full playbook remains outstanding.

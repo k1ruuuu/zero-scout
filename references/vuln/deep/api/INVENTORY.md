@@ -6,11 +6,15 @@ canonical_source: true
 domain: web
 depth_target: 4
 review_status: pending-independent-review
+case_evidence_status: documented-public-record
+case_record: "CVE-2023-35082"
+case_relation: related
+case_source: "https://www.cve.org/CVERecord?id=CVE-2023-35082"
 ---
 
 # API inventory and version lifecycle
 
-Source-informed defensive study draft. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. The case is fictional, not a reported incident. Parent reference: `zs.ref.vuln.api`.
+Source-informed defensive study with a documented public case. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. Parent reference: `zs.ref.vuln.api`.
 
 ## Overview
 
@@ -44,7 +48,7 @@ P04 is read-only: review authorized owner-provided material, a pinned version an
 | Implementation owner | Enforce the mechanism-specific requirement | Maintain a versioned authoritative inventory and retire unsupported interfaces through approved change control. |
 | Release owner | Verify the actual configuration and version | Pinned release and effective settings |
 | Evidence owner | Preserve a redacted and attributable record | Approved service inventory, deployment manifests, retirement dates and documented ownership. |
-| Regression owner | Retain expected normal functionality and denial behavior | An offline inventory reconciliation flags an undeclared fixture version. |
+| Regression owner | Retain expected normal functionality and denial behavior | Publisher advisory, documented correction and approved regression results if available |
 
 A control may be compensating rather than primary. Explain its coverage, its operational limits, and any approved exception before judging effectiveness.
 ## Evidence Requirements
@@ -61,17 +65,31 @@ One synthetic success cannot cover all implementation variants. Versioned REST s
 ## Impact Analysis
 
 Assess consequences only against the relevant protected resource and the owner-defined policy. An owner-supplied route manifest contains an unmatched or unowned interface. If the supporting evidence establishes only a control gap, report that gap with its uncertainty rather than claiming unauthorized access, compromise or operational harm.
-## Lab Case Studies
+## Real-world Case Studies
 
-A fictional service has active and retired versions recorded by its release system. This fictional case illustrates the control contract and is not a reproduction of a real incident. An offline inventory reconciliation flags an undeclared fixture version. Record the intended policy and observed fixture result separately; classify any unresolved deployment applicability as insufficient evidence.
+### CVE-2023-35082
+
+**Record type:** published-vulnerability. **Relation:** related control lesson, not an exact classification.
+
+**Documented facts:** Older Ivanti MobileIron and EPMM releases had an API authentication defect, illustrating version retirement risk. The record does not prove missing vendor inventory.
+
+**Evidence and limitations:** The cited record establishes the reported issue or event, not necessarily actual exploitation. Unless the source explicitly records an incident or assessment, none is asserted. No production logs, target validation or unpublished details were reviewed. Confirm affected and corrected releases from the publisher before drawing deployment conclusions.
+
+**Root-cause and mitigation interpretation:** This is a design comparison, not an official mapping to the playbook classification. Maintain a versioned authoritative inventory and retire unsupported interfaces through approved change control. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy. This is general control guidance, not a claim that the publisher implemented every measure.
+
+**Case provenance:** NVD/CNA record; https://www.cve.org/CVERecord?id=CVE-2023-35082; https://nvd.nist.gov/vuln/detail/CVE-2023-35082. Reference catalog checked 2026-12-12.
+
 ## Remediation
 
 Maintain a versioned authoritative inventory and retire unsupported interfaces through approved change control. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy.
 ## Regression Testing
 
-An offline inventory reconciliation flags an undeclared fixture version. Preserve the expected allowed case as well as the denied case. Verify the corrected local control using artificial records only; do not perform network probes, run unknown artifacts or change a production device.
+Review the publisher's affected and fixed release information and any documented correction or regression result. Where results are not published, mark them unavailable; do not invent observations. An authorized maintainer may verify the corrected control locally while preserving legitimate behavior. No live-target activity is authorized or execution results claimed here.
+
 ## References
 
+- Documented case: CVE-2023-35082 — https://www.cve.org/CVERecord?id=CVE-2023-35082
+- Case classification or supporting source: https://nvd.nist.gov/vuln/detail/CVE-2023-35082
 - Primary expert-maintained reference: API9:2023 — https://api-security.owasp.org/editions/2023/en/0xa9-improper-inventory-management/ (accessed 2026-12-12; verify applicable edition/revision at review).
 - Parent domain: `zs.ref.vuln.api`.
-- Review record: independent reviewer not assigned; claim-to-provision review and real incident study pending. No source's authors have reviewed this new synthesis.
+- Review record: independent reviewer not assigned; public case provenance is recorded. Independent technical evaluation of the full playbook remains outstanding.

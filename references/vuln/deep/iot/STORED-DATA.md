@@ -6,11 +6,15 @@ canonical_source: true
 domain: iot
 depth_target: 4
 review_status: pending-independent-review
+case_evidence_status: documented-public-record
+case_record: "CVE-2022-26390"
+case_relation: direct
+case_source: "https://www.cve.org/CVERecord?id=CVE-2022-26390"
 ---
 
 # IoT stored-data protection gaps
 
-Source-informed defensive study draft. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. The case is fictional, not a reported incident. Parent reference: `zs.ref.vuln.iot`.
+Source-informed defensive study with a documented public case. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. Parent reference: `zs.ref.vuln.iot`.
 
 ## Overview
 
@@ -44,7 +48,7 @@ P04 is read-only: review authorized owner-provided material, a pinned version an
 | Implementation owner | Enforce the mechanism-specific requirement | Apply appropriate storage protection, access separation, minimization and disposal policy. |
 | Release owner | Verify the actual configuration and version | Pinned release and effective settings |
 | Evidence owner | Preserve a redacted and attributable record | Data inventory, protection configuration, retention policy and local storage-model output. |
-| Regression owner | Retain expected normal functionality and denial behavior | A local storage-policy test enforces their different access rules. |
+| Regression owner | Retain expected normal functionality and denial behavior | Publisher advisory, documented correction and approved regression results if available |
 
 A control may be compensating rather than primary. Explain its coverage, its operational limits, and any approved exception before judging effectiveness.
 ## Evidence Requirements
@@ -61,17 +65,31 @@ One synthetic success cannot cover all implementation variants. Persistent flash
 ## Impact Analysis
 
 Assess consequences only against the relevant protected resource and the owner-defined policy. A synthetic storage inventory shows a restricted marker assigned to an unapproved storage class. If the supporting evidence establishes only a control gap, report that gap with its uncertainty rather than claiming unauthorized access, compromise or operational harm.
-## Lab Case Studies
+## Real-world Case Studies
 
-A fictitious monitoring device stores calibration data and restricted enrollment metadata separately. This fictional case illustrates the control contract and is not a reproduction of a real incident. A local storage-policy test enforces their different access rules. Record the intended policy and observed fixture result separately; classify any unresolved deployment applicability as insufficient evidence.
+### CVE-2022-26390
+
+**Record type:** published-vulnerability. **Relation:** directly relevant documented weakness or control finding.
+
+**Documented facts:** A connected product stored credentials and health information without appropriate encryption.
+
+**Evidence and limitations:** The cited record establishes the reported issue or event, not necessarily actual exploitation. Unless the source explicitly records an incident or assessment, none is asserted. No production logs, target validation or unpublished details were reviewed. Confirm affected and corrected releases from the publisher before drawing deployment conclusions.
+
+**Root-cause and mitigation interpretation:** Apply appropriate storage protection, access separation, minimization and disposal policy. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy. This is general control guidance, not a claim that the publisher implemented every measure.
+
+**Case provenance:** MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference); https://www.cve.org/CVERecord?id=CVE-2022-26390; https://cwe.mitre.org/data/definitions/312.html. Reference catalog checked 2026-12-12.
+
 ## Remediation
 
 Apply appropriate storage protection, access separation, minimization and disposal policy. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy.
 ## Regression Testing
 
-A local storage-policy test enforces their different access rules. Preserve the expected allowed case as well as the denied case. Verify the corrected local control using artificial records only; do not perform network probes, run unknown artifacts or change a production device.
+Review the publisher's affected and fixed release information and any documented correction or regression result. Where results are not published, mark them unavailable; do not invent observations. An authorized maintainer may verify the corrected control locally while preserving legitimate behavior. No live-target activity is authorized or execution results claimed here.
+
 ## References
 
+- Documented case: CVE-2022-26390 — https://www.cve.org/CVERecord?id=CVE-2022-26390
+- Case classification or supporting source: https://cwe.mitre.org/data/definitions/312.html
 - Primary expert-maintained reference: NIST technical catalog: Data Protection — https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/technical/protection/ (accessed 2026-12-12; verify applicable edition/revision at review).
 - Parent domain: `zs.ref.vuln.iot`.
-- Review record: independent reviewer not assigned; claim-to-provision review and real incident study pending. No source's authors have reviewed this new synthesis.
+- Review record: independent reviewer not assigned; public case provenance is recorded. Independent technical evaluation of the full playbook remains outstanding.

@@ -26,4 +26,7 @@ def test_cwe_study_registry_coverage_and_provenance():
         assert coverage[row["id"]]["standards"] == ["MITRE-CWE"]
         content = read_text(row["path"])
         assert f"https://cwe.mitre.org/data/definitions/{n}.html" in content
-        assert "fictional" in content and "Independent reviewer: not assigned" in content
+        assert metadata["case_evidence_status"] == "documented-public-record"
+        assert metadata["case_record"].startswith("CVE-")
+        assert "## Real-world Case Studies" in content and "fictional" not in content.lower()
+        assert "Independent reviewer: not assigned" in content

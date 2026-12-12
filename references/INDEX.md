@@ -130,7 +130,7 @@ None. All phase references P01-P10 are now available.
 
 ## Domain-specific assurance studies (50, Level 4 target)
 
-These independently unreviewed drafts supplement the fifteen parent playbooks. Select one relevant control study rather than loading the whole library.
+These studies with documented public cases supplement the fifteen parent playbooks; independent technical review remains outstanding. Select one relevant control study rather than loading the whole library.
 
 | ID | Topic |
 |---|---|
@@ -187,7 +187,7 @@ These independently unreviewed drafts supplement the fifteen parent playbooks. S
 
 ## CWE-focused defensive studies (80, Level 4 target)
 
-Source-informed drafts based on MITRE CWE 5.0, awaiting independent technical review. This catalog is separate from the 50 domain studies; some control and root-cause concepts are related rather than independent vulnerability classes.
+Source-informed studies based on MITRE CWE 5.0 and documented CVEs, awaiting independent technical review. This catalog is separate from the 50 domain studies; some control and root-cause concepts are related rather than independent vulnerability classes.
 
 | ID | Topic |
 |---|---|

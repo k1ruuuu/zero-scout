@@ -6,11 +6,15 @@ canonical_source: true
 domain: network
 depth_target: 4
 review_status: pending-independent-review
+case_evidence_status: documented-public-record
+case_record: "CVE-2023-2829"
+case_relation: direct
+case_source: "https://www.cve.org/CVERecord?id=CVE-2023-2829"
 ---
 
 # DNSSEC validation assurance
 
-Source-informed defensive study draft. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. The case is fictional, not a reported incident. Parent reference: `zs.ref.vuln.network`.
+Source-informed defensive study with a documented public case. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. Parent reference: `zs.ref.vuln.network`.
 
 ## Overview
 
@@ -44,7 +48,7 @@ P04 is read-only: review authorized owner-provided material, a pinned version an
 | Implementation owner | Enforce the mechanism-specific requirement | Enable appropriate validation and maintain trust anchors; distinguish signed, unsigned and invalid data. |
 | Release owner | Verify the actual configuration and version | Pinned release and effective settings |
 | Evidence owner | Preserve a redacted and attributable record | Resolver configuration, trust-anchor policy and artificial signed-zone validation results. |
-| Regression owner | Retain expected normal functionality and denial behavior | An isolated fixture differentiates valid signed data from an invalid signature result. |
+| Regression owner | Retain expected normal functionality and denial behavior | Publisher advisory, documented correction and approved regression results if available |
 
 A control may be compensating rather than primary. Explain its coverage, its operational limits, and any approved exception before judging effectiveness.
 ## Evidence Requirements
@@ -61,17 +65,31 @@ One synthetic success cannot cover all implementation variants. Recursive valida
 ## Impact Analysis
 
 Assess consequences only against the relevant protected resource and the owner-defined policy. An offline resolver report indicates that a signed synthetic record was not validated as required. If the supporting evidence establishes only a control gap, report that gap with its uncertainty rather than claiming unauthorized access, compromise or operational harm.
-## Lab Case Studies
+## Real-world Case Studies
 
-A fictional test zone uses generated records and a local validator. This fictional case illustrates the control contract and is not a reproduction of a real incident. An isolated fixture differentiates valid signed data from an invalid signature result. Record the intended policy and observed fixture result separately; classify any unresolved deployment applicability as insufficient evidence.
+### CVE-2023-2829
+
+**Record type:** published-vulnerability. **Relation:** directly relevant documented weakness or control finding.
+
+**Documented facts:** ISC BIND's DNSSEC-validating resolver could terminate under invalid-record conditions; this concerns resolver availability, not a claim that DNSSEC itself is insecure.
+
+**Evidence and limitations:** The cited record establishes the reported issue or event, not necessarily actual exploitation. Unless the source explicitly records an incident or assessment, none is asserted. No production logs, target validation or unpublished details were reviewed. Confirm affected and corrected releases from the publisher before drawing deployment conclusions.
+
+**Root-cause and mitigation interpretation:** Enable appropriate validation and maintain trust anchors; distinguish signed, unsigned and invalid data. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy. This is general control guidance, not a claim that the publisher implemented every measure.
+
+**Case provenance:** NVD/CNA record; https://www.cve.org/CVERecord?id=CVE-2023-2829; https://nvd.nist.gov/vuln/detail/CVE-2023-2829. Reference catalog checked 2026-12-12.
+
 ## Remediation
 
 Enable appropriate validation and maintain trust anchors; distinguish signed, unsigned and invalid data. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy.
 ## Regression Testing
 
-An isolated fixture differentiates valid signed data from an invalid signature result. Preserve the expected allowed case as well as the denied case. Verify the corrected local control using artificial records only; do not perform network probes, run unknown artifacts or change a production device.
+Review the publisher's affected and fixed release information and any documented correction or regression result. Where results are not published, mark them unavailable; do not invent observations. An authorized maintainer may verify the corrected control locally while preserving legitimate behavior. No live-target activity is authorized or execution results claimed here.
+
 ## References
 
+- Documented case: CVE-2023-2829 — https://www.cve.org/CVERecord?id=CVE-2023-2829
+- Case classification or supporting source: https://nvd.nist.gov/vuln/detail/CVE-2023-2829
 - Primary expert-maintained reference: RFC 4033 (2005), DNS security model — https://datatracker.ietf.org/doc/html/rfc4033 (accessed 2026-12-12; verify applicable edition/revision at review).
 - Parent domain: `zs.ref.vuln.network`.
-- Review record: independent reviewer not assigned; claim-to-provision review and real incident study pending. No source's authors have reviewed this new synthesis.
+- Review record: independent reviewer not assigned; public case provenance is recorded. Independent technical evaluation of the full playbook remains outstanding.

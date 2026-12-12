@@ -21,7 +21,7 @@ precede them, but it is not a substitute for the reasoning material.
 9. False Positive — common wrong conclusions
 10. False Negative — limits of observation
 11. Impact Analysis — impact tied to evidence
-12. Lab Case Studies — synthetic isolated examples
+12. Real-world Case Studies — published actual vulnerability, incident, assessment or regulatory record (legacy heading: Lab Case Studies)
 13. Remediation — root-cause fix
 14. Regression Testing — post-fix verification
 15. References — official sources and versions
@@ -41,7 +41,7 @@ own verification levels). A playbook should demonstrate the following independen
 | Classification | Separates root cause, class, symptom, and publication status; avoids unsupported CWE assignments |
 | Evidence | Defines expected policy, positive/negative evidence, uncertainty and deployment applicability |
 | Remediation | Corrects the responsible control and preserves legitimate functionality |
-| Regression | Provides specific local control assertions and synthetic cases, with no live target activity |
+| Regression | Provides documented correction evidence and local control assertions, with no invented case histories or live target activity |
 | Sources | Uses authoritative, versioned guidance; maps specific claims to relevant provisions when verified |
 
 Rate each dimension 0 (absent), 1 (introductory), 2 (foundational), 3 (intermediate),
@@ -53,3 +53,7 @@ The matrices added to the playbooks are control coverage guidance. They do not a
 additional testing, prescribe live-target probes or claim that a reviewed system is secure.
 For model evaluation, use held-out synthetic evidence, independent reviewer labels, and
 score incorrect findings, unsupported conclusions and missed uncertainty separately.
+
+## Case provenance policy
+
+Use documented public records for new and revised playbooks, not fabricated scenarios. State the record ID, source, record type, relation to the topic, facts and unknowns. Distinguish reported vulnerability from confirmed exploitation. Label related examples. Cite publisher or authority evidence for actual incidents and fixed versions. Never invent patch, deployment or test results. Case sourcing is distinct from independent technical review and Level 4 achievement. Local regression and evaluation fixtures are tests, not historical case studies.

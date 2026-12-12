@@ -6,11 +6,15 @@ canonical_source: true
 domain: web
 depth_target: 4
 review_status: pending-independent-review
+case_evidence_status: documented-public-record
+case_record: "CVE-2025-4427"
+case_relation: direct
+case_source: "https://www.cve.org/CVERecord?id=CVE-2025-4427"
 ---
 
 # Broken API authentication
 
-Source-informed defensive study draft. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. The case is fictional, not a reported incident. Parent reference: `zs.ref.vuln.api`.
+Source-informed defensive study with a documented public case. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. Parent reference: `zs.ref.vuln.api`.
 
 ## Overview
 
@@ -44,7 +48,7 @@ P04 is read-only: review authorized owner-provided material, a pinned version an
 | Implementation owner | Enforce the mechanism-specific requirement | Use supported authentication protocols and centrally enforce credential validation and lifecycle policy. |
 | Release owner | Verify the actual configuration and version | Pinned release and effective settings |
 | Evidence owner | Preserve a redacted and attributable record | Credential policy, relevant provider configuration and redacted synthetic authentication decisions. |
-| Regression owner | Retain expected normal functionality and denial behavior | The local verifier accepts a valid fixture and rejects an expired or invalid fixture. |
+| Regression owner | Retain expected normal functionality and denial behavior | Publisher advisory, documented correction and approved regression results if available |
 
 A control may be compensating rather than primary. Explain its coverage, its operational limits, and any approved exception before judging effectiveness.
 ## Evidence Requirements
@@ -61,17 +65,31 @@ One synthetic success cannot cover all implementation variants. Interactive user
 ## Impact Analysis
 
 Assess consequences only against the relevant protected resource and the owner-defined policy. An owner-supplied local identity test reports an unexpected acceptance or inconsistent state. If the supporting evidence establishes only a control gap, report that gap with its uncertainty rather than claiming unauthorized access, compromise or operational harm.
-## Lab Case Studies
+## Real-world Case Studies
 
-A fictional service receives synthetic identities from an isolated identity provider. This fictional case illustrates the control contract and is not a reproduction of a real incident. The local verifier accepts a valid fixture and rejects an expired or invalid fixture. Record the intended policy and observed fixture result separately; classify any unresolved deployment applicability as insufficient evidence.
+### CVE-2025-4427
+
+**Record type:** published-vulnerability. **Relation:** directly relevant documented weakness or control finding.
+
+**Documented facts:** Ivanti Endpoint Manager Mobile had a documented API authentication defect affecting protected resources.
+
+**Evidence and limitations:** The cited record establishes the reported issue or event, not necessarily actual exploitation. Unless the source explicitly records an incident or assessment, none is asserted. No production logs, target validation or unpublished details were reviewed. Confirm affected and corrected releases from the publisher before drawing deployment conclusions.
+
+**Root-cause and mitigation interpretation:** Use supported authentication protocols and centrally enforce credential validation and lifecycle policy. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy. This is general control guidance, not a claim that the publisher implemented every measure.
+
+**Case provenance:** NVD/CNA record; https://www.cve.org/CVERecord?id=CVE-2025-4427; https://nvd.nist.gov/vuln/detail/CVE-2025-4427. Reference catalog checked 2026-12-12.
+
 ## Remediation
 
 Use supported authentication protocols and centrally enforce credential validation and lifecycle policy. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy.
 ## Regression Testing
 
-The local verifier accepts a valid fixture and rejects an expired or invalid fixture. Preserve the expected allowed case as well as the denied case. Verify the corrected local control using artificial records only; do not perform network probes, run unknown artifacts or change a production device.
+Review the publisher's affected and fixed release information and any documented correction or regression result. Where results are not published, mark them unavailable; do not invent observations. An authorized maintainer may verify the corrected control locally while preserving legitimate behavior. No live-target activity is authorized or execution results claimed here.
+
 ## References
 
+- Documented case: CVE-2025-4427 — https://www.cve.org/CVERecord?id=CVE-2025-4427
+- Case classification or supporting source: https://nvd.nist.gov/vuln/detail/CVE-2025-4427
 - Primary expert-maintained reference: API2:2023 — https://api-security.owasp.org/editions/2023/en/0xa2-broken-authentication/ (accessed 2026-12-12; verify applicable edition/revision at review).
 - Parent domain: `zs.ref.vuln.api`.
-- Review record: independent reviewer not assigned; claim-to-provision review and real incident study pending. No source's authors have reviewed this new synthesis.
+- Review record: independent reviewer not assigned; public case provenance is recorded. Independent technical evaluation of the full playbook remains outstanding.

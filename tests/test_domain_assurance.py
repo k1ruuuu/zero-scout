@@ -19,4 +19,7 @@ def test_domain_assurance_studies_are_registered_and_discoverable():
         assert row["id"] in index
         content = read_text(row["path"])
         assert "Primary expert-maintained reference:" in content
-        assert "fictional" in content and "independent reviewer not assigned" in content
+        assert metadata["case_evidence_status"] == "documented-public-record"
+        assert metadata["case_relation"] in ("direct", "related")
+        assert "## Real-world Case Studies" in content and "fictional" not in content.lower()
+        assert "independent reviewer not assigned" in content

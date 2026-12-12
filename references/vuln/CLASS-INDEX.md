@@ -58,7 +58,7 @@ classes identical. Phase P06 owns proof of impact. CL-UNCLASSIFIED is a review p
 
 ## Domain-specific defensive studies
 
-Use these topic references for owner-supplied policy, evidence and remediation review only. The source taxonomies are control/risk mappings, not new canonical vulnerability classes. Every study targets Level 4 and awaits independent technical review. Choose a single relevant reference; no additional testing or tool execution is authorized.
+Use these topic references for owner-supplied policy, evidence and remediation review only. The source taxonomies are control/risk mappings, not new canonical vulnerability classes. Every study has a documented public case and targets Level 4; independent technical review is outstanding. Choose a single relevant reference; no additional testing or tool execution is authorized.
 
 ### Website and web application
 

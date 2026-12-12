@@ -6,11 +6,15 @@ canonical_source: true
 domain: web
 depth_target: 4
 review_status: pending-independent-review
+case_evidence_status: documented-public-record
+case_record: "CVE-2025-26358"
+case_relation: direct
+case_source: "https://www.cve.org/CVERecord?id=CVE-2025-26358"
 ---
 
 # CWE-15: External control of configuration settings
 
-Defensive study draft based on the MITRE CWE 5.0 entry. Level 4 is a planning target under `zs.ref.standards.playbook`, not an independently certified rating. Parent reference: `zs.ref.vuln.supply-chain`.
+Defensive study based on the MITRE CWE 5.0 entry and a documented public case. Level 4 is a planning target under `zs.ref.standards.playbook`, not an independently certified rating. Parent reference: `zs.ref.vuln.supply-chain`.
 
 ## Overview
 
@@ -48,7 +52,7 @@ P04 is read-only: review owner-provided source, policy, pinned release, and reda
 | Implementation owner | Correct the weakness-specific decision | Separate protected settings from user inputs and enforce approved configuration authority. |
 | Release owner | Review applicable implementation variant | Pinned version and effective configuration |
 | Evidence owner | Preserve only relevant redacted records | Provide settings inventory and artificial configuration decisions. |
-| Regression owner | Preserve allowed behavior and required denial or error | A mock settings model permits an ordinary preference but rejects an unapproved protected-setting change. |
+| Regression owner | Preserve allowed behavior and required denial or error | Publisher advisory, documented correction and approved regression results if available |
 
 Document implementation limitations and whether a compensating control is applicable; a control declaration is not proof of enforcement.
 
@@ -68,9 +72,19 @@ A local assertion covers only its declared model and conditions. Administrative 
 
 Tie any claimed effect to the violated security property, affected resource and proven applicability. An external input is permitted to control a protected setting outside its intended contract. An observed control gap does not by itself prove compromise, unauthorized data access or operational harm.
 
-## Lab Case Studies
+## Real-world Case Studies
 
-A mock settings model permits an ordinary preference but rejects an unapproved protected-setting change. This is a fictional local regression scenario, not a historical CVE or a reproduction of a real attack. Record expected and observed decisions separately; no live target or real data is needed.
+### CVE-2025-26358
+
+**Record type:** published-vulnerability. **Relation:** directly relevant documented weakness or control finding.
+
+**Documented facts:** Q-Free MaxTime through 2.11.0 had a reported system configuration authorization defect.
+
+**Evidence and limitations:** The cited record establishes the reported issue or event, not necessarily actual exploitation. Unless the source explicitly records an incident or assessment, none is asserted. No production logs, target validation or unpublished details were reviewed. Confirm affected and corrected releases from the publisher before drawing deployment conclusions.
+
+**Root-cause and mitigation interpretation:** Separate protected settings from user inputs and enforce approved configuration authority. Assign ownership, review implementation variants and document release and migration tradeoffs. This is general control guidance, not a claim that the publisher implemented every measure.
+
+**Case provenance:** NVD/CNA record; https://www.cve.org/CVERecord?id=CVE-2025-26358; https://nvd.nist.gov/vuln/detail/CVE-2025-26358. Reference catalog checked 2026-12-12.
 
 ## Remediation
 
@@ -78,11 +92,13 @@ Separate protected settings from user inputs and enforce approved configuration 
 
 ## Regression Testing
 
-A mock settings model permits an ordinary preference but rejects an unapproved protected-setting change. Verify the intended permitted case and required denial or controlled failure using artificial records. Keep the regression bounded and local; it does not establish production reachability.
+Review the publisher's affected and fixed release information and any documented correction or regression result. Where results are not published, mark them unavailable; do not invent observations. An authorized maintainer may verify the corrected control locally while preserving legitimate behavior. No live-target activity is authorized or execution results claimed here.
 
 ## References
 
+- Documented case: CVE-2025-26358 — https://www.cve.org/CVERecord?id=CVE-2025-26358
+- Case classification or supporting source: https://nvd.nist.gov/vuln/detail/CVE-2025-26358
 - MITRE CWE-15, CWE 5.0: https://cwe.mitre.org/data/definitions/15.html (primary definition checked 2026-12-12; verify mapping guidance and applicable edition).
 - Parent domain: `zs.ref.vuln.supply-chain`.
-- Independent reviewer: not assigned. Claim-level and real incident review remain pending. The primary source's authors have not reviewed this synthesis.
+- Independent reviewer: not assigned. Public case provenance is recorded; independent technical evaluation of the full playbook remains outstanding.
 

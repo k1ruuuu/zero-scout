@@ -6,11 +6,15 @@ canonical_source: true
 domain: web
 depth_target: 4
 review_status: pending-independent-review
+case_evidence_status: documented-public-record
+case_record: "CVE-2024-45314"
+case_relation: direct
+case_source: "https://www.cve.org/CVERecord?id=CVE-2024-45314"
 ---
 
 # Sensitive browser and service-worker cache retention
 
-Source-informed defensive study draft. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. The case is fictional, not a reported incident. Parent reference: `zs.ref.vuln.web`.
+Source-informed defensive study with a documented public case. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. Parent reference: `zs.ref.vuln.web`.
 
 ## Overview
 
@@ -44,7 +48,7 @@ P04 is read-only: review authorized owner-provided material, a pinned version an
 | Implementation owner | Enforce the mechanism-specific requirement | Exclude restricted responses from inappropriate cache stores and implement explicit deletion when the policy requires it. |
 | Release owner | Verify the actual configuration and version | Pinned release and effective settings |
 | Evidence owner | Preserve a redacted and attributable record | Data retention policy, cache ownership, response metadata and local lifecycle assertions with markers. |
-| Regression owner | Retain expected normal functionality and denial behavior | A local cache model preserves public content and removes the artificial private marker at logout. |
+| Regression owner | Retain expected normal functionality and denial behavior | Publisher advisory, documented correction and approved regression results if available |
 
 A control may be compensating rather than primary. Explain its coverage, its operational limits, and any approved exception before judging effectiveness.
 ## Evidence Requirements
@@ -61,17 +65,31 @@ One synthetic success cannot cover all implementation variants. HTTP response ca
 ## Impact Analysis
 
 Assess consequences only against the relevant protected resource and the owner-defined policy. A redacted cache inventory or local logout fixture shows retained artificial private content. If the supporting evidence establishes only a control gap, report that gap with its uncertainty rather than claiming unauthorized access, compromise or operational harm.
-## Lab Case Studies
+## Real-world Case Studies
 
-A fictional portal supports offline public help pages but not retained private account records. This fictional case illustrates the control contract and is not a reproduction of a real incident. A local cache model preserves public content and removes the artificial private marker at logout. Record the intended policy and observed fixture result separately; classify any unresolved deployment applicability as insufficient evidence.
+### CVE-2024-45314
+
+**Record type:** published-vulnerability. **Relation:** directly relevant documented weakness or control finding.
+
+**Documented facts:** A framework login form did not supply intended caching directives, allowing sensitive information retention.
+
+**Evidence and limitations:** The cited record establishes the reported issue or event, not necessarily actual exploitation. Unless the source explicitly records an incident or assessment, none is asserted. No production logs, target validation or unpublished details were reviewed. Confirm affected and corrected releases from the publisher before drawing deployment conclusions.
+
+**Root-cause and mitigation interpretation:** Exclude restricted responses from inappropriate cache stores and implement explicit deletion when the policy requires it. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy. This is general control guidance, not a claim that the publisher implemented every measure.
+
+**Case provenance:** MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference); https://www.cve.org/CVERecord?id=CVE-2024-45314; https://cwe.mitre.org/data/definitions/525.html. Reference catalog checked 2026-12-12.
+
 ## Remediation
 
 Exclude restricted responses from inappropriate cache stores and implement explicit deletion when the policy requires it. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy.
 ## Regression Testing
 
-A local cache model preserves public content and removes the artificial private marker at logout. Preserve the expected allowed case as well as the denied case. Verify the corrected local control using artificial records only; do not perform network probes, run unknown artifacts or change a production device.
+Review the publisher's affected and fixed release information and any documented correction or regression result. Where results are not published, mark them unavailable; do not invent observations. An authorized maintainer may verify the corrected control locally while preserving legitimate behavior. No live-target activity is authorized or execution results claimed here.
+
 ## References
 
+- Documented case: CVE-2024-45314 — https://www.cve.org/CVERecord?id=CVE-2024-45314
+- Case classification or supporting source: https://cwe.mitre.org/data/definitions/525.html
 - Primary expert-maintained reference: OWASP HTML5 Security; client storage and cache — https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html (accessed 2026-12-12; verify applicable edition/revision at review).
 - Parent domain: `zs.ref.vuln.web`.
-- Review record: independent reviewer not assigned; claim-to-provision review and real incident study pending. No source's authors have reviewed this new synthesis.
+- Review record: independent reviewer not assigned; public case provenance is recorded. Independent technical evaluation of the full playbook remains outstanding.

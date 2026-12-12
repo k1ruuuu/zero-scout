@@ -20,7 +20,10 @@ def test_advanced_content_has_control_matrix_and_specific_context(entry):
     paths = {row["id"]: row["path"] for row in load_manifest()["references"]}
     text = read_text(paths[entry["playbook"]])
     headings = re.findall(r"^## ([^\n]+)$", text, re.MULTILINE)
-    assert headings == list(SECTIONS)
+    expected = list(SECTIONS)
+    if entry['playbook'].startswith(('zs.ref.vuln.cwe.', 'zs.ref.vuln.deep.')):
+        expected[expected.index('Lab Case Studies')] = 'Real-world Case Studies'
+    assert headings == expected
     sections = dict(zip(headings, re.split(r"^## [^\n]+\n", text, flags=re.MULTILINE)[1:]))
     assert len(sections["Technical Background"].split()) >= 150
     rows = [line for line in sections["Security Controls"].splitlines()

@@ -6,11 +6,15 @@ canonical_source: true
 domain: network
 depth_target: 4
 review_status: pending-independent-review
+case_evidence_status: documented-public-record
+case_record: "CVE-1999-1193"
+case_relation: related
+case_source: "https://www.cve.org/CVERecord?id=CVE-1999-1193"
 ---
 
 # Network administrator identity and privilege separation
 
-Source-informed defensive study draft. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. The case is fictional, not a reported incident. Parent reference: `zs.ref.vuln.network`.
+Source-informed defensive study with a documented public case. Level 4 is a target under `zs.ref.standards.playbook`, not an independently awarded rating. Parent reference: `zs.ref.vuln.network`.
 
 ## Overview
 
@@ -44,7 +48,7 @@ P04 is read-only: review authorized owner-provided material, a pinned version an
 | Implementation owner | Enforce the mechanism-specific requirement | Prefer individual accounts, least privilege, managed emergency access and periodic review. |
 | Release owner | Verify the actual configuration and version | Pinned release and effective settings |
 | Evidence owner | Preserve a redacted and attributable record | Role matrix, identity lifecycle policy and local authorization records. |
-| Regression owner | Retain expected normal functionality and denial behavior | An offline policy test permits a synthetic reader to view status but not modify configuration. |
+| Regression owner | Retain expected normal functionality and denial behavior | Publisher advisory, documented correction and approved regression results if available |
 
 A control may be compensating rather than primary. Explain its coverage, its operational limits, and any approved exception before judging effectiveness.
 ## Evidence Requirements
@@ -61,17 +65,31 @@ One synthetic success cannot cover all implementation variants. Central identity
 ## Impact Analysis
 
 Assess consequences only against the relevant protected resource and the owner-defined policy. A supplied access configuration contains an unapproved shared privilege assignment. If the supporting evidence establishes only a control gap, report that gap with its uncertainty rather than claiming unauthorized access, compromise or operational harm.
-## Lab Case Studies
+## Real-world Case Studies
 
-A fictional network console distinguishes read-only operations from configuration changes. This fictional case illustrates the control contract and is not a reproduction of a real incident. An offline policy test permits a synthetic reader to view status but not modify configuration. Record the intended policy and observed fixture result separately; classify any unresolved deployment applicability as insufficient evidence.
+### CVE-1999-1193
+
+**Record type:** published-vulnerability. **Relation:** related control lesson, not an exact classification.
+
+**Documented facts:** A user was incorrectly assigned a privileged operating-system group. This is an administrator identity lesson, not a router-specific event.
+
+**Evidence and limitations:** The cited record establishes the reported issue or event, not necessarily actual exploitation. Unless the source explicitly records an incident or assessment, none is asserted. No production logs, target validation or unpublished details were reviewed. Confirm affected and corrected releases from the publisher before drawing deployment conclusions.
+
+**Root-cause and mitigation interpretation:** This is a design comparison, not an official mapping to the playbook classification. Prefer individual accounts, least privilege, managed emergency access and periodic review. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy. This is general control guidance, not a claim that the publisher implemented every measure.
+
+**Case provenance:** MITRE CWE 5.0 Selected Observed Examples (catalog cross-reference); https://www.cve.org/CVERecord?id=CVE-1999-1193; https://cwe.mitre.org/data/definitions/266.html. Reference catalog checked 2026-12-12.
+
 ## Remediation
 
 Prefer individual accounts, least privilege, managed emergency access and periodic review. Record the responsible owner and version, consider the implementation variants described above, and document any operational tradeoff before changing the policy.
 ## Regression Testing
 
-An offline policy test permits a synthetic reader to view status but not modify configuration. Preserve the expected allowed case as well as the denied case. Verify the corrected local control using artificial records only; do not perform network probes, run unknown artifacts or change a production device.
+Review the publisher's affected and fixed release information and any documented correction or regression result. Where results are not published, mark them unavailable; do not invent observations. An authorized maintainer may verify the corrected control locally while preserving legitimate behavior. No live-target activity is authorized or execution results claimed here.
+
 ## References
 
+- Documented case: CVE-1999-1193 — https://www.cve.org/CVERecord?id=CVE-1999-1193
+- Case classification or supporting source: https://cwe.mitre.org/data/definitions/266.html
 - Primary expert-maintained reference: RFC 3871 section 2.12 — https://datatracker.ietf.org/doc/html/rfc3871 (accessed 2026-12-12; verify applicable edition/revision at review).
 - Parent domain: `zs.ref.vuln.network`.
-- Review record: independent reviewer not assigned; claim-to-provision review and real incident study pending. No source's authors have reviewed this new synthesis.
+- Review record: independent reviewer not assigned; public case provenance is recorded. Independent technical evaluation of the full playbook remains outstanding.
