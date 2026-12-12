@@ -105,6 +105,12 @@ The chart records changes in the total returned by GitHub, starting with the fir
 
 When sharing or adapting Zero-Scout content under CC BY-NC 4.0, credit **Zero-Scout contributors**, link to the source and the license, and indicate changes. The license permits sharing and adaptation for noncommercial purposes under its terms. [Creative Commons deed](https://creativecommons.org/licenses/by-nc/4.0/)
 
-## Acknowledgment
+---
 
-[Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) served as a reference for the documentation layout.
+<div align="center">
+
+**Zero-Scout** · Developed and maintained by [@k1ruuuu](https://github.com/k1ruuuu)
+
+[Project questions and feedback](https://github.com/k1ruuuu/zero-scout/issues) · [Security disclosures](SECURITY.md#report-a-vulnerability-in-zero-scout)
+
+</div>
