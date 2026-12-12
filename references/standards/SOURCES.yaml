@@ -50,6 +50,26 @@ sources:
     name: GitHub Security Advisories
     use: dependency advisories and patched versions
     version_note: cite the advisory identifier and package version
+  - id: NIST-IDENTITY
+    url: https://csrc.nist.gov/pubs/sp/800/63/b/4/final
+    name: NIST SP 800-63B-4 authentication and authenticator management
+    use: defensive control assurance guidance
+    version_note: record exact publication and relevant provision in independent review
+  - id: NIST-FIREWALL
+    url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    name: NIST SP 800-41 Rev. 1 firewall policy
+    use: defensive control assurance guidance
+    version_note: record exact publication and relevant provision in independent review
+  - id: RFC-TLS
+    url: https://www.rfc-editor.org/rfc/rfc9325.html
+    name: IETF RFC 9325 / BCP 195 TLS recommendations
+    use: defensive control assurance guidance
+    version_note: record exact publication and relevant provision in independent review
+  - id: NIST-IOT
+    url: https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/technical/
+    name: NIST IR 8259A (2020) IoT baseline and technical capability catalog
+    use: defensive control assurance guidance
+    version_note: record exact publication and relevant provision in independent review
 rules:
   - "Use only authoritative source URLs; record exact document versions and identifiers for individual control claims."
   - "A standard name is not evidence that the target complies with it."

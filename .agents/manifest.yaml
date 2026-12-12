@@ -111,6 +111,266 @@ workflows:
     path: workflows/correlation.yaml
 
 references:
+  - id: zs.ref.vuln.assurance-cwe-20
+    path: references/vuln/assurance/input-numeric/cwe-20.md
+  - id: zs.ref.vuln.assurance-cwe-1284
+    path: references/vuln/assurance/input-numeric/cwe-1284.md
+  - id: zs.ref.vuln.assurance-cwe-1285
+    path: references/vuln/assurance/input-numeric/cwe-1285.md
+  - id: zs.ref.vuln.assurance-cwe-1286
+    path: references/vuln/assurance/input-numeric/cwe-1286.md
+  - id: zs.ref.vuln.assurance-cwe-190
+    path: references/vuln/assurance/input-numeric/cwe-190.md
+  - id: zs.ref.vuln.assurance-cwe-191
+    path: references/vuln/assurance/input-numeric/cwe-191.md
+  - id: zs.ref.vuln.assurance-cwe-195
+    path: references/vuln/assurance/input-numeric/cwe-195.md
+  - id: zs.ref.vuln.assurance-cwe-197
+    path: references/vuln/assurance/input-numeric/cwe-197.md
+  - id: zs.ref.vuln.assurance-cwe-369
+    path: references/vuln/assurance/input-numeric/cwe-369.md
+  - id: zs.ref.vuln.assurance-cwe-681
+    path: references/vuln/assurance/input-numeric/cwe-681.md
+  - id: zs.ref.vuln.assurance-cwe-125
+    path: references/vuln/assurance/memory-resource/cwe-125.md
+  - id: zs.ref.vuln.assurance-cwe-787
+    path: references/vuln/assurance/memory-resource/cwe-787.md
+  - id: zs.ref.vuln.assurance-cwe-416
+    path: references/vuln/assurance/memory-resource/cwe-416.md
+  - id: zs.ref.vuln.assurance-cwe-415
+    path: references/vuln/assurance/memory-resource/cwe-415.md
+  - id: zs.ref.vuln.assurance-cwe-476
+    path: references/vuln/assurance/memory-resource/cwe-476.md
+  - id: zs.ref.vuln.assurance-cwe-457
+    path: references/vuln/assurance/memory-resource/cwe-457.md
+  - id: zs.ref.vuln.assurance-cwe-401
+    path: references/vuln/assurance/memory-resource/cwe-401.md
+  - id: zs.ref.vuln.assurance-cwe-772
+    path: references/vuln/assurance/memory-resource/cwe-772.md
+  - id: zs.ref.vuln.assurance-cwe-674
+    path: references/vuln/assurance/memory-resource/cwe-674.md
+  - id: zs.ref.vuln.assurance-cwe-400
+    path: references/vuln/assurance/memory-resource/cwe-400.md
+  - id: zs.ref.vuln.assurance-cwe-306
+    path: references/vuln/assurance/identity-session/cwe-306.md
+  - id: zs.ref.vuln.assurance-cwe-287
+    path: references/vuln/assurance/identity-session/cwe-287.md
+  - id: zs.ref.vuln.assurance-cwe-521
+    path: references/vuln/assurance/identity-session/cwe-521.md
+  - id: zs.ref.vuln.assurance-cwe-916
+    path: references/vuln/assurance/identity-session/cwe-916.md
+  - id: zs.ref.vuln.assurance-cwe-307
+    path: references/vuln/assurance/identity-session/cwe-307.md
+  - id: zs.ref.vuln.assurance-cwe-640
+    path: references/vuln/assurance/identity-session/cwe-640.md
+  - id: zs.ref.vuln.assurance-cwe-384
+    path: references/vuln/assurance/identity-session/cwe-384.md
+  - id: zs.ref.vuln.assurance-cwe-1464
+    path: references/vuln/assurance/identity-session/cwe-1464.md
+  - id: zs.ref.vuln.assurance-cwe-614
+    path: references/vuln/assurance/identity-session/cwe-614.md
+  - id: zs.ref.vuln.assurance-cwe-1004
+    path: references/vuln/assurance/identity-session/cwe-1004.md
+  - id: zs.ref.vuln.assurance-cwe-862
+    path: references/vuln/assurance/access-control/cwe-862.md
+  - id: zs.ref.vuln.assurance-cwe-863
+    path: references/vuln/assurance/access-control/cwe-863.md
+  - id: zs.ref.vuln.assurance-cwe-284
+    path: references/vuln/assurance/access-control/cwe-284.md
+  - id: zs.ref.vuln.assurance-cwe-269
+    path: references/vuln/assurance/access-control/cwe-269.md
+  - id: zs.ref.vuln.assurance-cwe-250
+    path: references/vuln/assurance/access-control/cwe-250.md
+  - id: zs.ref.vuln.assurance-cwe-276
+    path: references/vuln/assurance/access-control/cwe-276.md
+  - id: zs.ref.vuln.assurance-cwe-732
+    path: references/vuln/assurance/access-control/cwe-732.md
+  - id: zs.ref.vuln.assurance-cwe-285
+    path: references/vuln/assurance/access-control/cwe-285.md
+  - id: zs.ref.vuln.assurance-cwe-639
+    path: references/vuln/assurance/access-control/cwe-639.md
+  - id: zs.ref.vuln.assurance-cwe-668
+    path: references/vuln/assurance/access-control/cwe-668.md
+  - id: zs.ref.vuln.assurance-cwe-200
+    path: references/vuln/assurance/privacy-data/cwe-200.md
+  - id: zs.ref.vuln.assurance-cwe-209
+    path: references/vuln/assurance/privacy-data/cwe-209.md
+  - id: zs.ref.vuln.assurance-cwe-532
+    path: references/vuln/assurance/privacy-data/cwe-532.md
+  - id: zs.ref.vuln.assurance-cwe-312
+    path: references/vuln/assurance/privacy-data/cwe-312.md
+  - id: zs.ref.vuln.assurance-cwe-319
+    path: references/vuln/assurance/privacy-data/cwe-319.md
+  - id: zs.ref.vuln.assurance-cwe-359
+    path: references/vuln/assurance/privacy-data/cwe-359.md
+  - id: zs.ref.vuln.assurance-cwe-922
+    path: references/vuln/assurance/privacy-data/cwe-922.md
+  - id: zs.ref.vuln.assurance-cwe-226
+    path: references/vuln/assurance/privacy-data/cwe-226.md
+  - id: zs.ref.vuln.assurance-cwe-212
+    path: references/vuln/assurance/privacy-data/cwe-212.md
+  - id: zs.ref.vuln.assurance-cwe-1236
+    path: references/vuln/assurance/privacy-data/cwe-1236.md
+  - id: zs.ref.vuln.assurance-cwe-327
+    path: references/vuln/assurance/crypto-trust/cwe-327.md
+  - id: zs.ref.vuln.assurance-cwe-326
+    path: references/vuln/assurance/crypto-trust/cwe-326.md
+  - id: zs.ref.vuln.assurance-cwe-330
+    path: references/vuln/assurance/crypto-trust/cwe-330.md
+  - id: zs.ref.vuln.assurance-cwe-338
+    path: references/vuln/assurance/crypto-trust/cwe-338.md
+  - id: zs.ref.vuln.assurance-cwe-321
+    path: references/vuln/assurance/crypto-trust/cwe-321.md
+  - id: zs.ref.vuln.assurance-cwe-320
+    path: references/vuln/assurance/crypto-trust/cwe-320.md
+  - id: zs.ref.vuln.assurance-cwe-329
+    path: references/vuln/assurance/crypto-trust/cwe-329.md
+  - id: zs.ref.vuln.assurance-cwe-347
+    path: references/vuln/assurance/crypto-trust/cwe-347.md
+  - id: zs.ref.vuln.assurance-cwe-295
+    path: references/vuln/assurance/crypto-trust/cwe-295.md
+  - id: zs.ref.vuln.assurance-cwe-354
+    path: references/vuln/assurance/crypto-trust/cwe-354.md
+  - id: zs.ref.vuln.assurance-cwe-362
+    path: references/vuln/assurance/lifecycle/cwe-362.md
+  - id: zs.ref.vuln.assurance-cwe-367
+    path: references/vuln/assurance/lifecycle/cwe-367.md
+  - id: zs.ref.vuln.assurance-cwe-667
+    path: references/vuln/assurance/lifecycle/cwe-667.md
+  - id: zs.ref.vuln.assurance-cwe-833
+    path: references/vuln/assurance/lifecycle/cwe-833.md
+  - id: zs.ref.vuln.assurance-cwe-821
+    path: references/vuln/assurance/lifecycle/cwe-821.md
+  - id: zs.ref.vuln.assurance-cwe-665
+    path: references/vuln/assurance/lifecycle/cwe-665.md
+  - id: zs.ref.vuln.assurance-cwe-666
+    path: references/vuln/assurance/lifecycle/cwe-666.md
+  - id: zs.ref.vuln.assurance-cwe-841
+    path: references/vuln/assurance/lifecycle/cwe-841.md
+  - id: zs.ref.vuln.assurance-cwe-703
+    path: references/vuln/assurance/lifecycle/cwe-703.md
+  - id: zs.ref.vuln.assurance-cwe-754
+    path: references/vuln/assurance/lifecycle/cwe-754.md
+  - id: zs.ref.vuln.assurance-cwe-494
+    path: references/vuln/assurance/supply-config/cwe-494.md
+  - id: zs.ref.vuln.assurance-cwe-829
+    path: references/vuln/assurance/supply-config/cwe-829.md
+  - id: zs.ref.vuln.assurance-cwe-1104
+    path: references/vuln/assurance/supply-config/cwe-1104.md
+  - id: zs.ref.vuln.assurance-cwe-1357
+    path: references/vuln/assurance/supply-config/cwe-1357.md
+  - id: zs.ref.vuln.assurance-cwe-798
+    path: references/vuln/assurance/supply-config/cwe-798.md
+  - id: zs.ref.vuln.assurance-cwe-1188
+    path: references/vuln/assurance/supply-config/cwe-1188.md
+  - id: zs.ref.vuln.assurance-cwe-489
+    path: references/vuln/assurance/supply-config/cwe-489.md
+  - id: zs.ref.vuln.assurance-cwe-530
+    path: references/vuln/assurance/supply-config/cwe-530.md
+  - id: zs.ref.vuln.assurance-cwe-353
+    path: references/vuln/assurance/supply-config/cwe-353.md
+  - id: zs.ref.vuln.assurance-cwe-693
+    path: references/vuln/assurance/supply-config/cwe-693.md
+  - id: zs.ref.vuln.assurance-web-contextual-output
+    path: references/vuln/assurance/web/web-contextual-output.md
+  - id: zs.ref.vuln.assurance-web-content-security-policy
+    path: references/vuln/assurance/web/web-content-security-policy.md
+  - id: zs.ref.vuln.assurance-web-csrf-controls
+    path: references/vuln/assurance/web/web-csrf-controls.md
+  - id: zs.ref.vuln.assurance-web-cors-policy
+    path: references/vuln/assurance/web/web-cors-policy.md
+  - id: zs.ref.vuln.assurance-web-frame-policy
+    path: references/vuln/assurance/web/web-frame-policy.md
+  - id: zs.ref.vuln.assurance-web-cache-privacy
+    path: references/vuln/assurance/web/web-cache-privacy.md
+  - id: zs.ref.vuln.assurance-web-redirect-policy
+    path: references/vuln/assurance/web/web-redirect-policy.md
+  - id: zs.ref.vuln.assurance-web-upload-storage
+    path: references/vuln/assurance/web/web-upload-storage.md
+  - id: zs.ref.vuln.assurance-web-security-header-lifecycle
+    path: references/vuln/assurance/web/web-security-header-lifecycle.md
+  - id: zs.ref.vuln.assurance-web-template-trust
+    path: references/vuln/assurance/web/web-template-trust.md
+  - id: zs.ref.vuln.assurance-api-object-policy
+    path: references/vuln/assurance/api/api-object-policy.md
+  - id: zs.ref.vuln.assurance-api-auth-token-lifecycle
+    path: references/vuln/assurance/api/api-auth-token-lifecycle.md
+  - id: zs.ref.vuln.assurance-api-property-policy
+    path: references/vuln/assurance/api/api-property-policy.md
+  - id: zs.ref.vuln.assurance-api-resource-budget
+    path: references/vuln/assurance/api/api-resource-budget.md
+  - id: zs.ref.vuln.assurance-api-function-policy
+    path: references/vuln/assurance/api/api-function-policy.md
+  - id: zs.ref.vuln.assurance-api-business-flow
+    path: references/vuln/assurance/api/api-business-flow.md
+  - id: zs.ref.vuln.assurance-api-outbound-policy
+    path: references/vuln/assurance/api/api-outbound-policy.md
+  - id: zs.ref.vuln.assurance-api-configuration-baseline
+    path: references/vuln/assurance/api/api-configuration-baseline.md
+  - id: zs.ref.vuln.assurance-api-inventory-lifecycle
+    path: references/vuln/assurance/api/api-inventory-lifecycle.md
+  - id: zs.ref.vuln.assurance-api-upstream-trust
+    path: references/vuln/assurance/api/api-upstream-trust.md
+  - id: zs.ref.vuln.assurance-network-segment-policy
+    path: references/vuln/assurance/network/network-segment-policy.md
+  - id: zs.ref.vuln.assurance-network-firewall-rule-lifecycle
+    path: references/vuln/assurance/network/network-firewall-rule-lifecycle.md
+  - id: zs.ref.vuln.assurance-network-tls-policy
+    path: references/vuln/assurance/network/network-tls-policy.md
+  - id: zs.ref.vuln.assurance-network-management-plane
+    path: references/vuln/assurance/network/network-management-plane.md
+  - id: zs.ref.vuln.assurance-network-wireless-policy
+    path: references/vuln/assurance/network/network-wireless-policy.md
+  - id: zs.ref.vuln.assurance-network-dns-resolver-policy
+    path: references/vuln/assurance/network/network-dns-resolver-policy.md
+  - id: zs.ref.vuln.assurance-network-remote-access-policy
+    path: references/vuln/assurance/network/network-remote-access-policy.md
+  - id: zs.ref.vuln.assurance-network-network-telemetry
+    path: references/vuln/assurance/network/network-network-telemetry.md
+  - id: zs.ref.vuln.assurance-network-network-availability
+    path: references/vuln/assurance/network/network-network-availability.md
+  - id: zs.ref.vuln.assurance-network-network-config-drift
+    path: references/vuln/assurance/network/network-network-config-drift.md
+  - id: zs.ref.vuln.assurance-iot-device-identity
+    path: references/vuln/assurance/iot/iot-device-identity.md
+  - id: zs.ref.vuln.assurance-iot-device-configuration
+    path: references/vuln/assurance/iot/iot-device-configuration.md
+  - id: zs.ref.vuln.assurance-iot-device-data-protection
+    path: references/vuln/assurance/iot/iot-device-data-protection.md
+  - id: zs.ref.vuln.assurance-iot-interface-access
+    path: references/vuln/assurance/iot/iot-interface-access.md
+  - id: zs.ref.vuln.assurance-iot-firmware-update
+    path: references/vuln/assurance/iot/iot-firmware-update.md
+  - id: zs.ref.vuln.assurance-iot-device-security-state
+    path: references/vuln/assurance/iot/iot-device-security-state.md
+  - id: zs.ref.vuln.assurance-iot-device-retirement
+    path: references/vuln/assurance/iot/iot-device-retirement.md
+  - id: zs.ref.vuln.assurance-iot-device-recovery
+    path: references/vuln/assurance/iot/iot-device-recovery.md
+  - id: zs.ref.vuln.assurance-iot-device-fleet-ownership
+    path: references/vuln/assurance/iot/iot-device-fleet-ownership.md
+  - id: zs.ref.vuln.assurance-iot-device-support
+    path: references/vuln/assurance/iot/iot-device-support.md
+  - id: zs.ref.vuln.assurance-mobile-private-storage
+    path: references/vuln/assurance/mobile/mobile-private-storage.md
+  - id: zs.ref.vuln.assurance-mobile-backup-privacy
+    path: references/vuln/assurance/mobile/mobile-backup-privacy.md
+  - id: zs.ref.vuln.assurance-mobile-platform-keystore
+    path: references/vuln/assurance/mobile/mobile-platform-keystore.md
+  - id: zs.ref.vuln.assurance-mobile-mobile-auth-state
+    path: references/vuln/assurance/mobile/mobile-mobile-auth-state.md
+  - id: zs.ref.vuln.assurance-mobile-mobile-transport
+    path: references/vuln/assurance/mobile/mobile-mobile-transport.md
+  - id: zs.ref.vuln.assurance-mobile-component-exposure
+    path: references/vuln/assurance/mobile/mobile-component-exposure.md
+  - id: zs.ref.vuln.assurance-mobile-deep-link-trust
+    path: references/vuln/assurance/mobile/mobile-deep-link-trust.md
+  - id: zs.ref.vuln.assurance-mobile-webview-policy
+    path: references/vuln/assurance/mobile/mobile-webview-policy.md
+  - id: zs.ref.vuln.assurance-mobile-mobile-release-integrity
+    path: references/vuln/assurance/mobile/mobile-mobile-release-integrity.md
+  - id: zs.ref.vuln.assurance-mobile-mobile-data-minimization
+    path: references/vuln/assurance/mobile/mobile-mobile-data-minimization.md
   - id: zs.ref.index
     path: references/INDEX.md
   - id: zs.ref.glossary

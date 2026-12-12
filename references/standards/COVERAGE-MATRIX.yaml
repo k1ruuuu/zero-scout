@@ -45,6 +45,526 @@ coverage:
   - playbook: zs.ref.vuln.xxe
     standards: [MITRE-CWE, OWASP-WSTG, OWASP-CHEATSHEET]
     depth_target: 4
+  - playbook: zs.ref.vuln.assurance-cwe-20
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-1284
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-1285
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-1286
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-190
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-191
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-195
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-197
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-369
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-681
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-125
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-787
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-416
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-415
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-476
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-457
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-401
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-772
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-674
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-400
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-306
+    standards: [MITRE-CWE, NIST-IDENTITY]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-287
+    standards: [MITRE-CWE, NIST-IDENTITY]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-521
+    standards: [MITRE-CWE, NIST-IDENTITY]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-916
+    standards: [MITRE-CWE, NIST-IDENTITY]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-307
+    standards: [MITRE-CWE, NIST-IDENTITY]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-640
+    standards: [MITRE-CWE, NIST-IDENTITY]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-384
+    standards: [MITRE-CWE, NIST-IDENTITY]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-1464
+    standards: [MITRE-CWE, NIST-IDENTITY]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-614
+    standards: [MITRE-CWE, NIST-IDENTITY]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-1004
+    standards: [MITRE-CWE, NIST-IDENTITY]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-862
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-863
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-284
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-269
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-250
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-276
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-732
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-285
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-639
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-668
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-200
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-209
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-532
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-312
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-319
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-359
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-922
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-226
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-212
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-1236
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-327
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-326
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-330
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-338
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-321
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-320
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-329
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-347
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-295
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-354
+    standards: [MITRE-CWE, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-362
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-367
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-667
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-833
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-821
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-665
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-666
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-841
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-703
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-754
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-494
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-829
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-1104
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-1357
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-798
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-1188
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-489
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-530
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-353
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-cwe-693
+    standards: [MITRE-CWE, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-web-contextual-output
+    standards: [OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-web-content-security-policy
+    standards: [OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-web-csrf-controls
+    standards: [OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-web-cors-policy
+    standards: [OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-web-frame-policy
+    standards: [OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-web-cache-privacy
+    standards: [OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-web-redirect-policy
+    standards: [OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-web-upload-storage
+    standards: [OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-web-security-header-lifecycle
+    standards: [OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-web-template-trust
+    standards: [OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-api-object-policy
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-api-auth-token-lifecycle
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-api-property-policy
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-api-resource-budget
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-api-function-policy
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-api-business-flow
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-api-outbound-policy
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-api-configuration-baseline
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-api-inventory-lifecycle
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-api-upstream-trust
+    standards: [OWASP-API, OWASP-ASVS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-network-segment-policy
+    standards: [NIST-FIREWALL, RFC-TLS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-network-firewall-rule-lifecycle
+    standards: [NIST-FIREWALL, RFC-TLS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-network-tls-policy
+    standards: [NIST-FIREWALL, RFC-TLS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-network-management-plane
+    standards: [NIST-FIREWALL, RFC-TLS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-network-wireless-policy
+    standards: [NIST-FIREWALL, RFC-TLS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-network-dns-resolver-policy
+    standards: [NIST-FIREWALL, RFC-TLS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-network-remote-access-policy
+    standards: [NIST-FIREWALL, RFC-TLS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-network-network-telemetry
+    standards: [NIST-FIREWALL, RFC-TLS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-network-network-availability
+    standards: [NIST-FIREWALL, RFC-TLS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-network-network-config-drift
+    standards: [NIST-FIREWALL, RFC-TLS]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-iot-device-identity
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-iot-device-configuration
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-iot-device-data-protection
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-iot-interface-access
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-iot-firmware-update
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-iot-device-security-state
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-iot-device-retirement
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-iot-device-recovery
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-iot-device-fleet-ownership
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-iot-device-support
+    standards: [NIST-IOT, NIST-SSDF]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-mobile-private-storage
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-mobile-backup-privacy
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-mobile-platform-keystore
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-mobile-mobile-auth-state
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-mobile-mobile-transport
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-mobile-component-exposure
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-mobile-deep-link-trust
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-mobile-webview-policy
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-mobile-mobile-release-integrity
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+    review_status: independent-review-pending
+  - playbook: zs.ref.vuln.assurance-mobile-mobile-data-minimization
+    standards: [OWASP-MASVS, OWASP-MASTG]
+    depth_target: 4
+    review_status: independent-review-pending
 notes:
   - "All entries target Level 4 under the local playbook standard. Achievement requires independent technical review; it is not derived from file size or unit test counts."
   - "depth_target is a planning target, not a claim that the playbook has reached that depth."

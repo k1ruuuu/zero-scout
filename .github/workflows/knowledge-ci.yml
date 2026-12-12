@@ -8,6 +8,10 @@ on:
       - fix/zero-scout-control-assurance
       - fix/zero-scout-flowlogic
       - fix/zste-review-assurance
+      - docs/cwe-80-advanced-assurance
+  pull_request:
+    branches:
+      - fix/zero-scout-flowlogic
   workflow_dispatch:
 
 permissions:

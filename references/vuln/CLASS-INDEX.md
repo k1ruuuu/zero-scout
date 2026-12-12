@@ -55,3 +55,7 @@ Use the entry playbook for initial routing, then load the deep dive only when th
 hypothesis needs mechanism-level reasoning. Classification names and aliases are governed
 by `zs.ref.taxonomy.registry` and `zs.ref.taxonomy.aliases`; a shared CWE does not make two
 classes identical. Phase P06 owns proof of impact. CL-UNCLASSIFIED is a review placeholder, not a confirmed vulnerability; keep it a hypothesis or killed record until a human reviewer assigns a concrete class. Advisory publication status is not a class.
+
+## Additional defensive assurance topics
+
+The reference index lists 80 CWE-oriented and 50 domain-specific assurance playbooks. These are on-demand supporting references for owner-supplied control evidence and remediation, not new executable workflows or automatic vulnerability classifications. Individual mappings and Level 4 ratings require review.
