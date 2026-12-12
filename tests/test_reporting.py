@@ -1,7 +1,10 @@
+import io
+
 import pytest
 import yaml
 
 from helpers import copy_data, registered_ids, run_cli
+from zero_scout.cli import main
 from zero_scout.findings import (
     render_finding,
     summarize,
@@ -88,6 +91,33 @@ def test_render_finding_produces_clean_markdown():
     assert "CWE-639" in rendered
     assert "- F001-req-01.txt (Cookie redacted)" in rendered
     assert "{" not in rendered
+    assert rendered == render_finding(VALID_FINDING, style="hackerone")
+
+
+@pytest.mark.parametrize(("style", "headings"), [
+    ("Bugcrowd", ["## Overview", "## Walkthrough", "## Vulnerability Evidence"]),
+    ("YesWeHack", ["| Scope |", "## Description", "## Supporting Evidence"]),
+])
+def test_cli_explicit_report_style(finding_file, style, headings):
+    result = run_cli("render", str(finding_file), "--style", style)
+    assert result.returncode == 0, result.stderr
+    assert all(heading in result.stdout for heading in headings)
+    for field in ("title", "target", "summary", "impact", "reproduction", "remediation"):
+        assert VALID_FINDING[field] in result.stdout
+    assert all(item in result.stdout for item in VALID_FINDING["evidence"])
+
+
+@pytest.mark.parametrize(("choice", "heading"), [
+    ("\n", "# Finding:"),
+    ("Bugcrowd\n", "## Walkthrough"),
+    ("YesWeHack\n", "## Supporting Evidence"),
+])
+def test_cli_asks_for_report_style(finding_file, monkeypatch, capsys, choice, heading):
+    monkeypatch.setattr("sys.stdin", io.StringIO(choice))
+    assert main(["render", str(finding_file), "--ask-style"]) == 0
+    output = capsys.readouterr()
+    assert heading in output.out
+    assert "Report style" in output.err
 
 
 def test_render_rejects_invalid_finding():

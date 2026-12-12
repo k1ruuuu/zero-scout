@@ -17,7 +17,7 @@ from .hunt_engine import generate as generate_hunt, load as load_hunt
 from .installer import build as build_installer, load_plan as load_installer
 from .dispatch import build_plan
 from .documents import VALIDATORS
-from .findings import load_findings, render_finding
+from .findings import DEFAULT_REPORT_STYLE, REPORT_STYLES, load_findings, render_finding
 from .evaluation import score as score_evaluation, compare as compare_evaluation
 from .evaluation_online import load_cases as load_online_cases, run as run_online_evaluation
 from .graph import build_graph, load_bundle
@@ -28,6 +28,7 @@ from .mcp_metadata import inspect_config
 from .live_dispatch import execute as run_workflow, load_request
 from .reports import harvest as harvest_reports, ingest as ingest_reports, load as load_reports
 from .review import review_bundle
+from .route_coverage import compare_routes, openapi_routes
 from .scope import evaluate_scope
 from .state import read_checkpoint, save_checkpoint, serialize
 from .validate import adapter_files, validate
@@ -184,6 +185,16 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_argument("path")
     render_file = commands.add_parser("render", help="render a finding YAML file to Markdown")
     render_file.add_argument("path")
+    format_options = render_file.add_mutually_exclusive_group()
+    format_options.add_argument(
+        "--style", choices=REPORT_STYLES, type=str.lower, default=DEFAULT_REPORT_STYLE,
+        help="report layout (default: %(default)s)",
+    )
+    format_options.add_argument("--ask-style", action="store_true", help="ask which report layout to use")
+    routes = commands.add_parser("route-coverage", help="compare local registered and reviewed routes")
+    routes.add_argument("path", type=Path)
+    routes.add_argument("--openapi", action="append", nargs=2, default=[], metavar=("SERVICE", "FILE"),
+                        help="add operations from a local OpenAPI 3.0 or 3.1 file; repeat for multiple files")
     commands.add_parser("dedup", help="fingerprint findings for duplicate review").add_argument("path", type=Path)
     commands.add_parser("adapters", help="list and verify registered agent adapters")
     commands.add_parser("versions", help="check component and adapter version compatibility")
@@ -219,6 +230,12 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def dispatch(args: argparse.Namespace) -> int:
+    if args.command == "route-coverage":
+        imported = [route for service, path in args.openapi
+                    for route in openapi_routes(read_local_yaml(path), service)]
+        result = compare_routes(read_local_yaml(args.path), imported=imported)
+        print(json.dumps(result, indent=2))
+        return 0 if result["complete"] else 1
     if args.command == "mcp-config-review":
         print(json.dumps(inspect_config(args.path), sort_keys=True))
         return 0
@@ -435,11 +452,15 @@ def dispatch(args: argparse.Namespace) -> int:
 
     if args.command == "render":
         payload = load_findings(args.path)
-        try:
-            print(render_finding(payload), end="")
-        except ValueError as exc:
-            print(f"ERROR {exc}", file=sys.stderr)
-            return 1
+        style = args.style
+        if args.ask_style:
+            print("Report style [HackerOne / Bugcrowd / YesWeHack] (default: HackerOne): ",
+                  file=sys.stderr, end="", flush=True)
+            choice = sys.stdin.readline()
+            if not choice:
+                raise ValueError("no report style supplied on stdin")
+            style = choice.strip().lower() or DEFAULT_REPORT_STYLE
+        print(render_finding(payload, style=style), end="")
         return 0
 
     if args.command == "adapters":
