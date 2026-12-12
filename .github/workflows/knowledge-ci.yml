@@ -9,6 +9,7 @@ on:
       - fix/zero-scout-flowlogic
       - fix/audit-runtime-hardening
       - fix/zste-review-assurance
+      - docs/domain-50-assurance
   pull_request:
     branches:
       - fix/zero-scout-flowlogic
