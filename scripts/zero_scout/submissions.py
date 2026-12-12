@@ -16,7 +16,7 @@ def load_submissions(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/submission-schema.yaml")
+    return load_yaml_file("contracts/submission-schema.yaml")
 
 
 def validate_submissions(data: Any, submission_schema: dict | None = None) -> list[str]:

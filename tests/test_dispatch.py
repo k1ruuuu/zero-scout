@@ -35,7 +35,7 @@ def test_invalid_request_is_rejected():
 
 
 def test_dispatch_workflow_is_registered():
-    ids = {row["id"] for row in load_yaml_file(".agents/manifest.yaml")["workflows"]}
+    ids = {row["id"] for row in load_yaml_file("manifest.yaml")["workflows"]}
     assert "zs.workflow.dispatch" in ids
     workflow = yaml.safe_load(read_text("workflows/dispatch.yaml"))
     assert workflow["source_of_truth"] == "zs.graph.phases"

@@ -14,7 +14,7 @@ def load_surface_map(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/surface-schema.yaml")
+    return load_yaml_file("contracts/surface-schema.yaml")
 
 
 def validate_surface_map(data: Any, surface_schema: dict | None = None) -> list[str]:

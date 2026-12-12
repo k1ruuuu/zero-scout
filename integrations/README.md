@@ -27,6 +27,6 @@ reports PATH presence only. It does not connect any of these contract slots. See
 ## Language allocation
 
 - Python: future programmatic adapters.
-- TypeScript: host-side glue (see `.opencode/zero-scout.ts`).
+- TypeScript: shared tool integration contracts.
 - Go: reserved for future high-performance, concurrent scanners and standalone binaries.
   No Go source exists in this iteration.

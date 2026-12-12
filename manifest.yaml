@@ -521,83 +521,54 @@ references:
 
 contracts:
   - id: zs.contract.skill
-    path: .agents/contracts/skill-contract.yaml
-  - id: zs.contract.adapter
-    path: .agents/contracts/adapter-contract.yaml
+    path: contracts/skill-contract.yaml
   - id: zs.contract.version
-    path: .agents/contracts/version-contract.yaml
+    path: contracts/version-contract.yaml
   - id: zs.schema.finding
-    path: .agents/contracts/finding-schema.yaml
+    path: contracts/finding-schema.yaml
     template: templates/finding.md
   - id: zs.schema.asset
-    path: .agents/contracts/asset-schema.yaml
+    path: contracts/asset-schema.yaml
     template: templates/asset-inventory.md
     template_fields: [generated_at, scope_reference, id, type, value, source, scope_status, owner_confidence, discovered_at, notes, parent, tags]
   - id: zs.schema.surface
-    path: .agents/contracts/surface-schema.yaml
+    path: contracts/surface-schema.yaml
     template: templates/surface-map.md
     template_fields: [generated_at, inventory_ref, authorization_ref, id, asset_id, type, value, source, auth_required, discovered_at, method, notes, tags, parent_id]
   - id: zs.schema.candidate
-    path: .agents/contracts/candidate-schema.yaml
+    path: contracts/candidate-schema.yaml
     template: templates/candidate.md
     template_fields: [generated_at, surface_ref, authorization_ref, id, surface_id, class, domain, hypothesis, boundary, status, confidence, observed_evidence, next_action, notes, validation_ref, control_observation, control_evidence_ref]
   - id: zs.schema.source-lead
-    path: .agents/contracts/source-lead-schema.yaml
+    path: contracts/source-lead-schema.yaml
     template: templates/source-lead.md
     template_fields: [generated_at, repo_ref, commit, authorization_ref, id, path, line, language, pattern_class, entry_point, call_path, reachability, status, evidence_ref, next_action, notes, symbol, validation_ref]
   - id: zs.schema.validation
-    path: .agents/contracts/validation-schema.yaml
+    path: contracts/validation-schema.yaml
     template: templates/validation-record.md
     template_fields: [generated_at, authorization_ref, id, candidate_ref, correlation_ref, poc_ref, status, poc_tier, isolation_ref, gate_scope, gate_reproducibility, gate_boundary, gate_impact, gate_attacker_position, gate_assumptions, gate_evidence, reproduction_count, impact_statement, boundary, finding_ref, notes, next_action]
   - id: zs.schema.access-session
-    path: .agents/contracts/access-session-schema.yaml
+    path: contracts/access-session-schema.yaml
     template: templates/access-session.md
     template_fields: [generated_at, authorization_ref, id, target_ref, objective, started_at, expires_at, status, cleanup_owner, cleanup_ref, approver_ref, notes]
   - id: zs.schema.cleanup-record
-    path: .agents/contracts/cleanup-schema.yaml
+    path: contracts/cleanup-schema.yaml
     template: templates/cleanup-record.md
     template_fields: [generated_at, authorization_ref, id, session_ref, cleanup_owner, verification_method, status, completed_at, verification_ref, artifacts_removed, notes, next_action]
   - id: zs.schema.attack-graph
-    path: .agents/contracts/attack-graph-schema.yaml
+    path: contracts/attack-graph-schema.yaml
   - id: zs.schema.dedup
-    path: .agents/contracts/dedup-schema.yaml
+    path: contracts/dedup-schema.yaml
     template: templates/dedup-inventory.md
     template_fields: [generated_at, authorization_ref, id, component, endpoint, root_cause, class, evidence_digests, notes]
   - id: zs.schema.correlation
-    path: .agents/contracts/correlation-schema.yaml
+    path: contracts/correlation-schema.yaml
     template: templates/correlation-record.md
     template_fields: [generated_at, authorization_ref, id, candidate_ref, lead_ref, root_cause, disposition, status, next_action, notes, merged_candidate_ref, validation_ref]
   - id: zs.schema.submission
-    path: .agents/contracts/submission-schema.yaml
+    path: contracts/submission-schema.yaml
     template: templates/submission.md
     template_fields: [generated_at, authorization_ref, id, finding_ref, program, scope_ref, duplicate_check_ref, status, severity_claim, severity_argument_ref, evidence_ref, submitted_ref, notes, next_action]
-
-adapters:
-  - id: universal
-    path: .agents/AGENTS.md
-    mechanism: agents-md
-  - id: repository
-    path: AGENTS.md
-    mechanism: agents-md-pointer
-  - id: claude_code
-    path: .claude/CLAUDE.md
-    mechanism: native-skill
-  - id: opencode
-    path: .opencode/ADAPTER.md
-    mechanism: config-and-tool
-    native_agent: .opencode/agents/zero-scout.md
-    native_plugin: .opencode/plugins/zero-scout.ts
-    native_config: opencode.json
-    native_list_command: "opencode agent list"
-  - id: codex
-    path: .codex/ADAPTER.md
-    mechanism: config-toml
-    native_skill: .codex/skills/zero-scout/SKILL.md
-  - id: gemini_cli
-    path: .gemini/GEMINI.md
-    mechanism: gemini-md
-    native_skill: .gemini/skills/zero-scout/SKILL.md
-    native_list_command: "gemini skills list --all"
 
 phases:
   - id: P01

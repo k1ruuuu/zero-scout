@@ -3,9 +3,9 @@
 ## Where to change things
 
 - New methodology or tactic -> `skills/zero-scout/` (or `references/` if deep).
-- New global rule -> a canonical rule file + an entry in `.agents/manifest.yaml`.
+- New global rule -> a canonical rule file + an entry in `manifest.yaml`.
 - New orchestration step -> `workflows/core-loop.yaml`.
-- New host support -> a thin adapter, not a new copy of the skill.
+- Host setup -> document in `docs/COMPATIBILITY.md`; configuration belongs to the host.
 - New automation -> `scripts/`; keep judgment in Markdown.
 
 ## Required checks
@@ -15,14 +15,14 @@ PYTHONPATH=scripts python3 -m zero_scout validate
 PYTHONPATH=scripts python3 -m pytest -q
 ```
 
-Both must pass before merge. The validator rejects duplicate IDs, broken paths, adapter
-content drift, and schema/template mismatch.
+Both must pass before merge. The validator rejects duplicate IDs, broken paths, and
+schema/template mismatch.
 
 ## Adding a canonical unit
 
 1. Create the file with YAML frontmatter containing `id`, `name`, `version`,
    `description` and `canonical_source: true`.
-2. Register the ID and path in `.agents/manifest.yaml`.
+2. Register the ID and path in `manifest.yaml`.
 3. Reference the new ID from other files; never paste its content.
 4. Add a test if the unit introduces a new contract.
 

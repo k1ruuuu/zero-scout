@@ -5,9 +5,9 @@ method for authorized security research. The agent keeps its own model, tools, a
 
 ## Layers
 
-1. **Universal entry** — `AGENTS.md` and `.agents/AGENTS.md` define discovery and activation.
-2. **Registry** — `.agents/manifest.yaml` holds every canonical ID, path, adapter, contract,
-   and the 11-phase graph.
+1. **Universal entry** — `skills/zero-scout/SKILL.md` is the entry point.
+2. **Registry** — `manifest.yaml` maps canonical IDs to paths and registers the 11 phases.
+   The phase graph is stored in `workflows/phase-graph.yaml`.
 3. **Canonical capability** — `skills/zero-scout/SKILL.md`, its rule files, and available
    phase skills are the only source of methodology.
 4. **Orchestration** — `workflows/` describes step order, inputs, outputs, and gates.
@@ -18,7 +18,7 @@ method for authorized security research. The agent keeps its own model, tools, a
 ## Data flow
 
 ```
-Agent -> universal entry -> manifest -> zs.core -> rules/references -> finding -> report
+Agent -> zs.core -> manifest -> rules/references -> finding -> report
                                   |
                                   +-> P02 recon -> asset inventory
                                   +-> P03 enumeration -> surface map
@@ -29,18 +29,17 @@ Agent -> universal entry -> manifest -> zs.core -> rules/references -> finding -
                                   +-> P09 bug bounty triage -> P10 report generation
 ```
 
-At no point does an adapter rewrite methodology. See [BOUNDARIES.md](BOUNDARIES.md).
+See [BOUNDARIES.md](BOUNDARIES.md) for ownership of each layer.
 
 ## Language allocation
 
 | Language | Role | Where |
 |---|---|---|
-| Markdown / YAML | Intelligence (methodology, rules, workflows) | `skills/`, `.agents/`, `workflows/`, `references/`, `templates/`, `docs/` |
+| Markdown / YAML | Methodology, registry, contracts and workflows | `skills/`, `manifest.yaml`, `contracts/`, `workflows/`, `references/`, `templates/`, `docs/` |
 | Python | Shared schema validator, phase-specific checks | `scripts/` |
 | Bash | Convenience automation | `scripts/checks.sh` |
-| TypeScript | Agent integration placeholders | `.opencode/` |
-| Go | Future high-performance scanners | reserved |
-| TOML / JSON | Host adapter descriptors | `.codex/`, `.opencode/` |
+| TypeScript | Tool integration contracts | `integrations/` |
+| JSON | Tool catalog | `tools/` |
 
 ## Phase graph
 
@@ -62,7 +61,6 @@ rather than copied. `python3 -m zero_scout validate` checks:
 - every registered path exists and IDs are unique,
 - canonical frontmatter IDs match the registry,
 - the core skill satisfies its contract,
-- adapters contain no duplicated canonical text and stay under their line limit,
 - registered schema templates cover their declared fields,
 - graph and manifest declare the same phases, dependencies are acyclic, and declared
   phase destinations, rule and schema IDs resolve. Authorization rule presence is a
@@ -71,5 +69,4 @@ rather than copied. `python3 -m zero_scout validate` checks:
 ## Design decision
 
 Security knowledge changes often; agent hosting mechanisms change separately. Keeping them
-in separate layers means a methodology fix is a one-file change and an adapter update never
-alters research behavior.
+in separate layers means a methodology fix can be made in one canonical file.

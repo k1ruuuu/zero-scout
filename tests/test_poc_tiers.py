@@ -69,7 +69,7 @@ def test_prohibited_and_unknown_tiers_are_rejected():
 
 
 def test_schema_and_rule_declare_four_tiers():
-    schema = load_yaml_file(".agents/contracts/validation-schema.yaml")
+    schema = load_yaml_file("contracts/validation-schema.yaml")
     assert tuple(schema["enums"]["poc_tier"]) == TIERS
     rule = read_text("skills/zero-scout/rules/POC-DISCIPLINE.md")
     for tier in TIERS:

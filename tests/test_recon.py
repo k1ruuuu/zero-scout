@@ -106,7 +106,7 @@ def test_recon_workflow_references_resolve():
 
 
 def test_recon_skill_is_canonical_and_agent_neutral():
-    contract = yaml.safe_load(read_text(".agents/contracts/skill-contract.yaml"))
+    contract = yaml.safe_load(read_text("contracts/skill-contract.yaml"))
     text = read_text("skills/zero-scout/phases/P02-reconnaissance.md")
     assert "id: zs.phase.recon" in text
     for name in ("Codex", "Claude", "OpenCode", "Gemini"):

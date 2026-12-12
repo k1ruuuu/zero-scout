@@ -37,7 +37,7 @@ If a future contribution adds technique content, it violates this spec and must 
 | `zs.rules.post-exploitation-scope` | `skills/zero-scout/rules/POST-EXPLOITATION-SCOPE.md` | Authorization and prohibition rule |
 | `zs.ref.postex.governance` | `references/postex/ACCESS-GOVERNANCE.md` | Roles, lifecycle, audit trail |
 | `zs.workflow.maintaining-access` | `workflows/maintaining-access.yaml` | M01-M05 orchestration |
-| `zs.schema.access-session` | `.agents/contracts/access-session-schema.yaml` | Session contract |
+| `zs.schema.access-session` | `contracts/access-session-schema.yaml` | Session contract |
 | — | `templates/access-session.md` | Session presentation shape |
 | — | `integrations/contracts/access-tool.yaml` | Future tool adapter contract |
 | — | `scripts/zero_scout/sessions.py` | Session validator |

@@ -2,9 +2,8 @@
 
 ## For an AI agent
 
-1. Read `AGENTS.md` (or `.agents/AGENTS.md`).
-2. Read `.agents/manifest.yaml`.
-3. Load `zs.core` from `skills/zero-scout/SKILL.md`.
+1. Load `zs.core` from `skills/zero-scout/SKILL.md`.
+2. Use `manifest.yaml` to resolve referenced IDs from the repository root.
 4. Apply `zs.rules.authorization` before active testing.
 5. Follow `workflows/core-loop.yaml`.
 6. Load `zs.phase.recon` and `workflows/recon.yaml` for P02; apply `zs.rules.scope-triage`
@@ -55,7 +54,6 @@ PYTHONPATH=scripts python3 -m pytest -q
 `zs.schema.cleanup-record`; `python3 -m zero_scout submissions submissions.yaml` validates
 against `zs.schema.submission`; `python3 -m zero_scout findings finding.yaml` validates against
 `zs.schema.finding` and `render finding.yaml` produces a HackerOne-style Markdown draft.
-`python3 -m zero_scout adapters` lists and verifies host adapters,
 `python3 -m zero_scout versions` checks component version compatibility,
 `python3 -m zero_scout dedup records.yaml` fingerprints duplicate candidates,
 and `python3 -m zero_scout graph bundle.yaml` builds an attack surface graph.
@@ -89,22 +87,45 @@ PYTHONPATH=scripts python3 -m zero_scout route-coverage routes.yaml
 Add declared operations from local OpenAPI 3.0 or 3.1 documents with
 `--openapi SERVICE FILE`. Repeat the option for multiple documents. Imported
 operations have the default context and use paths relative to the API mount.
-Use the same service and path convention in the review records. Include roles,
-gateway routes and other registrations in the YAML when they are outside the
-OpenAPI documents. Bundle path item references before import.
+Use `--openapi-mount SERVICE PREFIX FILE` to prefix operations with the mount
+declared by the application owner. This does not infer a prefix from OpenAPI
+`servers`. Bundle path item references before import. Use the same service and
+path convention in the review records. Include role-specific routes, gateway-only
+registrations and feature-gated endpoints explicitly in the inventory.
 
 ```bash
-PYTHONPATH=scripts python3 -m zero_scout route-coverage routes.yaml --openapi app.example.test openapi.yaml
+PYTHONPATH=scripts python3 -m zero_scout route-coverage routes.yaml \
+  --inventory gateway-routes.yaml \
+  --openapi-mount app.example.test /api/v2 openapi.yaml
 ```
+
+Repeat `--inventory FILE` for other router exports or review records. Each file
+uses the same envelope as `routes.yaml` and must declare the same `deployment_ref`.
+For OpenAPI files, use the spec for that deployment; the format has no
+Zero-Scout deployment identifier to cross-check.
 
 The JSON result shows registered routes without a review (`missing`) and review
 records absent from the registered inventory (`reviewed_only`). The command exits
 with status 1 for mismatches and 0 when the sets agree. Completeness applies to
-the supplied inventory for the specified deployment.
+the supplied inventory for the specified deployment. It cannot establish coverage
+for routes omitted from all sources.
+
+### Choose evidence sources for defensive review
+
+Choose tools by the artifact and control you need to review. Multiple playbooks can
+use the same tool or evidence:
+
+| Review area | Tool or evidence | What to record |
+|---|---|---|
+| Route inventory | Framework route exports, gateway configuration and OpenAPI checked with `route-coverage` | Release, service, method, route template and review context |
+| Application controls | Static analysis of owned source with Semgrep or CodeQL | Tool version, source commit and reviewer-checked result |
+| Dependencies | CI-generated CycloneDX files with `tools-sbom-review` | Component identity and version; any dependency graph gaps |
+| Fix verification | Application-owned regression test results from CI | Control expectation, inputs' fixture IDs and expected/actual results |
 
 ## Choose a report layout
 
-In a prompt, request HackerOne, Bugcrowd, or YesWeHack when asking for the report.
+In a prompt, request a layout (for example, “Use the YesWeHack report style”).
+To have the agent offer the choices, ask it to ask which report style to use.
 In the CLI, select a style explicitly or ask for it interactively:
 
 ```bash
@@ -117,17 +138,9 @@ PYTHONPATH=scripts python3 -m zero_scout render finding.yaml --ask-style
 The CLI renders a local draft from the supplied finding. Press Enter at the
 prompt to choose HackerOne. Follow any extra field requirements in the program brief.
 
-## Host adapters
+## Host discovery
 
-- Universal: `AGENTS.md` / `.agents/AGENTS.md`.
-- Claude Code: `.claude/CLAUDE.md` + `.claude/skills/zero-scout/SKILL.md`.
-- OpenCode: `.opencode/ADAPTER.md`, `adapter.json`, `zero-scout.ts`.
-- Codex: `.codex/ADAPTER.md` + `zero-scout.toml`.
-- Gemini CLI: `.gemini/GEMINI.md`.
-
-See `docs/COMPATIBILITY.md` for adding new host adapters.
-
-Adapters are pointers. Do not add methodology to them.
+See [host compatibility](COMPATIBILITY.md) for using the canonical skill from a checkout.
 
 ## Safety note
 

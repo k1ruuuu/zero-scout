@@ -28,10 +28,10 @@ from .mcp_metadata import inspect_config
 from .live_dispatch import execute as run_workflow, load_request
 from .reports import harvest as harvest_reports, ingest as ingest_reports, load as load_reports
 from .review import review_bundle
-from .route_coverage import compare_routes, openapi_routes
+from .route_coverage import MAX_IMPORTS, compare_routes, openapi_routes
 from .scope import evaluate_scope
 from .state import read_checkpoint, save_checkpoint, serialize
-from .validate import adapter_files, validate
+from .validate import validate
 from .versions import audit_versions
 from .tool_deps import load as load_deps, resolve as resolve_deps
 from .tool_inventory import load_catalog, validate_catalog, inventory
@@ -195,9 +195,12 @@ def main(argv: list[str] | None = None) -> int:
     routes.add_argument("path", type=Path)
     routes.add_argument("--openapi", action="append", nargs=2, default=[], metavar=("SERVICE", "FILE"),
                         help="add operations from a local OpenAPI 3.0 or 3.1 file; repeat for multiple files")
+    routes.add_argument("--openapi-mount", action="append", nargs=3, default=[],
+                        metavar=("SERVICE", "PREFIX", "FILE"), help="add OpenAPI operations under a declared mount")
+    routes.add_argument("--inventory", action="append", type=Path, default=[], metavar="FILE",
+                        help="merge another route coverage file from the same deployment")
     commands.add_parser("dedup", help="fingerprint findings for duplicate review").add_argument("path", type=Path)
-    commands.add_parser("adapters", help="list and verify registered agent adapters")
-    commands.add_parser("versions", help="check component and adapter version compatibility")
+    commands.add_parser("versions", help="check component version compatibility")
     commands.add_parser("graph", help="build an attack surface graph from a review bundle").add_argument("path", type=Path)
     for name, text in (
         ("scope-check", "evaluate scope metadata from a path or URL"),
@@ -231,9 +234,13 @@ def main(argv: list[str] | None = None) -> int:
 
 def dispatch(args: argparse.Namespace) -> int:
     if args.command == "route-coverage":
-        imported = [route for service, path in args.openapi
-                    for route in openapi_routes(read_local_yaml(path), service)]
-        result = compare_routes(read_local_yaml(args.path), imported=imported)
+        imports = [(service, "/", path) for service, path in args.openapi] + args.openapi_mount
+        if len(imports) + len(args.inventory) > MAX_IMPORTS:
+            raise ValueError(f"route coverage accepts at most {MAX_IMPORTS} additional files")
+        imported = [route for service, prefix, path in imports
+                    for route in openapi_routes(read_local_yaml(path), service, prefix=prefix)]
+        result = compare_routes(read_local_yaml(args.path), imported=imported,
+                                inventories=tuple(read_local_yaml(path) for path in args.inventory))
         print(json.dumps(result, indent=2))
         return 0 if result["complete"] else 1
     if args.command == "mcp-config-review":
@@ -463,16 +470,6 @@ def dispatch(args: argparse.Namespace) -> int:
         print(render_finding(payload, style=style), end="")
         return 0
 
-    if args.command == "adapters":
-        errors = [err for err in validate() if any(a.get("path", "") in err for a in data.get("adapters") or [])]
-        for adapter in data.get("adapters") or []:
-            print(f"{adapter['id']:<14} {adapter['mechanism']:<18} {adapter['path']}")
-        if errors:
-            for error in errors:
-                print(f"ERROR {error}", file=sys.stderr)
-            return 1
-        return 0
-
     if args.command == "graph":
         bundle = load_bundle(args.path)
         try:
@@ -504,9 +501,6 @@ def dispatch(args: argparse.Namespace) -> int:
                 for key, value in phase.items():
                     print(f"{key}: {value}")
                 return 0
-        if args.identifier in adapter_files():
-            print(f"path: {args.identifier}")
-            return 0
         print(f"unknown identifier: {args.identifier}", file=sys.stderr)
         return 1
 

@@ -7,19 +7,19 @@ validation tools. Native host compatibility is not yet verified.
 
 | Path | Role |
 |---|---|
-| `.agents/` | Universal discovery contract, manifest, contracts |
+| `manifest.yaml`, `contracts/` | Canonical registry and data contracts |
 | `skills/` | Canonical methodology and rules (the intelligence) |
 | `workflows/` | Phase graph and core operating loop |
 | `references/` | On-demand deep knowledge |
 | `templates/` | Finding and report templates |
-| `.claude/`, `.opencode/`, `.codex/`, `.gemini/` | Thin host adapters |
 | `integrations/`, `scripts/` | External tool contracts and the online review CLI |
 | `tools/` | Descriptive third-party tool catalog (no executable integration) |
 | `docs/` | Architecture, boundaries, usage, contributing |
 
 ## Quick start for an agent
 
-Read `AGENTS.md`, then `.agents/manifest.yaml`, then `skills/zero-scout/SKILL.md`. Apply
+Start with [`skills/zero-scout/SKILL.md`](skills/zero-scout/SKILL.md). Resolve referenced
+IDs in [`manifest.yaml`](manifest.yaml) from the repository root. Apply
 `zs.rules.authorization` before any active testing.
 
 ## Development
@@ -46,8 +46,7 @@ All 11 phase definitions (P01–P11) are registered. The canonical skill, rules,
 YAML, schema validators, and Markdown report renderer are available. The phase graph is
 checked as static metadata. No autonomous scanning engine or external tool integration
 is available: the ten entries in `integrations/tools.yaml` are `contract-only`.
-[Host adapters](docs/COMPATIBILITY.md) have repository checks but no end-to-end host
-verification.
+See [host compatibility](docs/COMPATIBILITY.md) for how to load the canonical skill.
 
 ## License
 

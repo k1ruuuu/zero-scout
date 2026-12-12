@@ -30,7 +30,7 @@ authorization.
 | `zs.ref.recon.taxonomy` | `references/recon/ASSET-TAXONOMY.md` | Asset classes and qualifying evidence |
 | `zs.ref.recon.sources` | `references/recon/PASSIVE-SOURCES.md` | Public source categories and limits |
 | `zs.workflow.recon` | `workflows/recon.yaml` | R01-R06 orchestration and gates |
-| `zs.schema.asset` | `.agents/contracts/asset-schema.yaml` | Asset inventory contract |
+| `zs.schema.asset` | `contracts/asset-schema.yaml` | Asset inventory contract |
 | — | `templates/asset-inventory.md` | Inventory presentation shape |
 | — | `integrations/contracts/recon-tool.yaml` | Future tool adapter contract |
 | — | `scripts/zero_scout/assets.py` | Deterministic validator |

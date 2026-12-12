@@ -78,6 +78,45 @@ def test_cli_adds_local_openapi_operations_to_manual_inventory(tmp_path):
     assert payload["missing"] == [dict(GET, method="PATCH", context="default")]
 
 
+def test_cli_compares_mounted_operations_and_additional_inventory(tmp_path):
+    spec = tmp_path / "api.json"
+    spec.write_text(json.dumps({
+        "openapi": "3.1.1",
+        "paths": {"/": {"get": {}}, "/items/{id}": {"get": {}, "patch": {}}},
+    }), encoding="utf-8")
+    mounted_get = dict(GET, path="/api/v2/items/{id}")
+    gateway = dict(GET, path="/healthz", context="internal")
+    primary = tmp_path / "routes.json"
+    primary.write_text(json.dumps(bundle([gateway], [mounted_get])), encoding="utf-8")
+    backend = tmp_path / "backend.json"
+    backend.write_text(json.dumps(bundle([gateway], [gateway])), encoding="utf-8")
+
+    result = run_cli("route-coverage", str(primary), "--inventory", str(backend),
+                     "--openapi-mount", GET["service"], "/api/v2", str(spec))
+
+    assert result.returncode == 1, result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["covered_count"] == 2
+    assert payload["reviewed_only"] == []
+    assert payload["missing"] == [
+        dict(GET, path="/api/v2/", context="default"),
+        dict(mounted_get, method="PATCH", context="default"),
+    ]
+
+
+def test_review_from_another_release_cannot_cover_a_registered_route():
+    stale = dict(bundle([], [GET]), deployment_ref="staging-release-41")
+    with pytest.raises(ValueError, match=r"inventory\[0\]\.deployment_ref must match"):
+        compare_routes(bundle([GET], []), inventories=(stale,))
+
+
+@pytest.mark.parametrize("prefix", ["/api/", "/api//v2", "/api/../v2", "/api/{version}", "https://example.test/api"])
+def test_openapi_mount_rejects_invalid_prefixes(prefix):
+    spec = {"openapi": "3.0.3", "paths": {"/items": {"get": {}}}}
+    with pytest.raises(ValueError, match="OpenAPI mount prefix"):
+        openapi_routes(spec, GET["service"], prefix=prefix)
+
+
 @pytest.mark.parametrize(("item", "message"), [
     ({"$ref": "missing.yaml"}, "bundle OpenAPI path item references"),
     ({}, "no documented operations"),

@@ -23,7 +23,7 @@ def load_sessions(path: str | Path) -> Any:
 
 
 def schema() -> dict:
-    return load_yaml_file(".agents/contracts/access-session-schema.yaml")
+    return load_yaml_file("contracts/access-session-schema.yaml")
 
 
 def validate_sessions(data: Any, session_schema: dict | None = None) -> list[str]:

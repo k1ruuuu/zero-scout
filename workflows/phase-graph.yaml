@@ -148,4 +148,4 @@ phases:
     layer: integration
     depends_on: [P01]
     entry: docs/COMPATIBILITY.md
-    deliverable: thin adapters for Codex, Claude Code, OpenCode, Gemini CLI, and universal hosts
+    deliverable: canonical skill entry point and external host setup guide

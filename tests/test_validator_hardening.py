@@ -32,7 +32,7 @@ CORRELATIONS = {
 
 
 def surface_schema():
-    return load_yaml_file(".agents/contracts/surface-schema.yaml")
+    return load_yaml_file("contracts/surface-schema.yaml")
 
 
 def test_nested_forbidden_keys_are_detected_recursively():

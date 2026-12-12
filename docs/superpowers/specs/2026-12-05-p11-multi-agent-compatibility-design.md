@@ -1,5 +1,8 @@
 # Zero-Scout P11 — Multi-Agent Compatibility — Design Spec
 
+Historical design record. For the current repository layout and host setup, see
+[Host Compatibility](../../COMPATIBILITY.md).
+
 - **Status:** approved (2026-12-05)
 - **Depends on:** P01 (universal contract and canonical core)
 - **Scope:** Gemini CLI thin adapter, JSON/TOML adapter syntax validation, CLI adapter
