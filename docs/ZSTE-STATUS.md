@@ -22,11 +22,11 @@ percentages based on subjective estimates. The catalog currently has 20 categori
 | Installer | Implemented permission-gated action executor | No built-in install recipes; owner supplies exact commands |
 | Burp MCP | Native descriptor and client implemented; Burp server operator-supplied | Local config inspection plus JSON-RPC stdio client; no host config changes or Burp install |
 | Tooling knowledge | Author synthesis | Independent Level 4 review and model evaluation outstanding |
-| Workflow integration | Dry-run planner and permission-gated runner implemented | `dispatch` is inert; `workflow-run --execute` requires operator recipes and grants |
+| Workflow integration | Dry-run planner and recipe review implemented | `dispatch` and `workflow-run` are inert; `--execute` is rejected while phase conditions are not runtime-verified |
 | Multi-host installer | Implemented | `hosts-install` applies per-host operator recipes through the permission ledger |
 | Engagement memory | Implemented | SQLite event append and resume with bounded event types |
 | Automated hunting | Online hypothesis engine implemented | `hunt-generate` consumes a surface map; no target calls or exploit selection |
-| Advisory refresh | Online normalization implemented | Owner-supplied advisories only; no network feed access |
+| Advisory refresh | Online normalization implemented | Owner-supplied advisories via local file or approved HTTPS input; no built-in provider feed |
 | Disclosed report corpus / harvest | Corpus ingestion and gated harvest implemented | Operator-supplied reports and commands; no automatic source acquisition |
 | Independent AI benchmark | Protocol and artifact verification implemented | `benchmark-protocol` checks supplied files; no model run or holdout disclosure proof |
 
@@ -35,8 +35,7 @@ complete merely because a schema or a placeholder exists. Existing contract-only
 integration entries remain unchanged. Online tests are not AI reasoning benchmarks.
 
 Execution entry points are permission-gated and default to plan-only. Operator-supplied
-plans and MCP configurations are not authenticated or sandboxed. Dependency ordering and
-rollback semantics require further review; no publisher identity or model reasoning is
+plans and MCP configurations are not authenticated or sandboxed. Full transaction/concurrency semantics require further review; no publisher identity or model reasoning is
 claimed from these checks.
 
 Online MCP declaration review is available for common JSON/TOML/YAML shapes.
@@ -44,6 +43,6 @@ It performs no native configuration mutation, connection or runtime verification
 
 ## Runtime safety notes
 
-Online inputs reject redirects and plaintext HTTP except uncredentialed numeric loopback. Environment proxies are not used. Endpoints remain operator-selected; this is not a network sandbox. Only synthetic, validated evaluation cases may be sent to the configured provider; operators must still remove confidential data. Remote harvest recipes cannot execute. Native Burp metadata inspection does not launch a process without a grant. Action execution now requires a separately reviewed recipe digest binding scope, recipe content and resolved executable bytes. Legacy grants do not authorize execution; local recipes and dependencies remain trusted inputs, not sandboxed. State writes use atomic replacement. MCP reads have a bounded deadline. Online hosts must be explicitly approved. Failed commands stop the batch; rollback requires explicit rollback commands. Workflow execution is not proof of phase-gate satisfaction. Full host/runtime and independent model verification remain outstanding.
+Online inputs reject redirects and plaintext HTTP except uncredentialed numeric loopback. Environment proxies are not used. Endpoints remain operator-selected; this is not a network sandbox. Only synthetic, validated evaluation cases may be sent to the configured provider; operators must still remove confidential data. Remote harvest recipes cannot execute. Native Burp metadata inspection does not launch a process without a grant. Action execution now requires a separately reviewed recipe digest binding scope, recipe content and resolved executable bytes. Legacy grants do not authorize execution; local recipes and dependencies remain trusted inputs, not sandboxed. State writes use atomic replacement. MCP reads have a bounded deadline. Online hosts must be explicitly approved. Failed commands stop the batch; rollback requires explicit rollback commands. Workflow execution is disabled because phase-gate satisfaction cannot be proven. Full host/runtime and independent model verification remain outstanding.
 
 The digest does not authenticate a publisher or bind interpreter dependencies, process environment, or runtime filesystem changes. The local owner must verify these separately. No automatic permission grants or live target tests are added.

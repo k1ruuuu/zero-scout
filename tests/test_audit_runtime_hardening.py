@@ -91,3 +91,11 @@ def test_remote_host_requires_explicit_approval(monkeypatch):
         _validate_url("https://example.test/")
     monkeypatch.setenv("ZS_APPROVED_ONLINE_HOSTS", "example.test")
     assert _validate_url("https://example.test/") == "https://example.test/"
+
+
+def test_workflow_execution_refuses_unverified_gates(monkeypatch):
+    from zero_scout import live_dispatch
+    monkeypatch.setattr(live_dispatch, "apply_actions", lambda *a, **kw: pytest.fail("recipe executed"))
+    request = {"schema_version": 1, "authorization_ref": "s", "start": "P01", "end": "P02"}
+    with pytest.raises(ValueError, match="phase conditions are not runtime-verified"):
+        execute(request, {"P02": {"authorization_ref": "s"}}, run=True)

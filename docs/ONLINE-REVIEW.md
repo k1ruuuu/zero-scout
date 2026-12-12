@@ -49,3 +49,7 @@ Use expected revision `0` to create a database. To continue, read the current re
 ## Format compatibility
 
 The existing registry checks `schema_version: 1`. Existing collection contracts retain their own `version: 0.1.0` and existing standalone commands. The new scope and bundle envelopes require `schema_version: 1`; the checkpoint envelope and SQLite format require version `1`. The CLI rejects unsupported versions of those formats. A version match does not imply host adapter discovery or execution compatibility.
+
+## Transport policy
+
+External inputs and evaluation endpoints require explicit exact-host approval in `ZS_APPROVED_ONLINE_HOSTS`. HTTPS is required except for uncredentialed numeric loopback fixtures. Redirects and environment proxies are disabled. Only reviewed synthetic evaluation records may be sent to a provider. This does not establish DNS isolation or provider confidentiality. The owner must use an isolated environment and avoid real evidence or secrets.

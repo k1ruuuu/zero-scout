@@ -114,5 +114,6 @@ def list_grants(path: Path) -> list[dict]:
         fields = ["tool_id", "action", "scope_ref", "granted_by", "granted_at", "expires_at"]
         if "recipe_digest" in {row[1] for row in db.execute("PRAGMA table_info(grants)")}:
             fields.append("recipe_digest")
+        columns = ", ".join(fields)
         return [dict(zip(fields, row)) for row in db.execute(
-            f"SELECT {", ".join(fields)} FROM grants ORDER BY tool_id, action")]
+            f"SELECT {columns} FROM grants ORDER BY tool_id, action")]

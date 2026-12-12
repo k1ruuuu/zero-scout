@@ -25,7 +25,7 @@ transitions:
   - from: P05
     to: P06
     via: zs.workflow.correlation
-    condition: correlation record is usable
+    condition: P04 prerequisite completed and correlation record is usable
   - from: P06
     to: P07
     condition: optional post-validation access is explicitly authorized

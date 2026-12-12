@@ -49,12 +49,17 @@ def _identity(commands):
     return result
 
 
-def recipe_digest(row: dict, scope: str) -> str:
-    """Fingerprint a reviewed local recipe and resolved executable bytes, not its dependencies."""
+def _recipe_snapshot(row: dict, scope: str) -> tuple[str, list[dict]]:
     payload = {"scope": scope, "recipe": row, "executables": _identity(row["commands"])}
     if row.get("rollback_commands") is not None:
         payload["rollback_executables"] = _identity(row["rollback_commands"])
-    return sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    digest = sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return digest, payload.get("rollback_executables", []) if row["action"] == "rollback" else payload["executables"]
+
+
+def recipe_digest(row: dict, scope: str) -> str:
+    """Fingerprint a reviewed local recipe and resolved executable bytes, not its dependencies."""
+    return _recipe_snapshot(row, scope)[0]
 
 
 def _write_state(path: Path, document: dict) -> None:
@@ -129,7 +134,7 @@ def apply(plan: object, *, db: Path | None = None, execute: bool = False, state:
         if execute and not permitted:
             raise ValueError(f"{label}: permission denied for {tool_id}/{action}")
         if execute:
-            digest = recipe_digest(row, scope)
+            digest, identities = _recipe_snapshot(row, scope)
             if not allows(db, tool_id, action, scope, recipe_digest=digest):
                 raise ValueError(f"{label}: permission denied; recipe changed")
             prior = _state(state, tool_id) if action == "rollback" else None
@@ -138,9 +143,12 @@ def apply(plan: object, *, db: Path | None = None, execute: bool = False, state:
                 raise ValueError("rollback state must match approved scope and recipe")
             if action == "rollback" and not fallback:
                 raise ValueError("rollback requires explicit rollback_commands")
-            run_list = commands if action != "rollback" else (fallback or commands)
-            for identity in _identity(run_list):
+            for identity in identities:
                 command = identity["argv"]
+                if not allows(db, tool_id, action, scope, recipe_digest=digest):
+                    raise ValueError(f"{label}: permission expired or changed")
+                if _identity([command])[0] != identity:
+                    raise ValueError(f"{label}: executable changed after review")
                 try:
                     completed = subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120, check=False)
                 except subprocess.TimeoutExpired as exc:

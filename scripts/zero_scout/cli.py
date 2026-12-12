@@ -156,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
     action.add_argument("--check", nargs=3, metavar=("TOOL", "ACTION", "SCOPE"))
     action.add_argument("--list", action="store_true")
     commands.add_parser("dispatch", help="resolve a phase path without executing anything").add_argument("path", type=Path)
-    workflow = commands.add_parser("workflow-run", help="run a dispatch plan from operator recipes")
+    workflow = commands.add_parser("workflow-run", help="review a dispatch plan and local recipes without execution")
     workflow.add_argument("request", type=Path)
     workflow.add_argument("actions", type=Path)
     workflow.add_argument("--execute", action="store_true")
