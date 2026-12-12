@@ -39,3 +39,11 @@ def test_invalid_collection_record_is_rejected():
 def test_reference_documents_mention_validation():
     text = read_text("references/graph/ATTACK-SURFACE-GRAPH.md")
     assert "does not prove reachability" in text
+
+
+def test_existing_wrong_type_is_rejected():
+    documents = copy_data(DOCUMENTS)
+    candidate = documents["candidates"]["candidates"][0]
+    documents["surfaces"]["surfaces"][0]["asset_id"] = candidate["id"]
+    errors = validate_graph(documents)
+    assert any("invalid source type" in error for error in errors)

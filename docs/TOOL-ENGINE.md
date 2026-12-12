@@ -192,3 +192,9 @@ native MCP configuration integration, whereas this independent review helper
 only examines existing metadata. Reference revision:
 https://github.com/elementalsouls/Claude-BugHunter/blob/552974dfb47a9bc7f2911be581e79cb48ef43130/docs/multi-harness.md
 No external source code or skill content is copied.
+
+## Local runtime hardening
+
+For action execution (including harvest), a local owner grant must contain `recipe_digest` matching the reviewed action row and authorization reference. `zero_scout.tool_actions.recipe_digest(row, scope)` computes the digest over recipe content and resolved executable bytes; it never executes the recipe. Review the exact recipe independently before recording the grant. Legacy grants remain readable but cannot authorize action execution. State files use atomic replacement; concurrent writers still require external coordination. External HTTPS destinations require explicit host approval through `ZS_APPROVED_ONLINE_HOSTS` (comma-separated exact hostnames). Numeric loopback remains available for uncredentialed synthetic fixtures. Redirects are rejected. This is not a sandbox, publisher attestation, or DNS isolation control.
+
+The workflow runner supports actual read-only local evidence review with `--execute`. Supply a local actions document containing exactly `schema_version: 1`, `authorization_ref` matching the request, and `local_review` containing the inline review bundle described in [ONLINE-REVIEW.md](ONLINE-REVIEW.md). Evidence paths resolve relative to the actions file. Invalid scope metadata, document references or evidence hashes fail the command; success reports review counts, not external phase completion. No external graph recipe is executed because textual phase conditions cannot certify authorization, validation or cleanup. Separate operator-reviewed local maintenance actions remain subject to the recipe-bound permission ledger.

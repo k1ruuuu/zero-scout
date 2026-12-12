@@ -156,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
     action.add_argument("--check", nargs=3, metavar=("TOOL", "ACTION", "SCOPE"))
     action.add_argument("--list", action="store_true")
     commands.add_parser("dispatch", help="resolve a phase path without executing anything").add_argument("path", type=Path)
-    workflow = commands.add_parser("workflow-run", help="run a dispatch plan from operator recipes")
+    workflow = commands.add_parser("workflow-run", help="plan phases or execute a read-only local evidence review")
     workflow.add_argument("request", type=Path)
     workflow.add_argument("actions", type=Path)
     workflow.add_argument("--execute", action="store_true")
@@ -288,12 +288,18 @@ def dispatch(args: argparse.Namespace) -> int:
         print(json.dumps(result, sort_keys=True))
         return 0
     if args.command == "advisory-refresh":
-        print(json.dumps(refresh_advisory(_source(args.path, args.url, load_advisory)), sort_keys=True))
+        result = refresh_advisory(_source(args.path, args.url, load_advisory))
+        result["network_access"] = bool(args.url)
+        print(json.dumps(result, sort_keys=True))
         return 0
     if args.command == "reports-corpus":
-        print(json.dumps(ingest_reports(_source(args.path, args.url, load_reports)), sort_keys=True))
+        result = ingest_reports(_source(args.path, args.url, load_reports))
+        result["network_access"] = bool(args.url)
+        print(json.dumps(result, sort_keys=True))
         return 0
     if args.command == "reports-harvest":
+        if args.execute and args.url:
+            raise ValueError("remote action recipes cannot execute; use a reviewed local plan")
         payload = _source(args.path, args.url, load_reports)
         print(json.dumps(harvest_reports(payload, db=args.permission_db,
                                          execute=args.execute), sort_keys=True))
@@ -318,7 +324,7 @@ def dispatch(args: argparse.Namespace) -> int:
         return 0
     if args.command == "workflow-run":
         print(json.dumps(run_workflow(load_request(args.request), read_local_yaml(args.actions),
-                                      db=args.permission_db, run=args.execute), sort_keys=True))
+                                      db=args.permission_db, run=args.execute, root=args.actions.parent), sort_keys=True))
         return 0
     if args.command == "tools-apply":
         result = apply_actions(load_plan(args.path), db=args.permission_db,

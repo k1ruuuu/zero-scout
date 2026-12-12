@@ -15,7 +15,7 @@ consumes_required: []
 consumes_any: [zs.schema.access-session, zs.schema.finding]
 produces: [zs.schema.cleanup-record]
 input: P07 access session or no continued access
-next: [P09, P10]
+next: P09
 
 steps:
   - id: C01

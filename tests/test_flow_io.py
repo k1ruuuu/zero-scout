@@ -79,3 +79,17 @@ def test_optional_dependencies_are_validated_but_not_required():
 def test_cleanup_workflow_is_authorization_gated():
     _, _, workflows = context()
     assert "zs.rules.authorization" in workflows["zs.workflow.cleanup"]["rules"]
+
+
+def test_workflow_next_must_be_declared_in_graph():
+    manifest, graph, workflows = context()
+    broken = copy_data(workflows)
+    broken["zs.workflow.validation"]["next"] = ["P10"]
+    assert any("next destination not declared" in error for error in audit_metadata(manifest, graph, broken))
+
+
+def test_manifest_dependency_drift_rejected():
+    manifest, graph, workflows = context()
+    broken = copy_data(manifest)
+    next(row for row in broken["phases"] if row["id"] == "P06")["depends_on"] = ["P05"]
+    assert any("graph and manifest depends_on disagree" in error for error in audit_metadata(broken, graph, workflows))

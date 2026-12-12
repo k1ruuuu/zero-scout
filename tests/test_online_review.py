@@ -255,3 +255,36 @@ def test_report_render_matches_checked_in_markdown(tmp_path):
     result = run_cli('render', str(source))
     assert result.returncode == 0, result.stderr
     assert result.stdout == (ROOT / 'tests/fixtures/online-report.md').read_text(encoding='utf-8')
+
+
+def test_workflow_local_review_executes_without_external_actions(bundle, tmp_path, monkeypatch):
+    from zero_scout import live_dispatch
+    monkeypatch.setattr(live_dispatch, "apply_actions", lambda *a, **kw: pytest.fail("external action invoked"))
+    scope = bundle["documents"]["candidates"]["authorization_ref"]
+    request = {"schema_version": 1, "authorization_ref": scope, "start": "P01", "end": "P10"}
+    payload = {"schema_version": 1, "authorization_ref": scope, "local_review": bundle}
+    result = live_dispatch.execute(request, payload, run=True, root=tmp_path)
+    assert result["execution"] is True and result["status"] == "local-review-completed"
+    assert result["phase_gates_verified"] is False
+    assert result["authorization_granted"] is False
+    assert result["tools_invoked"] == result["targets_contacted"] == []
+    assert result["steps"][0]["review_count"] == 1
+    req_path, action_path = tmp_path / "request.yaml", tmp_path / "actions.yaml"
+    req_path.write_text(yaml.safe_dump(request), encoding="utf-8")
+    action_path.write_text(yaml.safe_dump(payload), encoding="utf-8")
+    out = run_cli("workflow-run", str(req_path), str(action_path), "--execute")
+    assert out.returncode == 0, out.stderr
+    assert json.loads(out.stdout)["status"] == "local-review-completed"
+
+
+def test_workflow_local_review_rejects_bad_scope_and_evidence(bundle, tmp_path):
+    from zero_scout.live_dispatch import execute
+    scope = bundle["documents"]["candidates"]["authorization_ref"]
+    request = {"schema_version": 1, "authorization_ref": scope, "start": "P01", "end": "P10"}
+    payload = {"schema_version": 1, "authorization_ref": "wrong", "local_review": bundle}
+    with pytest.raises(ValueError, match="scope mismatch"):
+        execute(request, payload, run=True, root=tmp_path)
+    payload["authorization_ref"] = scope
+    (tmp_path / "control.txt").write_text("changed", encoding="utf-8")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        execute(request, payload, run=True, root=tmp_path)

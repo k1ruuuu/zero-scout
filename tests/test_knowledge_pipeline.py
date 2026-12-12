@@ -9,6 +9,7 @@ from zero_scout.burp_native import connect
 from zero_scout.manifest import ROOT
 from zero_scout.reports import harvest, ingest
 from zero_scout.tool_permissions import grant
+from zero_scout.tool_actions import recipe_digest
 
 CASES = ROOT / "resources/local-fixtures/evaluation-cases.json"
 ANSWERS = ROOT / "resources/local-fixtures/evaluation-answers.json"
@@ -57,7 +58,8 @@ def test_harvest_plan_is_permission_gated(tmp_path):
         harvest(plan, db=tmp_path / "p.sqlite3", execute=True)
     grant(tmp_path / "p.sqlite3", {"tool_id": "harvester", "action": "harvest",
                                    "scope_ref": "engagement:one", "granted_by": "owner",
-                                   "granted_at": "2026-12-10T00:00:00Z"})
+                                   "granted_at": "2026-12-10T00:00:00Z",
+                                   "recipe_digest": recipe_digest(plan["actions"][0], "engagement:one")})
     assert harvest(plan, db=tmp_path / "p.sqlite3", execute=True)["execution"] is True
 
 
@@ -72,13 +74,16 @@ def test_benchmark_protocol_checks_supplied_artifacts():
 def test_burp_native_inspects_and_lists_with_permission(tmp_path):
     result = connect(BURP, scope="engagement:one")
     assert result["metadata"]["burp_declared"] is True
-    assert "proxy.http_history" in result["response"]["tools"]
+    assert result["connection_attempted"] is False
+    assert "response" not in result
     with pytest.raises(ValueError, match="permission denied"):
         connect(BURP, scope="engagement:one", permission_db=tmp_path / "p.sqlite3",
                 call="proxy.http_history")
     grant(tmp_path / "p.sqlite3", {"tool_id": "burpsuite", "action": "mcp-call",
                                    "scope_ref": "engagement:one", "granted_by": "owner",
                                    "granted_at": "2026-12-10T00:00:00Z"})
+    listed = connect(BURP, scope="engagement:one", permission_db=tmp_path / "p.sqlite3")
+    assert "proxy.http_history" in listed["response"]["tools"]
     result = connect(BURP, scope="engagement:one", permission_db=tmp_path / "p.sqlite3",
                      call="proxy.http_history", arguments={})
     assert result["response"]["call"]["content"][0]["text"] == "mcp-ok"

@@ -122,10 +122,15 @@ def audit_metadata(manifest: dict, graph: dict, workflows: dict[str, dict]) -> l
     dependencies = {}
     for identifier, row in graph_phases.items():
         dependencies[identifier] = known(row.get('depends_on', []), graph_phases, f'{identifier} depends_on')
-        known(row.get('optional_depends_on', []), graph_phases, f'{identifier} optional_depends_on')
+        optional = known(row.get('optional_depends_on', []), graph_phases, f'{identifier} optional_depends_on')
+        if dependencies[identifier] & optional:
+            errors.append(f'{identifier}: required and optional dependencies overlap')
         if identifier not in phases:
             continue
         registered = phases[identifier]
+        for field in ('depends_on', 'optional_depends_on'):
+            if field in registered and registered[field] != row.get(field, []):
+                errors.append(f'{identifier}: graph and manifest {field} disagree')
         workflow = registered.get('workflow')
         skill = registered.get('skill')
         entry = registered.get('entry') or (canonical_paths.get(skill) if isinstance(skill, str) else None)
@@ -163,7 +168,9 @@ def audit_metadata(manifest: dict, graph: dict, workflows: dict[str, dict]) -> l
             continue
         for label, block in [(identifier, workflow), *((f'{identifier} step {i}', step) for i, step in enumerate(steps, 1))]:
             if 'next' in block:
-                known(block['next'], graph_phases, f'{label} next', allow_single=True)
+                destinations = known(block['next'], graph_phases, f'{label} next', allow_single=True)
+                if isinstance(phase, str) and phase in outgoing and phase != 'P01' and not destinations <= outgoing[phase]:
+                    errors.append(f'{label}: next destination not declared in phase graph')
             for field, ids in kinds.items():
                 if field in block:
                     allowed = ids | set(path_by_id) if field == 'references' else ids

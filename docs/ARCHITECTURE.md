@@ -24,7 +24,7 @@ Agent -> universal entry -> manifest -> zs.core -> rules/references -> finding -
                                   +-> P03 enumeration -> surface map
                                   +-> P04 research -> candidates ------+
                                   +-> P05 source audit -> source leads -+-> correlation -> P06
-                                  +-> P06 validation -> finding -> P09/P10
+                                  +-> P06 validation -> finding -> P09 -> P10
                                   +-> P07 optional access governance -> P08 cleanup -> P09
                                   +-> P09 bug bounty triage -> P10 report generation
 ```
@@ -46,10 +46,11 @@ At no point does an adapter rewrite methodology. See [BOUNDARIES.md](BOUNDARIES.
 
 The manifest and phase graph declare 11 phases. `built` and `available` refer to
 repository definitions; they do not establish runtime support. `core-loop.yaml` is a
-separate description and does not execute the graph. The graph has no machine-readable
-input/output contract. Two known sequencing discrepancies remain: the P04/P05 handoffs
-point back to one another, and P06/P08 can point to P10 even though the graph declares
-P09 as a P10 dependency. P11 describes host integration. P07 records access governance
+separate description and does not execute the graph. Workflow declarations include
+required/alternative input and output schema IDs. P04 remains a required prerequisite
+for P06; P05 is optional and its transition explicitly retains the P04 prerequisite.
+P06 and P08 route through P09 before P10. The dispatcher is planning-only; the workflow runner also performs read-only local
+evidence review. Textual conditions are not runtime-verified and no external graph recipe is executed. P11 describes host integration. P07 records access governance
 and P08 records cleanup evidence. See [COMPATIBILITY.md](COMPATIBILITY.md) and
 [ONLINE-REVIEW.md](ONLINE-REVIEW.md).
 
